@@ -7,7 +7,7 @@ export const CHAPTERS = [
   { id: 'sons', emoji: '👂', title: 'Les sons', subtitle: 'Premier son, syllabes' },
   { id: 'lire', emoji: '📖', title: 'Je lis', subtitle: 'Des mots et des mots-outils' },
   { id: 'petits-mots', emoji: '🔤', title: 'Un, une, des', subtitle: 'Les petits mots devant les noms' },
-  { id: 'phrases', emoji: '💬', title: 'Je lis des phrases', subtitle: 'Des phrases et des petites histoires' },
+  { id: 'phrases', emoji: '💬', title: 'Je lis des phrases', subtitle: 'Phrases et petites histoires' },
 ];
 
 // ---------- Les mots illustrés ----------

@@ -23,7 +23,7 @@ const voice = (level) => (level.fr ? [sayFr, sayFrBtn] : [() => {}, () => '']);
 export function renderLesson(root, level, p, nav) {
   const [say, btn] = voice(level);
   root.innerHTML = `
-  <div class="screen lesson lesson--cp">
+  <div class="screen lesson lesson--cp lesson--${level.world}">
     <header class="topbar">
       <button class="icon-btn" data-back aria-label="Retour">←</button>
       <h1 class="topbar__title">${level.emoji} ${esc(level.title)}</h1>
@@ -61,7 +61,7 @@ export function renderGame(root, level, p, nav) {
   const replay = () => renderGame(root, level, p, nav);
   const S = gameShell(root, level, p, nav, replay);
   const { $ } = S;
-  root.querySelector('.game').classList.add('game--cp');
+  root.querySelector('.game').classList.add('game--cp', `game--${level.world}`);
   const queue = makeRound(level);
   const total = queue.length;
   let done = 0, errors = 0, requeued = 0, prev = null;
