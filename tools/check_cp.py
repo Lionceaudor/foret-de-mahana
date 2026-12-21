@@ -27,6 +27,9 @@ async def main():
             if (l.id.startsWith('cp-ma-') && l.id !== 'cp-ma-comparer') {
               if (keys.some(x => !/^\\d+$/.test(x) || +x > 100)) bad(l, 'nombre hors du champ du CP', q);
             }
+            if (new Set(q.options.map(o => o.html)).size !== q.options.length) bad(l, 'réponses affichées en double', q);
+            // chapitre « Je lis des phrases » : la consigne ne doit pas lire la phrase à la place de l'enfant
+            if (l.chapter === 'phrases' && l.id !== 'cp-fr-histoires' && WORDS.some(w => q.say.split(/[^\\p{L}]+/u).includes(w.m))) bad(l, 'consigne qui lit la phrase', q);
             // recalcul de quelques réponses
             const m = q.say.match(/^(\\d+|[cC]ombien) plus (\\d+|combien) égale (\\d+|combien) \\?$/);
             if (m) { const [a, bb, c] = m.slice(1).map(x => /ombien/.test(x) ? +q.answer : +x); if (a + bb !== c) bad(l, 'addition fausse', q); }

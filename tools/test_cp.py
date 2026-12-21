@@ -52,7 +52,7 @@ async def main():
           return [...MA, ...FR].map(l => l.id); }""")
         for li, lid in enumerate(levels):
             await pg.goto(f'{URL}#/lecon/{lid}'); await pg.wait_for_timeout(450)
-            if li in (0, 1, 4, 12, 14): await shot(f'10-lecon-{lid}')
+            if li in (0, 1, 4, 12, 14, 21): await shot(f'10-lecon-{lid}')
             await pg.click('[data-play]'); await pg.wait_for_timeout(400)
             for qi in range(14):
                 if await pg.locator('.end').count(): break
@@ -68,7 +68,7 @@ async def main():
                     if li in (1, 4, 13, 15): await shot(f'21-{lid}-erreur')
                 if not await pg.locator('.sheet.is-open').count():
                     await opts.nth(keys.index(ans)).click(); await pg.wait_for_timeout(300)
-                if qi == 0 and li in (0, 1, 2, 4, 8, 11, 12, 13, 14, 16, 18, 19, 20): await shot(f'22-{lid}-bravo')
+                if qi == 0 and li in (0, 1, 2, 4, 8, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25): await shot(f'22-{lid}-bravo')
                 await pg.locator('.sheet.is-open .btn').last.click(); await pg.wait_for_timeout(450)
             await pg.wait_for_timeout(2200)
             if not await pg.locator('.end').count(): problems.append(f'{lid} : manche pas terminée')
@@ -90,7 +90,7 @@ async def main():
         st = await pg.evaluate("JSON.parse(localStorage.getItem('foret-bambou-v1'))")
         if st['version'] != 5 or st['profiles'][0].get('classe') != 'CE2': problems.append(f"migration : {st['version']} {st['profiles'][0].get('classe')}")
         ids = await pg.eval_on_selector_all('[data-world]', 'els => els.map(e => e.dataset.world)')
-        if ids != ['heure', 'anglais']: problems.append(f'mondes affichés au CE2 : {ids}')
+        if ids != ['heure', 'anglais', 'conjugaison']: problems.append(f'mondes affichés au CE2 : {ids}')
         await shot('50-accueil-ce2')
         # « Modifier » : passer en CP puis revenir en CE2
         await pg.goto(URL + '#/modifier'); await pg.wait_for_timeout(400)

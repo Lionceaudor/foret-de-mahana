@@ -285,11 +285,11 @@ const PROBLEMS = [
     return { e: '🍎', text: `Dans le panier, il y a ${a} pommes rouges et ${b} pommes vertes. Combien de pommes y a-t-il en tout ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a, b, Math.abs(a - b)] }; },
   () => { const t = rand(8, 16), f = rand(2, t - 3);
     return { e: '🧒', text: `Dans la classe, il y a ${t} enfants. ${f} enfants sont des filles. Combien y a-t-il de garçons ?`, ans: t - f, calc: `${t} − ${f} = ${t - f}`, traps: [t + f, f, t] }; },
-  () => { const [k, il] = pick(KIDS); const [k2] = pick(KIDS.filter((x) => x[0] !== k)); const a = rand(4, 10), b = rand(2, 6);
+  () => { const [k] = pick(KIDS); const [k2] = pick(KIDS.filter((x) => x[0] !== k)); const a = rand(4, 10), b = rand(2, 6);
     return { e: '🃏', text: `${k} a ${a} cartes. ${k2} a ${b} cartes de plus que ${k}. Combien de cartes a ${k2} ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a - b, b, a] }; },
   () => { const n = rand(2, 4), each = rand(2, 5);
     return { e: '🍪', text: `Il y a ${n} assiettes. Sur chaque assiette, il y a ${each} biscuits. Combien de biscuits y a-t-il en tout ?`, ans: n * each, calc: `${Array(n).fill(each).join(' + ')} = ${n * each}`, traps: [n + each, n, each] }; },
-  () => { const [k, il] = pick(KIDS); const a = rand(2, 5) * 10, b = rand(1, 9);
+  () => { const [k] = pick(KIDS); const a = rand(2, 5) * 10, b = rand(1, 9);
     return { e: '🪙', text: `${k} a ${a} euros dans sa tirelire. On lui donne encore ${b} euros. Combien d'euros a ${k} maintenant ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a + b * 10, a - b, a + b + 10] }; },
 ];
 
