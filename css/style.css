@@ -716,3 +716,29 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-table { display: flex; flex-direction: column; min-width: 140px; font-size: 1.05rem; }
 .ce2-table h3 { margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; color: var(--forest-d); }
 .ce2-table b { color: #8e44ad; }
+
+/* ---------- Le Jardin des Verbes : prairie fleurie et papillons ---------- */
+.map--conjugaison {
+  background: url(jardin.svg) 0 0 / 360px 480px repeat,
+    linear-gradient(180deg, #fbd9ea 0, #dff3cc 240px, #c3e6ad 100%);
+}
+.map--conjugaison .topbar { background: transparent; }
+/* Le sentier devient une allée de pas japonais */
+.map--conjugaison .trail__path path { stroke: #fff8ec; stroke-width: 26; stroke-dasharray: 26 16; filter: drop-shadow(0 2px 0 rgba(120, 90, 50, 0.25)); }
+.map--conjugaison .node { border-color: #f48fb1; box-shadow: 0 5px 0 #e57fa4, 0 0 0 7px rgba(255, 255, 255, 0.7); }
+.map--conjugaison .node.is-done { background: #fde3ee; border-color: #ba68c8; box-shadow: 0 5px 0 #9c4fb0, 0 0 0 7px rgba(255, 255, 255, 0.7); }
+.map--conjugaison .chapter { background: rgba(255, 255, 255, 0.92); border: 3px solid #f8bbd0; }
+.papillon { position: fixed; width: 60px; z-index: 3; pointer-events: none; animation: vol 14s ease-in-out infinite; }
+.papillon--1 { top: 22%; left: 6%; }
+.papillon--2 { top: 55%; right: 8%; width: 50px; animation-duration: 17s; animation-delay: -5s; }
+.papillon--3 { top: 80%; left: 14%; width: 44px; animation-duration: 12s; animation-delay: -9s; }
+.papillon__aile { transform-box: fill-box; transform-origin: right center; animation: aile 0.5s ease-in-out infinite alternate; }
+.papillon__aile--d { transform-origin: left center; }
+@keyframes aile { to { transform: scaleX(0.25); } }
+@keyframes vol {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  25% { transform: translate(60px, -40px) rotate(10deg); }
+  50% { transform: translate(110px, 10px) rotate(-4deg); }
+  75% { transform: translate(40px, 40px) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) { .papillon, .papillon__aile { animation: none; } }

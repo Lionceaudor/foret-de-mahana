@@ -235,6 +235,14 @@ const COMPASS = `<svg class="compass" viewBox="-50 -50 100 100" aria-hidden="tru
   <text y="-46" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b" font-family="Baloo 2, sans-serif">N</text>
 </svg>`;
 
+// Papillons du Jardin des Verbes : chaque aile bat, chaque papillon flotte à son rythme
+const butterfly = (c1, c2, cls) => `<svg class="papillon ${cls}" viewBox="-30 -26 60 52" aria-hidden="true">
+  <g class="papillon__aile"><path d="M-2 -2 C-14 -26 -32 -20 -26 -4 C-22 4 -10 4 -2 0Z" fill="${c1}"/><path d="M-2 2 C-16 6 -22 20 -12 22 C-6 22 -2 12 -2 2Z" fill="${c2}"/></g>
+  <g class="papillon__aile papillon__aile--d"><path d="M2 -2 C14 -26 32 -20 26 -4 C22 4 10 4 2 0Z" fill="${c1}"/><path d="M2 2 C16 6 22 20 12 22 C6 22 2 12 2 2Z" fill="${c2}"/></g>
+  <rect x="-2" y="-12" width="4" height="28" rx="2" fill="#5d4037"/><path d="M-1 -12 Q-6 -22 -10 -24 M1 -12 Q6 -22 10 -24" stroke="#5d4037" stroke-width="1.5" fill="none"/>
+</svg>`;
+const BUTTERFLIES = butterfly('#ba68c8', '#f48fb1', 'papillon--1') + butterfly('#4fc3f7', '#fff176', 'papillon--2') + butterfly('#ffb74d', '#ef6f8e', 'papillon--3');
+
 function renderMap(p, w) {
   const stars = (id) => store.levelStars(p, id);
   const L = w.levels;
@@ -279,7 +287,7 @@ function renderMap(p, w) {
 
   root.innerHTML = `
   <div class="screen map map--${w.id}">
-    ${explorer ? COMPASS : ''}
+    ${explorer ? COMPASS : ''}${w.id === 'conjugaison' ? BUTTERFLIES : ''}
     <header class="topbar">
       <button class="icon-btn" data-back aria-label="Retour">←</button>
       <h1 class="topbar__title">${w.emoji} ${esc(w.name)}</h1>
