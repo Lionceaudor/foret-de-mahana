@@ -1,4 +1,4 @@
-// La Cabane des Mots (français CP) : sons, syllabes, lecture de mots, mots-outils, un/une, un/des.
+// La Cabane des Mots (français CP) : sons, syllabes, lecture de mots, mots-outils, un/une, un/des, phrases et petites histoires.
 // D'après le programme de français du cycle 2 (2024), attendus du CP. L'enfant ne sait pas encore bien lire :
 // toutes les consignes sont lues par la voix française de l'appareil.
 import { pick, shuffle, rand } from './pics.js';
@@ -7,6 +7,7 @@ export const CHAPTERS = [
   { id: 'sons', emoji: '👂', title: 'Les sons', subtitle: 'Premier son, syllabes' },
   { id: 'lire', emoji: '📖', title: 'Je lis', subtitle: 'Des mots et des mots-outils' },
   { id: 'petits-mots', emoji: '🔤', title: 'Un, une, des', subtitle: 'Les petits mots devant les noms' },
+  { id: 'phrases', emoji: '💬', title: 'Je lis des phrases', subtitle: 'Des phrases et des petites histoires' },
 ];
 
 // ---------- Les mots illustrés ----------
@@ -275,9 +276,141 @@ function unDes() {
     answer: ans, fill: ans,
     good: {
       html: `<b>${shown}</b>${many ? `<br><small>Plusieurs : on ajoute un <b>${plur(w).slice(-1)}</b> qu'on n'entend pas !</small>` : ''}`,
-      say: many ? `${n} ${plur(w)}. Des ${plur(w)}. On ajoute un ${plur(w).slice(-1) === 'x' ? 'x' : 's'} qu'on n'entend pas.` : `${a} ${w.m}.`,
+      say: many ? `${n} ${plur(w)}. Des ${plur(w)}. On ajoute un ${plur(w).slice(-1)} qu'on n'entend pas.` : `${a} ${w.m}.`,
     },
     hint: () => ({ html: '', say: '' }),
+  };
+}
+
+// ---------- Je lis des phrases ----------
+// La voix lit la consigne, mais la phrase seulement après la réponse : c'est l'enfant qui la lit.
+
+const ANIMAUX = WORDS.filter((w) => ['chat', 'chien', 'lapin', 'loup', 'lion', 'poule', 'canard', 'souris', 'renard', 'mouton', 'cochon', 'vache', 'singe'].includes(w.m));
+// t : la fin de la phrase (son dernier mot peut être caché) · e : l'image · pos : l'animal est dessiné sur ou sous l'image
+const ACTIONS = [
+  ...[['le lit', '🛏️'], ['la chaise', '🪑'], ['la voiture', '🚗'], ['le sapin', '🎄']].flatMap(([o, e]) => ['sur', 'sous'].map((pos) => ({ t: `est ${pos} ${o}`, e, pos }))),
+  { t: 'mange une pomme', e: '🍎' }, { t: 'mange une banane', e: '🍌' }, { t: 'mange une tomate', e: '🍅' }, { t: 'mange un gâteau', e: '🎂' },
+  { t: 'joue au ballon', e: '⚽' }, { t: 'joue du tambour', e: '🥁' },
+  { t: 'regarde la lune', e: '🌙' }, { t: 'regarde un papillon', e: '🦋' },
+  { t: 'a un vélo', e: '🚲' }, { t: 'a un cadeau', e: '🎁' }, { t: 'a un robot', e: '🤖' },
+];
+const phrase = ({ w, a }) => `${w.g === 'f' ? 'La' : 'Le'} ${w.m} ${a.t}.`;
+const scene = ({ w, a }) => `<span class="cp-scene cp-scene--${a.pos || 'avec'}"><i>${w.e}</i><i>${a.e}</i></span>`;
+
+// La bonne scène, puis trois presque pareilles : autre action, autre animal, ou les deux. Il faut lire toute la phrase.
+function scenes() {
+  const [w, w2] = shuffle(ANIMAUX);
+  const a = pick(ACTIONS);
+  const proche = (x) => (x.e === a.e) * 2 + (x.t.split(' ')[0] === a.t.split(' ')[0]);
+  const [a2] = shuffle(ACTIONS.filter((x) => x !== a)).sort((x, y) => proche(y) - proche(x));
+  return [{ w, a }, { w, a: a2 }, { w: w2, a }, { w: w2, a: a2 }];
+}
+
+function bonneImage() {
+  const all = scenes(), s = phrase(all[0]);
+  return {
+    say: 'Lis la phrase, et touche la bonne image.',
+    goal: 'Lis la phrase et touche la bonne image 👀',
+    stage: `<div class="cp-sentence">${s}</div>`,
+    layout: 'pics',
+    options: shuffle(all.map((x, i) => ({ key: phrase(x), html: scene(x), correct: !i }))),
+    answer: s,
+    good: { html: `<b>${s}</b>`, say: s },
+    hint: (k) => ({ html: `Ça, c'est : <b>${k}</b><br>Relis la phrase jusqu'au bout.`, say: `Ça, c'est : ${k} Relis la phrase jusqu'au bout.` }),
+  };
+}
+
+function bonnePhrase() {
+  const all = scenes(), s = phrase(all[0]);
+  return {
+    say: 'Regarde l\'image, et touche la bonne phrase.',
+    goal: 'Touche la phrase qui va avec l\'image 👀',
+    stage: `<div class="cp-big">${scene(all[0])}</div>`,
+    layout: 'words',
+    options: shuffle(all.map((x, i) => ({ key: phrase(x), html: word(phrase(x), 'cp-word--opt'), correct: !i }))),
+    answer: s,
+    good: { html: `<b>${s}</b>`, say: s },
+    hint: (k) => ({ html: `Tu as lu : <b>${k}</b><br>Regarde bien l'image.`, say: `Tu as lu : ${k} Regarde bien l'image.` }),
+  };
+}
+
+function vraiFaux() {
+  const [vraie, ...fausses] = scenes();
+  const vrai = Math.random() < 0.5;
+  const s = phrase(vraie);
+  return {
+    say: 'Lis la phrase. Est-ce que c\'est vrai, ou faux ?',
+    goal: 'La phrase va avec l\'image : vrai ou faux ?',
+    stage: `<div class="cp-big">${scene(vraie)}</div><div class="cp-sentence">${vrai ? s : phrase(pick(fausses))}</div>`,
+    layout: 'two',
+    options: [['vrai', '👍 Vrai'], ['faux', '👎 Faux']].map(([key, t]) => ({ key, html: word(t, 'cp-word--opt'), correct: (key === 'vrai') === vrai })),
+    answer: vrai ? 'vrai' : 'faux',
+    good: { html: `C'est <b>${vrai ? 'vrai' : 'faux'}</b> : <b>${s}</b>`, say: `C'est ${vrai ? 'vrai' : 'faux'}. ${s}` },
+    hint: () => ({ html: '', say: '' }),
+  };
+}
+
+function motManquant() {
+  const [x] = scenes(), s = phrase(x);
+  const m = x.a.t.split(' ').pop();
+  const g = / (une|la) /.test(x.a.t) ? 'f' : 'm';
+  // pièges : du même genre (l'article n'aide pas), et de préférence avec la même première lettre
+  const wrong = shuffle(WORDS.filter((w) => w.lire && w.g === g && w.m !== m && w !== x.w && !/^[aéo]/.test(w.m)))
+    .sort((a, b) => (b.m[0] === m[0]) - (a.m[0] === m[0])).slice(0, 3).map((w) => w.m);
+  return {
+    say: 'Regarde l\'image. Quel mot manque dans la phrase ?',
+    goal: 'Quel mot manque ? 🔎',
+    stage: `<div class="cp-big">${scene(x)}</div><div class="cp-sentence">${s.replace(`${m}.`, '<span class="blank">?</span>.')}</div>`,
+    options: shuffle([m, ...wrong]).map((k) => ({ key: k, html: word(k, 'cp-word--opt'), correct: k === m })),
+    answer: m, fill: m,
+    good: { html: `<b>${s}</b>`, say: s },
+    hint: (k) => ({ html: `Ça, c'est <b>${k}</b>.<br>Regarde bien l'image.`, say: `Ça, c'est ${k}. Regarde bien l'image.` }),
+  };
+}
+
+// Une histoire : le titre, les phrases, puis des questions [question, bonne réponse, deux mauvaises]
+export const HISTOIRES = [
+  ['🎈 Le ballon', ['Mahana a un ballon rouge.', 'Le ballon tombe dans l\'eau.', 'Nalu nage et ramène le ballon.'],
+    [['Où tombe le ballon ?', 'dans l\'eau', 'sur le lit', 'dans un arbre'], ['Qui ramène le ballon ?', 'Nalu', 'Mahana', 'Momo']]],
+  ['🎂 Le gâteau', ['Lani fait un gâteau.', 'Elle met des fraises dessus.', 'Bao arrive et mange tout !'],
+    [['Que met Lani sur le gâteau ?', 'des fraises', 'des carottes', 'du chocolat'], ['Qui mange tout ?', 'Bao', 'Lani', 'Mahana']]],
+  ['🌧️ La pluie', ['Il pleut dans la forêt.', 'Mahana a un grand parapluie.', 'Poe se met à l\'abri avec Mahana.'],
+    [['Quel temps fait-il ?', 'Il pleut', 'Il neige', 'Il fait beau'], ['Qui a un parapluie ?', 'Mahana', 'Poe', 'Koa']]],
+  ['🌙 La nuit', ['C\'est la nuit.', 'Mahana dort dans son lit.', 'Hina ne dort pas : elle regarde la lune.'],
+    [['Que fait Mahana ?', 'Mahana dort', 'Mahana joue', 'Mahana mange'], ['Que regarde Hina ?', 'la lune', 'un livre', 'le soleil']]],
+  ['🍌 La banane', ['Momo a une banane.', 'Koa a faim et il est triste.', 'Momo donne la moitié à Koa.'],
+    [['Qui a faim ?', 'Koa', 'Momo', 'Vai'], ['Que donne Momo ?', 'de la banane', 'du pain', 'une pomme']]],
+  ['🙈 Cache-cache', ['Mahana et Vai jouent à cache-cache.', 'Vai se cache sous une feuille.', 'Mahana voit un pied vert : trouvée !'],
+    [['Où se cache Vai ?', 'sous une feuille', 'dans la maison', 'sur un vélo'], ['Que voit Mahana ?', 'un pied', 'un nez', 'une main']]],
+  ['🚲 Le vélo', ['Koa a un vélo bleu.', 'Il roule trop vite et il tombe.', 'Lani lui fait un bisou.'],
+    [['De quelle couleur est le vélo ?', 'bleu', 'rouge', 'vert'], ['Que fait Lani ?', 'un bisou', 'un dessin', 'un gâteau']]],
+  ['⛄ La neige', ['Ce matin, il y a de la neige.', 'Ahi fait un bonhomme de neige.', 'Il lui met un chapeau noir.'],
+    [['Que fait Ahi ?', 'un bonhomme de neige', 'un gâteau', 'un château de sable'], ['De quelle couleur est le chapeau ?', 'noir', 'jaune', 'bleu']]],
+  ['🐤 Le poussin', ['Un poussin est perdu.', 'Il pleure sous un arbre.', 'Mahana retrouve sa maman, la poule.'],
+    [['Où est le poussin ?', 'sous un arbre', 'dans un nid', 'sur un bateau'], ['Qui est sa maman ?', 'la poule', 'la vache', 'la souris']]],
+  ['📖 Le livre', ['Poe lit un livre.', 'C\'est l\'histoire d\'un loup gentil.', 'Le loup aime la soupe.'],
+    [['Comment est le loup ?', 'gentil', 'méchant', 'petit'], ['Qu\'aime le loup ?', 'la soupe', 'la salade', 'les fraises']]],
+  ['🎁 Le cadeau', ['C\'est la fête de Bao.', 'Mahana lui donne un cadeau.', 'Dans la boîte, il y a un robot.'],
+    [['C\'est la fête de qui ?', 'de Bao', 'de Mahana', 'de Hina'], ['Que trouve Bao dans la boîte ?', 'un robot', 'un ballon', 'une robe']]],
+  ['🎋 Le matin', ['Mahana se lève tôt.', 'Il mange du bambou.', 'Puis il va à l\'école à pied.'],
+    [['Que mange Mahana ?', 'du bambou', 'du pain', 'une pomme'], ['Comment va-t-il à l\'école ?', 'à pied', 'en bus', 'à vélo']]],
+];
+
+// On distribue les histoires comme des cartes : pas deux fois la même tant qu'il en reste
+let pioche = [];
+function histoire() {
+  if (!pioche.length) pioche = shuffle(HISTOIRES);
+  const [titre, phrases, questions] = pioche.pop();
+  const [question, ok, ...faux] = pick(questions);
+  return {
+    say: `Lis l'histoire. ${question}`,
+    goal: question,
+    stage: `<div class="cp-story"><b>${titre}</b>${phrases.map((x) => `<p>${x}</p>`).join('')}</div>`,
+    layout: 'words',
+    options: shuffle([ok, ...faux]).map((k) => ({ key: k, html: word(k, 'cp-word--opt'), correct: k === ok })),
+    answer: ok,
+    good: { html: `<b>${ok}</b>`, say: `${ok}. ${phrases.join(' ')}` },
+    hint: () => ({ html: 'Relis l\'histoire doucement : la réponse est dedans.', say: `Relis l'histoire doucement : la réponse est dedans. ${question}` }),
   };
 }
 
@@ -316,4 +449,16 @@ export const LEVELS = [
   L('un-des', 'petits-mots', '🍓', 'Un ou des ?', 'un seul ou plusieurs', unDes,
     'Un seul : <b>un</b> chat. Plusieurs : <b>des</b> chat<b>s</b>.<br>Quand il y en a plusieurs, on écrit souvent un <b>s</b> à la fin… mais on ne l\'entend pas !',
     '<div class="cp-examples"><span>🐱<b>un chat</b></span><span>🐱🐱🐱<b>des chats</b></span></div>'),
+
+  L('phrase-image', 'phrases', '🖼️', 'La bonne image', 'lire une phrase', bonneImage,
+    'Maintenant, tu lis des <b>phrases</b> ! Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>.<br>Lis-la jusqu\'au bout, puis touche la bonne image.',
+    `<div class="cp-examples"><span>${scene({ w: ANIMAUX[0], a: ACTIONS[0] })}<b>${phrase({ w: ANIMAUX[0], a: ACTIONS[0] })}</b></span></div>`),
+  L('image-phrase', 'phrases', '💬', 'La bonne phrase', 'une image, quatre phrases', bonnePhrase,
+    'Regarde bien l\'image : <b>qui</b> est là ? <b>Que fait-il</b> ? Puis trouve la phrase qui raconte l\'image.'),
+  L('vrai-faux', 'phrases', '👍', 'Vrai ou faux ?', 'la phrase et l\'image', vraiFaux,
+    'Lis la phrase et regarde l\'image. Si elles racontent la même chose, c\'est <b>vrai</b>. Sinon, c\'est <b>faux</b> !'),
+  L('mot-manquant', 'phrases', '🔎', 'Le mot qui manque', 'compléter la phrase', motManquant,
+    'Oh, un mot s\'est envolé ! Regarde l\'image, lis la phrase, et trouve le <b>mot qui manque</b>.'),
+  L('histoires', 'phrases', '📚', 'Petites histoires', 'lire et comprendre', histoire,
+    'Lis la <b>petite histoire</b> tout doucement. Ensuite, réponds à la question. Tu peux relire l\'histoire autant que tu veux !'),
 ];
