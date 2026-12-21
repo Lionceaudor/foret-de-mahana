@@ -2,7 +2,7 @@
 // L'enfant ne sait pas encore bien lire : chaque consigne est lue à voix haute (voix française),
 // et un bouton 🔊 permet toujours de la réécouter.
 import { sayFr, sayBtn, bindSay, canSpeak, hasFrenchVoice, plain } from '../anglais/voice.js';
-import { gameShell, PRAISE, AGAIN, pick, nb } from '../shell.js';
+import { gameShell, PRAISE, AGAIN, GO, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
@@ -15,10 +15,13 @@ const NEXT = ['Et maintenant ?', 'À toi !', 'On continue !'];
 const frame = (q) => q.say.replace(q.audio || '\0', '').replace(/\d+/g, '#');
 const sayFrBtn = (text, cls = '') => sayBtn(plain(text), cls, 'fr');
 const hush = () => globalThis.speechSynthesis?.cancel();
+// Le CE2 lit seul : pas de voix ni de bouton 🔊 (le CP, level.fr, entend tout)
+const voice = (level) => (level.fr ? [sayFr, sayFrBtn] : [() => {}, () => '']);
 
 // ---------------- Leçon ----------------
 
 export function renderLesson(root, level, p, nav) {
+  const [say, btn] = voice(level);
   root.innerHTML = `
   <div class="screen lesson lesson--cp">
     <header class="topbar">
@@ -28,15 +31,15 @@ export function renderLesson(root, level, p, nav) {
     </header>
     <div class="talk">
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
-      <div class="bubble">${level.intro} ${sayFrBtn(level.sayIntro || level.intro, 'say--inline')}</div>
+      <div class="bubble">${level.intro} ${btn(level.sayIntro || level.intro, 'say--inline')}</div>
     </div>
     <div data-novoice></div>
     ${level.example ? `<div class="card cp-example">${level.example}</div>` : ''}
     <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
   bindSay(root);
-  setTimeout(() => sayFr(level.sayIntro || level.intro), 300);
-  noVoiceWarning(root.querySelector('[data-novoice]'));
+  setTimeout(() => say(level.sayIntro || level.intro), 300);
+  if (level.fr) noVoiceWarning(root.querySelector('[data-novoice]'));
   root.querySelector('[data-back]').onclick = () => { sfx.tap(); hush(); nav(`#/monde/${level.world}`); };
   root.querySelector('[data-play]').onclick = () => { sfx.tap(); nav(`#/jeu/${level.id}`); };
 }
@@ -54,6 +57,7 @@ function noVoiceWarning(el) {
 export const makeRound = (level) => Array.from({ length: ROUND_SIZE }, () => level.make());
 
 export function renderGame(root, level, p, nav) {
+  const [say, btn] = voice(level);
   const replay = () => renderGame(root, level, p, nav);
   const S = gameShell(root, level, p, nav, replay);
   const { $ } = S;
@@ -71,19 +75,19 @@ export function renderGame(root, level, p, nav) {
   function ask(q) {
     let attempts = 0, over = false;
     S.setMood('happy');
-    S.goal(`<span>${q.goal}</span> ${sayFrBtn(q.say, 'say--inline')}`);
-    S.say(pick(GO_CP));
+    S.goal(`<span>${q.goal}</span> ${btn(q.say, 'say--inline')}`);
+    S.say(pick(level.fr ? GO_CP : GO));
     const stage = $('[data-stage]');
     stage.innerHTML = (q.big ? `<button class="listen-big" data-say="${esc(q.audio)}" data-lang="fr">🔊<small>Écouter encore</small></button>` : '')
       + nb(q.stage || '') // espace insécable : le « ? » ne part pas seul à la ligne
-      + (q.audio && !q.big ? sayFrBtn(q.audio, 'say--corner') : '');
+      + (q.audio && !q.big ? btn(q.audio, 'say--corner') : '');
     stage.dataset.answer = q.answer;
     bindSay(stage);
     bindSay($('[data-goal]'));
     // Même consigne que la question d'avant : on ne dit que l'essentiel (le 🔊 relit toute la consigne)
     const said = !prev || frame(q) !== frame(prev) ? q.say : q.short || q.audio || (q.say === prev.say ? pick(NEXT) : q.say);
     prev = q;
-    setTimeout(() => sayFr(said), 250);
+    setTimeout(() => say(said), 250);
 
     const answers = $('[data-answers]');
     const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words' }[q.layout] || '';
@@ -125,11 +129,11 @@ export function renderGame(root, level, p, nav) {
     sfx.good();
     fill(q);
     const praise = pick(PRAISE);
-    sayFr(`${praise} ${q.good.say}`);
+    say(`${praise} ${q.good.say}`);
     S.setMood('cheer');
     S.burst(fromEl);
     S.addCoins(attempts === 0 ? 2 : 1);
-    S.say(`<b>${praise}</b><br>${q.good.html} ${sayFrBtn(q.good.say, 'say--inline')}`);
+    S.say(`<b>${praise}</b><br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
     S.sheet('good', `<span>+${attempts === 0 ? 2 : 1} 🪙</span>`, [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }]);
   }
@@ -143,16 +147,16 @@ export function renderGame(root, level, p, nav) {
     // Un indice, puis un deuxième essai ; s'il ne reste qu'une réponse (un/une…), on la montre directement
     if (attempts < 2 && left > 1 && h.html) {
       const again = pick(AGAIN);
-      S.say(`<b>${again}</b><br>${h.html} ${sayFrBtn(h.say || q.say, 'say--inline')}`);
+      S.say(`<b>${again}</b><br>${h.html} ${btn(h.say || q.say, 'say--inline')}`);
       bindSay($('[data-bubble]'));
-      sayFr(`${again} ${h.say || q.say}`);
+      say(`${again} ${h.say || q.say}`);
       return;
     }
     reveal();
     fill(q);
     S.setMood('happy');
-    sayFr(`Ce n'est pas grave. ${q.good.say}`);
-    S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>${q.good.html} ${sayFrBtn(q.good.say, 'say--inline')}`);
+    say(`Ce n'est pas grave. ${q.good.say}`);
+    S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
     if (requeued < 2) { queue.push(level.make()); requeued++; } else { done++; S.progress(done / total); }
     S.sheet('reveal', '<span>On la retient ensemble !</span>', [{ label: 'Continuer ➜', fn: next }]);
