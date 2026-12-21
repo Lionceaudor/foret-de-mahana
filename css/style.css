@@ -702,3 +702,11 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-problem__e { font-size: 2.6rem; }
 .opt-say { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #e8f1ff; font-size: 0.95rem; }
 .bubble .cp-double, .bubble .cp-syl { margin-top: 6px; }
+
+/* Le Jardin des Verbes (CE2) */
+.ce2-sentence { font-size: 1.45rem; line-height: 1.6; text-align: center; }
+.ce2-sentence u { text-decoration-color: var(--gold); text-decoration-thickness: 4px; }
+.ce2-tables { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ce2-table { display: flex; flex-direction: column; min-width: 140px; font-size: 1.05rem; }
+.ce2-table h3 { margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; color: var(--forest-d); }
+.ce2-table b { color: #8e44ad; }
