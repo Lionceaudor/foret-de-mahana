@@ -6,6 +6,7 @@ import { isNoel, dodos, garlandHTML, snowHTML } from './noel.js';
 import { AMIS, amiOf, amiSVG, amiProgress, checkAmis, unlockOf } from './amis.js';
 import { nb } from './shell.js';
 import { world, worldsFor, findLevel, isUnlocked, levelToPlay } from './worlds.js';
+import { renderReview, toReview } from './revoir.js';
 import { badgesFor, checkBadges } from './badges.js';
 import { sayFr, soon, hush } from './anglais/voice.js';
 import { esc, modal, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, parentGate } from './ui.js';
@@ -48,6 +49,7 @@ function route() {
       const f = findLevel(arg);
       return f ? f.w.game(root, f.level, p, nav) : nav('#/accueil');
     }
+    case 'revoir': return renderReview(root, p, nav);
     case 'garde-robe': return renderShop(p, arg);
     case 'amis': return renderAmis(p);
     case 'badges': return renderBadges(p);
@@ -234,6 +236,7 @@ function renderHome(p) {
   const stars = (id) => store.levelStars(p, id);
   const play = [...open].sort((a, b) => (findLevel(p.last)?.w === b) - (findLevel(p.last)?.w === a))
     .map((w) => ({ w, l: levelToPlay(w, stars, p.last) })).find((x) => x.l);
+  const errors = toReview(p);
   mainFrame(p, '#/accueil', `
     <div class="home__scene decor decor--${p.decor}">
       ${noel ? garlandHTML() : ''}
@@ -243,6 +246,7 @@ function renderHome(p) {
     <div class="home__panel">
       ${play ? `<div class="dock"><span class="dock__emoji">${play.l.emoji}</span>
         <span class="dock__txt"><small>${play.w.name}</small><b>${esc(play.l.title)}</b></span><button class="btn" data-play>Jouer</button></div>` : ''}
+      ${errors ? `<button class="review" data-review><span class="dock__emoji">🔁</span><b>Revoir mes erreurs</b><span class="review__n">${errors}</span></button>` : ''}
       <div class="worlds worlds--${store.classeOf(p).toLowerCase()}">
         ${open.map((w) => `
           <button class="world" style="--c:${w.color}" data-world="${w.id}">
@@ -255,6 +259,7 @@ function renderHome(p) {
       ${soonW.length ? `<p class="soon">Bientôt : ${soonW.map((w) => w.name.replace(/^Le /, 'le ').replace(/^La /, 'la ')).join(' et ')}</p>` : ''}
     </div>`);
   root.querySelector('[data-play]')?.addEventListener('click', () => { sfx.tap(); nav(`#/lecon/${play.l.id}`); });
+  root.querySelector('[data-review]')?.addEventListener('click', () => { sfx.tap(); nav('#/revoir'); });
   root.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => { sfx.tap(); nav(`#/monde/${b.dataset.world}`); }));
   if (noel) document.body.insertAdjacentHTML('beforeend', snowHTML());
   // Au CP, Mahana dit bonjour à voix haute (une fois par visite)
@@ -554,6 +559,7 @@ function renderOptions(p) {
     if (!(await parentGate(`Pour recommencer <b>${esc(w.name)}</b>, demande à un adulte.`))) return;
     if (!(await confirmDialog(`Remettre à zéro les étoiles de <b>${esc(w.name)}</b> ?<br><small>Les pièces, les objets, les amis et les badges sont gardés.</small>`, 'Recommencer', 'Annuler'))) return;
     w.levels.forEach((l) => delete p.levels[l.id]);
+    p.errors = p.errors.filter((e) => !w.levels.some((l) => l.id === e.l));
     store.save();
     renderOptions(p);
   };

@@ -2,7 +2,7 @@
 // L'enfant ne sait pas encore bien lire : chaque consigne est lue à voix haute (voix française),
 // et un bouton 🔊 permet toujours de la réécouter.
 import { sayFr, soon, sayBtn, bindSay, canSpeak, hasFrenchVoice, plain } from '../anglais/voice.js';
-import { gameShell, PRAISE, AGAIN, pick, nb } from '../shell.js';
+import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
@@ -54,20 +54,20 @@ function noVoiceWarning(el) {
 
 // Pas deux fois la même question dans une manche
 export function makeRound(level) {
-  const round = new Map();
+  const round = new Map(), pioche = []; // pioche : ce qui reste à tirer (les histoires)
   while (round.size < ROUND_SIZE) {
-    const q = level.make();
+    const q = level.make(pioche);
     round.set(q.goal + q.stage + q.audio, q);
   }
   return [...round.values()];
 }
 
-export function renderGame(root, level, p, nav) {
+export function renderGame(root, level, p, nav, review) {
   const [say, btn] = voice(level);
   const replay = () => renderGame(root, level, p, nav);
-  const S = gameShell(root, level, p, nav, replay);
+  const S = gameShell(root, level, p, nav, replay, review);
   const { $ } = S;
-  const queue = makeRound(level);
+  const queue = roundOf(level, makeRound, review);
   const total = queue.length;
   let done = 0, errors = 0, requeued = 0, prev = null;
 
@@ -137,8 +137,7 @@ export function renderGame(root, level, p, nav) {
 
   function success(q, attempts, fromEl) {
     done++; S.progress(done / total);
-    p.stats.correct++;
-    if (attempts > 0) p.stats.recovered++;
+    S.found(q, attempts);
     sfx.good();
     fill(q);
     const praise = pick(PRAISE);
@@ -148,12 +147,12 @@ export function renderGame(root, level, p, nav) {
     const won = S.addCoins(attempts === 0 ? 2 : 1);
     S.say(`<b>${praise}</b><br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
-    S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
+    S.sheet('good', [S.nextBtn(!queue.length, next)], won);
   }
 
   function fail(q, attempts, wrong, left, reveal) {
     errors++;
-    p.stats.wrong++; save();
+    S.missed(q);
     sfx.oops();
     S.setMood('cheerup');
     const h = q.hint(wrong.key);

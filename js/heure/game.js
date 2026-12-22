@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeu » du Sentier de l'Heure.
 import { createClock, digitalHTML } from './clock.js';
 import { makeRound, hintFor, solutionText, shuffle } from './levels.js';
-import { gameShell, PRAISE, AGAIN, pick } from '../shell.js';
+import { gameShell, roundOf, PRAISE, AGAIN, pick } from '../shell.js';
 import { renderMemory } from './memory.js';
 import { renderOrder } from './order.js';
 import { fmtDur } from './durees.js';
@@ -59,18 +59,18 @@ export function renderLesson(root, level, p, nav) {
 
 // ---------------- Jeu ----------------
 
-export function renderGame(root, level, p, nav) {
+export function renderGame(root, level, p, nav, review) {
   const replay = () => renderGame(root, level, p, nav);
   if (level.game === 'memory') return renderMemory(root, level, p, nav, replay);
   if (level.game === 'order') return renderOrder(root, level, p, nav, replay);
-  return renderQuiz(root, level, p, nav, replay);
+  return renderQuiz(root, level, p, nav, replay, review);
 }
 
 // Questions une par une : lire l'horloge, placer les aiguilles, durées, conversions
-function renderQuiz(root, level, p, nav, replay) {
-  const S = gameShell(root, level, p, nav, replay);
+function renderQuiz(root, level, p, nav, replay, review) {
+  const S = gameShell(root, level, p, nav, replay, review);
   const { $ } = S;
-  const queue = makeRound(level);
+  const queue = roundOf(level, makeRound, review);
   const total = queue.length;
   let done = 0, errors = 0, requeued = 0;
 
@@ -172,19 +172,18 @@ function renderQuiz(root, level, p, nav, replay) {
   function success(q, attempts, after, fromEl) {
     after?.();
     done++; S.progress(done / total);
-    p.stats.correct++;
-    if (attempts > 0) p.stats.recovered++;
+    S.found(q, attempts);
     sfx.good();
     S.setMood('cheer');
     S.burst(fromEl);
     const won = S.addCoins(attempts === 0 ? 2 : 1);
     S.say(`<b>${pick(PRAISE)}</b> ${attempts > 0 ? 'Tu as trouvé, bravo d\'avoir persévéré ! 💪' : ''}`);
-    S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
+    S.sheet('good', [S.nextBtn(!queue.length, next)], won);
   }
 
   function fail(q, attempts, answer, clock, reveal) {
     errors++;
-    p.stats.wrong++; save();
+    S.missed(q);
     sfx.oops();
     S.setMood('cheerup');
     if (attempts < 2) {
@@ -197,7 +196,7 @@ function renderQuiz(root, level, p, nav, replay) {
     clock?.highlight(null);
     S.setMood('happy');
     S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>${solutionText(q)}`);
-    if (requeued < 2) { queue.push(q); requeued++; }
+    if (requeued < 2) { queue.push({ ...q, ref: null }); requeued++; }
     else { done++; S.progress(done / total); }
     S.sheet('reveal', [
       ...(level.video ? [{ label: '📺 Revoir avec Maître Lucas', ghost: true, fn: () => openVideo(level.video, p) }] : []),

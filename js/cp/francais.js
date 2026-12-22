@@ -397,10 +397,9 @@ export const HISTOIRES = [
     [['Que mange Mahana ?', 'du bambou', 'du pain', 'une pomme'], ['Comment va-t-il à l\'école ?', 'à pied', 'en bus', 'à vélo']]],
 ];
 
-// On distribue les histoires comme des cartes : pas deux fois la même tant qu'il en reste
-let pioche = [];
-function histoire() {
-  if (!pioche.length) pioche = shuffle(HISTOIRES);
+// On distribue les histoires comme des cartes : pas deux fois la même dans une manche
+function histoire(pioche = []) {
+  if (!pioche.length) pioche.push(...shuffle(HISTOIRES));
   const [titre, phrases, questions] = pioche.pop();
   const [question, ok, ...faux] = pick(questions);
   return {

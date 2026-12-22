@@ -222,6 +222,10 @@ small { font-weight: 600; }
 .dock__txt { flex: 1; min-width: 0; line-height: 1.2; }
 .dock__txt small { display: block; font-size: 0.9rem; }
 .dock__txt b { font-family: 'Baloo 2', sans-serif; font-size: 1.2rem; line-height: 1.1; }
+.review { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 14px; padding: 6px 14px 6px 12px; border-radius: 20px; background: #f7e8c8; box-shadow: 0 5px 0 var(--bois); text-align: left; }
+.review:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--bois); }
+.review b { flex: 1; font-family: 'Baloo 2', sans-serif; font-size: 1.15rem; line-height: 1.1; }
+.review__n { min-width: 34px; padding: 4px 8px; border-radius: 999px; background: #b4503b; color: #fff; font-weight: 800; text-align: center; }
 .soon { margin: 14px 0 0; text-align: center; font-size: 0.9rem; }
 .bar { display: block; height: 10px; border-radius: 9px; background: #dcc9a0; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--go); }
