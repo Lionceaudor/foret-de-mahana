@@ -60,7 +60,7 @@ export const FURS = [
   { id: 'or', name: 'Panda doré', price: 1000, dark: '#b8860b', inner: '#e8c25a', face: '#fffbea' },
 ].map(item('fur'));
 
-// Décors : le fond derrière Mahana (dessiné en CSS, classe decor--id)
+// Décors : le fond derrière Mahana (img/decors, classe decor--id)
 export const DECORS = [
   { id: 'foret', name: 'Forêt de bambous', price: 0 },
   { id: 'plage', name: 'La plage', price: 300 },
