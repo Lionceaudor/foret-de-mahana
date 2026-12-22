@@ -345,7 +345,7 @@ function renderShop(p, tab = shopTab, preview = null) {
   shopTab = TABS.some((t) => t.id === tab) ? tab : 'hat';
   const T = TABS.find((t) => t.id === shopTab);
   const worn = (a) => (a.kind === 'fur' ? p.fur === a.id : a.kind === 'decor' ? p.decor === a.id : p.wear[a.kind] === a.id);
-  // Tenue affichée : celle du joueur, ou l'aperçu d'un objet pas encore acheté
+  // Tenue affichée : celle du joueur, avec l'objet essayé (pas encore acheté)
   const L = { ...look(p), decor: p.decor };
   if (preview) L[preview.kind] = preview.id;
   const card = (a) => {
@@ -355,7 +355,7 @@ function renderShop(p, tab = shopTab, preview = null) {
       ? `<span class="item__swatch" style="--dark:${a.dark};--face:${a.face}"></span>`
       : a.kind === 'decor' ? `<span class="item__decor decor decor--${a.id}"></span>`
       : itemSVG(a);
-    return `<button class="item ${on ? 'is-on' : ''} ${!owned && p.coins < a.price ? 'is-poor' : ''}" data-item="${a.id}">
+    return `<button class="item ${on ? 'is-on' : ''} ${preview === a ? 'is-try' : ''} ${!owned && p.coins < a.price ? 'is-poor' : ''}" data-item="${a.id}">
       ${icon}
       <span class="item__name">${esc(a.name)}</span>
       <span class="item__price">${on ? (T.removable ? 'Enlever ✖' : 'Porté ✔') : owned ? 'Mettre' : `🪙 ${a.price}`}</span>
@@ -364,45 +364,57 @@ function renderShop(p, tab = shopTab, preview = null) {
   const items = CATALOG.filter((a) => a.kind === shopTab);
   const f = p.friend && amiOf(p.friend);
   mainFrame(p, '#/garde-robe', `
+    <div class="shop__top">
     <div class="shop__stage decor decor--${L.decor}">
       ${mahanaSVG({ mood: 'cheer', hat: L.hat, eyes: L.eyes, neck: L.neck, fur: L.fur, size: 125, corps: true })}
       ${f ? amiSVG(f, 70, { cls: 'shop__ami' }) : ''}
     </div>
+    <div class="shop__buy">${!preview ? '<span>👆 Touche un objet pour l\'essayer</span>' : `
+      <button class="shop__undo" data-undo aria-label="Ne plus essayer">✖</button>
+      <b>${esc(preview.name)}</b>
+      ${p.coins < preview.price ? `<span class="shop__miss">Encore ${preview.price - p.coins} 🪙</span>`
+        : `<button class="btn shop__ok" data-buy>Acheter 🪙 ${preview.price}</button>`}`}
+    </div>
     <div class="tabs" role="tablist">
       ${TABS.map((t) => `<button class="tab ${t.id === shopTab ? 'is-on' : ''}" role="tab" data-tab="${t.id}">${t.emoji} ${t.name}</button>`).join('')}
     </div>
+    </div>
     <div class="shop__grid">${items.map(card).join('')}</div>`);
-  const redraw = (pv) => renderShop(p, shopTab, pv);
+  // Redessiner sans remonter en haut de la page ni refaire l'animation d'entrée
+  const redraw = (pv) => {
+    const y = scrollY;
+    renderShop(p, shopTab, pv);
+    root.firstElementChild.style.animation = 'none';
+    scrollTo(0, y);
+  };
   root.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { sfx.tap(); shopTab = b.dataset.tab; redraw(); }));
   root.querySelector('.tab.is-on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-  root.querySelectorAll('[data-item]').forEach((b) => (b.onclick = async () => {
+  const wear = (a) => {
+    if (a.kind === 'fur' || a.kind === 'decor') p[a.kind] = a.id;
+    else p.wear[a.kind] = a.id;
+  };
+  root.querySelectorAll('[data-item]').forEach((b) => (b.onclick = () => {
     const a = findItem(b.dataset.item);
-    const wear = () => {
-      if (a.kind === 'fur') p.fur = a.id;
-      else if (a.kind === 'decor') p.decor = a.id;
-      else p.wear[a.kind] = a.id;
-    };
-    if (p.owned.includes(a.id)) {
-      sfx.tap();
-      if (T.removable && worn(a)) p.wear[a.kind] = null; else wear();
-      store.save(); return redraw();
-    }
-    if (p.coins < a.price) {
-      sfx.oops();
-      redraw(a); // aperçu
-      await confirmDialog(`Il te faut encore <b>${a.price - p.coins} 🪙</b> pour ${esc(a.name.toLowerCase())}.<br>Joue encore un peu, tu vas y arriver ! 💪`, 'D\'accord', 'Retour');
-      return redraw();
-    }
-    redraw(a);
-    if (await confirmDialog(`Offrir <b>${esc(a.name.toLowerCase())}</b> à Mahana pour <b>${a.price} 🪙</b> ?`, 'Oui ! 🎁', 'Non')) {
-      p.coins -= a.price; p.owned.push(a.id); wear();
-      const fresh = checkBadges(p);
-      const amis = checkAmis(p);
-      store.save(); sfx.win(); confetti({ count: 90 });
-      redraw();
-      showBadges(fresh).then(() => showAmis(amis)).then(() => { if (amis.length) redraw(); });
-    } else redraw();
+    sfx.tap();
+    if (!p.owned.includes(a.id)) return redraw(preview === a ? null : a);
+    if (T.removable && worn(a)) p.wear[a.kind] = null; else wear(a);
+    store.save(); redraw();
   }));
+  root.querySelector('[data-undo]')?.addEventListener('click', () => { sfx.tap(); redraw(); });
+  root.querySelector('[data-buy]')?.addEventListener('click', ({ currentTarget: b }) => {
+    if (!b.classList.contains('is-sure')) { // premier appui : on demande ; une courte pause évite le double appui
+      sfx.tap();
+      b.classList.add('is-sure'); b.textContent = `Sûr ? 🪙 ${preview.price}`;
+      b.disabled = true; setTimeout(() => (b.disabled = false), 500);
+      return;
+    }
+    p.coins -= preview.price; p.owned.push(preview.id); wear(preview);
+    const fresh = checkBadges(p);
+    const amis = checkAmis(p);
+    store.save(); sfx.win(); confetti({ count: 90 });
+    redraw();
+    showBadges(fresh).then(() => showAmis(amis)).then(() => { if (amis.length) redraw(); });
+  });
 }
 
 // ---------- Les amis de Mahana ----------
