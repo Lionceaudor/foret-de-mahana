@@ -195,7 +195,7 @@ function tables(big) {
     return {
       say: `${said[0].toUpperCase()}${said.slice(1)} ?`,
       goal: 'Trouve le nombre qui manque',
-      stage: big ? `<div class="cp-calc">${line}</div>` : `<div class="cp-calc">${line}</div>`,
+      stage: `<div class="cp-calc">${line}</div>`,
       options: numOptions(ans, [c, a + b + 1, hide === 'c' ? Math.abs(a - b) : c - ans + 1], 0, 20),
       answer: String(ans), fill: ans,
       good: { html: `<b>${a} + ${b} = ${c}</b>`, say: `${a} plus ${b} égale ${c}.` },

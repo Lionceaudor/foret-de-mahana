@@ -16,8 +16,12 @@ async def main():
           const { enLettres } = await import('./js/cp/pics.js');
           const pb = []; let n = 0;
           const bad = (l, why, q) => pb.push([l.id, why, q.say, JSON.stringify(q.options.map(o => o.key))]);
-          for (const l of [...MA, ...FR]) for (let k = 0; k < 300; k++) for (const q of makeRound(l)) {
+          for (const l of [...MA, ...FR]) for (let k = 0; k < 300; k++) {
+           const round = makeRound(l);
+           if (new Set(round.map(q => q.goal + q.stage + q.audio)).size !== 8) bad(l, 'question répétée dans la manche', round[0]);
+           for (const q of round) {
             n++;
+            if (l.id === 'cp-fr-lettre' && q.answer === 'ch' && q.options.some(o => o.key === 'c')) bad(l, 'c est juste aussi', q);
             const keys = q.options.map(o => o.key);
             if (keys.length < 2 || keys.length > 4) bad(l, 'nombre de réponses', q);
             if (new Set(keys).size !== keys.length) bad(l, 'réponses en double', q);
@@ -40,6 +44,7 @@ async def main():
             const t = q.say.match(/^(\\d+) (plus|moins) 10 \\?$/); if (t && +q.answer !== +t[1] + (t[2] === 'plus' ? 10 : -10)) bad(l, '±10 faux', q);
             const ap = q.say.match(/juste (après|avant) (\\d+)/); if (ap && +q.answer !== +ap[2] + (ap[1] === 'après' ? 1 : -1)) bad(l, 'voisin faux', q);
             if (l.id.startsWith('cp-ma-lettres') && q.stage.includes('cp-word') && !q.stage.includes(enLettres(+q.answer))) bad(l, 'lettres', q);
+           }
           }
           // les mots illustrés : images toutes différentes
           const em = WORDS.map(w => w.e); if (new Set(em).size !== em.length) pb.push(['WORDS', 'image en double']);
