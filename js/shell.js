@@ -16,6 +16,7 @@ export const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
 
 export function gameShell(root, level, p, nav, replay) {
+  p.last = level.id; save(); // l'accueil propose de reprendre ici
   // Un niveau déjà réussi avec 3 étoiles rapporte moitié moins de pièces : on avance plutôt que de rejouer le plus facile
   const mastered = (p.levels[level.id]?.stars || 0) >= 3;
   const pay = (n) => (mastered ? Math.ceil(n / 2) : n);

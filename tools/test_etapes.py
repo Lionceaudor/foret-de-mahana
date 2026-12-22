@@ -22,10 +22,20 @@ async def main():
         shot = lambda n: pg.screenshot(path=str(OUT / f'{n}.png'))
         await pg.goto(URL)
         await pg.evaluate(f"localStorage.setItem('foret-bambou-v1', {json.dumps(json.dumps(STATE))})")
-        await pg.reload(); await pg.wait_for_timeout(300)
+        await pg.reload(); await pg.click('.modal [data-close]'); await pg.wait_for_timeout(300)  # Bao arrive à l'accueil
         await pg.goto(URL + '#/monde/heure'); await pg.wait_for_timeout(900)
         await pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); await pg.wait_for_timeout(300)
         await shot('20-carte-fin')
+
+        # ---- « Jouer » mène au premier niveau pas encore réussi ; un niveau fermé dit lequel réussir d'abord ----
+        await pg.locator('[data-locked]').last.click()
+        dock = await pg.inner_text('[data-dock]')
+        assert "C'est fermé" in dock and await pg.get_attribute('.node.is-current', 'aria-label') in dock, dock
+        await pg.click('[data-play]'); await pg.wait_for_timeout(300)
+        assert pg.url.endswith('#/lecon/heure-7'), pg.url
+        await pg.goto(URL + '#/accueil'); await pg.wait_for_timeout(300)
+        await pg.click('.dock [data-play]'); await pg.wait_for_timeout(300)
+        assert pg.url.endswith('#/lecon/heure-7'), pg.url
 
         # ---- Étape 7 : memory ----
         await pg.goto(URL + '#/lecon/heure-7'); await pg.wait_for_timeout(500); await shot('21-lecon-memory')
