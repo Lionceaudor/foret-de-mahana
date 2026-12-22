@@ -1,7 +1,7 @@
 // La Forêt de Bambou — point d'entrée, navigation et écrans principaux.
 import * as store from './store.js';
 import { sfx } from './sound.js';
-import { mahanaSVG, look, TABS, CATALOG, findItem } from './mahana.js';
+import { mahanaSVG, itemSVG, look, TABS, CATALOG, findItem } from './mahana.js';
 import { isNoel, dodos, garlandHTML, snowHTML } from './noel.js';
 import { AMIS, amiOf, amiSVG, amiProgress, checkAmis, unlockOf } from './amis.js';
 import { world, worldsFor, findLevel, isUnlocked } from './worlds.js';
@@ -9,6 +9,7 @@ import { badgesFor, checkBadges } from './badges.js';
 import { sayFr } from './anglais/voice.js';
 import { esc, modal, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, parentGate } from './ui.js';
 import { confetti } from './confetti.js';
+import './emojis.js';
 
 // Safari (iPhone) ignore user-scalable=no : on bloque le pincement à la main
 document.addEventListener('gesturestart', (e) => e.preventDefault());
@@ -60,7 +61,7 @@ function renderProfiles() {
   root.innerHTML = `
   <div class="screen profiles">
     <div class="hero">
-      ${mahanaSVG({ mood: 'happy', size: 130 })}
+      ${mahanaSVG({ size: 120, corps: true })}
       <h1 class="logo">La Forêt<br>de Bambou</h1>
       <p class="hero__sub">Qui vient jouer avec Mahana ?</p>
     </div>
@@ -323,7 +324,7 @@ function renderShop(p, tab = shopTab, preview = null) {
     const icon = a.kind === 'fur'
       ? `<span class="item__swatch" style="--dark:${a.dark};--face:${a.face}"></span>`
       : a.kind === 'decor' ? `<span class="item__decor decor decor--${a.id}"></span>`
-      : `<span class="item__emoji">${a.emoji}</span>`;
+      : itemSVG(a);
     return `<button class="item ${on ? 'is-on' : ''} ${!owned && p.coins < a.price ? 'is-poor' : ''}" data-item="${a.id}">
       ${icon}
       <span class="item__name">${esc(a.name)}</span>
@@ -334,7 +335,7 @@ function renderShop(p, tab = shopTab, preview = null) {
   const f = p.friend && amiOf(p.friend);
   mainFrame(p, '#/garde-robe', `
     <div class="shop__stage decor decor--${L.decor}">
-      ${mahanaSVG({ mood: 'cheer', hat: L.hat, eyes: L.eyes, neck: L.neck, fur: L.fur, size: 150 })}
+      ${mahanaSVG({ mood: 'cheer', hat: L.hat, eyes: L.eyes, neck: L.neck, fur: L.fur, size: 125, corps: true })}
       ${f ? amiSVG(f, 70, { cls: 'shop__ami' }) : ''}
     </div>
     <div class="tabs" role="tablist">

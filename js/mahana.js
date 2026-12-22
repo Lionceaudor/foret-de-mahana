@@ -1,5 +1,5 @@
-// Mahana, le petit panda mascotte — dessiné en SVG.
-// mood : 'happy' | 'cheer' | 'think' | 'cheerup' (encourage après une erreur) | 'sleep'
+// Mahana, le petit panda mascotte (dessin : dessin.js), et sa garde-robe.
+import { peluche, objetSVG, two, eyes, mouth, nose } from './dessin.js';
 
 // Catalogue de la garde-robe, rangé par onglet. Mahana porte un objet de chaque onglet en même temps.
 // Prix pensés pour durer : une partie rapporte environ 30 pièces.
@@ -13,60 +13,61 @@ export const TABS = [
 
 const item = (kind) => (a) => ({ kind, ...a });
 
+// box : le cadre de l'objet dans le dessin de Mahana, pour sa case de la garde-robe
 export const HATS = [
-  { id: 'feuille', name: 'Feuille de bambou', price: 0, emoji: '🍃' },
-  { id: 'noeud', name: 'Joli nœud', price: 60, emoji: '🎀' },
-  { id: 'casquette', name: 'Casquette', price: 100, emoji: '🧢' },
-  { id: 'fleurs', name: 'Couronne de fleurs', price: 150, emoji: '🌸' },
-  { id: 'bonnet', name: 'Bonnet à pompon', price: 200, emoji: '🧶' },
-  { id: 'chapeau', name: 'Chapeau de paille', price: 250, emoji: '👒' },
-  { id: 'toque', name: 'Toque de chef', price: 300, emoji: '👨‍🍳' },
-  { id: 'pirate', name: 'Chapeau de pirate', price: 400, emoji: '🏴‍☠️' },
-  { id: 'cowboy', name: 'Chapeau de cow-boy', price: 500, emoji: '🤠' },
-  { id: 'casque', name: 'Casque de musique', price: 600, emoji: '🎧' },
-  { id: 'magicien', name: 'Chapeau de magicien', price: 750, emoji: '🧙' },
-  { id: 'couronne', name: 'Couronne dorée', price: 900, emoji: '👑' },
-  { id: 'licorne', name: 'Corne de licorne', price: 1000, emoji: '🦄' },
+  { id: 'feuille', name: 'Feuille de bambou', price: 0, box: '92 6 59 44' },
+  { id: 'noeud', name: 'Joli nœud', price: 60, box: '121 15 59 49' },
+  { id: 'casquette', name: 'Casquette', price: 100, box: '18 3 128 63' },
+  { id: 'fleurs', name: 'Couronne de fleurs', price: 150, box: '20 15 162 88' },
+  { id: 'bonnet', name: 'Bonnet à pompon', price: 200, box: '46 -9 108 73' },
+  { id: 'chapeau', name: 'Chapeau de paille', price: 250, box: '18 2 164 62' },
+  { id: 'toque', name: 'Toque de chef', price: 300, box: '51 -11 98 67' },
+  { id: 'pirate', name: 'Chapeau de pirate', price: 400, box: '32 3 136 51' },
+  { id: 'cowboy', name: 'Chapeau de cow-boy', price: 500, box: '10 5 180 63' },
+  { id: 'casque', name: 'Casque de musique', price: 600, box: '16 16 168 106' },
+  { id: 'magicien', name: 'Chapeau de magicien', price: 750, box: '38 -20 124 85' },
+  { id: 'couronne', name: 'Couronne dorée', price: 900, box: '58 -2 84 48' },
+  { id: 'licorne', name: 'Corne de licorne', price: 1000, box: '57 -6 86 63' },
 ].map(item('hat'));
 
 export const GLASSES = [
-  { id: 'lunettes', name: 'Lunettes rondes', price: 120, emoji: '👓' },
-  { id: 'soleil', name: 'Lunettes de soleil', price: 180, emoji: '🕶️' },
-  { id: 'coeur', name: 'Lunettes cœur', price: 250, emoji: '💖' },
-  { id: 'etoiles', name: 'Lunettes étoiles', price: 350, emoji: '⭐' },
-  { id: 'masque', name: 'Masque de super-héros', price: 450, emoji: '🦸' },
-  { id: 'monocle', name: 'Monocle', price: 550, emoji: '🧐' },
+  { id: 'lunettes', name: 'Lunettes rondes', price: 120, box: '52 71 96 42' },
+  { id: 'soleil', name: 'Lunettes de soleil', price: 180, box: '32 74 136 38' },
+  { id: 'coeur', name: 'Lunettes cœur', price: 250, box: '52 72 97 40' },
+  { id: 'etoiles', name: 'Lunettes étoiles', price: 350, box: '48 67 104 48' },
+  { id: 'masque', name: 'Masque de super-héros', price: 450, box: '16 69 149 44' },
+  { id: 'monocle', name: 'Monocle', price: 550, box: '106 70 44 92' },
 ].map(item('eyes'));
 
 export const NECK = [
-  { id: 'papillon', name: 'Nœud papillon', price: 100, emoji: '🎀' },
-  { id: 'echarpe', name: 'Écharpe', price: 180, emoji: '🧣' },
-  { id: 'lei', name: 'Collier de fleurs', price: 250, emoji: '🌺' },
-  { id: 'perles', name: 'Collier de perles', price: 350, emoji: '📿' },
-  { id: 'medaille', name: "Médaille d'or", price: 600, emoji: '🥇' },
+  { id: 'papillon', name: 'Nœud papillon', price: 100, box: '70 158 60 36' },
+  { id: 'echarpe', name: 'Écharpe', price: 180, box: '26 148 148 56' },
+  { id: 'lei', name: 'Collier de fleurs', price: 250, box: '21 144 159 56' },
+  { id: 'perles', name: 'Collier de perles', price: 350, box: '31 155 138 41' },
+  { id: 'medaille', name: "Médaille d'or", price: 600, box: '66 146 68 57' },
 ].map(item('neck'));
 
 // Couleurs du pelage : dark = taches/oreilles, inner = intérieur des oreilles, face = visage
 export const FURS = [
-  { id: 'noir', name: 'Panda noir et blanc', price: 0, dark: '#2f2a2a', inner: '#6d5f5f', face: '#fff', line: '#e8e2dc' },
-  { id: 'brun', name: 'Panda brun', price: 150, dark: '#6b4a3a', inner: '#a07f6b', face: '#fbf3ea', line: '#eadcc9' },
-  { id: 'roux', name: 'Panda roux', price: 250, dark: '#b5532a', inner: '#e3925f', face: '#fff4e6', line: '#f0d9bf' },
-  { id: 'gris', name: 'Panda gris nuage', price: 300, dark: '#6b7280', inner: '#9ca3af', face: '#fff', line: '#e5e7eb' },
-  { id: 'rose', name: 'Panda rose', price: 400, dark: '#d1608f', inner: '#f3a6c4', face: '#fff', line: '#f6dbe6' },
-  { id: 'menthe', name: 'Panda menthe', price: 450, dark: '#2e9e8a', inner: '#7fd3c4', face: '#f2fffc', line: '#d3efe9' },
-  { id: 'nuit', name: 'Panda bleu nuit', price: 550, dark: '#3b4b8c', inner: '#7f8fd0', face: '#f3f5ff', line: '#dde2f5' },
-  { id: 'violet', name: 'Panda violet', price: 650, dark: '#7b4bb5', inner: '#b394e0', face: '#fbf7ff', line: '#e6dcf5' },
-  { id: 'or', name: 'Panda doré', price: 1000, dark: '#b8860b', inner: '#e8c25a', face: '#fffbea', line: '#f2e3b0' },
+  { id: 'noir', name: 'Panda noir et blanc', price: 0, dark: '#2f2a2a', inner: '#6d5f5f', face: '#fff' },
+  { id: 'brun', name: 'Panda brun', price: 150, dark: '#6b4a3a', inner: '#a07f6b', face: '#fbf3ea' },
+  { id: 'roux', name: 'Panda roux', price: 250, dark: '#b5532a', inner: '#e3925f', face: '#fff4e6' },
+  { id: 'gris', name: 'Panda gris nuage', price: 300, dark: '#6b7280', inner: '#9ca3af', face: '#fff' },
+  { id: 'rose', name: 'Panda rose', price: 400, dark: '#d1608f', inner: '#f3a6c4', face: '#fff' },
+  { id: 'menthe', name: 'Panda menthe', price: 450, dark: '#2e9e8a', inner: '#7fd3c4', face: '#f2fffc' },
+  { id: 'nuit', name: 'Panda bleu nuit', price: 550, dark: '#3b4b8c', inner: '#7f8fd0', face: '#f3f5ff' },
+  { id: 'violet', name: 'Panda violet', price: 650, dark: '#7b4bb5', inner: '#b394e0', face: '#fbf7ff' },
+  { id: 'or', name: 'Panda doré', price: 1000, dark: '#b8860b', inner: '#e8c25a', face: '#fffbea' },
 ].map(item('fur'));
 
 // Décors : le fond derrière Mahana (dessiné en CSS, classe decor--id)
 export const DECORS = [
-  { id: 'foret', name: 'Forêt de bambous', price: 0, emoji: '🎋' },
-  { id: 'plage', name: 'La plage', price: 300, emoji: '🏖️' },
-  { id: 'neige', name: 'La montagne enneigée', price: 400, emoji: '❄️' },
-  { id: 'mer', name: 'Le fond de la mer', price: 500, emoji: '🐠' },
-  { id: 'ciel-nuit', name: 'La nuit étoilée', price: 650, emoji: '🌙' },
-  { id: 'arc', name: "L'arc-en-ciel", price: 800, emoji: '🌈' },
+  { id: 'foret', name: 'Forêt de bambous', price: 0 },
+  { id: 'plage', name: 'La plage', price: 300 },
+  { id: 'neige', name: 'La montagne enneigée', price: 400 },
+  { id: 'mer', name: 'Le fond de la mer', price: 500 },
+  { id: 'ciel-nuit', name: 'La nuit étoilée', price: 650 },
+  { id: 'arc', name: "L'arc-en-ciel", price: 800 },
 ].map(item('decor'));
 
 export const CATALOG = [...HATS, ...GLASSES, ...NECK, ...FURS, ...DECORS];
@@ -77,41 +78,6 @@ export const furOf = (id) => FURS.find((f) => f.id === id) || FURS[0];
 
 // Tenue complète d'un joueur, à passer à mahanaSVG : mahanaSVG({ ...look(p), size })
 export const look = (p) => ({ hat: p.wear?.hat, eyes: p.wear?.eyes, neck: p.wear?.neck, fur: p.fur });
-
-const INK = '#2f2a2a';
-
-function eyes(mood) {
-  if (mood === 'cheer' || mood === 'sleep') {
-    // yeux fermés, en arc
-    const d = mood === 'cheer' ? 'M64 94 Q73 84 82 94 M118 94 Q127 84 136 94' : 'M64 90 Q73 98 82 90 M118 90 Q127 98 136 90';
-    return `<path d="${d}" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
-  }
-  const dx = mood === 'think' ? 3 : 0;
-  const dy = mood === 'think' ? -4 : 0;
-  const eye = (cx) => `
-    <circle cx="${cx}" cy="91" r="9.5" fill="#fff"/>
-    <circle cx="${cx + dx}" cy="${92 + dy}" r="6.2" fill="${INK}"/>
-    <circle cx="${cx + dx + 2.2}" cy="${89.5 + dy}" r="2.3" fill="#fff"/>`;
-  let brows = '';
-  if (mood === 'cheerup') brows = `<path d="M62 70 Q72 64 82 70 M118 70 Q128 64 138 70" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
-  return eye(73) + eye(127) + brows;
-}
-
-function mouth(mood) {
-  switch (mood) {
-    case 'cheer':
-      return `<path d="M88 119 Q100 140 112 119 Z" fill="#c2185b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M93 128 Q100 134 107 128" fill="#ff8a80"/>`;
-    case 'think':
-      return `<ellipse cx="106" cy="124" rx="4" ry="3.5" fill="${INK}"/>`;
-    case 'cheerup':
-      return `<path d="M90 121 Q100 129 110 121" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
-    case 'sleep':
-      return `<ellipse cx="100" cy="123" rx="3" ry="2.5" fill="${INK}"/>`;
-    default:
-      return `<path d="M100 115 L100 119 M88 119 Q94 127 100 119 Q106 127 112 119" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
-  }
-}
 
 function accessory(id) {
   switch (id) {
@@ -262,23 +228,16 @@ function accessory(id) {
   }
 }
 
+// Le dessin d'un objet, pour sa case de la garde-robe
+export const itemSVG = (a) => objetSVG(accessory(a.id), a.box);
+
+const panda = (F) => (k, m) => ({ head: F.face, limb: F.dark, band: F.dark, pad: F.inner,
+    back: two((t) => `<g ${t}><circle cx="44" cy="50" r="26" fill="${k(F.dark)}"/><circle cx="47" cy="54" r="13" fill="${F.inner}"/></g>`),
+    face: two((t) => `<path ${t} d="M82 76 C94 86 92 112 76 120 C58 128 44 116 48 100 C52 84 70 68 82 76Z" fill="${k(F.dark)}"/>`)
+      + eyes(m, { white: true, arc: '#fff' }) + nose() + mouth(m) });
+
 // hat / eyes / neck : un objet par onglet (look(p) les donne pour un joueur). Sans rien : la feuille de bambou.
-export function mahanaSVG({ mood = 'happy', hat, eyes: glasses, neck, fur = 'noir', size = 120, cls = '' } = {}) {
+export function mahanaSVG({ mood, hat, eyes: glasses, neck, fur = 'noir', size = 120, corps } = {}) {
   if (hat === undefined && glasses === undefined && neck === undefined) hat = 'feuille';
-  const F = furOf(fur);
-  return `<svg class="mahana ${cls}" width="${size}" height="${size}" viewBox="0 0 200 200" overflow="visible" aria-label="Mahana le panda" role="img">
-    <circle cx="48" cy="46" r="24" fill="${F.dark}"/><circle cx="152" cy="46" r="24" fill="${F.dark}"/>
-    <circle cx="50" cy="48" r="11" fill="${F.inner}"/><circle cx="150" cy="48" r="11" fill="${F.inner}"/>
-    <ellipse cx="100" cy="102" rx="76" ry="68" fill="${F.face}" stroke="${F.line}" stroke-width="3"/>
-    <ellipse cx="72" cy="94" rx="19" ry="24" transform="rotate(-28 72 94)" fill="${F.dark}"/>
-    <ellipse cx="128" cy="94" rx="19" ry="24" transform="rotate(28 128 94)" fill="${F.dark}"/>
-    ${eyes(mood)}
-    <ellipse cx="100" cy="111" rx="10" ry="7" fill="${INK}"/>
-    <ellipse cx="97" cy="109" rx="3" ry="1.8" fill="#6d5f5f"/>
-    ${mouth(mood)}
-    <ellipse cx="50" cy="120" rx="12" ry="7" fill="#ffab91" opacity=".6"/>
-    <ellipse cx="150" cy="120" rx="12" ry="7" fill="#ffab91" opacity=".6"/>
-    ${accessory(neck)}${accessory(glasses)}${accessory(hat)}
-    ${mood === 'sleep' ? '<text x="150" y="40" font-size="26" font-weight="800" fill="#7986cb">z</text><text x="168" y="20" font-size="18" font-weight="800" fill="#9fa8da">z</text>' : ''}
-  </svg>`;
+  return peluche(panda(furOf(fur)), { mood, size, corps, cls: 'mahana', label: 'Mahana le panda', tenue: accessory(neck) + accessory(glasses) + accessory(hat) });
 }

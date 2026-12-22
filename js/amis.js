@@ -1,9 +1,9 @@
 // Les amis de Mahana : ils se gagnent en apprenant (étoiles, mondes finis, badges, régularité), pas avec des pièces.
-// Dessinés dans le même style que Mahana (tête ronde, grands yeux, joues roses).
 import { LEVELS as HEURE } from './heure/levels.js';
 import { LEVELS as ANGLAIS, CHAPTERS } from './anglais/levels.js';
 import { LEVELS as MATHS_CP } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP } from './cp/francais.js';
+import { peluche, two, eyes, mouth, nose, INK } from './dessin.js';
 import { badgesFor } from './badges.js';
 import { totalStars, classeOf } from './store.js';
 
@@ -23,140 +23,83 @@ const PROGRESS = {
   koa: (p) => [totalStars(p), 80, '⭐'],
   ahi: (p) => [badgesFor(p).filter((b) => p.badges.includes(b.id)).length, badgesFor(p).length, 'badges'],
 };
-const INK = '#2f2a2a';
-
-const eye = (cx, cy = 91, r = 9.5, iris = INK) => `
-  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/>
-  <circle cx="${cx}" cy="${cy + 1}" r="${r * 0.65}" fill="${iris}"/>
-  ${iris !== INK ? `<circle cx="${cx}" cy="${cy + 1}" r="${r * 0.35}" fill="${INK}"/>` : ''}
-  <circle cx="${cx + r * 0.23}" cy="${cy - 1.5}" r="${r * 0.24}" fill="#fff"/>`;
-const eyes = (y = 91, r = 9.5, iris) => eye(73, y, r, iris) + eye(127, y, r, iris);
-const smile = (y = 119, c = INK) => `<path d="M100 ${y - 4} L100 ${y} M88 ${y} Q94 ${y + 8} 100 ${y} Q106 ${y + 8} 112 ${y}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
-const nose = (y = 111, c = INK) => `<ellipse cx="100" cy="${y}" rx="9" ry="6.5" fill="${c}"/><ellipse cx="97" cy="${y - 2}" rx="3" ry="1.6" fill="#fff" opacity=".35"/>`;
-const cheeks = (y = 120, o = 0.6) => `<ellipse cx="50" cy="${y}" rx="12" ry="7" fill="#ffab91" opacity="${o}"/><ellipse cx="150" cy="${y}" rx="12" ry="7" fill="#ffab91" opacity="${o}"/>`;
-const head = (fill, line) => `<ellipse cx="100" cy="102" rx="76" ry="68" fill="${fill}" stroke="${line}" stroke-width="3"/>`;
+const stripes = (d, c, w = 7) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 export const AMIS = [
   {
     id: 'bao', name: 'Bao', animal: 'le panda roux', sens: '« trésor » en chinois', unlock: '⭐ 10 étoiles',
     fact: 'Le panda roux mange du bambou, comme Mahana, et dort enroulé dans sa queue touffue.',
-    svg: () => `
-      <path d="M30 60 L40 14 L78 40 Z" fill="#c85a24"/><path d="M42 50 L46 26 L66 42 Z" fill="#fff"/>
-      <path d="M170 60 L160 14 L122 40 Z" fill="#c85a24"/><path d="M158 50 L154 26 L134 42 Z" fill="#fff"/>
-      ${head('#e07a3a', '#c85a24')}
-      <ellipse cx="66" cy="70" rx="16" ry="9" fill="#fff"/><ellipse cx="134" cy="70" rx="16" ry="9" fill="#fff"/>
-      <path d="M60 100 Q70 128 100 134 Q130 128 140 100 Q132 120 100 122 Q68 120 60 100 Z" fill="#fff"/>
-      <ellipse cx="100" cy="124" rx="34" ry="22" fill="#fff"/>
-      <path d="M58 84 Q54 112 70 120" stroke="#8a3412" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M142 84 Q146 112 130 120" stroke="#8a3412" stroke-width="7" fill="none" stroke-linecap="round"/>
-      ${eyes()}${nose(111)}${smile(121)}${cheeks(126, 0.45)}`,
+    dessin: (k, m) => ({ head: '#e8773a', limb: '#5b2b20', belly: '#6e3526', pad: '#a4604b', tail: '#e8773a', tip: '#a43f1c',
+      back: two((t) => `<g ${t}><path d="M28 78 C14 40 22 18 34 16 C52 16 74 30 82 46Z" fill="${k('#d9652b')}"/><path d="M36 60 C28 40 32 30 38 29 C48 30 60 38 66 46Z" fill="#fff3e4"/></g>`),
+      face: two((t) => `<g ${t}><ellipse cx="68" cy="70" rx="15" ry="9.5" transform="rotate(-14 68 70)" fill="#fff6ea"/><path d="M24 104 C40 100 60 112 66 128 C70 148 52 154 44 146 C30 138 22 122 24 104Z" fill="#fff6ea"/><path d="M58 104 C52 122 56 140 70 150 C74 138 72 116 70 106Z" fill="#b34a1e"/></g>`)
+        + `<ellipse cx="100" cy="127" rx="31" ry="25" fill="${k('#fff6ea')}"/>` + eyes(m) + nose(114) + mouth(m, 125) }),
   },
   {
     id: 'lani', name: 'Lani', animal: 'la lapine', sens: '« le ciel »', unlock: '⭐ 25 étoiles',
     fact: "Le lapin peut tourner ses longues oreilles dans tous les sens pour mieux entendre.",
-    svg: () => `
-      <ellipse cx="72" cy="40" rx="17" ry="38" transform="rotate(-12 72 26)" fill="#f6efe8" stroke="#e6d8cb" stroke-width="3"/>
-      <ellipse cx="72" cy="42" rx="8" ry="28" transform="rotate(-12 72 28)" fill="#f7b3c6"/>
-      <ellipse cx="130" cy="40" rx="17" ry="38" transform="rotate(14 130 26)" fill="#f6efe8" stroke="#e6d8cb" stroke-width="3"/>
-      <ellipse cx="130" cy="42" rx="8" ry="28" transform="rotate(14 130 28)" fill="#f7b3c6"/>
-      ${head('#f6efe8', '#e6d8cb')}
-      ${eyes(94)}
-      <path d="M92 108 L108 108 L100 117 Z" fill="#ef7fa2" stroke="#d55d84" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M100 117 L100 122 M90 122 Q95 129 100 122 Q105 129 110 122" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      <path d="M100 124 h-6 v8 h12 v-8 Z" fill="#fff" stroke="#e0d6cc" stroke-width="1.5"/>
-      ${cheeks(120, 0.7)}`,
+    dessin: (k, m) => ({ box: '-6 -36 212 212', head: '#fbeee6', limb: '#fbeee6', belly: '#ffffff', pad: '#f7a9bf',
+      back: two((t) => `<g ${t}><path d="M58 58 C36 20 40 -28 58 -32 C80 -34 90 10 86 50Z" fill="${k('#fbeee6')}"/><path d="M66 44 C52 14 52 -14 60 -18 C72 -16 78 14 77 42Z" fill="#f9b2c6"/></g>`),
+      face: `<path d="M86 40 Q92 26 100 36 Q110 24 114 40 Q104 48 100 42 Q94 50 86 40Z" fill="${k('#ffffff')}"/><ellipse cx="88" cy="124" rx="17" ry="14" fill="#fff"/><ellipse cx="112" cy="124" rx="17" ry="14" fill="#fff"/>`
+        + (m === 'cheer' ? '' : '<path d="M94 126 h12 v9 q0 3 -6 3 q-6 0 -6 -3Z" fill="#fff" stroke="#dccbd0" stroke-width="1.6"/>') + eyes(m, { iris: '#7a4a86' }) + nose(112, '#ef6f95') + mouth(m, 122, 12) }),
   },
   {
     id: 'hina', name: 'Hina', animal: 'la chouette', sens: '« la lune »', unlock: '🕐 Finir la Clairière du Temps', unlockCP: '🐞 Finir la Prairie des Nombres',
     fact: "La chouette ne peut pas bouger ses yeux : elle tourne la tête, presque jusque derrière elle !",
-    svg: () => `
-      <path d="M36 62 L30 18 L72 44 Z" fill="#8d6e63"/><path d="M164 62 L170 18 L128 44 Z" fill="#8d6e63"/>
-      ${head('#a1887f', '#8d6e63')}
-      <path d="M100 158 Q70 150 64 130 M100 158 Q130 150 136 130" stroke="#8d6e63" stroke-width="3" fill="none"/>
-      <path d="M84 140 q4 5 8 0 M108 140 q4 5 8 0 M96 150 q4 5 8 0" stroke="#efe3d6" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="72" cy="90" r="29" fill="#f3e6d4"/><circle cx="128" cy="90" r="29" fill="#f3e6d4"/>
-      ${eye(72, 90, 15, '#f6b93b')}${eye(128, 90, 15, '#f6b93b')}
-      <path d="M92 108 L108 108 L100 124 Z" fill="#f39c12" stroke="#d17a00" stroke-width="2.5" stroke-linejoin="round"/>
-      ${cheeks(124, 0.45)}`,
+    dessin: (k, m) => ({ head: '#a9745a', limb: '#80523f', belly: '#f7e3c8', pad: '#f3a22d',
+      back: two((t) => `<path ${t} d="M30 82 C18 50 20 26 28 20 C46 26 66 34 80 46Z" fill="${k('#80523f')}"/>`),
+      face: `<path d="M100 74 C88 56 56 52 42 76 C28 104 48 136 76 134 C88 133 96 126 100 116 C104 126 112 133 124 134 C152 136 172 104 158 76 C144 52 112 56 100 74Z" fill="${k('#fbe8cd')}"/><path d="M84 38 Q100 60 116 38 Q108 66 100 72 Q92 66 84 38Z" fill="#80523f"/>`
+        + eyes(m, { r: 1.45, y: 94, iris: '#f0992a' }) + `<path d="M90 112 Q100 104 110 112 Q108 126 100 133 Q92 126 90 112Z" fill="${k('#f7a823')}"/>` }),
   },
   {
     id: 'nalu', name: 'Nalu', animal: 'la loutre', sens: '« la vague »', unlock: '⭐ 40 étoiles',
     fact: 'Pour dormir sur l’eau sans dériver, les loutres se tiennent par la main.',
-    svg: () => `
-      <circle cx="40" cy="70" r="16" fill="#7a4f2f"/><circle cx="160" cy="70" r="16" fill="#7a4f2f"/>
-      <circle cx="41" cy="71" r="8" fill="#b58763"/><circle cx="159" cy="71" r="8" fill="#b58763"/>
-      ${head('#8d5f3a', '#734a2b')}
-      <ellipse cx="100" cy="124" rx="44" ry="32" fill="#e9d3b8"/>
-      <ellipse cx="66" cy="78" rx="10" ry="5" fill="#e9d3b8"/><ellipse cx="134" cy="78" rx="10" ry="5" fill="#e9d3b8"/>
-      ${eyes(94)}${nose(112)}${smile(122)}
-      <path d="M70 116 L46 112 M70 122 L46 124 M130 116 L154 112 M130 122 L154 124" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
-      ${cheeks(132, 0.45)}`,
+    dessin: (k, m) => ({ head: '#96623f', limb: '#7b4c2e', belly: '#efd5b4', pad: '#c08a62', tail: '#7b4c2e',
+      back: two((t) => `<g ${t}><circle cx="34" cy="68" r="17" fill="${k('#7b4c2e')}"/><circle cx="36" cy="70" r="8" fill="#c08a62"/></g>`),
+      face: `<path d="M100 100 C116 92 150 104 150 132 C150 156 122 166 100 166 C78 166 50 156 50 132 C50 104 84 92 100 100Z" fill="${k('#f3dcbd')}"/>`
+        + two((t) => `<path ${t} d="M62 126 L38 121 M62 134 L38 136" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`) + eyes(m, { y: 92 }) + nose(113) + mouth(m, 124) }),
   },
   {
     id: 'momo', name: 'Momo', animal: 'le petit singe des neiges', sens: '« la pêche » en japonais', unlock: '🧭 Finir le Sentier de la Découverte', unlockCP: '🏡 Finir la Cabane des Mots',
     fact: "Au Japon, les singes des neiges se réchauffent l’hiver dans des bains d’eau chaude.",
-    svg: () => `
-      <circle cx="30" cy="104" r="20" fill="#f2a397"/><circle cx="170" cy="104" r="20" fill="#f2a397"/>
-      ${head('#c9bfb5', '#aea398')}
-      <path d="M100 66 Q118 44 138 64 Q158 86 146 118 Q138 150 100 152 Q62 150 54 118 Q42 86 62 64 Q82 44 100 66 Z" fill="#f4aea2"/>
-      <path d="M70 46 Q84 30 100 44 Q116 30 130 46" stroke="#aea398" stroke-width="3" fill="none" stroke-linecap="round"/>
-      ${eyes(94, 9)}
-      <ellipse cx="94" cy="114" rx="3" ry="4" fill="#9b4b42"/><ellipse cx="106" cy="114" rx="3" ry="4" fill="#9b4b42"/>
-      <path d="M86 126 Q100 138 114 126" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <ellipse cx="62" cy="124" rx="9" ry="6" fill="#e7776a" opacity=".55"/><ellipse cx="138" cy="124" rx="9" ry="6" fill="#e7776a" opacity=".55"/>`,
+    dessin: (k, m) => ({ head: '#cdbfb6', limb: '#b3a298', belly: '#efe4dc', pad: '#f3a396',
+      back: two((t) => `<g ${t}><circle cx="24" cy="106" r="19" fill="${k('#f3a396')}"/><circle cx="25" cy="107" r="9" fill="#e08377"/></g>`)
+        + `<path d="M70 46 Q74 20 90 30 Q100 10 110 30 Q128 20 130 46Z" fill="${k('#cdbfb6')}"/>`,
+      face: `<path d="M100 74 C112 58 146 60 150 92 C152 108 146 112 148 126 C146 150 122 158 100 158 C78 158 54 150 52 126 C54 112 48 108 50 92 C54 60 88 58 100 74Z" fill="${k('#f9b9a9')}"/>`
+        + eyes(m, { x: 25 }) + '<ellipse cx="95" cy="115" rx="2.8" ry="3.6" fill="#a8483f"/><ellipse cx="105" cy="115" rx="2.8" ry="3.6" fill="#a8483f"/>' + mouth(m, 127, 12) }),
   },
   {
     id: 'poe', name: 'Poe', animal: 'la tortue', sens: '« la perle »', unlock: '🏆 6 badges',
     fact: "La tortue existe depuis plus de 200 millions d’années : elle a connu les dinosaures !",
-    svg: () => `
-      <path d="M16 150 Q16 76 100 76 Q184 76 184 150 Z" fill="#5d8f3a" stroke="#466e2b" stroke-width="3"/>
-      <path d="M60 92 L80 84 L96 96 L88 118 L66 118 Z M104 96 L120 84 L140 92 L134 118 L112 118 Z M36 128 L60 118 L64 146 L30 148 Z M140 118 L164 128 L170 148 L136 146 Z" fill="#7cb342" opacity=".7"/>
-      <ellipse cx="100" cy="120" rx="56" ry="52" fill="#9ccc65" stroke="#7cb342" stroke-width="3"/>
-      ${eye(80, 114, 9)}${eye(120, 114, 9)}
-      <circle cx="94" cy="132" r="2" fill="${INK}"/><circle cx="106" cy="132" r="2" fill="${INK}"/>
-      <path d="M86 142 Q100 154 114 142" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <ellipse cx="62" cy="138" rx="9" ry="6" fill="#ffab91" opacity=".6"/><ellipse cx="138" cy="138" rx="9" ry="6" fill="#ffab91" opacity=".6"/>`,
+    dessin: (k, m) => ({ head: '#9ed36a', limb: '#86c04f', pad: '#cdeaa6', belly: '#e9dc9a', shell: true,
+      face: two((t) => `<g ${t} fill="#7bb545" opacity=".6"><circle cx="52" cy="66" r="7"/><circle cx="66" cy="54" r="5"/><circle cx="44" cy="80" r="4"/></g>`)
+        + eyes(m, { y: 98, r: 1.1, iris: '#3f7a3a' }) + '<circle cx="95" cy="117" r="2.2" fill="#4d7a2b"/><circle cx="105" cy="117" r="2.2" fill="#4d7a2b"/>' + mouth(m, 128, 13) }),
   },
   {
     id: 'vai', name: 'Vai', animal: 'la grenouille', sens: '« l’eau »', unlock: '📅 Jouer 7 jours différents',
     fact: "La grenouille boit… par la peau ! Elle n’a pas besoin d’ouvrir la bouche.",
-    svg: () => `
-      <ellipse cx="100" cy="112" rx="80" ry="56" fill="#7bc950" stroke="#5aa832" stroke-width="3"/>
-      <circle cx="62" cy="62" r="28" fill="#7bc950" stroke="#5aa832" stroke-width="3"/>
-      <circle cx="138" cy="62" r="28" fill="#7bc950" stroke="#5aa832" stroke-width="3"/>
-      ${eye(62, 62, 16)}${eye(138, 62, 16)}
-      <circle cx="92" cy="104" r="2.5" fill="#2f6b1a"/><circle cx="108" cy="104" r="2.5" fill="#2f6b1a"/>
-      <path d="M58 118 Q100 150 142 118" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M92 130 Q100 142 108 130 Z" fill="#ef7fa2"/>
-      <ellipse cx="46" cy="118" rx="12" ry="7" fill="#ffab91" opacity=".6"/><ellipse cx="154" cy="118" rx="12" ry="7" fill="#ffab91" opacity=".6"/>`,
+    dessin: (k, m) => ({ head: '#74cc5a', limb: '#5fb946', belly: '#e9f7b8', pad: '#bfeb9c',
+      back: two((t) => `<circle ${t} cx="58" cy="56" r="31" fill="${k('#74cc5a')}"/>`),
+      face: `<path d="M34 128 Q100 112 166 128 Q152 166 100 166 Q48 166 34 128Z" fill="#e9f7b8" opacity=".85"/>` + two((t) => `<circle ${t} cx="58" cy="56" r="21" fill="#fff"/>`)
+        + eyes(m, { x: 42, y: 57, r: 1.3, iris: '#c98a1c' }) + '<circle cx="94" cy="102" r="2.4" fill="#3f7f2c"/><circle cx="106" cy="102" r="2.4" fill="#3f7f2c"/>'
+        + (m === 'cheer' ? mouth(m, 122, 26) : `<path d="M62 118 Q100 146 138 118" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`) }),
   },
   {
     id: 'koa', name: 'Koa', animal: 'le bébé tigre', sens: '« courageux »', unlock: '⭐ 80 étoiles',
     fact: "Les rayures du tigre sont comme nos empreintes : il n’y en a pas deux pareilles.",
-    svg: () => `
-      <circle cx="44" cy="48" r="22" fill="#f08c2e"/><circle cx="156" cy="48" r="22" fill="#f08c2e"/>
-      <circle cx="46" cy="50" r="11" fill="#fff3e0"/><circle cx="154" cy="50" r="11" fill="#fff3e0"/>
-      ${head('#f5a142', '#e08328')}
-      <path d="M100 36 L100 52 M86 38 L90 54 M114 38 L110 54" stroke="#3b2f2a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M26 92 L46 96 M28 110 L46 108 M174 92 L154 96 M172 110 L154 108" stroke="#3b2f2a" stroke-width="5" stroke-linecap="round"/>
-      <ellipse cx="100" cy="122" rx="38" ry="26" fill="#fff8ee"/>
-      <ellipse cx="70" cy="78" rx="12" ry="6" fill="#fff8ee"/><ellipse cx="130" cy="78" rx="12" ry="6" fill="#fff8ee"/>
-      ${eyes(94)}${nose(110, '#e57373')}${smile(119)}${cheeks(124, 0.4)}`,
+    dessin: (k, m) => ({ head: '#ffa53e', limb: '#ffa53e', belly: '#fff3e0', pad: '#f78f8f', tail: '#ffa53e', tip: '#4a2c25',
+      back: two((t) => `<g ${t}><circle cx="44" cy="50" r="25" fill="${k('#f58f28')}"/><circle cx="47" cy="54" r="13" fill="#ffe9d2"/></g>`),
+      face: two((t) => `<g ${t}><ellipse cx="68" cy="72" rx="14" ry="9" transform="rotate(-10 68 72)" fill="#fff3e0"/>${stripes('M25 92 Q36 92 44 98 M22 112 Q32 110 41 113 M28 132 Q36 127 44 128', '#4a2c25')}</g>`)
+        + stripes('M100 38 L100 58 M83 41 L88 55 M117 41 L112 55', '#4a2c25')
+        + `<ellipse cx="85" cy="126" rx="21" ry="18" fill="#fff8ee"/><ellipse cx="115" cy="126" rx="21" ry="18" fill="#fff8ee"/><ellipse cx="100" cy="140" rx="22" ry="15" fill="#fff8ee"/>` + eyes(m) + nose(113, '#e8647a') + mouth(m, 123) }),
   },
   {
     id: 'ahi', name: 'Ahi', animal: 'le petit dragon', sens: '« le feu »', unlock: '🏆 Tous les badges',
     fact: 'Le dragon n’existe que dans les légendes… mais le dragon de Komodo, un lézard géant, existe vraiment !',
-    svg: () => `
-      <path d="M58 52 L46 8 L80 40 Z M142 52 L154 8 L120 40 Z" fill="#ffd54f" stroke="#f9a825" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M30 80 L4 62 L12 94 L0 110 L32 108 Z M170 80 L196 62 L188 94 L200 110 L168 108 Z" fill="#9575cd" stroke="#7e57c2" stroke-width="3" stroke-linejoin="round"/>
-      ${head('#4db6ac', '#2f9488')}
-      <path d="M84 36 L92 22 L100 36 L108 22 L116 36" fill="#ff8a65" stroke="#f4511e" stroke-width="2.5" stroke-linejoin="round"/>
-      <ellipse cx="100" cy="124" rx="40" ry="28" fill="#b2dfdb"/>
-      ${eyes(90, 11)}
-      <ellipse cx="91" cy="114" rx="3.5" ry="2.5" fill="#1f6d64"/><ellipse cx="109" cy="114" rx="3.5" ry="2.5" fill="#1f6d64"/>
-      <path d="M84 126 Q100 140 116 126" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M94 131 L98 136 L102 131" fill="#fff" stroke="#ddd" stroke-width="1"/>
-      ${cheeks(122, 0.55)}`,
+    dessin: (k, m) => ({ head: '#45bfb0', limb: '#2fa597', belly: '#fff0b8', pad: '#a5e8de', tail: '#45bfb0', tip: '#ff8a5c', wings: '#a783dd',
+      back: two((t) => `<g ${t}><path d="M62 52 C44 34 42 10 50 0 C62 8 78 24 84 42Z" fill="${k('#ffd257')}"/><path d="M30 92 C14 88 4 74 2 60 C16 58 34 66 42 80Z M28 104 C14 108 4 104 -2 96 C8 90 22 88 32 92Z" fill="${k('#a783dd')}"/></g>`)
+        + `<path d="M78 42 Q82 18 92 28 Q100 6 108 28 Q118 18 122 42Z" fill="${k('#ff8a5c')}"/>`,
+      face: `<path d="M100 104 C124 100 150 112 148 134 C146 156 122 166 100 166 C78 166 54 156 52 134 C50 112 76 100 100 104Z" fill="${k('#b9efe5')}"/>` + two((t) => `<g ${t} fill="#2fa597" opacity=".55"><circle cx="50" cy="72" r="6"/><circle cx="64" cy="58" r="4.5"/></g>`)
+        + eyes(m, { r: 1.1, y: 92, iris: '#d9702b' }) + '<ellipse cx="92" cy="117" rx="3" ry="2.4" fill="#1f7d72"/><ellipse cx="108" cy="117" rx="3" ry="2.4" fill="#1f7d72"/>' + mouth(m, 129, 13) + (m === 'cheer' ? '' : '<path d="M85 131 l4 7 l4 -4Z" fill="#fff"/>') }),
   },
 ];
 
@@ -165,8 +108,8 @@ export const unlockOf = (p, a) => (classeOf(p) === 'CP' && a.unlockCP) || a.unlo
 
 export const amiOf = (id) => AMIS.find((a) => a.id === id);
 
-export function amiSVG(a, size = 100, { locked = false, cls = '' } = {}) {
-  return `<svg class="ami ${cls} ${locked ? 'ami--locked' : ''}" width="${size}" height="${size}" viewBox="0 0 200 200" overflow="visible" role="img" aria-label="${locked ? 'Ami secret' : `${a.name}, ${a.animal}`}">${a.svg()}</svg>`;
+export function amiSVG(a, size = 100, { locked = false, cls = '', corps = false } = {}) {
+  return peluche(a.dessin, { size, corps, cls: `ami ${cls} ${locked ? 'ami--locked' : ''}`, label: locked ? 'Ami secret' : `${a.name}, ${a.animal}` });
 }
 
 export function amiProgress(p, a) {

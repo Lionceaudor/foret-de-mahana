@@ -96,7 +96,7 @@ function renderEnd(root, level, p, nav, replay, { stars, earned, bonus, fresh, a
   const nextLevel = level.next; // niveau suivant du même chapitre (posé par worlds.js)
   root.innerHTML = `
   <div class="screen end">
-    <div class="end__mahana">${mahanaSVG({ mood: 'cheer', ...look(p), size: 150 })}</div>
+    <div class="end__mahana">${mahanaSVG({ mood: 'cheer', ...look(p), size: 140, corps: true })}</div>
     <h1 class="end__title">Niveau terminé !</h1>
     <div class="end__stars">${[0, 1, 2].map((i) => `<span class="star star--big" data-s="${i}">★</span>`).join('')}</div>
     <p class="end__msg">${nb(msg)}</p>

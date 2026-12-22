@@ -30,7 +30,7 @@ export const WORDS = [
   W('micro', '🎤', 'm', 'm', 'm', 'mi-cro'),
   W('souris', '🐭', 'f', 's', 's', 'sou-ris', { pl: 'souris', dit: ['sou', 'ri'] }),
   W('sapin', '🎄', 'm', 's', 's', 'sa-pin', { lire: 2 }),
-  W('soleil', '☀️', 'm', 's', 's', 'so-leil', { lire: 2, dit: ['so', 'lèye'] }),
+  W('soleil', '🌞', 'm', 's', 's', 'so-leil', { lire: 2, dit: ['so', 'lèye'] }),
   W('serpent', '🐍', 'm', 's', 's', 'ser-pent', { lire: 2, dit: ['sèr', 'pan'] }),
   W('singe', '🐒', 'm', 's', 's', null),
   W('citron', '🍋', 'm', 's', null, 'ci-tron', { dit: ['si', 'tron'] }),

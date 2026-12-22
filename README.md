@@ -50,7 +50,8 @@ index.html, manifest.webmanifest, sw.js   PWA
 css/style.css                               styles
 js/app.js                                   navigation + écrans (profils, accueil, carte, garde-robe, amis, badges, options)
 js/store.js                                 profils et progression
-js/mahana.js                                Mahana en SVG (humeurs + accessoires) et catalogue de la garde-robe
+js/dessin.js                                le style « peluche » en SVG : volume, yeux, bouche, corps, 4 humeurs
+js/mahana.js                                Mahana (accessoires) et catalogue de la garde-robe
 js/amis.js                                  les 9 amis de Mahana (dessins SVG, conditions de déblocage)
 js/heure/clock.js                           horloge SVG (aiguille des heures toujours pile sur le nombre)
 js/heure/levels.js                          les 9 étapes, leçons, questions, indices
@@ -65,6 +66,8 @@ js/anglais/voice.js                         voix de l'appareil : anglais (en-GB)
 js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, fabrication des questions
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
+js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
+tools/emojis.py                             à relancer après l'ajout d'un émoji : copie son image et refait la liste
 tools/capture.py                            parcours de base + captures (Galaxy S21 simulé) + icônes PNG
 tools/test_etapes.py                        joue les étapes 7 à 9 et prend des captures
 tools/check_questions.py                    génère et contrôle 300 manches par niveau
@@ -74,3 +77,5 @@ tools/test_cp.py                            joue une manche de chaque niveau du 
 ```
 
 Lors d'une mise en ligne, changer `VERSION` dans `sw.js`.
+
+Images des émojis : [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft, licence MIT (`img/emojis-LICENSE.txt`).
