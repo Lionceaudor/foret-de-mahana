@@ -652,6 +652,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-word { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--ink); }
 .cp-word--read { font-size: 2.8rem; letter-spacing: 0.04em; color: var(--forest-d); }
 .cp-word--opt { font-size: 1.7rem; }
+.game--conjugaison .cp-word--opt { font-size: min(1.7rem, 6.2vw); } /* « regarderons » tient sur un petit écran */
 .options--words { grid-template-columns: 1fr; }
 .options--words .cp-word--opt { font-size: 1.4rem; }
 .options--three { grid-template-columns: 1fr 1fr 1fr; }

@@ -54,7 +54,15 @@ function noVoiceWarning(el) {
 
 // ---------------- Jeu ----------------
 
-export const makeRound = (level) => Array.from({ length: ROUND_SIZE }, () => level.make());
+// Pas deux fois la même question dans une manche
+export function makeRound(level) {
+  const round = new Map();
+  while (round.size < ROUND_SIZE) {
+    const q = level.make();
+    round.set(q.goal + q.stage + q.audio, q);
+  }
+  return [...round.values()];
+}
 
 export function renderGame(root, level, p, nav) {
   const [say, btn] = voice(level);

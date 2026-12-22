@@ -125,12 +125,13 @@ function memeSon() {
 }
 
 const LETTERS = ['a', 'b', 'c', 'ch', 'd', 'é', 'f', 'g', 'i', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 's', 't', 'v', 'z'];
-const SAME_SOUND = { c: 'k', k: 'c' };
+// Lettre jamais proposée en piège, car elle serait juste aussi : « k » pour cadeau, « c » pour chat
+const AUSSI_JUSTE = { c: 'k', k: 'c', ch: 'c' };
 const letterHTML = (l) => `<span class="cp-letter">${l}<small>${l.toUpperCase()}</small></span>`;
 
 function premiereLettre() {
   const w = pick(WORDS.filter((x) => x.l));
-  const wrong = shuffle(LETTERS.filter((l) => l !== w.l && l !== SAME_SOUND[w.l])).slice(0, 3);
+  const wrong = shuffle(LETTERS.filter((l) => l !== w.l && l !== AUSSI_JUSTE[w.l])).slice(0, 3);
   const debut = w.dit?.[0] || w.s1 || w.m;
   return {
     say: `Par quelle lettre commence le mot : ${w.m} ?`,

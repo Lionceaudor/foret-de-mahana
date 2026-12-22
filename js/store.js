@@ -3,7 +3,8 @@
 
 const KEY = 'foret-bambou-v1';
 
-const defaultState = () => ({ version: 5, profiles: [], currentId: null, muted: false, voiceOff: false });
+const VERSION = 5;
+const defaultState = () => ({ version: VERSION, profiles: [], currentId: null, muted: false, voiceOff: false });
 
 let state = migrate(load());
 let syncAdapter = null;
@@ -54,7 +55,7 @@ function migrate(st) {
     // v5 : arrivée du niveau CP ; chaque profil a une classe. Les profils existants sont en CE2.
     st.profiles.forEach((p) => { p.classe = p.classe || 'CE2'; });
   }
-  st.version = 5;
+  st.version = VERSION;
   try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* ignore */ }
   return st;
 }
@@ -67,6 +68,25 @@ export function save() {
 export function setSyncAdapter(adapter) { syncAdapter = adapter; }
 
 export const getState = () => state;
+
+// Sauvegarde dans un fichier : tous les profils de l'appareil
+export const backup = () => JSON.stringify(state);
+
+// Lit un fichier de sauvegarde ; renvoie null s'il ne vient pas du jeu, est abîmé, ou vient d'une version plus récente
+export function readBackup(text) {
+  try {
+    const st = JSON.parse(text);
+    const ok = st.version <= VERSION && st.profiles.length && st.profiles.every((p) => p.id && typeof p.name === 'string'
+      && Number.isFinite(p.coins) && p.levels && p.stats && Array.isArray(p.owned) && Array.isArray(p.badges) && (p.wear || st.version < 3));
+    // Seul le prénom est échappé à l'affichage : aucun autre texte ne doit contenir de HTML
+    const html = /[<>&]|\\"/.test(JSON.stringify(st, (k, v) => (k === 'name' ? '' : v)));
+    return ok && !html ? st : null;
+  } catch {
+    return null;
+  }
+}
+
+export function restore(st) { state = migrate({ ...defaultState(), ...st }); }
 
 function uid() {
   if (globalThis.crypto?.randomUUID) return crypto.randomUUID();

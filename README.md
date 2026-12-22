@@ -40,7 +40,8 @@ L'accueil n'affiche que les mondes de la classe du joueur.
 - Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 39 objets, un porté par onglet), 9 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
-- Plusieurs profils ; progression stockée dans le navigateur (`localStorage`),
+- Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
+  (ou depuis l'écran d'accueil si le navigateur a tout effacé) ;
   synchro NAS prévue via `setSyncAdapter()` dans `js/store.js`.
 
 ## Organisation
@@ -73,6 +74,7 @@ tools/test_etapes.py                        joue les étapes 7 à 9 et prend des
 tools/check_questions.py                    génère et contrôle 300 manches par niveau
 tools/check_anglais.py                      idem pour l'anglais
 tools/check_cp.py                           idem pour le CP (et recalcule les réponses)
+tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie la voix française et la migration en CE2
 ```
 

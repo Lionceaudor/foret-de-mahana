@@ -12,7 +12,7 @@ const bought = (p) => p.owned.filter((id) => (findItem(id)?.price || 0) > 0);
 
 export const BADGES = [
   { id: 'premier-pas', emoji: '🌱', name: 'Première pousse', desc: 'Terminer un premier niveau', test: (p) => Object.keys(p.levels).length >= 1 },
-  { id: 'eleve-lucas', emoji: '📺', name: 'Élève de Maître Lucas', desc: 'Regarder une vidéo de Maître Lucas', test: (p) => p.stats.videos >= 1 },
+  { id: 'eleve-lucas', classe: 'CE2', emoji: '📺', name: 'Élève de Maître Lucas', desc: 'Regarder une vidéo de Maître Lucas', test: (p) => p.stats.videos >= 1 },
   { id: 'courage', emoji: '💪', name: 'Courage de panda', desc: 'Retrouver la bonne réponse après une erreur, 10 fois', test: (p) => p.stats.recovered >= 10 },
   { id: 'sans-faute', emoji: '🌟', name: 'Sans faute !', desc: 'Finir un niveau sans aucune erreur', test: (p) => p.stats.perfect >= 1 },
   { id: 'triple', emoji: '⭐', name: 'Triple étoile', desc: 'Gagner 3 étoiles à un niveau', test: (p) => Object.values(p.levels).some((l) => l.stars >= 3) },
