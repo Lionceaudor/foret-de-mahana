@@ -17,12 +17,16 @@ PAGE = """() => {
   window.errors = () => JSON.parse(localStorage.getItem('foret-bambou-v1')).profiles[0].errors;
   window.question = () => {
     const stage = one('[data-stage]'), drawn = one('[data-part]') || one('[data-check]');
-    return [one('[data-goal]').textContent, drawn ? stage.dataset.target || stage.dataset.answer : stage.textContent, ...all('.option').map((o) => o.textContent).sort()].join(' | ');
+    return [one('[data-goal]').textContent, drawn ? stage.dataset.target || stage.dataset.answer : stage.textContent, ...all('.option, [data-v]').map((o) => o.textContent).sort()].join(' | ');
   };
   window.answer = (ok) => {
     const a = one('[data-stage]').dataset.answer, good = (o) => 'ok' in o.dataset || (!!a && o.dataset.key === a);
     if (one('[data-part]')) return all('[data-part]').find((e) => (e.dataset.part === a) === ok).dispatchEvent(new MouseEvent('click', { bubbles: true }));
     if (one('[data-k]')) return [...(ok ? a : '999'), 'OK'].forEach((k) => all('[data-k]').find((e) => e.dataset.k === k).click());
+    if (one('[data-pay]')) { // des pièces à poser : la bonne somme, ou une seule pièce
+      all('[data-v]').filter((e, i) => (ok ? 'ok' in e.dataset : !i)).forEach((e) => e.click());
+      return one('[data-pay]').click();
+    }
     if (one('[data-check]')) return one('[data-check]').click();
     all('.option').find((o) => good(o) === ok).click();
   };

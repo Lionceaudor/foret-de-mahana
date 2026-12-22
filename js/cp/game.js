@@ -103,6 +103,20 @@ export function renderGame(root, level, p, nav, review) {
       });
       return;
     }
+    if (q.tray) { // l'enfant pose des pièces et des billets ; toutes les façons de faire la somme sont bonnes
+      answers.innerHTML = `<div class="tray">${q.tray}</div><button class="btn btn--block" data-pay>C'est bon ✔</button>`;
+      const all = [...answers.querySelectorAll('[data-v]')];
+      const press = (b, on) => b.setAttribute('aria-pressed', on);
+      const isOn = (b) => b.getAttribute('aria-pressed') === 'true';
+      all.forEach((b) => (b.onclick = () => { if (over) return; sfx.tap(); press(b, !isOn(b)); }));
+      $('[data-pay]').onclick = () => {
+        const given = all.filter(isOn).reduce((n, b) => n + Number(b.dataset.v), 0);
+        if (over || !given) return;
+        if (given === Number(q.answer)) { over = true; return success(q, attempts, answers); }
+        fail(q, ++attempts, { key: given }, 2, () => { over = true; all.forEach((b) => press(b, 'ok' in b.dataset)); });
+      };
+      return;
+    }
     const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words' }[q.layout] || '';
     answers.innerHTML = `<div class="options options--cp ${cls}">${q.options.map((o, i) => `<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}${q.optSay && o.say ? `<span class="opt-say" data-osay="${esc(o.say)}" aria-label="Écouter">🔊</span>` : ''}</button>`).join('')}</div>`;
     const opts = [...answers.querySelectorAll('.option')];
