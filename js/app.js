@@ -401,7 +401,13 @@ function renderShop(p, tab = shopTab, preview = null) {
     store.save(); redraw();
   }));
   root.querySelector('[data-undo]')?.addEventListener('click', () => { sfx.tap(); redraw(); });
-  root.querySelector('[data-buy]')?.addEventListener('click', () => {
+  root.querySelector('[data-buy]')?.addEventListener('click', ({ currentTarget: b }) => {
+    if (!b.classList.contains('is-sure')) { // premier appui : on demande ; une courte pause évite le double appui
+      sfx.tap();
+      b.classList.add('is-sure'); b.textContent = `Sûr ? 🪙 ${preview.price}`;
+      b.disabled = true; setTimeout(() => (b.disabled = false), 500);
+      return;
+    }
     p.coins -= preview.price; p.owned.push(preview.id); wear(preview);
     const fresh = checkBadges(p);
     const amis = checkAmis(p);
