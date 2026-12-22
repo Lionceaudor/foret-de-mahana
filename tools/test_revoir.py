@@ -17,7 +17,7 @@ PAGE = """() => {
   window.errors = () => JSON.parse(localStorage.getItem('foret-bambou-v1')).profiles[0].errors;
   window.question = () => {
     const stage = one('[data-stage]'), drawn = one('[data-part]') || one('[data-check]');
-    return [one('[data-goal]').textContent, drawn ? stage.dataset.target || stage.dataset.answer : stage.textContent, ...all('.option, [data-v]').map((o) => o.textContent).sort()].join(' | ');
+    return [one('[data-goal]').textContent, drawn ? stage.dataset.target || stage.dataset.answer : stage.textContent, ...all('.game .argent').map((o) => o.alt), ...all('.option').map((o) => o.textContent).sort()].join(' | ');
   };
   window.answer = (ok) => {
     const a = one('[data-stage]').dataset.answer, good = (o) => 'ok' in o.dataset || (!!a && o.dataset.key === a);

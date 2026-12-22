@@ -16,7 +16,7 @@ async def main():
           // Tout montant écrit, en centimes : « 2,05 € », « 85 centimes », « 2 € et 5 centimes »
           const RX = /(\\d+)(?:,(\\d\\d))?\\s*€(?:\\s+et\\s+(\\d+)\\s*centimes?)?|(\\d+)\\s*centimes?/g;
           const montants = (t) => [...t.matchAll(RX)].map(([, e, v, et, c]) => (c ? +c : e * 100 + +(v || 0) + +(et || 0)));
-          const pieces = (s) => [...s.querySelectorAll('.argent')].map((x) => parseInt(x.textContent) * (x.textContent.includes('€') ? 100 : 1));
+          const pieces = (s) => [...s.querySelectorAll('.argent')].map((x) => x.alt.match(/\\d+/)[0] * (x.alt.includes('euro') ? 100 : 1));
           const sum = (l) => l.reduce((a, c) => a + c, 0);
           const faux = (html) => [...el(html.replace(/<br>/g, ' ; ')).textContent.split(/[;:,] | puis /)].some((t) => { // égalités fausses
             const parts = t.split('='); if (parts.length < 2) return false;

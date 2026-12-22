@@ -74,6 +74,7 @@ js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, f
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
 js/ce2/tables.js                            Bois des Multiplications : chapitres, niveaux, questions, astuces
+js/argent.js                                pièces et billets (images de img/argent, proportions réelles)
 js/ce2/monnaie.js                           Marché des Écureuils : pièces et billets, étal, questions
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
 tools/emojis.py                             à relancer après l'ajout d'un émoji : copie son image et refait la liste

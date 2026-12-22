@@ -782,23 +782,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .article { font-size: 1.1rem; line-height: 1.2; }
 .article .emoji { font-size: 1.7rem; }
 
-/* Pièces et billets : tailles et couleurs proches des vrais (--d : diamètre) */
-.argent { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 1px; font-family: 'Baloo 2', sans-serif; font-weight: 800; line-height: 1; color: #3b2a12; }
-.argent small { font-size: 0.68em; }
-.piece { --d: 50px; width: var(--d); height: var(--d); border-radius: 50%; font-size: 1.3rem; background: radial-gradient(circle at 35% 28%, var(--hi), var(--mid) 65%); box-shadow: inset 0 0 0 3px var(--bord), 0 3px 0 rgba(59, 47, 42, 0.3); }
-.piece--cuivre { --hi: #f6c3a0; --mid: #dd9468; --bord: #b96f45; }
-.piece--or { --hi: #ffefa8; --mid: #f0c545; --bord: #c99a1c; }
-.piece--un { background: radial-gradient(circle, #f1f3f6 0 56%, #f0c545 58%); --bord: #c99a1c; }
-.piece--deux { background: radial-gradient(circle, #f7d463 0 56%, #dfe3e9 58%); --bord: #9aa1ac; }
-.piece--1 { --d: 38px; font-size: 1.1rem; }
-.piece--2 { --d: 42px; font-size: 1.15rem; }
-.piece--5, .piece--10 { --d: 46px; font-size: 1.15rem; }
-.piece--200 { --d: 54px; }
-.billet { width: 84px; height: 48px; border-radius: 6px; font-size: 1.5rem; background: linear-gradient(100deg, var(--c) 0 26%, var(--clair) 26% 74%, var(--c) 74%); box-shadow: inset 0 0 0 2px var(--c), 0 3px 0 rgba(59, 47, 42, 0.3); }
-.billet--5 { --c: #aab4a8; --clair: #eef1ea; }
-.billet--10 { --c: #ec9184; --clair: #fde7e2; }
-.billet--20 { --c: #86aee4; --clair: #e6effc; }
-.billet--50 { --c: #f2ab5c; --clair: #fff0db; }
+/* Pièces et billets (js/argent.js) */
+.argent { display: block; flex: none; filter: drop-shadow(0 3px 0 rgba(59, 47, 42, 0.3)); }
 .tas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .game__stage > .tas { max-width: 330px; padding: 16px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
 
@@ -815,8 +800,9 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .etal figcaption { color: var(--ink); padding: 3px 10px; border-radius: 8px; background: #ffe39a; font: 800 1.25rem/1.2 'Baloo 2', sans-serif; white-space: nowrap; }
 .achat { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .porte-monnaies { display: flex; justify-content: center; gap: 12px; }
-.pm { flex: 1; max-width: 170px; padding: 8px 6px 14px; border: 4px solid var(--c); border-radius: 16px 16px 30px 30px; background: #fffaf0; text-align: center; }
-.pm b { display: block; margin: -8px -6px 10px; padding: 3px; border-radius: 10px 10px 0 0; background: var(--c); color: #fff; }
+.pm { flex: 1; max-width: 170px; padding: 8px 2px 14px; border: 4px solid var(--c); border-radius: 16px 16px 30px 30px; background: #fffaf0; text-align: center; }
+.pm .tas { gap: 8px 4px; }
+.pm b { display: block; margin: -8px -2px 10px; padding: 3px; border-radius: 10px 10px 0 0; background: var(--c); color: #fff; }
 .pm--rouge { --c: #b93345; }
 .pm--bleu { --c: #2b6cab; }
 

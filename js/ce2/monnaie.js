@@ -2,6 +2,7 @@
 // D'après le programme de mathématiques du cycle 2 (2024). Tous les montants du code sont en centimes.
 // Les questions passent par le moteur du CP (cp/game.js) ; q.tray : l'enfant pose lui-même les pièces et les billets.
 import { pick, rand, shuffle } from '../cp/pics.js';
+import { argent } from '../argent.js';
 
 export const CHAPTERS = [
   { id: 'pieces', emoji: '🪙', title: 'Pièces et billets', subtitle: 'Les euros et les centimes' },
@@ -19,9 +20,6 @@ const eur = (c) => `${Math.floor(c / 100)}${c % 100 ? `,${deux(c % 100)}` : ''}$
 const cts = (c) => `${c}${NB}centime${c > 1 ? 's' : ''}`;
 const enMots = (c) => [c >= 100 && eur(c - c % 100), c % 100 && cts(c % 100)].filter(Boolean).join(' et '); // 205 → 2 € et 5 centimes
 
-const METAL = { 1: 'cuivre', 2: 'cuivre', 5: 'cuivre', 10: 'or', 20: 'or', 50: 'or', 100: 'un', 200: 'deux' };
-const nom = (v) => `${v >= 500 ? 'billet' : 'pièce'} de ${v >= 100 ? `${v / 100} euro${v > 100 ? 's' : ''}` : `${v} centime${v > 1 ? 's' : ''}`}`;
-const argent = (v) => `<span class="argent ${v >= 500 ? `billet billet--${v / 100}` : `piece piece--${METAL[v]} piece--${v}`}" role="img" aria-label="${nom(v)}">${v >= 100 ? v / 100 : v}<small>${v >= 100 ? '€' : 'c'}</small></span>`;
 const tas = (l) => `<div class="tas">${l.map(argent).join('')}</div>`;
 const somme = (l) => l.reduce((a, b) => a + b, 0);
 const trier = (l) => [...l].sort((a, b) => b - a);
@@ -85,7 +83,7 @@ function compter() {
   const l = trier([...billets, ...pieces]), t = somme(l), b = somme(billets);
   if (t > 10000) return compter();
   return {
-    say: '', goal: 'Combien d\'argent as-tu ?', stage: tas(l),
+    say: '', goal: 'Compte tout l\'argent.', stage: tas(l),
     ...choix(t, [l.length * 100, t + 100, t - 100]),
     good: { html: `<b>${l.map((v) => v / 100).join(' + ')} = ${eur(t)}</b>` },
     hint: () => ({ html: `Compte d'abord les billets : <b>${eur(b)}</b>. Ajoute ensuite les pièces, une par une.` }),
@@ -107,7 +105,7 @@ function centimes() {
     const l = trier(Array.from({ length: rand(4, 6) }, () => pick([50, 50, 20, 20, 10, 5]))), t = somme(l);
     if (t <= 100) return centimes();
     return {
-      say: '', goal: 'Combien d\'argent as-tu ?', stage: tas(l),
+      say: '', goal: 'Compte tout l\'argent.', stage: tas(l),
       ...choix(t, [t + 100, t + 10, t - 10], enMots),
       good: { html: `${l.join(' + ')} = ${cts(t)}<br><b>${cts(t)} = ${enMots(t)}</b>` },
       hint: () => ({ html: `Fais d'abord un paquet de <b>100 centimes</b> : c'est 1${NB}€. Puis compte ce qui reste.` }),
@@ -268,7 +266,7 @@ export const LEVELS = [
     'Voici les billets et les pièces en euros. Pour compter, commence par <b>les plus grandes valeurs</b> : 20, puis 25, puis 27…',
     tas([5000, 2000, 1000, 500, 200, 100])),
   L('centimes', 'pieces', '🔟', 'Les centimes', '100 centimes = 1 €', centimes,
-    'Les petites pièces sont en <b>centimes</b> (c). Il faut <b>100 centimes</b> pour faire <b>1 €</b>.<br>Alors 345 centimes, c\'est 3 € et 45 centimes.',
+    'Les petites pièces sont en <b>centimes</b> : on y lit «\u00a0cent\u00a0». Il faut <b>100 centimes</b> pour faire <b>1 €</b>.<br>Alors 345 centimes, c\'est 3 € et 45 centimes.',
     tas([50, 20, 10, 5, 2, 1])),
   L('virgule', 'pieces', '✏️', 'Le prix à virgule', '2,05 € ou 2,50 € ?', virgule,
     'La virgule sépare les euros et les centimes. Il y a toujours <b>deux chiffres</b> pour les centimes :<br>2 € et <b>5</b> centimes s\'écrit <b>2,05 €</b>.<br>2 € et <b>50</b> centimes s\'écrit <b>2,50 €</b>.'),
