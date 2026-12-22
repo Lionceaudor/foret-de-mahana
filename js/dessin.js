@@ -3,20 +3,22 @@
 export const INK = '#33231f';
 
 const rgb = (h) => [1, 3, 5].map((i) => parseInt((h.length === 4 ? h.replace(/\w/g, '$&$&') : h).slice(i, i + 2), 16));
-const mix = (a, b, t) => `#${rgb(a).map((x, i) => Math.round(x + (rgb(b)[i] - x) * t).toString(16).padStart(2, '0')).join('')}`;
+export const mix = (a, b, t) => `#${rgb(a).map((x, i) => Math.round(x + (rgb(b)[i] - x) * t).toString(16).padStart(2, '0')).join('')}`;
 
 // Le pinceau : k('#couleur') donne un remplissage en volume (clair en haut à gauche, ombré en bas à droite)
+// pale (0 à 1) éclaircit toutes les couleurs
 let uid = 0;
-function brush() {
+export function brush(pale = 0) {
   const ids = new Map(), n = uid++;
   const k = (c) => {
     if (!ids.has(c)) ids.set(c, `g${n}_${ids.size}`);
     return `url(#${ids.get(c)})`;
   };
-  k.defs = () => `<defs>${[...ids].map(([c, id]) => {
-    const [r, g, b] = rgb(c), light = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
+  k.defs = () => `<defs>${[...ids].map(([color, id]) => {
+    const c = mix(color, '#ffffff', pale), [r, g, b] = rgb(c), light = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
     return `<radialGradient id="${id}" cx=".36" cy=".24" r=".88"><stop offset="0" stop-color="${mix(c, '#ffffff', 0.38)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${light > 0.85 ? mix(c, '#a08cc8', 0.34) : mix(c, '#5a1a3a', 0.24)}"/></radialGradient>`;
   }).join('')}</defs>`;
+  k.pale = pale;
   return k;
 }
 

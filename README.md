@@ -65,7 +65,7 @@ js/heure/game.js                            leçon + jeu de questions (lire / pl
 js/heure/memory.js, order.js, durees.js     étapes 7, 8 et 9
 js/anglais/levels.js                        vocabulaire, chapitres et niveaux d'anglais
 js/anglais/game.js                          leçon + jeux d'anglais (quiz, « show me », memory)
-js/anglais/body.js                          l'enfant dessiné en SVG (parties du corps à surligner / toucher)
+js/anglais/body.js                          les enfants dessinés en SVG, style « peluche » (parties du corps à entourer / toucher)
 js/anglais/voice.js                         voix de l'appareil : anglais (en-GB) et français (consignes du CP)
 js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, fabrication des questions
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
