@@ -53,13 +53,17 @@ const h12 = (h) => (h % 12) || 12;
 const v = (s, sing, plur) => (s.pl ? plur : sing);
 
 function endHint({ d, sh, sm }) {
+  if (d === 60) return `1 h, c'est <b>un tour complet</b> de la grande aiguille : les minutes ne changent pas !`;
   if (d >= 60) return `${fmtDur(d)}, c'est <b>1 heure</b> et encore <b>${d - 60} minutes</b>.<br>Ajoute d'abord 1 heure, puis le reste !`;
+  if (sm + d === 60) return `De ${written(sh, sm)} à <b>${sh + 1} h</b>, il y a <b>${60 - sm} min</b>. Compare avec la durée !`;
   if (sm + d >= 60) return `De ${written(sh, sm)} à <b>${sh + 1} h</b>, il y a <b>${60 - sm} min</b>.<br>Il reste encore ${d - (60 - sm)} min à ajouter !`;
   return `On avance de ${d} minutes : ${sm} + ${d} = ? minutes.`;
 }
 
 function betweenHint({ sh, sm, eh, em, d }) {
+  if (d === 60) return 'Les minutes sont les mêmes : la grande aiguille a fait <b>un tour complet</b> !';
   if (d >= 60) return `Ajoute d'abord <b>1 heure</b> à ${written(sh, sm)}. Combien de minutes reste-t-il jusqu'à ${written(eh, em)} ?`;
+  if (eh > sh && em === 0) return `Compte de 5 en 5, de ${sm} minutes jusqu'à <b>60</b> : l'heure pile !`;
   if (eh > sh) return `De ${written(sh, sm)} à <b>${eh} h</b>, il y a <b>${60 - sm} min</b>.<br>Puis de ${eh} h à ${written(eh, em)}, il y a <b>${em} min</b>. Additionne !`;
   return `Compte de 5 en 5, de ${sm} minutes jusqu'à ${em} minutes.`;
 }

@@ -117,8 +117,10 @@ function renderNewProfile(first = false, edit = null) {
       ${edit ? '<small class="form__note">Changer de classe garde les étoiles, les pièces et la garde-robe.</small>' : ''}
       <button class="btn btn--big btn--block" type="submit">${edit ? 'Enregistrer ✔' : 'C\'est moi ! ✨'}</button>
     </form>
+    ${first ? '<button class="link-btn" data-load>J\'ai déjà une sauvegarde</button>' : ''}
   </div>`;
   root.querySelector('[data-back]')?.addEventListener('click', () => { sfx.tap(); nav(edit ? '#/options' : '#/profils'); });
+  root.querySelector('[data-load]')?.addEventListener('click', loadBackup);
   root.querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => {
     sfx.tap();
     avatar = b.dataset.a;
@@ -146,6 +148,32 @@ function renderNewProfile(first = false, edit = null) {
     confetti({ count: 80 });
     nav('#/accueil');
   };
+}
+
+// ---------- Sauvegarde dans un fichier ----------
+
+function saveBackup() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([store.backup()], { type: 'application/json' }));
+  a.download = `foret-de-bambou-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function loadBackup() {
+  const input = Object.assign(document.createElement('input'), { type: 'file' });
+  input.onchange = async () => {
+    const st = store.readBackup(await input.files[0].text());
+    if (!st) { sfx.oops(); return confirmDialog('Ce fichier n\'est pas une sauvegarde du jeu.', 'D\'accord', 'Retour'); }
+    if (store.getState().profiles.length) { // il y a quelque chose à perdre
+      if (!(await parentGate('Pour recharger une sauvegarde, demande à un adulte.'))) return;
+      const names = (ps) => ps.map((p) => esc(p.name)).join(', ');
+      if (!(await confirmDialog(`Recharger <b>${names(st.profiles)}</b> ?<br><small>Les profils de cet appareil (${names(store.getState().profiles)}) seront remplacés.</small>`, 'Recharger', 'Annuler'))) return;
+    }
+    store.restore(st);
+    sfx.win();
+    nav('#/profils');
+  };
+  input.click();
 }
 
 // ---------- Cadre des écrans principaux : barre du haut et menu du bas ----------
@@ -451,6 +479,8 @@ function renderOptions(p) {
         <div><b>${time}</b><small>de jeu</small></div>
         <div><b>${p.stats.correct}</b><small>bonnes réponses</small></div>
       </div>
+      <button class="opt-row" data-save><span class="opt-row__txt"><b>Enregistrer dans un fichier</b><small>Tous les profils, à garder en cas de perte</small></span><span class="pill">Enregistrer</span></button>
+      <button class="opt-row" data-load><span class="opt-row__txt"><b>Recharger une sauvegarde</b><small>Remplace les profils de cet appareil</small></span><span class="pill">Choisir</span></button>
       <button class="opt-row" data-reset-world><span class="opt-row__txt"><b>Recommencer un monde</b><small>Remet ses étoiles à zéro, garde les pièces et les objets</small></span><span class="pill">Choisir</span></button>
       <button class="opt-row opt-row--danger" data-reset-all><span class="opt-row__txt"><b>Tout effacer</b><small>Étoiles, pièces, garde-robe, amis et badges</small></span><span class="pill pill--red">Effacer</span></button>
     </section>
@@ -463,6 +493,8 @@ function renderOptions(p) {
     sfx.tap();
     renderOptions(p);
   }));
+  root.querySelector('[data-save]').onclick = () => { sfx.tap(); saveBackup(); };
+  root.querySelector('[data-load]').onclick = loadBackup;
   root.querySelector('[data-reset-world]').onclick = async () => {
     sfx.tap();
     const open = worldsFor(p).filter((w) => w.open);
