@@ -55,6 +55,7 @@ function migrate(st) {
     // v5 : arrivée du niveau CP ; chaque profil a une classe. Les profils existants sont en CE2.
     st.profiles.forEach((p) => { p.classe = p.classe || 'CE2'; });
   }
+  st.profiles.forEach((p) => { p.errors = Array.isArray(p.errors) ? p.errors : []; }); // arrivé avec « Revoir mes erreurs »
   st.version = VERSION;
   try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* ignore */ }
   return st;
@@ -104,6 +105,7 @@ function uid() {
 const freshProgress = () => ({
   coins: 0,
   levels: {},          // { idNiveau: { stars, plays } }
+  errors: [],          // questions à revoir : { l: niveau, s: graine, i: rang } (js/shell.js)
   badges: [],          // ids des badges gagnés
   owned: ['feuille', 'noir', 'foret'],  // objets de la garde-robe achetés
   wear: { hat: 'feuille', eyes: null, neck: null }, // un objet porté par onglet

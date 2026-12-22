@@ -17,9 +17,9 @@ export const CHARACTERS = [
 let current = CHARACTERS[0], last = 0;
 // Choisit un autre enfant (jamais deux fois le même de suite)
 export function nextCharacter() {
-  let i;
-  do { i = Math.floor(Math.random() * CHARACTERS.length); } while (i === last);
-  last = i; current = CHARACTERS[i];
+  // Un seul tirage : le reste de la question ne dépend pas de l'enfant d'avant (js/shell.js, roundOf)
+  last = (last + 1 + Math.floor(Math.random() * (CHARACTERS.length - 1))) % CHARACTERS.length;
+  current = CHARACTERS[last];
   return current;
 }
 

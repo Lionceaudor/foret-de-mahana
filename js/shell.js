@@ -15,8 +15,32 @@ export const pick = (a) => a[Math.floor(Math.random() * a.length)];
 // Espace insécable avant ! ? : pour éviter qu'ils partent seuls à la ligne
 export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
 
-export function gameShell(root, level, p, nav, replay) {
-  p.last = level.id; save(); // l'accueil propose de reprendre ici
+// Hasard rejouable : avec la même graine, « make » refait exactement les mêmes questions
+function seeded(seed, make) {
+  const random = Math.random;
+  Math.random = () => { // mulberry32
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+  try { return make(); } finally { Math.random = random; }
+}
+
+// Les questions d'une manche. Chacune porte sa référence { l: niveau, s: graine, i: rang } : c'est elle qu'on garde
+// dans p.errors si l'enfant se trompe, et review.refs (js/revoir.js) permet de refaire les mêmes questions.
+export function roundOf(level, makeRound, review) {
+  const round = (s) => seeded(s, () => makeRound(level));
+  if (review) return review.refs.map((ref) => { const qs = round(ref.s); return { ...qs[ref.i % qs.length], ref }; });
+  const s = Math.floor(Math.random() * 2 ** 31);
+  return round(s).map((q, i) => ({ ...q, ref: { l: level.id, s, i } }));
+}
+
+const MAX_ERRORS = 30; // les plus anciennes s'effacent
+
+// review : partie « Revoir mes erreurs », qui enchaîne plusieurs niveaux (js/revoir.js)
+export function gameShell(root, level, p, nav, replay, review) {
+  if (!review) { p.last = level.id; save(); } // l'accueil propose de reprendre ici
   // Un niveau déjà réussi avec 3 étoiles rapporte moitié moins de pièces : on avance plutôt que de rejouer le plus facile
   const mastered = (p.levels[level.id]?.stars || 0) >= 3;
   const pay = (n) => (mastered ? Math.ceil(n / 2) : n);
@@ -52,7 +76,21 @@ export function gameShell(root, level, p, nav, replay) {
     setMood(mood) { $('[data-mahana]').innerHTML = mahanaSVG({ mood, ...look(p), size: 76 }); },
     say(html) { const b = $('[data-bubble]'); b.innerHTML = nb(html); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); },
     goal(html) { $('[data-goal]').innerHTML = nb(html); $('[data-bubble]').innerHTML = ''; }, // nouvelle question : l'indice d'avant s'efface
-    progress(f) { $('.progress__bar').style.width = `${Math.min(1, f) * 100}%`; },
+    progress(f) {
+      if (review) f = (review.done + f * review.refs.length) / review.total;
+      $('.progress__bar').style.width = `${Math.min(1, f) * 100}%`;
+    },
+    missed(q) { // question ratée : à revoir
+      if (q.ref && !p.errors.includes(q.ref)) p.errors = [...p.errors, q.ref].slice(-MAX_ERRORS);
+      p.stats.wrong++; save();
+    },
+    found(q, attempts) { // en révision, trouvée du premier coup : elle n'est plus à revoir
+      if (review && !attempts) p.errors = p.errors.filter((e) => e !== q.ref);
+      p.stats.correct++;
+      if (attempts) p.stats.recovered++;
+    },
+    // Le bouton de la question suivante (last : c'était la dernière du niveau)
+    nextBtn: (last, fn) => ({ label: last && !review ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn }),
     addCoins(n) { // renvoie les pièces vraiment gagnées
       n = pay(n);
       p.coins += n; shell.earned += n; save();
@@ -77,6 +115,7 @@ export function gameShell(root, level, p, nav, replay) {
     closeSheet() { $('[data-sheet]').className = 'sheet'; $('[data-panel]').className = 'game__panel'; },
     // seuils : nombre d'erreurs maximum pour 3 étoiles, puis pour 2 étoiles
     finish(errors, [three, two] = [1, 4]) {
+      if (review) return review.next(shell);
       const stars = errors <= three ? 3 : errors <= two ? 2 : 1;
       const prev = p.levels[level.id] || { stars: 0, plays: 0 };
       p.levels[level.id] = { stars: Math.max(prev.stars, stars), plays: prev.plays + 1 };
@@ -95,7 +134,7 @@ export function gameShell(root, level, p, nav, replay) {
 
   $('[data-quit]').onclick = async () => {
     sfx.tap();
-    if (await confirmDialog('Tu veux faire une pause ?<br><small>Tes pièces sont gardées 🪙</small>', 'Oui, pause', 'Non, je continue')) nav(`#/monde/${level.world}`);
+    if (await confirmDialog('Tu veux faire une pause ?<br><small>Tes pièces sont gardées 🪙</small>', 'Oui, pause', 'Non, je continue')) nav(review ? '#/accueil' : `#/monde/${level.world}`);
   };
   bindTestTools(shell);
   return shell;

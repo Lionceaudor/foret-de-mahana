@@ -2,7 +2,7 @@
 import { article } from './levels.js';
 import { bodyBoard, nextCharacter } from './body.js';
 import { speak, soon, sayBtn, bindSay, canSpeak, hasEnglishVoice } from './voice.js';
-import { gameShell, PRAISE, AGAIN, pick } from '../shell.js';
+import { gameShell, roundOf, PRAISE, AGAIN, pick } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
@@ -68,11 +68,11 @@ function noVoiceWarning(el) {
 
 // ---------------- Jeux ----------------
 
-export function renderGame(root, level, p, nav) {
+export function renderGame(root, level, p, nav, review) {
   const replay = () => renderGame(root, level, p, nav);
   if (level.game === 'memory') return renderMemory(root, level, p, nav, replay);
-  if (level.game === 'point') return renderPoint(root, level, p, nav, replay);
-  return renderQuiz(root, level, p, nav, replay);
+  if (level.game === 'point') return renderPoint(root, level, p, nav, replay, review);
+  return renderQuiz(root, level, p, nav, replay, review);
 }
 
 // ---------- Génération des questions ----------
@@ -131,10 +131,10 @@ export function makeRound(level) {
 
 // ---------- Quiz : une question à la fois ----------
 
-function renderQuiz(root, level, p, nav, replay) {
-  const S = gameShell(root, level, p, nav, replay);
+function renderQuiz(root, level, p, nav, replay, review) {
+  const S = gameShell(root, level, p, nav, replay, review);
   const { $ } = S;
-  const queue = makeRound(level);
+  const queue = roundOf(level, makeRound, review);
   const total = queue.length;
   let done = 0, errors = 0, requeued = 0;
 
@@ -181,8 +181,7 @@ function renderQuiz(root, level, p, nav, replay) {
 
   function success(q, attempts, fromEl) {
     done++; S.progress(done / total);
-    p.stats.correct++;
-    if (attempts > 0) p.stats.recovered++;
+    S.found(q, attempts);
     sfx.good();
     speak(q.after);
     $('.blank')?.replaceWith(Object.assign(document.createElement('b'), { textContent: q.answer, className: 'filled' }));
@@ -191,7 +190,7 @@ function renderQuiz(root, level, p, nav, replay) {
     const won = S.addCoins(attempts === 0 ? 2 : 1);
     S.say(`<b>${pick(PRAISE)}</b> <span lang="en">${esc(q.after)}</span> ${sayBtn(q.after, 'say--inline')}`);
     bindSay($('[data-bubble]'));
-    S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
+    S.sheet('good', [S.nextBtn(!queue.length, next)], won);
   }
 
   function hint(q, wrong) {
@@ -217,7 +216,7 @@ function renderQuiz(root, level, p, nav, replay) {
 
   function fail(q, attempts, wrong, reveal) {
     errors++;
-    p.stats.wrong++; save();
+    S.missed(q);
     sfx.oops();
     S.setMood('cheerup');
     if (attempts < 2) {
@@ -243,10 +242,12 @@ function renderQuiz(root, level, p, nav, replay) {
 const ACCEPT = { hand: ['hand', 'finger'], foot: ['foot', 'toe'] };
 const showHi = (part) => (ACCEPT[part] || [part]).map((x) => ({ part: x }));
 
-function renderPoint(root, level, p, nav, replay) {
-  const S = gameShell(root, level, p, nav, replay);
+const pointRound = (level) => sample(level.words, ROUND_SIZE).map((w) => ({ part: w.en }));
+
+function renderPoint(root, level, p, nav, replay, review) {
+  const S = gameShell(root, level, p, nav, replay, review);
   const { $ } = S;
-  const queue = sample(level.words, ROUND_SIZE).map((w) => w.en);
+  const queue = roundOf(level, pointRound, review);
   const total = queue.length;
   let done = 0, errors = 0, requeued = 0;
 
@@ -256,7 +257,8 @@ function renderPoint(root, level, p, nav, replay) {
     ask(queue.shift());
   }
 
-  function ask(part) {
+  function ask(q) {
+    const { part } = q;
     let attempts = 0, over = false;
     const question = `Can you show me your ${part}?`;
     S.setMood('happy');
@@ -279,8 +281,7 @@ function renderPoint(root, level, p, nav, replay) {
       if ((ACCEPT[part] || [part]).includes(got)) {
         over = true;
         done++; S.progress(done / total);
-        p.stats.correct++;
-        if (attempts > 0) p.stats.recovered++;
+        S.found(q, attempts);
         draw(showHi(part));
         sfx.good(); speak(`This is my ${part}.`);
         S.setMood('cheer');
@@ -288,10 +289,10 @@ function renderPoint(root, level, p, nav, replay) {
         const won = S.addCoins(attempts === 0 ? 2 : 1);
         S.say(`<b>${pick(PRAISE)}</b> <span lang="en">This is my ${part}.</span> ${sayBtn(`This is my ${part}.`, 'say--inline')}`);
         bindSay($('[data-bubble]'));
-        return S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
+        return S.sheet('good', [S.nextBtn(!queue.length, next)], won);
       }
       attempts++; errors++;
-      p.stats.wrong++; save();
+      S.missed(q);
       sfx.oops();
       S.setMood('cheerup');
       draw([{ part: got, side: el.dataset.side || null }]);
@@ -306,7 +307,7 @@ function renderPoint(root, level, p, nav, replay) {
       speak(`This is my ${part}.`);
       S.say(`Ce n'est pas grave ! 🌱 Regarde, entouré en orange : <b lang="en">${esc(part)}</b> ${sayBtn(part, 'say--inline')}`);
       bindSay($('[data-bubble]'));
-      if (requeued < 2) { queue.push(part); requeued++; } else { done++; S.progress(done / total); }
+      if (requeued < 2) { queue.push({ part }); requeued++; } else { done++; S.progress(done / total); }
       S.sheet('reveal', [{ label: 'Continuer ➜', fn: next }]);
     };
   }
