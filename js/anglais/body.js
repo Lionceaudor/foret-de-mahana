@@ -1,18 +1,18 @@
-// Des enfants dessinés en SVG, style « flat design » (de face et de dos) :
-// chaque partie du corps peut être surlignée ou touchée. L'enfant change d'une question à l'autre.
+// Des enfants dessinés en SVG, dans le style « peluche » de Mahana (dessin.js), de face et de dos :
+// chaque partie du corps peut être entourée ou touchée. L'enfant change d'une question à l'autre.
+import { brush, mix, eyes, mouth } from '../dessin.js';
 
 // Filles et garçons, couleurs de peau et coiffures variées
 export const CHARACTERS = [
-  { id: 'a', skin: '#f7cba9', skinD: '#e9ad87', hair: '#4a3226', hairL: '#6b4a37', style: 'short', shirt: '#2bb3a3', bottom: 'shorts', bottomC: '#3f5bb5', bottomD: '#334a96' },
-  { id: 'b', skin: '#d9a27a', skinD: '#c4875d', hair: '#2b1d17', hairL: '#47322a', style: 'puffs', shirt: '#ef7a85', bottom: 'skirt', bottomC: '#7e57c2' },
-  { id: 'c', skin: '#8d5a3b', skinD: '#764a2f', hair: '#1e1512', hairL: '#3a2a22', style: 'crop', shirt: '#e85d5d', bottom: 'shorts', bottomC: '#4a6fa5', bottomD: '#3d5c8a' },
-  { id: 'd', skin: '#fbd8bf', skinD: '#efb995', hair: '#d9a441', hairL: '#f0c867', style: 'long', shirt: '#9c6ade', bottom: 'shorts', bottomC: '#2bb3a3', bottomD: '#1f968a' },
-  { id: 'e', skin: '#eec39a', skinD: '#dba77b', hair: '#1e1a1a', hairL: '#3b3434', style: 'straight', shirt: '#3f8fe0', bottom: 'shorts', bottomC: '#6d6d6d', bottomD: '#585858' },
-  { id: 'f', skin: '#6e4128', skinD: '#5a3420', hair: '#1a1210', hairL: '#3a2a22', style: 'pigtails', shirt: '#4caf50', bottom: 'skirt', bottomC: '#3f5bb5' },
-  { id: 'g', skin: '#f2c4a0', skinD: '#e2a57c', hair: '#8a4b2a', hairL: '#a8643c', style: 'long', shirt: '#5c6bc0', bottom: 'shorts', bottomC: '#8d6e63', bottomD: '#76594f' },
-  { id: 'h', skin: '#c68863', skinD: '#ad714e', hair: '#2b1d17', hairL: '#47322a', style: 'crop', clip: true, shirt: '#f06292', bottom: 'jeans', bottomC: '#4a6fa5', bottomD: '#3d5c8a' },
+  { skin: '#f7cba9', skinD: '#e9ad87', hair: '#4a3226', style: 'short', shirt: '#2bb3a3', bottom: 'shorts', bottomC: '#3f5bb5', bottomD: '#334a96' },
+  { skin: '#d9a27a', skinD: '#c4875d', hair: '#2b1d17', style: 'puffs', shirt: '#ef7a85', bottom: 'skirt', bottomC: '#7e57c2' },
+  { skin: '#8d5a3b', skinD: '#764a2f', hair: '#1e1512', style: 'crop', shirt: '#e85d5d', bottom: 'shorts', bottomC: '#4a6fa5', bottomD: '#3d5c8a' },
+  { skin: '#fbd8bf', skinD: '#efb995', hair: '#d9a441', style: 'long', shirt: '#9c6ade', bottom: 'shorts', bottomC: '#2bb3a3', bottomD: '#1f968a' },
+  { skin: '#eec39a', skinD: '#dba77b', hair: '#1e1a1a', style: 'straight', shirt: '#3f8fe0', bottom: 'shorts', bottomC: '#6d6d6d', bottomD: '#585858' },
+  { skin: '#6e4128', skinD: '#5a3420', hair: '#1a1210', style: 'pigtails', shirt: '#4caf50', bottom: 'skirt', bottomC: '#3f5bb5' },
+  { skin: '#f2c4a0', skinD: '#e2a57c', hair: '#8a4b2a', style: 'long', shirt: '#5c6bc0', bottom: 'shorts', bottomC: '#8d6e63', bottomD: '#76594f' },
+  { skin: '#c68863', skinD: '#ad714e', hair: '#2b1d17', style: 'crop', clip: true, shirt: '#f06292', bottom: 'jeans', bottomC: '#4a6fa5', bottomD: '#3d5c8a' },
 ];
-const EYE = '#2a1d17', MOUTH = '#8e3a31', CHEEK = '#f59a8b', LEAF = '#c8f07a';
 
 let current = CHARACTERS[0], last = 0;
 // Choisit un autre enfant (jamais deux fois le même de suite)
@@ -23,186 +23,160 @@ export function nextCharacter() {
   return current;
 }
 
-// Bas : short ou jupe
-const legFill = (C) => (C.bottom === 'jeans' ? C.bottomC : C.skin);
+// Un dessin est une liste de morceaux : { part, side, idx, at (transform), draw(k), hit (zone de toucher [x, y, r]) }
+const both = (fn) => ['l', 'r'].flatMap(fn);
+const flip = (side) => (side === 'l' ? '' : 'translate(240 0) scale(-1 1) ');
 
-function bottom(C, back = false) {
-  if (C.bottom === 'jeans') {
-    return `<path d="M80 220 H160 V252 H80 Z" fill="${C.bottomC}"/>`
-      + (back ? '' : `<path d="M120 226 V250" stroke="${C.bottomD}" stroke-width="3" stroke-linecap="round"/>`);
-  }
-  if (C.bottom === 'skirt') return `<path d="M84 216 H156 L168 262 Q120 272 72 262 Z" fill="${C.bottomC}"/>`;
-  return `<path d="M80 220 H160 V258 Q160 263 155 263 H127 L120 ${back ? 246 : 242} L113 263 H85 Q80 263 80 258 Z" fill="${C.bottomC}"/>`
-    + (back ? '' : `<path d="M120 226 V242" stroke="${C.bottomD}" stroke-width="3" stroke-linecap="round"/>`);
+// Membre arrondi, d'un rayon r1 à un rayon r2
+function limb(x1, y1, x2, y2, r1, r2 = r1) {
+  const d = Math.hypot(x2 - x1, y2 - y1), nx = (y2 - y1) / d, ny = (x1 - x2) / d;
+  const P = (x, y, r) => `${(x + nx * r).toFixed(1)} ${(y + ny * r).toFixed(1)}`;
+  return `M${P(x1, y1, r1)} L${P(x2, y2, r2)} A${r2} ${r2} 0 0 1 ${P(x2, y2, -r2)} L${P(x1, y1, -r1)} A${r1} ${r1} 0 0 1 ${P(x1, y1, r1)}Z`;
 }
+const path = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
+const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const nail = (C, k, x, y, rx, ry, a = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${x} ${y})" fill="${mix(mix(C.skin, '#ffe3e6', 0.6), '#ffffff', k.pale)}"/>`;
 
-// Cheveux derrière la tête et les épaules (dessinés avant le corps) — coordonnées de la tête
-function hairBehind(C) {
-  if (C.style === 'long') return `<path d="M70 74 C66 30 100 18 120 18 C140 18 174 30 170 74 L174 150 Q120 162 66 150 Z" fill="${C.hair}"/>`;
-  if (C.style === 'puffs') return `<circle cx="76" cy="36" r="21" fill="${C.hair}"/><circle cx="164" cy="36" r="21" fill="${C.hair}"/>`;
+// La main, vue du dessus : poignet en 0 0, doigts vers le bas, pouce à droite
+const FINGERS = [[15, 20, 38, 42, 8.5, 7], [14, 40, 23, 74, 7.5, 6.5], [4, 42, 5, 82, 7.8, 6.8], [-7, 41, -13, 76, 7.4, 6.4], [-16, 35, -30, 61, 6.6, 5.6]];
+const hand = (C, side, at) => [
+  ...FINGERS.map(([x1, y1, x2, y2, r1, r2], idx) => ({
+    part: 'finger', side, idx, at, hit: [x2, y2, 11],
+    draw: (k) => path(limb(x1, y1, x2, y2, r1, r2), k(C.skin)) + nail(C, k, x2, y2, r2 * 0.58, r2 * 0.72, (Math.atan2(x1 - x2, y2 - y1) * 180) / Math.PI),
+  })).reverse(), // l'index passe devant le majeur : son contour reste entier
+  { part: 'hand', side, at, draw: (k) => path('M-10 -4 C-12 8 -23 14 -23 30 C-23 46 -12 50 2 50 C16 50 23 44 23 30 C23 14 12 8 10 -4Z', k(C.skin)) },
+];
+
+// Le pied, vu du dessus : cheville en 0 0, gros orteil à droite
+const TOES = [[19, 45, 11], [3, 49, 8.2], [-10.5, 48, 7.4], [-21.5, 44, 6.6], [-30.5, 38, 5.8]];
+const foot = (C, side, at) => [
+  { part: 'foot', side, at, draw: (k) => path('M-14 -8 C-14 12 -35 18 -35 36 C-34 50 28 56 30 38 C31 20 14 12 14 -8Z', k(C.skin)) },
+  ...TOES.map(([x, y, r], idx) => ({
+    part: 'toe', side, idx, at, hit: [x, y + 3, r + 2],
+    draw: (k) => path(limb(x, y - r * 0.4, x, y + r * 0.3, r), k(C.skin)) + nail(C, k, x, y + r * 0.45, r * 0.55, r * 0.48),
+  })).reverse(),
+];
+
+// ---------- La tête, dans le même cadre 200 × 200 que Mahana ----------
+const HEAD = 'M100 34 C146 34 172 62 178 100 C184 146 146 171 100 171 C54 171 16 146 22 100 C28 62 54 34 100 34 Z';
+const CAP = 'M18 106 C8 46 54 20 100 20 C146 20 192 46 182 106 C174 82 146 64 100 64 C54 64 26 82 18 106Z';
+const FRINGE = {
+  short: 'M18 108 C4 44 54 14 104 16 C158 18 194 52 182 108 C178 92 168 78 152 70 C146 66 142 62 138 56 C118 76 78 84 46 78 C32 84 24 94 18 108Z',
+  long: 'M14 114 C2 44 56 16 100 16 C146 16 198 44 186 114 C180 90 160 70 130 52 C110 74 66 82 38 82 C26 90 18 102 14 114Z',
+  straight: 'M12 120 C0 44 56 14 100 14 C144 14 200 44 188 120 C186 127 175 127 173 118 C171 98 168 86 162 78 C120 70 80 70 38 78 C32 86 29 98 27 118 C25 127 14 127 12 120Z',
+};
+const CURLS = [[24, 92], [176, 92], [34, 70], [166, 70], [50, 52], [150, 52], [70, 40], [130, 40], [90, 48], [112, 48], [58, 28], [142, 28], [84, 20], [116, 20]];
+const mirror = (dots, k, c) => dots.map(([x, y, r]) => dot(x, y, r, k(c)) + dot(200 - x, y, r, k(c))).join('');
+
+function hairBehind(C, k) {
+  if (C.style === 'long') return path('M10 100 C4 30 60 12 100 12 C140 12 196 30 190 100 C194 146 202 184 194 216 C160 232 40 232 6 216 C-2 184 6 146 10 100Z', k(C.hair));
+  if (C.style === 'puffs') return mirror([[32, 34, 33]], k, C.hair);
   return '';
 }
 
-const CAP = 'M74 72 C70 34 100 24 120 24 C140 24 170 34 166 72 C158 54 140 46 120 46 C100 46 82 54 74 72 Z';
-
-// Cheveux devant (sur la tête)
-function hairFront(C, a) {
-  const P = (d, f = C.hair) => `<path d="${d}" fill="${f}" ${a}/>`;
-  switch (C.style) {
-    case 'long':
-      return P('M73 78 C66 30 100 20 120 20 C144 20 174 30 167 78 C162 60 152 50 142 48 C130 58 108 60 92 54 C84 60 78 68 73 78 Z');
-    case 'puffs':
-      return P(CAP) + `<circle cx="90" cy="40" r="4" fill="#ffd166" ${a}/><circle cx="150" cy="40" r="4" fill="#ffd166" ${a}/>`;
-    case 'crop':
-      return P(CAP) + [[80, 60], [90, 50], [103, 44], [120, 42], [137, 44], [150, 50], [160, 60], [100, 32], [120, 28], [140, 32]]
-        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="${C.hair}" ${a}/>`).join('')
-        + (C.clip ? `<g ${a}>${[0, 72, 144, 216, 288].map((r) => `<circle cx="150" cy="40" r="4.5" transform="rotate(${r} 150 46)" fill="#ffd1dc"/>`).join('')}<circle cx="150" cy="46" r="3" fill="#ffc107"/></g>` : '');
-    case 'straight':
-      return P('M72 80 C66 30 100 18 120 18 C140 18 174 30 168 80 L161 80 C159 64 152 56 140 56 H100 C88 56 81 64 79 80 Z');
-    case 'pigtails':
-      return P(CAP) + [-1, 1].map((k) => {
-        const X = (x) => 120 + k * x;
-        return [[50, 84], [52, 100], [54, 116], [55, 132]].map(([x, y]) => `<circle cx="${X(x)}" cy="${y}" r="9" fill="${C.hair}" ${a}/>`).join('')
-          + `<rect x="${X(55) - 7}" y="139" width="14" height="6" rx="3" fill="#ff8fab" ${a}/><path d="M${X(55) - 5} 145 L${X(55)} 158 L${X(55) + 5} 145 Z" fill="${C.hair}" ${a}/>`;
-      }).join('');
-    default: // short
-      return P('M73 78 C66 34 98 20 122 22 C152 22 174 40 167 80 C162 62 150 50 134 48 C126 58 104 64 84 62 C79 66 76 72 73 78 Z')
-        + P('M118 24 C122 12 136 10 140 16 C132 16 126 20 124 26 Z')
-        + `<path d="M96 38 C108 30 126 30 136 38" fill="none" stroke="${C.hairL}" stroke-width="3" stroke-linecap="round" ${a}/>`;
-  }
+function hair(C, k, back) {
+  const curly = C.style === 'crop';
+  return path(back ? 'M14 104 C6 40 56 16 100 16 C144 16 194 40 186 104 C184 146 146 172 100 172 C54 172 16 146 14 104Z' : FRINGE[C.style] || CAP, k(C.hair))
+    + (curly ? CURLS.map(([x, y]) => dot(x, y, 16, k(C.hair))).join('') : `<path d="M44 58 Q62 36 92 32" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity="${k.pale ? 0.5 : 0.25}"/>`)
+    + (C.style === 'short' ? path('M94 20 C96 2 118 -6 128 4 C116 4 110 10 110 20Z', k(C.hair)) : '')
+    + (C.style === 'puffs' ? mirror([[50, 50, 7]], k, '#ffd166') : '')
+    + (C.style === 'pigtails' ? mirror([[14, 128, 15], [10, 150, 14], [8, 171, 13], [8, 204, 10]], k, C.hair) + mirror([[8, 189, 8]], k, '#ff8fab') : '')
+    + (C.clip ? [0, 72, 144, 216, 288].map((r) => `<g transform="rotate(${r} 152 48)">${dot(152, 38, 8, k('#ffb3c7'))}</g>`).join('') + dot(152, 48, 5.5, k('#ffc107')) : '');
 }
 
-// m(part, side, idx, hiable) → attributs data-part / class="hi"
-function frontSVG(m, C) {
-  let s = '';
-  // Ombre au sol, cheveux longs derrière
-  s += '<ellipse cx="120" cy="356" rx="70" ry="8" fill="#000" opacity=".07"/>';
-  s += `<g transform="translate(0 -5)">${hairBehind(C)}</g>`;
-  // Jambes
-  s += `<rect x="87" y="240" width="22" height="98" rx="11" fill="${legFill(C)}" ${m('leg', 'l')}/>`;
-  s += `<rect x="131" y="240" width="22" height="98" rx="11" fill="${legFill(C)}" ${m('leg', 'r')}/>`;
-  if (C.bottom === 'jeans') s += `<path d="M88 322 H108 M132 322 H152" stroke="${C.bottomD}" stroke-width="3" stroke-linecap="round"/>`;
-  // Pieds et orteils (le gros orteil côté intérieur)
-  const TOES = [[107, 5.4], [100, 4.6], [93.5, 4.2], [87.5, 3.8], [82, 3.4]];
-  for (const side of ['l', 'r']) {
-    const X = (x) => (side === 'l' ? x : 240 - x);
-    s += `<ellipse cx="${X(96)}" cy="341" rx="20" ry="10" fill="${C.skin}" ${m('foot', side)}/>`;
-    TOES.forEach(([x, r], i) => {
-      s += `<circle cx="${X(x)}" cy="${348 - r / 3}" r="${r}" fill="${C.skin}" stroke="${C.skinD}" stroke-width="1.2" ${m('toe', side, i)}/>`;
-      if (m.touch) s += `<circle cx="${X(x)}" cy="349" r="${r + 1.5}" fill="transparent" ${m('toe', side, i, false)}/>`;
-    });
-  }
-  s += bottom(C);
-  // Bras, mains et doigts
-  for (const side of ['l', 'r']) {
-    const sx = side === 'l' ? 90 : 150, ang = side === 'l' ? 25 : -25, k = side === 'l' ? 1 : -1;
-    const FINGERS = [[68 * k, 8, 15, 9], [30 * k, 9, 20, 8.5], [9 * k, 9, 22, 8.5], [-12 * k, 9, 20, 8.5], [-33 * k, 8, 16, 7.5]];
-    s += `<g transform="translate(${sx} 134) rotate(${ang})">`;
-    s += `<rect x="-10" y="0" width="20" height="84" rx="10" fill="${C.skin}" ${m('arm', side)}/>`;
-    s += '<g transform="translate(0 94)">';
-    FINGERS.forEach(([a, y, h, w], i) => {
-      s += `<rect x="${-w / 2}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" transform="rotate(${a})" fill="${C.skin}" stroke="${C.skinD}" stroke-width="1.2" ${m('finger', side, i)}/>`;
-      if (m.touch) s += `<circle cy="${y + h - 2}" r="8" transform="rotate(${a})" fill="transparent" ${m('finger', side, i, false)}/>`;
-    });
-    s += `<circle r="14" fill="${C.skin}" ${m('hand', side)}/>`;
-    s += '</g>';
-    s += `<rect x="-13" y="-6" width="26" height="30" rx="11" fill="${C.shirt}"/>`; // manche courte
-    s += '</g>';
-  }
-  // Cou
-  s += `<rect x="110" y="104" width="20" height="30" rx="8" fill="${C.skinD}" ${m('neck')}/>`;
-  // Tee-shirt, petite feuille de bambou, et ventre
-  s += `<path d="M82 136 Q82 124 96 124 H144 Q158 124 158 136 L160 220 Q160 228 152 228 H88 Q80 228 80 220 Z" fill="${C.shirt}"/>`;
-  s += `<path d="M105 124 Q120 142 135 124 Z" fill="${C.skinD}" ${m('neck', null, null, false)}/>`;
-  s += `<path d="M142 152 q10 -12 4 -20 q-10 6 -4 20 z" fill="${LEAF}"/>`;
-  s += `<ellipse cx="120" cy="190" rx="27" ry="22" fill="${C.shirt}" ${m('stomach')}/>`;
-  // Tête (surlignée par un cercle autour, pour ne pas peindre le visage en jaune)
-  const hd = m('head', null, null, false);
-  const headOn = m('head').includes('hi');
-  s += '<g transform="translate(0 -5)">';
-  s += `<circle cx="74" cy="80" r="10" fill="${C.skinD}" ${hd}/><circle cx="166" cy="80" r="10" fill="${C.skinD}" ${hd}/>`;
-  s += `<circle cx="120" cy="74" r="46" fill="${C.skin}" ${hd}/>`;
-  s += hairFront(C, hd);
-  // Visage
-  s += `<ellipse cx="104" cy="82" rx="6" ry="7.5" fill="#fff" ${hd}/><ellipse cx="136" cy="82" rx="6" ry="7.5" fill="#fff" ${hd}/>`;
-  s += `<ellipse cx="104.5" cy="83" rx="4.3" ry="5.6" fill="${EYE}" ${hd}/><ellipse cx="135.5" cy="83" rx="4.3" ry="5.6" fill="${EYE}" ${hd}/>`;
-  s += `<circle cx="106" cy="80.5" r="1.6" fill="#fff" ${hd}/><circle cx="137" cy="80.5" r="1.6" fill="#fff" ${hd}/>`;
-  s += `<circle cx="93" cy="97" r="7" fill="${CHEEK}" opacity=".4" ${hd}/><circle cx="147" cy="97" r="7" fill="${CHEEK}" opacity=".4" ${hd}/>`;
-  s += `<path d="M110 98 Q120 111 130 98 Z" fill="${MOUTH}" ${hd}/>`;
-  if (headOn) s += '<circle cx="120" cy="70" r="57" fill="none" stroke="#ffc107" stroke-width="6" class="ring"/>';
-  s += '</g>';
-  return s;
+const face = (C, k) => `${path(HEAD, k(C.skin))}<g opacity="${k.pale ? 0.35 : 1}">
+  <g fill="#ff6f7f" opacity=".38"><ellipse cx="46" cy="128" rx="14" ry="9"/><ellipse cx="154" cy="128" rx="14" ry="9"/></g>
+  <ellipse cx="100" cy="118" rx="7" ry="5" fill="${C.skinD}"/>${eyes('happy', { y: 104 })}${mouth('cheer', 130, 11)}</g>`;
+
+// ---------- L'enfant entier, dans un cadre de 240 × 360 ----------
+const HEAD_AT = 'translate(54 8) scale(.66)';
+
+function kid(C, back = false) {
+  const jeans = C.bottom === 'jeans', legC = jeans ? C.bottomC : C.skin;
+  const behind = { part: 'hair', at: HEAD_AT, draw: (k) => hairBehind(C, k) };
+  return [
+    { draw: () => '<ellipse cx="120" cy="354" rx="66" ry="7" fill="#3b5a2a" opacity=".14"/>' },
+    ...(back ? [] : [behind]),
+    ...both((side) => [
+      ...foot(C, side, `${flip(side)}translate(98 322) scale(.54)`),
+      { part: 'leg', side, at: flip(side), draw: (k) => path(limb(100, 240, 98, 316, 16, jeans ? 14 : 11), k(legC)) },
+    ]),
+    { draw: (k) => path(C.bottom === 'skirt' ? 'M78 214 H162 L176 258 Q120 274 64 258Z'
+      : 'M76 214 H164 C166 230 168 242 168 250 Q168 257 161 257 H131 Q126 257 125 252 L120 242 L115 252 Q114 257 109 257 H79 Q72 257 72 250 C72 242 74 230 76 214Z', k(C.bottomC)) },
+    ...both((side) => [
+      ...hand(C, side, `${flip(side)}translate(47 211) rotate(32) scale(.46)`),
+      { part: 'arm', side, at: flip(side), draw: (k) => path(limb(85, 156, 48, 212, 12, 8.5), k(C.skin)) },
+      { at: flip(side), draw: (k) => path(limb(88, 153, 73, 177, 15, 16), k(C.shirt)) },
+    ]),
+    { part: 'neck', draw: (k) => path('M107 108 H133 V132 Q136 138 146 139 Q120 168 94 139 Q104 138 107 132Z', k(C.skinD)) },
+    { part: back ? 'back' : null, draw: (k) => path(`M97 137 Q120 ${back ? 143 : 160} 143 137 C160 138 168 148 167 164 L169 218 Q169 230 157 230 H83 Q71 230 71 218 L73 164 C72 148 80 138 97 137Z`, k(C.shirt))
+      + (back ? '' : path('M146 172 q11 -12 5 -21 q-11 6 -5 21z', k('#c8f07a'))) },
+    ...(back ? [behind] : [{ part: 'stomach', draw: (k) => `<ellipse cx="120" cy="198" rx="33" ry="25" fill="${k(C.shirt)}"/>` }]),
+    { part: 'head', at: HEAD_AT, draw: (k) => mirror([[20, 112, 15]], k, C.skinD) + (back ? '' : face(C, k)) + hair(C, k, back) },
+  ];
 }
 
-function backSVG(m, C) {
-  let s = '';
-  s += '<ellipse cx="120" cy="356" rx="70" ry="8" fill="#000" opacity=".07"/>';
-  s += `<rect x="87" y="240" width="22" height="98" rx="11" fill="${legFill(C)}"/><rect x="131" y="240" width="22" height="98" rx="11" fill="${legFill(C)}"/>`;
-  s += `<ellipse cx="99" cy="340" rx="14" ry="9" fill="${C.skinD}"/><ellipse cx="141" cy="340" rx="14" ry="9" fill="${C.skinD}"/>`;
-  s += bottom(C, true);
-  for (const [sx, ang] of [[90, 25], [150, -25]]) {
-    s += `<g transform="translate(${sx} 134) rotate(${ang})"><rect x="-10" y="0" width="20" height="84" rx="10" fill="${C.skin}"/><circle cy="96" r="15" fill="${C.skin}"/>`
-      + `<rect x="-13" y="-6" width="26" height="30" rx="11" fill="${C.shirt}"/></g>`;
-  }
-  s += `<rect x="110" y="108" width="20" height="24" rx="8" fill="${C.skinD}"/>`;
-  s += `<path d="M82 136 Q82 124 96 124 H144 Q158 124 158 136 L160 220 Q160 228 152 228 H88 Q80 228 80 220 Z" fill="${C.shirt}" ${m('back')}/>`;
-  s += `<circle cx="74" cy="80" r="10" fill="${C.skinD}"/><circle cx="166" cy="80" r="10" fill="${C.skinD}"/>`;
-  if (C.style === 'puffs') s += `<circle cx="76" cy="34" r="21" fill="${C.hair}"/><circle cx="164" cy="34" r="21" fill="${C.hair}"/>`;
-  s += `<circle cx="120" cy="72" r="47" fill="${C.hair}"/><path d="M80 92 Q120 124 160 92 Q150 112 120 114 Q90 112 80 92 Z" fill="${C.hair}"/>`;
-  if (C.style === 'long') s += `<path d="M74 72 L70 156 Q120 168 170 156 L166 72 Z" fill="${C.hair}"/>`;
-  if (C.style === 'pigtails') {
-    s += [70, 170].map((x) => [86, 102, 118, 134].map((y) => `<circle cx="${x}" cy="${y}" r="9" fill="${C.hair}"/>`).join('')
-      + `<rect x="${x - 7}" y="139" width="14" height="6" rx="3" fill="#ff8fab"/>`).join('');
-  }
-  s += `<path d="M98 40 C110 32 130 32 142 42" fill="none" stroke="${C.hairL}" stroke-width="3" stroke-linecap="round"/>`;
-  return s;
+// Gros plans : une main levée ou un pied, avec un bout de manche ou de pantalon
+const oneHand = (C, side = 'l', at = '') => [
+  { at, draw: (k) => path(limb(0, 0, 0, -30, 11, 13), k(C.skin)) + path('M-19 -22 Q0 -16 19 -22 L24 -56 Q0 -66 -24 -56Z', k(C.shirt)) },
+  ...hand(C, side, at),
+];
+const oneFoot = (C, side = 'l', at = '') => [
+  ...foot(C, side, at),
+  { at, draw: (k) => path(limb(0, -8, 0, -26, 14.5, 15), k(C.skin)) + path('M-21 -22 Q0 -15 21 -22 L25 -50 Q0 -60 -25 -50Z', k(C.bottomC)) },
+];
+const pair = (one, dx) => (C) => [...one(C, 'l', `translate(${-dx} 0)`), ...one(C, 'r', `translate(${dx} 0) scale(-1 1)`)];
+const hands = pair(oneHand, 52), feet = pair(oneFoot, 44);
+
+// Les morceaux entourés gardent leurs couleurs ; pale éclaircit tout le reste
+function render(items, hi, { pale = 0, touch = false } = {}) {
+  const k = brush(), dim = brush(pale);
+  const on = (it) => hi.some((h) => h.part === it.part && (h.side == null || h.side === it.side) && (h.idx == null || h.idx === it.idx));
+  const body = items.map((it, i) => {
+    const lit = on(it) || (it.part === 'hair' && hi.some((h) => h.part === 'head'));
+    const g = (x, attrs = '') => `<g ${x.at ? `transform="${x.at}"` : ''} ${attrs}>${x.draw(lit ? k : dim)}${touch && x.hit ? `<circle cx="${x.hit[0]}" cy="${x.hit[1]}" r="${x.hit[2]}" fill="transparent"/>` : ''}</g>`;
+    // Le contour passe derrière tous les morceaux entourés qui se suivent (la paume et ses doigts)
+    const run = on(it) && !(i && on(items[i - 1])) ? items.slice(i, [...items, {}].findIndex((x, j) => j > i && !on(x))) : [];
+    const data = touch && it.part && it.part !== 'hair' ? `data-part="${it.part}"${it.side ? ` data-side="${it.side}"` : ''}` : '';
+    return (run.length ? `<g class="halo">${run.map((x) => g({ ...x, hit: null })).join('')}</g>` : '') + g(it, `${data}${on(it) ? ' class="hi"' : ''}`);
+  }).join('');
+  return k.defs() + dim.defs() + body;
 }
 
-// hi : liste de { part, side?, idx? } à surligner
-function marker(hi, interactive) {
-  const fn = (part, side = null, idx = null, hiable = true) => {
-    const on = hiable && hi.some((h) => h.part === part && (h.side == null || h.side === side) && (h.idx == null || h.idx === idx));
-    const data = interactive ? `data-part="${part}"${side ? ` data-side="${side}"` : ''}` : '';
-    return `${data} ${on ? 'class="hi"' : ''}`;
-  };
-  fn.touch = interactive;
-  return fn;
-}
-
-// Cadrages des images de chaque mot (vue de face, sauf le dos)
+// Images de chaque mot : cadrage, dessin, parties entourées, et bord fondu (haut / bas) quand le corps est coupé
 const L = 'l';
+const back = (C) => kid(C, true);
 const VIEWS = {
-  head: { v: '50 6 140 140', hi: [{ part: 'head' }] },
-  neck: { v: '76 66 88 88', hi: [{ part: 'neck' }] },
-  stomach: { v: '64 132 112 112', hi: [{ part: 'stomach' }] },
-  back: { v: '56 100 128 150', hi: [{ part: 'back' }], back: true },
-  arm: { v: '8 116 124 140', hi: [{ part: 'arm', side: L }] },
-  arms: { v: '4 108 232 156', hi: [{ part: 'arm' }] },
-  hand: { v: '12 184 74 74', hi: [{ part: 'hand', side: L }, { part: 'finger', side: L }] },
-  hands: { v: '4 176 232 90', hi: [{ part: 'hand' }, { part: 'finger' }] },
-  finger: { v: '12 184 74 74', hi: [{ part: 'finger', side: L, idx: 2 }] },
-  fingers: { v: '12 184 74 74', hi: [{ part: 'finger', side: L }] },
-  leg: { v: '72 236 50 124', hi: [{ part: 'leg', side: L }] },
-  legs: { v: '64 236 112 124', hi: [{ part: 'leg' }] },
-  foot: { v: '72 326 50 30', hi: [{ part: 'foot', side: L }, { part: 'toe', side: L }] },
-  feet: { v: '70 322 100 38', hi: [{ part: 'foot' }, { part: 'toe' }] },
-  toe: { v: '72 326 50 30', hi: [{ part: 'toe', side: L, idx: 0 }] },
-  toes: { v: '72 326 50 30', hi: [{ part: 'toe', side: L }] },
+  head: { v: [40, 0, 160, 166], of: kid, hi: [{ part: 'head' }], fade: 'b' },
+  neck: { v: [40, 76, 160, 104], of: kid, hi: [{ part: 'neck' }], fade: 'tb' },
+  stomach: { v: [10, 112, 220, 154], of: kid, hi: [{ part: 'stomach' }], fade: 'tb' },
+  back: { v: [8, 56, 224, 206], of: back, hi: [{ part: 'back' }], fade: 'b' },
+  arm: { v: [4, 100, 232, 158], of: kid, hi: [{ part: 'arm', side: L }], fade: 'tb' },
+  arms: { v: [4, 100, 232, 158], of: kid, hi: [{ part: 'arm' }], fade: 'tb' },
+  leg: { v: [63, 204, 114, 160], of: kid, hi: [{ part: 'leg', side: L }], fade: 't' },
+  legs: { v: [63, 204, 114, 160], of: kid, hi: [{ part: 'leg' }], fade: 't' },
+  hand: { v: [-50, -66, 106, 164], of: oneHand, hi: [{ part: 'hand' }, { part: 'finger' }], up: true },
+  hands: { v: [-98, -66, 196, 164], of: hands, hi: [{ part: 'hand' }, { part: 'finger' }], up: true },
+  finger: { v: [-50, -66, 106, 164], of: oneHand, hi: [{ part: 'finger', idx: 1 }], up: true },
+  fingers: { v: [-50, -66, 106, 164], of: oneHand, hi: [{ part: 'finger' }], up: true },
+  foot: { v: [-46, -62, 86, 130], of: oneFoot, hi: [{ part: 'foot' }, { part: 'toe' }] },
+  feet: { v: [-90, -62, 180, 130], of: feet, hi: [{ part: 'foot' }, { part: 'toe' }] },
+  toe: { v: [-46, -62, 86, 130], of: oneFoot, hi: [{ part: 'toe', idx: 0 }] },
+  toes: { v: [-46, -62, 86, 130], of: oneFoot, hi: [{ part: 'toe' }] },
 };
 
+let uid = 0;
 // Image d'un mot (« hand », « hands »…) avec l'enfant du moment
 export function bodyPic(key, C = current) {
-  const c = VIEWS[key];
-  const m = marker(c.hi, false);
-  // On découpe exactement le cadrage : le reste du dessin (l'autre pied…) ne déborde pas dans l'image
-  const [x, y, w, h] = c.v.split(' ');
-  const id = `kid-${key}-${C.id}`;
-  return `<svg class="kid" viewBox="${c.v}" aria-hidden="true"><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/></clipPath>
-    <g clip-path="url(#${id})">${c.back ? backSVG(m, C) : frontSVG(m, C)}</g></svg>`;
+  const { v: [x, y, w, h], of, hi, fade = '', up } = VIEWS[key];
+  const id = `kid-${uid++}`, stop = (at, o) => `<stop offset="${at}" stop-color="#fff" stop-opacity="${o}"/>`;
+  return `<svg class="kid" viewBox="${x} ${y} ${w} ${h}" aria-hidden="true">
+    <linearGradient id="${id}g" x2="0" y2="1">${stop(0, fade.includes('t') ? 0 : 1)}${stop(0.2, 1)}${stop(0.8, 1)}${stop(1, fade.includes('b') ? 0 : 1)}</linearGradient>
+    <mask id="${id}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}g)"/></mask>
+    <g mask="url(#${id})"><g ${up ? `transform="rotate(180 0 ${y + h / 2})"` : ''}>${render(of(C), hi, { pale: 0.6 })}</g></g></svg>`;
 }
 
 // Grand dessin à toucher : l'enfant de face (le dos est travaillé dans les autres jeux, avec son image)
 export function bodyBoard(hi = [], C = current) {
-  const m = marker(hi, true);
-  return `<svg class="kid kid--board" viewBox="2 6 236 362">${frontSVG(m, C)}</svg>`;
+  return `<svg class="kid kid--board" viewBox="2 2 236 362">${render(kid(C), hi, { touch: true })}</svg>`;
 }

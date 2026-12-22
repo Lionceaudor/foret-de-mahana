@@ -550,7 +550,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 
 /* Images des mots */
 .kid { display: block; width: 100%; height: 100%; }
-.kid .hi { fill: #ffd54f; stroke: #ffa000; stroke-width: 2; }
+.kid .halo * { fill: #f08a00; stroke: #f08a00; stroke-width: 7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 1; }
 .kid--board { height: min(56vh, 480px); width: auto; max-width: 100%; touch-action: manipulation; }
 .kid--board [data-part] { cursor: pointer; }
 .kid__cap { font: 800 15px 'Nunito', sans-serif; fill: var(--muted); }
@@ -588,6 +588,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .en-word { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 34px;
   font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--forest-d); }
 .en-pic { display: grid; place-items: center; width: min(52vw, 200px); aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px; }
+.en-pic .kid { height: auto; aspect-ratio: 1; }
 .en-pic .pic-emoji { font-size: 5.5rem; }
 .en-sentence { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.7rem; }
 .blank { display: inline-block; min-width: 90px; border-bottom: 4px dashed var(--gold); text-align: center; color: var(--muted); }
@@ -605,7 +606,6 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .vocab__item { position: relative; }
 .vocab__say { position: absolute; top: 6px; right: 8px; font-size: 0.95rem; opacity: 0.75; }
 .count { max-width: 290px; }
-.kid .ring { pointer-events: none; }
 
 /* ---------- Carte d'explorateur : le Sentier de la Découverte ---------- */
 .map--anglais { position: relative;

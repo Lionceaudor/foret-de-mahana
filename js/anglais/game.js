@@ -304,7 +304,7 @@ function renderPoint(root, level, p, nav, replay) {
       draw(showHi(part));
       S.setMood('happy');
       speak(`This is my ${part}.`);
-      S.say(`Ce n'est pas grave ! 🌱 Regarde, en jaune : <b lang="en">${esc(part)}</b> ${sayBtn(part, 'say--inline')}`);
+      S.say(`Ce n'est pas grave ! 🌱 Regarde, entouré en orange : <b lang="en">${esc(part)}</b> ${sayBtn(part, 'say--inline')}`);
       bindSay($('[data-bubble]'));
       if (requeued < 2) { queue.push(part); requeued++; } else { done++; S.progress(done / total); }
       S.sheet('reveal', [{ label: 'Continuer ➜', fn: next }]);
