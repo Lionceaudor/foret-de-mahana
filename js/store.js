@@ -61,16 +61,23 @@ function migrate(st) {
 }
 
 export function save() {
+  if (real) return;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* stockage plein ou privé */ }
   if (syncAdapter) syncAdapter.push(state).catch(() => {});
 }
+
+// Mode test (js/test.js) : tant qu'il dure, « real » garde la vraie progression et rien n'est enregistré
+let real = null;
+export const isTest = () => real !== null;
+export function startTest() { real = JSON.stringify(state); }
+export function stopTest() { state = JSON.parse(real); real = null; }
 
 export function setSyncAdapter(adapter) { syncAdapter = adapter; }
 
 export const getState = () => state;
 
 // Sauvegarde dans un fichier : tous les profils de l'appareil
-export const backup = () => JSON.stringify(state);
+export const backup = () => real || JSON.stringify(state);
 
 // Lit un fichier de sauvegarde ; renvoie null s'il ne vient pas du jeu, est abîmé, ou vient d'une version plus récente
 export function readBackup(text) {
@@ -86,7 +93,7 @@ export function readBackup(text) {
   }
 }
 
-export function restore(st) { state = migrate({ ...defaultState(), ...st }); }
+export function restore(st) { real = null; state = migrate({ ...defaultState(), ...st }); }
 
 function uid() {
   if (globalThis.crypto?.randomUUID) return crypto.randomUUID();

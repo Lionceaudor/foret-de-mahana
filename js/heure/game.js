@@ -133,6 +133,7 @@ function renderQuiz(root, level, p, nav, replay) {
         : `Place les aiguilles sur <b class="goal__time">${esc(q.prompt)}</b>`));
       answers.innerHTML = `<p class="hint-line">Fais tourner les aiguilles avec ton doigt 👆</p><button class="btn btn--big btn--block" data-check>Valider ✔</button>`;
       const check = $('[data-check]');
+      S.setClock = () => clock.set(q.h, q.m); // mode test
       check.onclick = () => {
         if (over) return;
         const a = clock.get();
@@ -146,7 +147,7 @@ function renderQuiz(root, level, p, nav, replay) {
     } else {
       S.goal(q.goal || (q.scene ? `C'est <b>${q.scene.moment}</b>. Quelle heure est-il ?` : 'Quelle heure est-il ?'));
       const order = shuffle(q.options);
-      answers.innerHTML = `<div class="options">${order.map((o, i) => `<button class="option" data-i="${i}">${esc(o.text)}</button>`).join('')}</div>`;
+      answers.innerHTML = `<div class="options">${order.map((o, i) => `<button class="option" data-i="${i}"${o.correct ? ' data-ok' : ''}>${esc(o.text)}</button>`).join('')}</div>`;
       const opts = [...answers.querySelectorAll('.option')];
       opts.forEach((btn, i) => {
         btn.onclick = () => {

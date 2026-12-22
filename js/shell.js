@@ -6,6 +6,7 @@ import { save, markDay } from './store.js';
 import { checkBadges } from './badges.js';
 import { coinsHTML, showBadges, showAmis, confirmDialog } from './ui.js';
 import { checkAmis } from './amis.js';
+import { testToolsHTML, bindTestTools } from './test.js';
 import { sayFr } from './anglais/voice.js';
 
 export const PRAISE = ['Bravo !', 'Génial !', 'Super !', 'Bien joué !', 'Excellent !', 'Parfait !', 'Waouh, bravo !', 'Mahana fait la fête !'];
@@ -21,6 +22,7 @@ export function gameShell(root, level, p, nav, replay) {
   const pay = (n) => (mastered ? Math.ceil(n / 2) : n);
   root.innerHTML = `
   <div class="screen game">
+    ${testToolsHTML()}
     <header class="topbar">
       <button class="icon-btn" data-quit aria-label="Arrêter">✕</button>
       <div class="progress"><div class="progress__bar"></div></div>
@@ -86,6 +88,7 @@ export function gameShell(root, level, p, nav, replay) {
     sfx.tap();
     if (await confirmDialog('Tu veux faire une pause ?<br><small>Tes pièces sont gardées 🪙</small>', 'Oui, pause', 'Non, je continue')) nav(`#/monde/${level.world}`);
   };
+  bindTestTools(shell);
   return shell;
 }
 
