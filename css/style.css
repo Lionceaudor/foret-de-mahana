@@ -702,6 +702,28 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-table h3 { margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; color: var(--forest-d); }
 .ce2-table b { color: #8e44ad; }
 
+/* Tables de multiplication */
+/* Pavé de chiffres dans un jeu : plus compact, pour garder le OK à l'écran */
+[data-answers] .gate__screen { height: 40px; line-height: 34px; margin: 0 auto 8px; }
+[data-answers] .gate__pad { gap: 6px; }
+[data-answers] .gate__key { height: 44px; }
+.ce2-fois { display: grid; grid-auto-flow: column; grid-template: repeat(5, auto) / auto auto; gap: 4px 26px; font-size: 1.2rem; font-weight: 700; }
+.ce2-fois b { color: #c2571a; }
+.ce2-groupes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ce2-groupes span { width: 104px; padding: 10px 6px; border-radius: 22px; background: #fff; box-shadow: var(--shadow); text-align: center; font-size: 1.45rem; line-height: 1.3; }
+.ce2-grille { display: grid; grid-template-columns: repeat(var(--n), 20px); gap: 5px; padding: 12px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+.ce2-grille i { height: 20px; border-radius: 50%; background: #ef8f5a; }
+
+/* ---------- Le Bois des Multiplications : un sous-bois d'automne plein de champignons ---------- */
+.map--tables { --haut: url(../img/fonds/bois-haut.svg); --fond: url(../img/fonds/bois.svg); }
+.map--tables .topbar { background: transparent; }
+.map--tables .topbar__title { font-size: min(1.35rem, 6vw); }
+.map--tables .trail__path path { stroke: #c99a63; stroke-width: 24; filter: drop-shadow(0 3px 0 rgba(90, 60, 30, 0.35)); }
+.map--tables .node { border-color: #ef8f5a; box-shadow: 0 5px 0 #c96b3c; }
+.map--tables .node.is-done { background: #ffe9d2; }
+.map--tables .chapter { background: #fffaf0; border: 3px solid #e0a96d; }
+.map--tables .node__emoji { font-family: 'Baloo 2', sans-serif; font-weight: 800; }
+
 /* ---------- Le Jardin des Verbes : prairie fleurie et papillons ---------- */
 .map--conjugaison { --haut: url(../img/fonds/jardin-haut.svg); --fond: url(../img/fonds/jardin.svg); }
 .map--conjugaison .topbar { background: transparent; }
