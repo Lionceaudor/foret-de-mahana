@@ -78,8 +78,8 @@ export function renderMemory(root, level, p, nav, replay) {
           busy = false;
           if (!pairsLeft) {
             board++;
-            if (board < BOARDS) S.sheet('good', 'Grille terminée ! 🎉', [{ label: 'Grille suivante ➜', fn: startBoard }]);
-            else S.sheet('good', 'Toutes les paires trouvées ! 🎉', [{ label: 'Voir mes étoiles ⭐', fn: () => S.finish(errors, [5, 10]) }]);
+            if (board < BOARDS) S.sheet('good', [{ label: 'Grille suivante ➜', fn: startBoard }]);
+            else S.sheet('good', [{ label: 'Voir mes étoiles ⭐', fn: () => S.finish(errors, [5, 10]) }]);
           }
         }, 350);
       } else {

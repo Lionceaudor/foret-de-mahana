@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeu » du Sentier de l'Heure.
 import { createClock, digitalHTML } from './clock.js';
 import { makeRound, hintFor, solutionText, shuffle } from './levels.js';
-import { gameShell, PRAISE, GO, AGAIN, pick } from '../shell.js';
+import { gameShell, PRAISE, AGAIN, pick } from '../shell.js';
 import { renderMemory } from './memory.js';
 import { renderOrder } from './order.js';
 import { fmtDur } from './durees.js';
@@ -126,7 +126,6 @@ function renderQuiz(root, level, p, nav, replay) {
       if (q.visual === 'start') stage.insertAdjacentHTML('beforeend', `<span class="chip chip--dur">⏳ dure ${fmtDur(q.dur)}</span>`);
     }
 
-    S.say(pick(GO));
     if (isSet) {
       S.goal(q.goal || (q.scene
         ? `Mahana fait ça à <b class="goal__time">${esc(q.prompt)}</b> : place les aiguilles !`
@@ -178,9 +177,9 @@ function renderQuiz(root, level, p, nav, replay) {
     sfx.good();
     S.setMood('cheer');
     S.burst(fromEl);
-    S.addCoins(attempts === 0 ? 2 : 1);
+    const won = S.addCoins(attempts === 0 ? 2 : 1);
     S.say(`<b>${pick(PRAISE)}</b> ${attempts > 0 ? 'Tu as trouvé, bravo d\'avoir persévéré ! 💪' : ''}`);
-    S.sheet('good', `<span>+${attempts === 0 ? 2 : 1} 🪙</span>`, [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }]);
+    S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
   }
 
   function fail(q, attempts, answer, clock, reveal) {
@@ -200,7 +199,7 @@ function renderQuiz(root, level, p, nav, replay) {
     S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>${solutionText(q)}`);
     if (requeued < 2) { queue.push(q); requeued++; }
     else { done++; S.progress(done / total); }
-    S.sheet('reveal', '<span>On la retient ensemble !</span>', [
+    S.sheet('reveal', [
       ...(level.video ? [{ label: '📺 Revoir avec Maître Lucas', ghost: true, fn: () => openVideo(level.video, p) }] : []),
       { label: 'Continuer ➜', fn: next },
     ]);

@@ -2,14 +2,13 @@
 // L'enfant ne sait pas encore bien lire : chaque consigne est lue à voix haute (voix française),
 // et un bouton 🔊 permet toujours de la réécouter.
 import { sayFr, soon, sayBtn, bindSay, canSpeak, hasFrenchVoice, plain } from '../anglais/voice.js';
-import { gameShell, PRAISE, AGAIN, GO, pick, nb } from '../shell.js';
+import { gameShell, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
 import { esc, coinsHTML, keypadHTML, bindKeypad } from '../ui.js';
 
 export const ROUND_SIZE = 8;
-const GO_CP = ['À toi ! 🎋', 'Écoute bien 👂', 'Prends ton temps 🌿', 'Je crois en toi !'];
 const NEXT = ['Et maintenant ?', 'À toi !', 'On continue !'];
 // Forme de la consigne, sans le mot écouté ni les nombres : sert à voir si elle se répète
 const frame = (q) => q.say.replace(q.audio || '\0', '').replace(/\d+/g, '#');
@@ -68,7 +67,6 @@ export function renderGame(root, level, p, nav) {
   const replay = () => renderGame(root, level, p, nav);
   const S = gameShell(root, level, p, nav, replay);
   const { $ } = S;
-  root.querySelector('.game').classList.add('game--cp', `game--${level.world}`);
   const queue = makeRound(level);
   const total = queue.length;
   let done = 0, errors = 0, requeued = 0, prev = null;
@@ -83,7 +81,6 @@ export function renderGame(root, level, p, nav) {
     let attempts = 0, over = false;
     S.setMood('happy');
     S.goal(`<span>${q.goal}</span> ${btn(q.say, 'say--inline')}`);
-    S.say(pick(level.fr ? GO_CP : GO));
     const stage = $('[data-stage]');
     stage.innerHTML = (q.big ? `<button class="listen-big" data-say="${esc(q.audio)}" data-lang="fr">🔊<small>Écouter encore</small></button>` : '')
       + nb(q.stage || '') // espace insécable : le « ? » ne part pas seul à la ligne
@@ -148,10 +145,10 @@ export function renderGame(root, level, p, nav) {
     say(`${praise} ${q.good.say}`);
     S.setMood('cheer');
     S.burst(fromEl);
-    S.addCoins(attempts === 0 ? 2 : 1);
+    const won = S.addCoins(attempts === 0 ? 2 : 1);
     S.say(`<b>${praise}</b><br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
-    S.sheet('good', `<span>+${attempts === 0 ? 2 : 1} 🪙</span>`, [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }]);
+    S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
   }
 
   function fail(q, attempts, wrong, left, reveal) {
@@ -175,7 +172,7 @@ export function renderGame(root, level, p, nav) {
     S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
     if (requeued < 2) { queue.push(level.make()); requeued++; } else { done++; S.progress(done / total); }
-    S.sheet('reveal', '<span>On la retient ensemble !</span>', [{ label: 'Continuer ➜', fn: next }]);
+    S.sheet('reveal', [{ label: 'Continuer ➜', fn: next }]);
   }
 
   S.progress(0);

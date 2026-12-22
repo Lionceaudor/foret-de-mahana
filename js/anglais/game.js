@@ -2,7 +2,7 @@
 import { article } from './levels.js';
 import { bodyBoard, nextCharacter } from './body.js';
 import { speak, soon, sayBtn, bindSay, canSpeak, hasEnglishVoice } from './voice.js';
-import { gameShell, PRAISE, GO, AGAIN, pick } from '../shell.js';
+import { gameShell, PRAISE, AGAIN, pick } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
@@ -148,7 +148,6 @@ function renderQuiz(root, level, p, nav, replay) {
     let attempts = 0, over = false;
     S.setMood('happy');
     S.goal(q.goal);
-    S.say(pick(GO));
     const stage = $('[data-stage]');
     stage.innerHTML = (q.type === 'listen' ? `<button class="listen-big" data-say="${esc(q.audio)}">🔊<small>Écouter encore</small></button>` : '')
       + (q.stage || '')
@@ -189,10 +188,10 @@ function renderQuiz(root, level, p, nav, replay) {
     $('.blank')?.replaceWith(Object.assign(document.createElement('b'), { textContent: q.answer, className: 'filled' }));
     S.setMood('cheer');
     S.burst(fromEl);
-    S.addCoins(attempts === 0 ? 2 : 1);
+    const won = S.addCoins(attempts === 0 ? 2 : 1);
     S.say(`<b>${pick(PRAISE)}</b> <span lang="en">${esc(q.after)}</span> ${sayBtn(q.after, 'say--inline')}`);
     bindSay($('[data-bubble]'));
-    S.sheet('good', `<span>+${attempts === 0 ? 2 : 1} 🪙</span>`, [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }]);
+    S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
   }
 
   function hint(q, wrong) {
@@ -232,7 +231,7 @@ function renderQuiz(root, level, p, nav, replay) {
     bindSay($('[data-bubble]'));
     if (requeued < 2) { queue.push(makeQuestion(level, q.type, q.type === 'colourof' ? level.things.find((t) => t[1] === q.answer) : q.w)); requeued++; }
     else { done++; S.progress(done / total); }
-    S.sheet('reveal', '<span>On la retient ensemble !</span>', [{ label: 'Continuer ➜', fn: next }]);
+    S.sheet('reveal', [{ label: 'Continuer ➜', fn: next }]);
   }
 
   S.progress(0);
@@ -261,8 +260,8 @@ function renderPoint(root, level, p, nav, replay) {
     let attempts = 0, over = false;
     const question = `Can you show me your ${part}?`;
     S.setMood('happy');
-    S.goal(`<span lang="en">Can you show me your… ?</span> ${sayBtn(question, 'say--inline')}`);
-    S.say(`<b lang="en">${esc(question)}</b><br><small>Touche la bonne partie du corps 👆</small>`);
+    S.goal(`<b lang="en">${esc(question)}</b> ${sayBtn(question, 'say--inline')}`);
+    S.say('Touche la bonne partie du corps 👆');
     const stage = $('[data-stage]');
     stage.dataset.answer = part;
     const kid = nextCharacter();
@@ -286,10 +285,10 @@ function renderPoint(root, level, p, nav, replay) {
         sfx.good(); speak(`This is my ${part}.`);
         S.setMood('cheer');
         S.burst(stage.querySelector('.hi'));
-        S.addCoins(attempts === 0 ? 2 : 1);
+        const won = S.addCoins(attempts === 0 ? 2 : 1);
         S.say(`<b>${pick(PRAISE)}</b> <span lang="en">This is my ${part}.</span> ${sayBtn(`This is my ${part}.`, 'say--inline')}`);
         bindSay($('[data-bubble]'));
-        return S.sheet('good', `<span>+${attempts === 0 ? 2 : 1} 🪙</span>`, [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }]);
+        return S.sheet('good', [{ label: !queue.length ? 'Voir mes étoiles ⭐' : 'Continuer ➜', fn: next }], won);
       }
       attempts++; errors++;
       p.stats.wrong++; save();
@@ -308,7 +307,7 @@ function renderPoint(root, level, p, nav, replay) {
       S.say(`Ce n'est pas grave ! 🌱 Regarde, en jaune : <b lang="en">${esc(part)}</b> ${sayBtn(part, 'say--inline')}`);
       bindSay($('[data-bubble]'));
       if (requeued < 2) { queue.push(part); requeued++; } else { done++; S.progress(done / total); }
-      S.sheet('reveal', '<span>On la retient ensemble !</span>', [{ label: 'Continuer ➜', fn: next }]);
+      S.sheet('reveal', [{ label: 'Continuer ➜', fn: next }]);
     };
   }
 
@@ -372,8 +371,8 @@ function renderMemory(root, level, p, nav, replay) {
           busy = false;
           if (!pairsLeft) {
             board++;
-            if (board < BOARDS) S.sheet('good', 'Grille terminée ! 🎉', [{ label: 'Grille suivante ➜', fn: startBoard }]);
-            else S.sheet('good', 'Toutes les paires trouvées ! 🎉', [{ label: 'Voir mes étoiles ⭐', fn: () => S.finish(errors, [5, 10]) }]);
+            if (board < BOARDS) S.sheet('good', [{ label: 'Grille suivante ➜', fn: startBoard }]);
+            else S.sheet('good', [{ label: 'Voir mes étoiles ⭐', fn: () => S.finish(errors, [5, 10]) }]);
           }
         }, 350);
       } else {

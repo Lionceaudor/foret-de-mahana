@@ -1,16 +1,15 @@
-// Cadre commun à tous les jeux : barre du haut, Mahana, consigne, pièces, feuille de résultat, fin de manche.
+// Cadre commun à tous les jeux : barre du haut, Mahana, question, image, panneau des réponses et des indices, fin de manche.
 import { mahanaSVG, look } from './mahana.js';
 import { sfx } from './sound.js';
 import { confetti } from './confetti.js';
 import { save, markDay } from './store.js';
 import { checkBadges } from './badges.js';
 import { coinsHTML, showBadges, showAmis, confirmDialog } from './ui.js';
-import { checkAmis } from './amis.js';
+import { AMIS, amiSVG, amiProgress, checkAmis } from './amis.js';
 import { testToolsHTML, bindTestTools } from './test.js';
 import { sayFr } from './anglais/voice.js';
 
 export const PRAISE = ['Bravo !', 'Génial !', 'Super !', 'Bien joué !', 'Excellent !', 'Parfait !', 'Waouh, bravo !', 'Mahana fait la fête !'];
-export const GO = ['À toi de jouer ! 🎋', 'Tu vas y arriver !', 'Prends ton temps 🌿', 'Je crois en toi !', 'On y va ensemble ?'];
 export const AGAIN = ['Presque !', 'Tu y es presque !', 'Pas de souci, on réessaie !', 'Courage, tu vas trouver !'];
 export const pick = (a) => a[Math.floor(Math.random() * a.length)];
 // Espace insécable avant ! ? : pour éviter qu'ils partent seuls à la ligne
@@ -21,7 +20,7 @@ export function gameShell(root, level, p, nav, replay) {
   const mastered = (p.levels[level.id]?.stars || 0) >= 3;
   const pay = (n) => (mastered ? Math.ceil(n / 2) : n);
   root.innerHTML = `
-  <div class="screen game">
+  <div class="screen game game--${level.world}">
     ${testToolsHTML()}
     <header class="topbar">
       <button class="icon-btn" data-quit aria-label="Arrêter">✕</button>
@@ -30,42 +29,51 @@ export function gameShell(root, level, p, nav, replay) {
     </header>
     <div class="talk talk--game">
       <div data-mahana>${mahanaSVG({ mood: 'happy', ...look(p), size: 76 })}</div>
-      <div class="bubble" data-bubble></div>
+      <div class="bubble goal"><span data-goal></span></div>
     </div>
-    <div class="goal" data-goal></div>
-    <div class="game__stage" data-stage></div>
-    <div class="game__answers" data-answers></div>
-    <div class="sheet" data-sheet></div>
+    <div class="game__view"><div class="game__stage" data-stage></div></div>
+    <div class="game__panel" data-panel>
+      <div class="game__say" data-bubble aria-live="polite"></div>
+      <div class="game__answers" data-answers></div>
+      <div class="sheet" data-sheet></div>
+    </div>
   </div>`;
 
   const $ = (s) => root.querySelector(s);
+  // L'image rétrécit s'il le faut : la question et les réponses restent toujours à l'écran
+  const view = $('.game__view'), stage = $('[data-stage]');
+  const fit = new ResizeObserver(() => { stage.style.scale = Math.min(1, view.clientHeight / stage.offsetHeight); });
+  fit.observe(view); fit.observe(stage);
   const shell = {
     $,
     earned: 0,
     t0: Date.now(),
     setMood(mood) { $('[data-mahana]').innerHTML = mahanaSVG({ mood, ...look(p), size: 76 }); },
     say(html) { const b = $('[data-bubble]'); b.innerHTML = nb(html); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); },
-    goal(html) { $('[data-goal]').innerHTML = `<span class="goal__icon">🎯</span><span>${nb(html)}</span>`; },
+    goal(html) { $('[data-goal]').innerHTML = nb(html); $('[data-bubble]').innerHTML = ''; }, // nouvelle question : l'indice d'avant s'efface
     progress(f) { $('.progress__bar').style.width = `${Math.min(1, f) * 100}%`; },
-    addCoins(n) {
+    addCoins(n) { // renvoie les pièces vraiment gagnées
       n = pay(n);
       p.coins += n; shell.earned += n; save();
       const c = $('[data-coins]');
       c.innerHTML = coinsHTML(p.coins);
       c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
       setTimeout(sfx.coin, 250);
+      return n;
     },
     burst(el, count = 35) {
       const r = el?.getBoundingClientRect();
       confetti({ count, spread: 0.6, x: r ? r.left + r.width / 2 : innerWidth / 2, y: r ? r.top : innerHeight / 2 });
     },
-    sheet(kind, html, buttons) {
+    // Question terminée : l'explication reste affichée, les boutons arrivent sous les réponses
+    sheet(kind, buttons, coins) {
       const s = $('[data-sheet]');
       s.className = `sheet sheet--${kind} is-open`;
-      s.innerHTML = `<div class="sheet__msg">${html}</div><div class="sheet__btns">${buttons.map((b, i) => `<button class="btn ${b.ghost ? 'btn--ghost' : ''}" data-b="${i}">${b.label}</button>`).join('')}</div>`;
+      $('[data-panel]').className = `game__panel is-${kind}`;
+      s.innerHTML = buttons.map((b, i) => `<button class="btn ${b.ghost ? 'btn--ghost' : ''}" data-b="${i}">${b.label}${coins && !b.ghost ? ` <small>+${coins} 🪙</small>` : ''}</button>`).join('');
       buttons.forEach((b, i) => { s.querySelector(`[data-b="${i}"]`).onclick = () => { sfx.tap(); b.fn(); }; });
     },
-    closeSheet() { $('[data-sheet]').className = 'sheet'; },
+    closeSheet() { $('[data-sheet]').className = 'sheet'; $('[data-panel]').className = 'game__panel'; },
     // seuils : nombre d'erreurs maximum pour 3 étoiles, puis pour 2 étoiles
     finish(errors, [three, two] = [1, 4]) {
       const stars = errors <= three ? 3 : errors <= two ? 2 : 1;
@@ -97,24 +105,31 @@ function renderEnd(root, level, p, nav, replay, { stars, earned, bonus, fresh, a
     : stars === 2 ? 'Super travail ! Encore un petit effort pour la 3ᵉ étoile !'
     : 'Bravo d\'avoir persévéré jusqu\'au bout ! Chaque essai t\'aide à progresser 🌱';
   const nextLevel = level.next; // niveau suivant du même chapitre (posé par worlds.js)
+  // L'ami le plus près d'être gagné
+  const near = AMIS.filter((a) => !p.amis.includes(a.id)).map((a) => ({ a, ...amiProgress(p, a) })).sort((x, y) => y.n / y.goal - x.n / x.goal)[0];
   root.innerHTML = `
   <div class="screen end">
-    <div class="end__mahana">${mahanaSVG({ mood: 'cheer', ...look(p), size: 140, corps: true })}</div>
-    <h1 class="end__title">Niveau terminé !</h1>
-    <div class="end__stars">${[0, 1, 2].map((i) => `<span class="star star--big" data-s="${i}">★</span>`).join('')}</div>
-    <p class="end__msg">${nb(msg)}</p>
-    ${improved ? '<p class="chip chip--gold">Nouveau record ! 🎉</p>' : ''}
-    <div class="end__coins">🪙 +${earned} pièces <small>(dont ${bonus} de bonus étoiles)</small>
-      ${mastered ? '<small>Niveau déjà réussi à 3 ⭐ : moitié des pièces.<br>Essaie un nouveau niveau pour en gagner plus !</small>' : ''}</div>
-    <div class="end__btns">
-      ${nextLevel ? `<button class="btn btn--big btn--block" data-next>Niveau suivant ➜</button>` : ''}
-      <button class="btn btn--ghost btn--block" data-again>Rejouer 🔁</button>
-      <button class="btn btn--ghost btn--block" data-map>Retour au sentier 🗺️</button>
+    <div class="end__mahana decor decor--${p.decor}">${mahanaSVG({ mood: 'cheer', ...look(p), size: 180, corps: true })}</div>
+    <div class="end__panel">
+      <h1 class="end__title">Niveau réussi !</h1>
+      <div class="end__stars" role="img" aria-label="${stars} étoile${stars > 1 ? 's' : ''} sur 3">${[0, 1, 2].map((i) => `<span class="star star--big" data-s="${i}">★</span>`).join('')}</div>
+      <p class="end__msg">${nb(msg)}</p>
+      ${improved ? '<p class="chip chip--gold">Nouveau record ! 🎉</p>' : ''}
+      <div class="end__gains">
+        <div class="end__gain"><b>🪙 +${earned}</b><small>dont ${bonus} de bonus</small></div>
+        ${near ? `<div class="end__gain end__ami">${amiSVG(near.a, 48, { locked: true })}<span><small>Prochain ami</small><span class="ami-card__bar"><i style="width:${Math.round((near.n / near.goal) * 100)}%"></i></span><small>${near.n}/${near.goal} ${near.unit}</small></span></div>` : ''}
+      </div>
+      ${mastered ? '<small class="end__note">Niveau déjà réussi à 3 ⭐ : moitié des pièces. Un nouveau niveau t\'en donnera plus !</small>' : ''}
+      ${nextLevel ? '<button class="btn btn--big btn--block" data-next>Niveau suivant ➜</button>' : ''}
+      <div class="end__btns">
+        <button class="btn btn--ghost" data-again>Rejouer 🔁</button>
+        <button class="btn btn--ghost" data-map>Le sentier 🗺️</button>
+      </div>
     </div>
   </div>`;
   sfx.win();
   confetti({ count: 120 });
-  if (level.fr) sayFr(`Niveau terminé ! ${msg}`); // CP : l'enfant ne lit pas encore tout seul
+  if (level.fr) sayFr(`Niveau réussi ! ${msg}`); // CP : l'enfant ne lit pas encore tout seul
   root.querySelectorAll('[data-s]').forEach((el, i) => {
     if (i < stars) setTimeout(() => { el.classList.add('is-on'); sfx.star(i); }, 500 + i * 450);
   });

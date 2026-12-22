@@ -28,6 +28,8 @@ async def play(b, classe, part):
         if w == 'tables': await shot('carte')
     for lid in [l for _, ids in worlds for l in ids][part::3]:
         await go(f'#/jeu/{lid}'); await pg.wait_for_timeout(100)
+        bas = await pg.evaluate("Math.round(document.querySelector('.game__panel').getBoundingClientRect().bottom)")
+        assert bas <= 640, f'{lid} : réponses hors de l\'écran ({bas} px)'
         for i in range(80):
             if await pg.locator('.end').count(): break
             if lid in ('heure-1', 'ce2-mu-table-2') and i == 0: await shot(lid)
