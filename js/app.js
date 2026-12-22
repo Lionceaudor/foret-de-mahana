@@ -63,11 +63,12 @@ function renderProfiles() {
   const { profiles } = store.getState();
   root.innerHTML = `
   <div class="screen profiles">
-    <div class="hero">
-      ${mahanaSVG({ size: 120, corps: true })}
-      <h1 class="logo">La Forêt<br>de Bambou</h1>
-      <p class="hero__sub">Qui vient jouer avec Mahana ?</p>
+    <div class="home__scene decor decor--foret">
+      <div class="duo">${mahanaSVG({ mood: 'cheer', size: 150, corps: true })}</div>
+      <div class="bubble" data-ask>Qui vient jouer avec moi&nbsp;?</div>
     </div>
+    <div class="home__panel">
+    <h1 class="logo">La Forêt de Bambou</h1>
     <div class="profile-list">
       ${profiles.map((p) => `
         <button class="profile" data-id="${p.id}">
@@ -78,6 +79,7 @@ function renderProfiles() {
       <button class="profile profile--add" data-add><span class="profile__avatar">➕</span><span class="profile__name">Ajouter</span></button>
     </div>
     <button class="link-btn" data-manage>🗑️ Supprimer un profil</button>
+    </div>
   </div>`;
   root.querySelectorAll('[data-id]').forEach((b) => (b.onclick = () => { sfx.tap(); store.selectProfile(b.dataset.id); nav('#/accueil'); }));
   root.querySelector('[data-add]').onclick = () => { sfx.tap(); nav('#/nouveau'); };
@@ -85,7 +87,7 @@ function renderProfiles() {
     sfx.tap();
     if (!(await parentGate('Pour supprimer un profil, demande à un adulte.'))) return;
     root.classList.add('is-managing');
-    root.querySelector('.hero__sub').textContent = 'Touche le profil à supprimer';
+    root.querySelector('[data-ask]').textContent = 'Touche le profil à supprimer';
     root.querySelectorAll('[data-id]').forEach((b) => {
       b.onclick = async () => {
         const p = store.getState().profiles.find((x) => x.id === b.dataset.id);
@@ -184,7 +186,7 @@ function loadBackup() {
 // Pas de prénom en haut (il peut être long) : l'animal du joueur, ses étoiles, ses pièces et les options
 function header(p) {
   return `
-  <header class="topbar topbar--main">
+  <header class="topbar">
     <button class="me" data-me aria-label="Changer de joueur"><span class="me__avatar">${p.avatar}</span></button>
     <span class="me__stats">⭐ <b>${store.totalStars(p)}</b></span>
     <span data-coins>${coinsHTML(p.coins)}</span>
@@ -331,7 +333,7 @@ function renderMap(p, w) {
   root.innerHTML = `
   <div class="screen map map--${w.id}">
     ${explorer ? COMPASS : ''}${w.id === 'conjugaison' ? BUTTERFLIES : ''}
-    <header class="topbar topbar--main">
+    <header class="topbar">
       <button class="icon-btn" data-back aria-label="Retour">←</button>
       <div class="map__title"><h1>${esc(w.name)}</h1><span class="bar"><i style="width:${Math.round((won / max) * 100)}%"></i></span></div>
       <span class="me__stats">⭐ <b>${won}/${max}</b></span>
@@ -445,6 +447,8 @@ function renderAmis(p) {
   const f = p.friend && amiOf(p.friend);
   mainFrame(p, '#/amis', `
     <h1 class="page-title">🐾 Les amis de Mahana <span class="page-title__count">${p.amis.length}/${AMIS.length}</span></h1>
+    ${f ? `<div class="fact">${amiSVG(f, 54)}<span><b>Le savais-tu ?</b> ${esc(f.fact)}</span></div>`
+      : '<div class="fact"><span>🌱 Gagne des étoiles pour rencontrer ton premier ami !</span></div>'}
     <div class="ami-grid">
       ${AMIS.map((a) => {
         if (p.amis.includes(a.id)) {
@@ -459,9 +463,7 @@ function renderAmis(p) {
           <span class="ami-card__bar"><i style="width:${Math.round((g.n / g.goal) * 100)}%"></i></span>
           <small>${g.n}/${g.goal} ${g.unit}</small></div>`;
       }).join('')}
-    </div>
-    ${f ? `<div class="fact">${amiSVG(f, 54)}<span><b>Le savais-tu ?</b> ${esc(f.fact)}</span></div>`
-      : '<div class="fact"><span>🌱 Gagne des étoiles pour rencontrer ton premier ami !</span></div>'}`);
+    </div>`);
   root.querySelectorAll('[data-ami]').forEach((b) => (b.onclick = () => {
     sfx.tap();
     p.friend = p.friend === b.dataset.ami ? null : b.dataset.ami;
@@ -473,15 +475,13 @@ function renderAmis(p) {
 // ---------- Badges ----------
 
 function renderBadges(p) {
+  const all = badgesFor(p), won = all.filter((b) => p.badges.includes(b.id));
   mainFrame(p, '#/badges', `
-    <h1 class="page-title">🏆 Mes badges <span class="page-title__count">${badgesFor(p).filter((b) => p.badges.includes(b.id)).length}/${badgesFor(p).length}</span></h1>
+    <h1 class="page-title">🏆 Mes badges <span class="page-title__count">${won.length}/${all.length}</span></h1>
     <div class="badge-grid">
-      ${badgesFor(p).map((b) => {
-        const has = p.badges.includes(b.id);
-        return `<div class="badge ${has ? 'is-on' : ''}">
-          <span class="badge__emoji">${has ? b.emoji : '❔'}</span>
-          <b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`;
-      }).join('')}
+      ${[...won, ...all.filter((b) => !won.includes(b))].map((b) => `<div class="badge ${won.includes(b) ? 'is-on' : ''}">
+          <span class="badge__emoji">${b.emoji}</span>
+          <b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('')}
     </div>`);
 }
 

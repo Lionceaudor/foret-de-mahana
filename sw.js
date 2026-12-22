@@ -1,6 +1,6 @@
 // Service worker : l'appli fonctionne hors ligne (sauf les vidéos YouTube).
 // Penser à changer VERSION à chaque mise en ligne.
-const VERSION = 'v26';
+const VERSION = 'v27';
 const CACHE = `foret-bambou-${VERSION}`;
 importScripts('js/emojis-liste.js'); // EMOJIS, emojiFile
 const FILES = [
