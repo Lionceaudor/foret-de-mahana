@@ -76,9 +76,9 @@ export function createClock({ h = 12, m = 0, interactive = false, step = 5, minu
   if (interactive) {
     let dragging = null;
     const angleOf = (ev) => {
-      const pt = svg.createSVGPoint();
-      pt.x = ev.clientX; pt.y = ev.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      // La position affichée, et pas getScreenCTM : Firefox peut y oublier la réduction de l'image (js/shell.js)
+      const r = svg.getBoundingClientRect(), k = (vb * 2) / r.width;
+      const p = { x: (ev.clientX - r.left - r.width / 2) * k, y: (ev.clientY - r.top - r.height / 2) * k };
       let a = (Math.atan2(p.x, -p.y) * 180) / Math.PI;
       if (a < 0) a += 360;
       return { a, dist: Math.hypot(p.x, p.y) };

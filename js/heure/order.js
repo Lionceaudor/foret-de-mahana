@@ -97,15 +97,15 @@ export function renderOrder(root, level, p, nav, replay) {
         }
         // tableau terminé
         const coins = boardErrors === 0 ? 4 : 3;
-        S.addCoins(coins);
+        const won = S.addCoins(coins);
         S.setMood('cheer');
         sfx.good();
         S.burst(btn, 40);
         S.progress((b + 1) / boards.length);
         S.say(`<b>${pick(PRAISE)}</b> ${expected.map((x) => x.e).join(' ➜ ')}`);
         b++;
-        if (b < boards.length) S.sheet('good', `+${coins} 🪙`, [{ label: 'Continuer ➜', fn: startBoard }]);
-        else S.sheet('good', `+${coins} 🪙`, [{ label: 'Voir mes étoiles ⭐', fn: () => S.finish(errors, [2, 5]) }]);
+        if (b < boards.length) S.sheet('good', [{ label: 'Continuer ➜', fn: startBoard }], won);
+        else S.sheet('good', [{ label: 'Voir mes étoiles ⭐', fn: () => S.finish(errors, [2, 5]) }], won);
         return;
       }
       errors++; boardErrors++; stepErrors++;
