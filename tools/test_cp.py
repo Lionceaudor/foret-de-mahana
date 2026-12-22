@@ -13,7 +13,7 @@ window.__said = [];
 class U { constructor(t) { this.text = t; this.lang = ''; } }
 window.SpeechSynthesisUtterance = U;
 Object.defineProperty(window, 'speechSynthesis', { value: {
-  speak: (u) => window.__said.push([u.lang, u.text]), cancel() {}, getVoices: () => [
+  speak: (u) => { window.__said.push([u.lang, u.text]); window.__on = true; }, cancel() { window.__on = false; }, getVoices: () => [
     { lang: 'fr-FR', name: 'Française' }, { lang: 'en-GB', name: 'English' }], addEventListener() {} } });
 """
 
@@ -76,6 +76,12 @@ async def main():
             for _ in range(4):
                 if await pg.locator('.modal [data-close]').count():
                     await pg.locator('.modal [data-close]').first.click(); await pg.wait_for_timeout(300)
+
+        # Le bouton retour du téléphone coupe la voix, même si l'on part avant qu'elle commence
+        for wait in (50, 600):
+            await pg.goto(URL + '#/monde/maths-cp'); await pg.goto(URL + '#/lecon/cp-ma-problemes'); await pg.wait_for_timeout(wait)
+            await pg.go_back(); await pg.wait_for_timeout(500)
+            if await pg.evaluate('window.__on'): problems.append(f'la voix continue après un retour ({wait} ms)')
 
         await pg.goto(URL + '#/monde/maths-cp'); await pg.wait_for_timeout(800); await shot('40-carte-maths')
         await pg.goto(URL + '#/monde/francais-cp'); await pg.wait_for_timeout(800); await shot('41-carte-francais')

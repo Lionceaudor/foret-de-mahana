@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeux » du Sentier de la Découverte (anglais).
 import { article } from './levels.js';
 import { bodyBoard, nextCharacter } from './body.js';
-import { speak, sayBtn, bindSay, canSpeak, hasEnglishVoice } from './voice.js';
+import { speak, soon, sayBtn, bindSay, canSpeak, hasEnglishVoice } from './voice.js';
 import { gameShell, PRAISE, GO, AGAIN, pick } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
@@ -155,7 +155,7 @@ function renderQuiz(root, level, p, nav, replay) {
       + (q.audio && q.type !== 'listen' ? sayBtn(q.audio, 'say--corner') : '');
     stage.dataset.answer = q.answer;
     bindSay(stage);
-    if (q.audio) setTimeout(() => speak(q.audio), 250);
+    if (q.audio) soon(() => speak(q.audio));
 
     const answers = $('[data-answers]');
     answers.innerHTML = `<div class="options ${q.pics ? 'options--pics' : ''} ${q.options.length === 2 ? 'options--two' : ''}">${q.options.map((o, i) => `<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;
@@ -270,7 +270,7 @@ function renderPoint(root, level, p, nav, replay) {
     draw();
     $('[data-answers]').innerHTML = '';
     bindSay($('[data-goal]'));
-    setTimeout(() => speak(question), 250);
+    soon(() => speak(question));
 
     stage.onclick = (e) => {
       if (over) return;

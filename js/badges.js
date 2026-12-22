@@ -3,6 +3,7 @@ import { LEVELS } from './heure/levels.js';
 import { LEVELS as ANGLAIS, CHAPTERS } from './anglais/levels.js';
 import { LEVELS as MATHS_CP, CHAPTERS as CH_MATHS } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS } from './cp/francais.js';
+import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
 import { findItem } from './mahana.js';
 import { classeOf } from './store.js';
 
@@ -22,6 +23,7 @@ export const BADGES = [
   { id: 'maitre-temps', classe: 'CE2', emoji: '🕐', name: 'Maître du temps', desc: "Finir tous les niveaux de l'heure", test: (p) => LEVELS.filter((l) => !l.soon).every((l) => p.levels[l.id]?.stars) },
   { id: 'explorateur', classe: 'CE2', emoji: '🧭', name: 'Petit explorateur', desc: "Finir un chapitre d'anglais", test: (p) => CHAPTERS.some((c) => ANGLAIS.filter((l) => l.chapter === c.id).every((l) => p.levels[l.id]?.stars)) },
   { id: 'globe-trotteur', classe: 'CE2', emoji: '🇬🇧', name: 'Globe-trotteur', desc: "Finir tous les chapitres d'anglais", test: (p) => ANGLAIS.every((l) => p.levels[l.id]?.stars) },
+  { id: 'main-verte', classe: 'CE2', emoji: '🌼', name: 'Main verte', desc: 'Finir un chapitre du Jardin des Verbes', test: (p) => chapterDone(p, VERBES, CH_VERBES) },
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de la Prairie des Nombres', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de la Cabane des Mots', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
   { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir les deux mondes du CP', test: (p) => allDone(p, MATHS_CP) && allDone(p, FRANCAIS_CP) },
