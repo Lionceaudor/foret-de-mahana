@@ -10,22 +10,23 @@ import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { classeOf, isTest } from './store.js';
 
+// color : la couleur du monde, assez foncée pour y écrire en blanc
 // classe : les mondes de chaque classe (l'accueil n'affiche que ceux de la classe du joueur)
 export const WORLDS = [
-  { id: 'maths-cp', classe: 'CP', emoji: '🐞', name: 'La Prairie des Nombres', topic: 'Mathématiques', short: 'Maths', color: '#f2b234', open: true, fr: true,
+  { id: 'maths-cp', classe: 'CP', emoji: '🐞', name: 'La Prairie des Nombres', topic: 'Mathématiques', short: 'Maths', color: '#a86200', open: true, fr: true,
     levels: MATHS_CP, chapters: CH_MATHS_CP, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'francais-cp', classe: 'CP', emoji: '🏡', name: 'La Cabane des Mots', topic: 'Lire et écrire', short: 'Français', color: '#5aa9e6', open: true, fr: true,
+  { id: 'francais-cp', classe: 'CP', emoji: '🏡', name: 'La Cabane des Mots', topic: 'Lire et écrire', short: 'Français', color: '#2b72ad', open: true, fr: true,
     levels: FRANCAIS_CP, chapters: CH_FRANCAIS_CP, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'heure', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#7cc576', open: true,
+  { id: 'heure', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
-  { id: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#ef8f7a', open: true,
+  { id: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,
     levels: ANGLAIS, chapters: CH_ANGLAIS, lesson: anglais.renderLesson, game: anglais.renderGame },
-  { id: 'tables', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#ffb74d', open: true,
+  { id: 'tables', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#a55a0b', open: true,
     levels: TABLES, chapters: CH_TABLES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie', color: '#a1887f' },
-  { id: 'conjugaison', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#ba68c8', open: true,
+  { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie' },
+  { id: 'conjugaison', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#8b429c', open: true,
     levels: VERBES, chapters: CH_VERBES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'mesures', classe: 'CE2', emoji: '🌊', name: 'La Rivière des Mesures', topic: 'Longueurs, masses, contenances', short: 'Mesures', color: '#4fc3f7' },
+  { id: 'mesures', classe: 'CE2', emoji: '🌊', name: 'La Rivière des Mesures', topic: 'Longueurs, masses, contenances', short: 'Mesures' },
 ];
 
 // Chaque niveau connaît son monde et le niveau suivant de son chapitre
@@ -57,4 +58,12 @@ export function isUnlocked(w, i, stars) {
   if (isTest()) return true;
   if (!prev || prev.chapter !== l.chapter) return true;
   return stars(prev.id) > 0;
+}
+
+// Le niveau à jouer dans un monde : le dernier commencé ou celui qui le suit, sinon le premier pas encore réussi,
+// sinon le premier sans ses 3 étoiles (rien si tout est gagné)
+export function levelToPlay(w, stars, last) {
+  const open = w.levels.filter((l, i) => isUnlocked(w, i, stars));
+  const l = open.find((x) => x.id === last);
+  return [l, l?.next, ...open].find((x) => x && !stars(x.id)) || open.find((x) => stars(x.id) < 3);
 }

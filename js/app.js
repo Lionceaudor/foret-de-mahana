@@ -4,7 +4,8 @@ import { sfx } from './sound.js';
 import { mahanaSVG, itemSVG, look, TABS, CATALOG, findItem } from './mahana.js';
 import { isNoel, dodos, garlandHTML, snowHTML } from './noel.js';
 import { AMIS, amiOf, amiSVG, amiProgress, checkAmis, unlockOf } from './amis.js';
-import { world, worldsFor, findLevel, isUnlocked } from './worlds.js';
+import { nb } from './shell.js';
+import { world, worldsFor, findLevel, isUnlocked, levelToPlay } from './worlds.js';
 import { badgesFor, checkBadges } from './badges.js';
 import { sayFr, soon, hush } from './anglais/voice.js';
 import { esc, modal, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, parentGate } from './ui.js';
@@ -207,9 +208,9 @@ function mainFrame(p, active, html) {
 }
 
 // Mahana et l'ami qui l'accompagne
-function duo(p, size, mood = 'happy', hat) {
+function duo(p, size, mood, hat) {
   const f = p.friend && amiOf(p.friend);
-  return `<div class="duo">${mahanaSVG({ mood, ...look(p), ...(hat ? { hat } : {}), size })}${f ? amiSVG(f, Math.round(size * 0.62), { cls: 'duo__ami' }) : ''}</div>`;
+  return `<div class="duo">${mahanaSVG({ mood, ...look(p), ...(hat ? { hat } : {}), size, corps: true })}${f ? amiSVG(f, Math.round(size * 0.5), { cls: 'duo__ami' }) : ''}</div>`;
 }
 
 // ---------- Accueil : les mondes ----------
@@ -226,21 +227,32 @@ function renderHome(p) {
   const msg = !noel ? `${hello} <b>${esc(p.name)}</b> ! 🌿<br>${f ? `${esc(f.name)} et moi, on t'attendait !` : 'Où allons-nous aujourd\'hui ?'}`
     : n === 0 ? `<b>Joyeux Noël ${esc(p.name)} !</b> 🎄🎁<br>${f ? `${esc(f.name)} et moi, on` : 'On'} te fait plein de bisous !`
     : `${hello} <b>${esc(p.name)}</b> ! 🎄<br>Plus que <span class="dodos">${n}</span> dodo${n > 1 ? 's' : ''} avant Noël !`;
+  // « Jouer » reprend dans le dernier monde joué, sinon dans le premier où il reste des étoiles à gagner
+  const open = worldsFor(p).filter((w) => w.open), soonW = worldsFor(p).filter((w) => !w.open);
+  const stars = (id) => store.levelStars(p, id);
+  const play = [...open].sort((a, b) => (findLevel(p.last)?.w === b) - (findLevel(p.last)?.w === a))
+    .map((w) => ({ w, l: levelToPlay(w, stars, p.last) })).find((x) => x.l);
   mainFrame(p, '#/accueil', `
-    ${noel ? garlandHTML() : ''}
-    <div class="talk talk--home">
-      ${duo(p, 72, 'happy', noel ? 'noel' : null)}
-      <div class="bubble">${msg}</div>
+    <div class="home__scene decor decor--${p.decor}">
+      ${noel ? garlandHTML() : ''}
+      ${duo(p, 140, 'cheer', noel ? 'noel' : null)}
+      <div class="bubble">${nb(msg)}</div>
     </div>
-    <div class="worlds worlds--${store.classeOf(p).toLowerCase()}">
-      ${worldsFor(p).map((w) => `
-        <button class="world ${w.open ? '' : 'is-soon'}" style="--c:${w.color}" ${w.open ? `data-world="${w.id}"` : 'disabled'}>
-          <span class="world__emoji">${w.emoji}</span>
-          <b class="world__name">${w.name}</b>
-          <small class="world__topic">${w.short || w.topic}</small>
-          ${w.open ? `<span class="world__go">${worldProgress(p, w.id)}</span>` : '<span class="world__go world__go--soon">Bientôt 🔒</span>'}
-        </button>`).join('')}
+    <div class="home__panel">
+      ${play ? `<div class="dock"><span class="dock__emoji">${play.l.emoji}</span>
+        <span class="dock__txt"><small>${play.w.name}</small><b>${esc(play.l.title)}</b></span><button class="btn" data-play>Jouer</button></div>` : ''}
+      <div class="worlds worlds--${store.classeOf(p).toLowerCase()}">
+        ${open.map((w) => `
+          <button class="world" style="--c:${w.color}" data-world="${w.id}">
+            <span class="world__emoji">${w.emoji}</span>
+            <b class="world__name">${w.name}</b>
+            <small class="world__topic">${w.short || w.topic}</small>
+            <span class="world__go">${worldProgress(p, w.id)}</span>
+          </button>`).join('')}
+      </div>
+      ${soonW.length ? `<p class="soon">Bientôt : ${soonW.map((w) => w.name.replace(/^Le /, 'le ').replace(/^La /, 'la ')).join(' et ')}</p>` : ''}
     </div>`);
+  root.querySelector('[data-play]')?.addEventListener('click', () => { sfx.tap(); nav(`#/lecon/${play.l.id}`); });
   root.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => { sfx.tap(); nav(`#/monde/${b.dataset.world}`); }));
   if (noel) document.body.insertAdjacentHTML('beforeend', snowHTML());
   // Au CP, Mahana dit bonjour à voix haute (une fois par visite)
@@ -277,19 +289,20 @@ const BUTTERFLIES = butterfly('#ba68c8', '#f48fb1', 'papillon--1') + butterfly('
 function renderMap(p, w) {
   const stars = (id) => store.levelStars(p, id);
   const L = w.levels;
-  const currentIdx = L.findIndex((l, i) => isUnlocked(w, i, stars) && !stars(l.id));
+  const play = levelToPlay(w, stars, p.last);
+  const won = L.reduce((n, l) => n + stars(l.id), 0), max = L.length * 3;
   const sections = w.chapters
     ? w.chapters.map((c) => ({ c, idx: L.map((l, i) => (l.chapter === c.id ? i : -1)).filter((i) => i >= 0) }))
     : [{ c: null, idx: L.map((_, i) => i) }];
-  const ROW = 118;
+  const ROW = 124;
   const explorer = w.id === 'anglais';
 
   const trail = ({ c, idx }) => {
-    const pts = idx.map((_, k) => ({ x: [50, 75, 50, 25][k % 4], y: 110 + k * ROW }));
+    const pts = idx.map((_, k) => ({ x: [50, 68, 50, 32][k % 4], y: 110 + k * ROW }));
     // Carte d'explorateur : le sentier mène à un trésor en fin de chapitre
-    const chest = explorer && c ? { x: [50, 75, 50, 25][idx.length % 4], y: 110 + (idx.length - 1) * ROW + 92 } : null;
+    const chest = explorer && c ? { x: [50, 68, 50, 32][idx.length % 4], y: 110 + (idx.length - 1) * ROW + 118 } : null;
     if (chest) pts.push(chest);
-    const height = 60 + idx.length * ROW + (chest ? 70 : 0);
+    const height = 60 + idx.length * ROW + (chest ? 90 : 0);
     const path = pts.map((pt, k) => (k === 0 ? `M ${pt.x} ${pt.y}` : `C ${pts[k - 1].x} ${pts[k - 1].y + ROW / 2}, ${pt.x} ${pt.y - ROW / 2}, ${pt.x} ${pt.y}`)).join(' ');
     return `
     ${c ? `<h2 class="chapter"><span class="chapter__emoji">${c.emoji}</span><span><b>${esc(c.title)}</b><small>${esc(c.subtitle)}</small></span></h2>` : ''}
@@ -301,15 +314,14 @@ function renderMap(p, w) {
         const l = L[i];
         const unlocked = isUnlocked(w, i, stars);
         const st = stars(l.id);
-        const cls = l.soon ? 'is-soon' : !unlocked ? 'is-locked' : st ? 'is-done' : 'is-current';
-        const side = pts[k].x >= 50 ? 'left' : 'right';
+        const cls = !unlocked ? 'is-locked' : st ? 'is-done' : 'is-current';
         return `
         <div class="node-wrap" style="left:${pts[k].x}%;top:${pts[k].y}px">
-          <button class="node ${cls}" ${unlocked ? `data-level="${l.id}"` : `data-locked="${l.soon ? 'soon' : 'lock'}"`} aria-label="${esc(l.title)}">
-            <span class="node__emoji">${l.soon || !unlocked ? '🔒' : l.emoji}</span>
+          <button class="node ${cls}" ${unlocked ? `data-level="${l.id}"` : `data-locked="${idx.find((n) => !stars(L[n].id))}"`} aria-label="${esc(l.title)}${unlocked ? '' : ' (fermé)'}">
+            <span class="node__emoji">${unlocked ? l.emoji : '🔒'}</span>
           </button>
-          <div class="node__label node__label--${side}"><b>${k + 1}. ${esc(l.title)}</b>${l.soon ? '<small>Bientôt !</small>' : starsHTML(st)}</div>
-          ${i === currentIdx ? `<div class="node__mahana">${mahanaSVG({ mood: 'happy', ...look(p), size: 58 })}</div>` : ''}
+          <div class="node__label"><b>${esc(l.title)}</b>${st ? starsHTML(st) : ''}</div>
+          ${l === play ? `<div class="node__mahana">${mahanaSVG({ mood: 'happy', ...look(p), size: 58 })}</div>` : ''}
         </div>`;
       }).join('')}
       ${chest ? `<div class="treasure ${idx.every((i) => stars(L[i].id)) ? 'is-open' : ''}" style="left:${chest.x}%;top:${chest.y}px"><span class="treasure__x">✕</span><span class="treasure__chest">${idx.every((i) => stars(L[i].id)) ? '💎' : '🎁'}</span></div>` : ''}
@@ -319,22 +331,31 @@ function renderMap(p, w) {
   root.innerHTML = `
   <div class="screen map map--${w.id}">
     ${explorer ? COMPASS : ''}${w.id === 'conjugaison' ? BUTTERFLIES : ''}
-    <header class="topbar">
+    <header class="topbar topbar--main">
       <button class="icon-btn" data-back aria-label="Retour">←</button>
-      <h1 class="topbar__title">${w.emoji} ${esc(w.name)}</h1>
-      ${coinsHTML(p.coins)}
+      <div class="map__title"><h1>${esc(w.name)}</h1><span class="bar"><i style="width:${Math.round((won / max) * 100)}%"></i></span></div>
+      <span class="me__stats">⭐ <b>${won}/${max}</b></span>
     </header>
     ${sections.map(trail).join('')}
+    ${play ? `<div class="dock dock--map"><span class="dock__txt" data-dock aria-live="polite"></span><button class="btn" data-play>Jouer</button></div>` : ''}
   </div>`;
   root.querySelector('[data-back]').onclick = () => { sfx.tap(); nav('#/accueil'); };
   root.querySelectorAll('[data-level]').forEach((b) => (b.onclick = () => { sfx.tap(); nav(`#/lecon/${b.dataset.level}`); }));
+  // En bas : le niveau à jouer. Toucher un niveau fermé y montre celui qu'il faut réussir d'abord.
+  const dock = (l, note) => {
+    root.querySelector('[data-dock]').innerHTML = `<small>${note}</small><b>${esc(l.title)}</b>`;
+    root.querySelector('[data-play]').onclick = () => { sfx.tap(); nav(`#/lecon/${l.id}`); };
+  };
+  if (play) dock(play, 'À toi de jouer !');
   root.querySelectorAll('[data-locked]').forEach((b) => (b.onclick = () => {
+    const l = L[b.dataset.locked], note = 'C\'est fermé ! Réussis d\'abord :';
     sfx.oops();
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    dock(l, note);
+    if (w.fr) sayFr(`${note} ${l.title}`);
   }));
-  // Fait défiler jusqu'au niveau en cours
-  const cur = root.querySelector('.is-current');
-  if (cur) setTimeout(() => cur.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
+  // Fait défiler jusqu'au niveau à jouer
+  if (play) setTimeout(() => root.querySelector(`[data-level="${play.id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
 }
 
 // ---------- Garde-robe de Mahana (un onglet par type d'objet) ----------
