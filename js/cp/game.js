@@ -6,7 +6,7 @@ import { gameShell, PRAISE, AGAIN, GO, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
-import { esc, coinsHTML } from '../ui.js';
+import { esc, coinsHTML, keypadHTML, bindKeypad } from '../ui.js';
 
 export const ROUND_SIZE = 8;
 const GO_CP = ['À toi ! 🎋', 'Écoute bien 👂', 'Prends ton temps 🌿', 'Je crois en toi !'];
@@ -97,6 +97,15 @@ export function renderGame(root, level, p, nav) {
     soon(() => say(said));
 
     const answers = $('[data-answers]');
+    if (q.pad) { // l'enfant tape le résultat au lieu de le choisir
+      answers.innerHTML = keypadHTML;
+      bindKeypad(answers, (typed) => {
+        if (over || !typed) return;
+        if (Number(typed) === Number(q.answer)) { over = true; return success(q, attempts, answers); }
+        fail(q, ++attempts, { key: typed }, 2, () => { over = true; });
+      });
+      return;
+    }
     const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words' }[q.layout] || '';
     answers.innerHTML = `<div class="options options--cp ${cls}">${q.options.map((o, i) => `<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}${q.optSay && o.say ? `<span class="opt-say" data-osay="${esc(o.say)}" aria-label="Écouter">🔊</span>` : ''}</button>`).join('')}</div>`;
     const opts = [...answers.querySelectorAll('.option')];

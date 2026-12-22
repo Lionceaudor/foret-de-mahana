@@ -7,12 +7,12 @@ export const CHAPTERS = [
   { id: 'calcul', emoji: '➕', title: 'Calculer', subtitle: 'Additions, doubles et problèmes' },
 ];
 
-const num = (n) => `<span class="cp-num">${n}</span>`;
+export const num = (n) => `<span class="cp-num">${n}</span>`;
 const big = (html) => `<div class="cp-big">${html}</div>`;
 const plural = (n, s, p) => (n > 1 ? p : s);
 
 // 4 réponses différentes (dont la bonne), entre min et max : d'abord les pièges choisis, puis les voisins
-function numOptions(answer, traps = [], min = 0, max = 100) {
+export function numOptions(answer, traps = [], min = 0, max = 100) {
   const set = [answer];
   const add = (v) => { if (Number.isInteger(v) && v >= min && v <= max && !set.includes(v) && set.length < 4) set.push(v); };
   shuffle(traps).forEach(add);

@@ -81,35 +81,40 @@ export function showAmis(amis) {
   });
 }
 
+// Pavé de chiffres : onOk reçoit ce qui est tapé, puis l'écran s'efface
+export const keypadHTML = `<div class="gate__screen" data-screen></div>
+  <div class="gate__pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, 'OK'].map((k) => `<button class="gate__key ${k === 'OK' ? 'is-ok' : ''}" data-k="${k}">${k}</button>`).join('')}</div>`;
+export function bindKeypad(el, onOk) {
+  const screen = el.querySelector('[data-screen]');
+  el.querySelectorAll('[data-k]').forEach((btn) => (btn.onclick = () => {
+    const k = btn.dataset.k, typed = screen.textContent;
+    sfx.tap();
+    screen.textContent = k === 'OK' ? '' : k === '⌫' ? typed.slice(0, -1) : (typed + k).slice(0, 4);
+    if (k === 'OK') onOk(typed);
+  }));
+}
+
 // Code parent : l'adulte tape son année de naissance (il faut avoir au moins 18 ans), sur un pavé de chiffres.
 // Renvoie true si l'année est celle d'un adulte.
 export function parentGate(why) {
   return new Promise((resolve) => {
-    let typed = '', ok = false;
+    let ok = false;
     const year = new Date().getFullYear();
     const m = modal(`<div class="gate">
         <div class="gate__title">🔒 Code parent</div>
         <p class="gate__why">${why}</p>
         <div class="gate__q" data-q>En quelle année es-tu né(e) ?</div>
-        <div class="gate__screen" data-screen></div>
-        <div class="gate__pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, 'OK'].map((k) => `<button class="gate__key ${k === 'OK' ? 'is-ok' : ''}" data-k="${k}">${k}</button>`).join('')}</div>
+        ${keypadHTML}
         <button class="btn btn--ghost btn--block" data-close>Annuler</button>
       </div>`, { onClose: () => resolve(ok) });
     const q = m.el.querySelector('[data-q]'), screen = m.el.querySelector('[data-screen]');
-    m.el.querySelectorAll('[data-k]').forEach((btn) => (btn.onclick = () => {
-      const k = btn.dataset.k;
-      sfx.tap();
-      if (k === '⌫') typed = typed.slice(0, -1);
-      else if (k === 'OK') {
-        const y = Number(typed);
-        if (typed.length === 4 && y >= year - 100 && y <= year - 18) { ok = true; m.close(); return; }
-        sfx.oops();
-        q.innerHTML = 'Ce code est réservé aux adultes.<br>En quelle année es-tu né(e) ?';
-        screen.classList.remove('shake'); void screen.offsetWidth; screen.classList.add('shake');
-        typed = '';
-      } else if (typed.length < 4) typed += k;
-      screen.textContent = typed;
-    }));
+    bindKeypad(m.el, (typed) => {
+      const y = Number(typed);
+      if (y >= year - 100 && y <= year - 18) { ok = true; m.close(); return; }
+      sfx.oops();
+      q.innerHTML = 'Ce code est réservé aux adultes.<br>En quelle année es-tu né(e) ?';
+      screen.classList.remove('shake'); void screen.offsetWidth; screen.classList.add('shake');
+    });
   });
 }
 

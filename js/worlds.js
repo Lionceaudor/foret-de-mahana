@@ -7,6 +7,7 @@ import { LEVELS as MATHS_CP, CHAPTERS as CH_MATHS_CP } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS_CP } from './cp/francais.js';
 import * as cp from './cp/game.js';
 import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
+import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { classeOf } from './store.js';
 
 // classe : les mondes de chaque classe (l'accueil n'affiche que ceux de la classe du joueur)
@@ -19,7 +20,8 @@ export const WORLDS = [
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#ef8f7a', open: true,
     levels: ANGLAIS, chapters: CH_ANGLAIS, lesson: anglais.renderLesson, game: anglais.renderGame },
-  { id: 'tables', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#ffb74d' },
+  { id: 'tables', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#ffb74d', open: true,
+    levels: TABLES, chapters: CH_TABLES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie', color: '#a1887f' },
   { id: 'conjugaison', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#ba68c8', open: true,
     levels: VERBES, chapters: CH_VERBES, lesson: cp.renderLesson, game: cp.renderGame },

@@ -35,6 +35,8 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   - *My body* (7 étapes) : je découvre · j'écoute · je lis · memory · « Can you show me your… ? » (toucher le dessin) · hand/hands, foot/feet · « This is my… »
   - *Numbers* 1 à 20 (6 étapes, dont « How many? ») · *Colours* (5 étapes, dont « What colour is it? ») · *Animals* (5 étapes, dont « What's this? »)
   - Le premier niveau de chaque chapitre est ouvert : on peut suivre l'ordre de la classe.
+- **Le Bois des Multiplications** : *Les doubles* (doubles · table de 2), *Comprendre* (groupes égaux · 3 × 5 = 5 × 3), *Tables faciles* (5, 10), *moyennes* (3, 4, 6),
+  *Grandes tables* (7, 8, 9) et *Tout retrouver* (nombre caché · « fois plus » · grand mélange au pavé de chiffres). Sans voix, et pas encore de signe ÷.
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
 - Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 39 objets, un porté par onglet), 9 amis de Mahana gagnés en apprenant, badges, confettis.
@@ -67,6 +69,7 @@ js/anglais/voice.js                         voix de l'appareil : anglais (en-GB)
 js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, fabrication des questions
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
+js/ce2/tables.js                            Bois des Multiplications : chapitres, niveaux, questions, astuces
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
 tools/emojis.py                             à relancer après l'ajout d'un émoji : copie son image et refait la liste
 tools/capture.py                            parcours de base + captures (Galaxy S21 simulé) + icônes PNG
@@ -74,6 +77,7 @@ tools/test_etapes.py                        joue les étapes 7 à 9 et prend des
 tools/check_questions.py                    génère et contrôle 300 manches par niveau
 tools/check_anglais.py                      idem pour l'anglais
 tools/check_cp.py                           idem pour le CP (et recalcule les réponses)
+tools/check_tables.py                       idem pour les multiplications (et recalcule les réponses)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie la voix française et la migration en CE2
 ```

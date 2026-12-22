@@ -1,18 +1,18 @@
 // Service worker : l'appli fonctionne hors ligne (sauf les vidéos YouTube).
 // Penser à changer VERSION à chaque mise en ligne.
-const VERSION = 'v20';
+const VERSION = 'v21';
 const CACHE = `foret-bambou-${VERSION}`;
 importScripts('js/emojis-liste.js'); // EMOJIS, emojiFile
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   ...['foret', 'plage', 'neige', 'mer', 'ciel-nuit', 'arc'].map((d) => `img/decors/${d}.svg`),
-  ...['clairiere', 'clairiere-haut', 'prairie', 'prairie-haut', 'jardin', 'jardin-haut', 'cabane', 'cabane-haut', 'carte'].map((f) => `img/fonds/${f}.svg`),
+  ...['clairiere', 'clairiere-haut', 'prairie', 'prairie-haut', 'jardin', 'jardin-haut', 'cabane', 'cabane-haut', 'bois', 'bois-haut', 'carte'].map((f) => `img/fonds/${f}.svg`),
   'fonts/baloo2.woff2', 'fonts/nunito.woff2',
   'js/app.js', 'js/amis.js', 'js/noel.js', 'js/store.js', 'js/sound.js', 'js/confetti.js', 'js/mahana.js', 'js/dessin.js', 'js/emojis.js', 'js/emojis-liste.js', 'js/ui.js', 'js/badges.js',
   'js/heure/clock.js', 'js/heure/format.js', 'js/heure/levels.js', 'js/heure/game.js',
   'js/shell.js', 'js/worlds.js', 'js/heure/durees.js', 'js/heure/memory.js', 'js/heure/order.js',
   'js/anglais/levels.js', 'js/anglais/game.js', 'js/anglais/body.js', 'js/anglais/voice.js',
-  'js/cp/pics.js', 'js/cp/maths.js', 'js/cp/francais.js', 'js/cp/game.js', 'js/ce2/verbes.js',
+  'js/cp/pics.js', 'js/cp/maths.js', 'js/cp/francais.js', 'js/cp/game.js', 'js/ce2/verbes.js', 'js/ce2/tables.js',
   ...new Set(EMOJIS.map(emojiFile)),
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
