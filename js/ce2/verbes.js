@@ -42,6 +42,8 @@ for (const v of Object.values(VERBS)) v.p = v.p.split(' ');
 
 const TENSES = ['present', 'futur', 'imparfait', 'passe-compose'];
 const NAME = { present: 'présent', futur: 'futur', imparfait: 'imparfait', 'passe-compose': 'passé composé' };
+const au = (t) => (t === 'imparfait' ? 'à l\'imparfait' : `au ${NAME[t]}`);
+const le = (t) => (t === 'imparfait' ? 'l\'imparfait' : `le ${NAME[t]}`);
 const END = { futur: ['ai', 'as', 'a', 'ons', 'ez', 'ont'], imparfait: ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'] };
 const WHEN = { present: 'présent', futur: 'futur', imparfait: 'passé', 'passe-compose': 'passé' };
 const MARKERS = {
@@ -94,11 +96,11 @@ export function conjuguer(tense, verbs) {
       .filter((x, i, a) => x !== ans && a.indexOf(x) === i).slice(0, 3);
     const marker = pick(MARKERS[tense]);
     const full = sentence(marker, S, ans, VERBS[inf].c);
-    const tip = END[tense] ? `<br>À l'${NAME[tense]}, ça finit toujours par <b>-${END[tense].join(', -')}</b>.`
+    const tip = END[tense] ? `<br>${cap(au(tense))}, ça finit toujours par <b>-${END[tense].join(', -')}</b>.`
       : tense === 'passe-compose' ? `<br>Au passé composé : <b>${VERBS[inf].etre ? 'être' : 'avoir'}</b> + <b>${VERBS[inf].pc}</b>.` : '';
     return {
-      say: `Conjugue le verbe ${inf} au ${NAME[tense]}. ${full}`,
-      goal: `Conjugue <b>${inf}</b> au ${NAME[tense]}.`,
+      say: `Conjugue le verbe ${inf} ${au(tense)}. ${full}`,
+      goal: `Conjugue <b>${inf}</b> ${au(tense)}.`,
       stage: html(sentence(marker, S, ans, VERBS[inf].c, BLANK)),
       layout: '',
       options: shuffle([ans, ...others]).map((k) => opt(k, k === ans)),
@@ -128,7 +130,7 @@ export function bonTemps() {
     layout: '',
     options: shuffle(forms).map(([, k]) => opt(k, k === ans)),
     answer: ans, fill: ans,
-    good: { html: `<b>${full}</b><br><small>${marker} : c'est le ${NAME[tense]}.</small>`, say: full },
+    good: { html: `<b>${full}</b><br><small>${marker} : c'est ${le(tense)}.</small>`, say: full },
     hint: () => ({ html: `<b>${marker}</b> : ça se passe ${tense === 'present' ? 'maintenant' : tense === 'futur' ? 'plus tard, dans le <b>futur</b>' : 'avant, dans le <b>passé</b>'}.` }),
   };
 }
@@ -171,7 +173,7 @@ function quelMoment() {
     layout: 'three',
     options: ['passé', 'présent', 'futur'].map((k) => ({ key: k, html: `<span class="cp-word cp-word--opt">${label[k]}</span>`, correct: k === ans })),
     answer: ans,
-    good: { html: `<b>${verb}</b> : c'est le ${NAME[tense]}, ${ans === 'passé' ? 'dans le passé' : ans === 'futur' ? 'dans le futur' : 'maintenant'}.`, say: `${verb} : c'est le ${NAME[tense]}.` },
+    good: { html: `<b>${verb}</b> : c'est ${le(tense)}, ${ans === 'passé' ? 'dans le passé' : ans === 'futur' ? 'dans le futur' : 'maintenant'}.`, say: `${verb} : c'est ${le(tense)}.` },
     hint: () => ({ html: `Ajoute « hier », « maintenant » ou « demain » devant la phrase : lequel sonne juste ?` }),
   };
 }
