@@ -8,6 +8,7 @@ import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS_CP } from './cp/francais
 import * as cp from './cp/game.js';
 import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
+import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { classeOf, isTest } from './store.js';
 
 // color : la couleur du monde, assez foncée pour y écrire en blanc
@@ -23,7 +24,8 @@ export const WORLDS = [
     levels: ANGLAIS, chapters: CH_ANGLAIS, lesson: anglais.renderLesson, game: anglais.renderGame },
   { id: 'tables', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#a55a0b', open: true,
     levels: TABLES, chapters: CH_TABLES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie' },
+  { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie', color: '#b5305f', open: true,
+    levels: MONNAIE, chapters: CH_MONNAIE, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'conjugaison', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#8b429c', open: true,
     levels: VERBES, chapters: CH_VERBES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'mesures', classe: 'CE2', emoji: '🌊', name: 'La Rivière des Mesures', topic: 'Longueurs, masses, contenances', short: 'Mesures' },

@@ -322,7 +322,7 @@ small { font-weight: 600; }
 .option.is-bad::after { content: '✕'; color: #80513a; }
 /* Question terminée : seules les réponses touchées et la bonne restent */
 .game__panel:is(.is-good, .is-reveal) .option:not(.is-good, .is-bad),
-.game__panel:is(.is-good, .is-reveal) :is(.hint-line, [data-check], .gate__screen, .gate__pad) { display: none; }
+.game__panel:is(.is-good, .is-reveal) :is(.hint-line, [data-check], .gate__screen, .gate__pad, [data-pay], .poser[aria-pressed="false"]) { display: none; }
 .game__panel:is(.is-good, .is-reveal) .options:not(.options--words) { display: flex; flex-wrap: wrap; }
 .game__panel:is(.is-good, .is-reveal) .option { flex: 1 0 28%; }
 .game__panel:is(.is-good, .is-reveal) .options--pics .pic-emoji { font-size: 2.2rem; }
@@ -769,6 +769,42 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-groupes span { width: 104px; padding: 10px 6px; border-radius: 22px; background: #fff; box-shadow: var(--shadow); text-align: center; font-size: 1.45rem; line-height: 1.3; }
 .ce2-grille { display: grid; grid-template-columns: repeat(var(--n), 20px); gap: 5px; padding: 12px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
 .ce2-grille i { height: 20px; border-radius: 50%; background: #ef8f5a; }
+
+/* ---------- Le Marché des Écureuils : une place de village pavée, avec ses étals ---------- */
+.map--monnaie, .game--monnaie { --haut: url(../img/fonds/marche-haut.svg); --fond: url(../img/fonds/marche.svg); }
+.map--monnaie .trail__path path { stroke: #f7cf7a; stroke-width: 24; filter: drop-shadow(0 3px 0 rgba(110, 80, 60, 0.4)); }
+.map--monnaie .node { border-color: #e2596b; box-shadow: 0 5px 0 #b13a50; }
+.map--monnaie .node.is-done { background: #ffe3e0; }
+.map--monnaie .chapter { background: #fffaf0; border: 3px solid #e2596b; }
+
+.prix { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.35rem; line-height: 1.15; }
+.prix--grand { font-size: 2rem; }
+.article { font-size: 1.1rem; line-height: 1.2; }
+.article .emoji { font-size: 1.7rem; }
+
+/* Pièces et billets (js/argent.js) */
+.argent { display: block; flex: none; filter: drop-shadow(0 3px 0 rgba(59, 47, 42, 0.3)); }
+.tas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.game__stage > .tas { max-width: 330px; padding: 16px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+
+/* Le porte-monnaie à toucher : la pièce choisie monte, avec une coche */
+.tray { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-bottom: 14px; }
+.poser { position: relative; min-width: 50px; min-height: 58px; padding: 2px; display: grid; place-items: center; border-radius: 14px; transition: transform 0.12s; }
+.poser[aria-pressed="true"] { background: #c9efb5; box-shadow: inset 0 0 0 3px #4fae3b; }
+.poser[aria-pressed="true"]::after { content: '✔'; position: absolute; top: -7px; right: -5px; width: 21px; height: 21px; border-radius: 50%; background: #1f5c14; color: #fff; font-size: 0.8rem; line-height: 21px; }
+
+/* L'étal : une toile rayée, les articles et leurs étiquettes */
+.etal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; min-width: 170px; max-width: 320px; padding: 40px 14px 12px; border-radius: 14px; box-shadow: var(--shadow);
+  background: radial-gradient(circle at 50% 0, #e2596b 11px, transparent 12px) -12px 22px / 48px 14px repeat-x, radial-gradient(circle at 50% 0, #fff4e4 11px, transparent 12px) 12px 22px / 48px 14px repeat-x, repeating-linear-gradient(90deg, #e2596b 0 24px, #fff4e4 24px 48px) 0 0 / 100% 22px no-repeat, #fffaf0; }
+.etal figure { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; min-width: 100px; font-size: 3rem; line-height: 1; }
+.etal figcaption { color: var(--ink); padding: 3px 10px; border-radius: 8px; background: #ffe39a; font: 800 1.25rem/1.2 'Baloo 2', sans-serif; white-space: nowrap; }
+.achat { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.porte-monnaies { display: flex; justify-content: center; gap: 12px; }
+.pm { flex: 1; max-width: 170px; padding: 8px 2px 14px; border: 4px solid var(--c); border-radius: 16px 16px 30px 30px; background: #fffaf0; text-align: center; }
+.pm .tas { gap: 8px 4px; }
+.pm b { display: block; margin: -8px -2px 10px; padding: 3px; border-radius: 10px 10px 0 0; background: var(--c); color: #fff; }
+.pm--rouge { --c: #b93345; }
+.pm--bleu { --c: #2b6cab; }
 
 /* ---------- Le Bois des Multiplications : un sous-bois d'automne plein de champignons ---------- */
 .map--tables, .game--tables { --haut: url(../img/fonds/bois-haut.svg); --fond: url(../img/fonds/bois.svg); }

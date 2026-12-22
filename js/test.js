@@ -22,6 +22,10 @@ function solve({ $, setClock }) {
   if (first) return cards.filter((c) => c.dataset.pair === first.dataset.pair && c !== first).concat(first).forEach((c) => c.click());
   const next = all('.ocard:not(.is-placed)').sort((a, b) => a.dataset.t - b.dataset.t)[0];
   if (next) return next.click();
+  if ($('[data-pay]')) {
+    all('[data-v]').filter((b) => ('ok' in b.dataset) !== (b.getAttribute('aria-pressed') === 'true')).forEach((b) => b.click());
+    return $('[data-pay]').click();
+  }
   if ($('[data-check]')) { setClock(); return $('[data-check]').click(); }
   if ($('[data-k]')) return [...answer, 'OK'].forEach((k) => $(`[data-k="${k}"]`).click());
   if ($('[data-part]')) return $(`[data-part="${answer}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })); // un dessin SVG n'a pas de click()
