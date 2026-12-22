@@ -22,14 +22,12 @@ async def main():
         shot = lambda n: pg.screenshot(path=str(OUT / f'{n}.png'))
         await pg.goto(URL)
         await pg.evaluate(f"localStorage.setItem('foret-bambou-v1', {json.dumps(json.dumps(STATE))})")
-        await pg.reload(); await pg.wait_for_timeout(300)
+        await pg.reload(); await pg.click('.modal [data-close]'); await pg.wait_for_timeout(300)  # Bao arrive à l'accueil
         await pg.goto(URL + '#/monde/heure'); await pg.wait_for_timeout(900)
         await pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); await pg.wait_for_timeout(300)
         await shot('20-carte-fin')
 
         # ---- « Jouer » mène au premier niveau pas encore réussi ; un niveau fermé dit lequel réussir d'abord ----
-        await pg.click('.modal [data-close]'); await pg.wait_for_timeout(300)  # Bao arrive, puis retour à l'accueil
-        await pg.goto(URL + '#/monde/heure'); await pg.wait_for_timeout(300)
         await pg.locator('[data-locked]').last.click()
         dock = await pg.inner_text('[data-dock]')
         assert "C'est fermé" in dock and await pg.get_attribute('.node.is-current', 'aria-label') in dock, dock
