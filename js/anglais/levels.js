@@ -33,10 +33,10 @@ const COLOURS = [
 
 // Objets d'une seule couleur, pour « What colour is it? »
 const THINGS = [
-  ['🍎', 'red'], ['🍓', 'red'], ['🍅', 'red'], ['🐳', 'blue'], ['🫐', 'blue'], ['🍌', 'yellow'], ['🌻', 'yellow'], ['🐥', 'yellow'],
+  ['🍎', 'red'], ['🍓', 'red'], ['🍅', 'red'], ['🐳', 'blue'], ['👖', 'blue'], ['🍌', 'yellow'], ['🌻', 'yellow'], ['🐥', 'yellow'],
   ['🐸', 'green'], ['🥦', 'green'], ['🍀', 'green'], ['🥕', 'orange'], ['🍊', 'orange'], ['🎃', 'orange'], ['🍇', 'purple'],
-  ['🍆', 'purple'], ['🐷', 'pink'], ['🌸', 'pink'], ['🐻', 'brown'], ['🌰', 'brown'], ['🎱', 'black'], ['🐈‍⬛', 'black'],
-  ['☁️', 'white'], ['🥛', 'white'], ['🐘', 'grey'], ['🐭', 'grey'],
+  ['🍆', 'purple'], ['🐷', 'pink'], ['🌸', 'pink'], ['🐻', 'brown'], ['🌰', 'brown'], ['🎱', 'black'], ['🕷️', 'black'],
+  ['☁️', 'white'], ['🦢', 'white'], ['🦏', 'grey'], ['🐺', 'grey'],
 ];
 
 const ANIMALS = [

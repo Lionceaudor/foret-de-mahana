@@ -73,7 +73,7 @@ export function showAmis(amis) {
     confetti({ count: 90 });
     modal(`<div class="badge-pop">
         <div class="badge-pop__title">Un nouvel ami !</div>
-        <div class="badge-pop__ami">${amiSVG(a, 150)}</div>
+        <div class="badge-pop__ami">${amiSVG(a, 130, { corps: true })}</div>
         <div class="badge-pop__name">${esc(a.name)}, ${esc(a.animal)}</div>
         <p>${esc(a.name)} veut jouer avec Mahana !<br><small>${esc(a.fact)}</small></p>
         <button class="btn btn--block" data-close>Bienvenue ${esc(a.name)} ! 🐾</button>
