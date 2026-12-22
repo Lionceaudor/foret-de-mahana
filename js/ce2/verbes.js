@@ -94,7 +94,7 @@ export function conjuguer(tense, verbs) {
       .filter((x, i, a) => x !== ans && a.indexOf(x) === i).slice(0, 3);
     const marker = pick(MARKERS[tense]);
     const full = sentence(marker, S, ans, VERBS[inf].c);
-    const tip = END[tense] ? `<br>À l'${NAME[tense]}, ça finit toujours par <b>-${END[tense].join(', -')}</b>.`
+    const tip = END[tense] ? `<br>${tense === 'futur' ? 'Au futur' : 'À l\'imparfait'}, ça finit toujours par <b>-${END[tense].join(', -')}</b>.`
       : tense === 'passe-compose' ? `<br>Au passé composé : <b>${VERBS[inf].etre ? 'être' : 'avoir'}</b> + <b>${VERBS[inf].pc}</b>.` : '';
     return {
       say: `Conjugue le verbe ${inf} au ${NAME[tense]}. ${full}`,

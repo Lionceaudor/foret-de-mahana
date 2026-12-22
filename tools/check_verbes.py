@@ -35,6 +35,7 @@ async def main():
             if (q.options.filter(o => o.correct).length !== 1 || !q.options.find(o => o.correct && o.key === q.answer)) bad(l, 'bonne réponse', q);
             if (!q.goal || !q.good?.html || !q.hint(keys.find(x => x !== q.answer)).html) bad(l, 'texte manquant', q);
             if (/undefined|NaN|null/.test(q.goal + q.stage + q.good.html + q.hint(keys.find(x => x !== q.answer)).html)) bad(l, 'undefined', q);
+            if (/(^|[^\\p{L}])[ljd]'(<[^>]+>)?[bcdfgjklmnpqrstvwxz]/iu.test(q.goal + q.stage + q.good.html + q.hint(keys.find(x => x !== q.answer)).html)) bad(l, 'élision devant une consonne', q);
             if (q.fill !== undefined && (q.stage.match(/class="blank"/g) || []).length !== 1) bad(l, 'un seul trou', q);
           }
           return [LEVELS.length + ' niveaux, ' + n + ' questions testées', pb.length + ' problèmes', ...pb.slice(0, 10).map(x => x.join(' | '))];
