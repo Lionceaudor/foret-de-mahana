@@ -763,3 +763,10 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 
 /* ---------- Émojis en images (js/emojis.js) ---------- */
 .emoji { width: 1.15em; height: 1.15em; vertical-align: -0.22em; pointer-events: none; }
+
+/* ---------- Mode test (js/test.js) ---------- */
+.test-bar { position: sticky; top: 0; z-index: 40; height: 36px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; background: #4a3f6b; color: #fff; font-size: 0.85rem; }
+.test-tools { position: fixed; z-index: 41; top: 0; left: 50%; transform: translateX(-50%); height: 36px; display: flex; align-items: center; gap: 6px; }
+.test-bar button, .test-tools button { padding: 4px 9px; border-radius: 999px; background: #fff; color: #4a3f6b; font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
+.test-bar ~ #app .topbar--main { top: 36px; }
+.test-bar ~ #app .screen { animation: none; } /* une animation décalerait les boutons fixes */

@@ -31,6 +31,7 @@ function route() {
   document.querySelectorAll('.modal').forEach((m) => m.remove()); // ferme les fenêtres restées ouvertes
 
   document.querySelector('.mainnav')?.remove();
+  renderTestBar();
   if (page === 'nouveau') return renderNewProfile();
   if (!p || page === 'profils' || page === '' || page === undefined) {
     if (!store.getState().profiles.length) return renderNewProfile(true);
@@ -487,6 +488,16 @@ function renderOptions(p) {
     </section>
   </div>`;
   root.querySelector('[data-back]').onclick = () => { sfx.tap(); nav('#/accueil'); };
+  // Caché : 5 touches sur le titre ouvrent le mode test
+  let taps = 0;
+  root.querySelector('.topbar__title').onclick = async () => {
+    if (++taps < 5 || store.isTest()) return;
+    taps = 0;
+    if (!(await parentGate('Le <b>mode test</b> ouvre tous les niveaux. Rien n\'est enregistré.'))) return;
+    store.startTest();
+    store.getState().profiles.forEach((x) => { x.coins = 9999; x.amis = AMIS.map((a) => a.id); });
+    nav('#/accueil');
+  };
   root.querySelector('[data-edit]').onclick = () => { sfx.tap(); nav('#/modifier'); };
   root.querySelector('[data-players]').onclick = () => { sfx.tap(); nav('#/profils'); };
   root.querySelectorAll('[data-toggle]').forEach((b) => (b.onclick = () => {
@@ -520,6 +531,14 @@ function renderOptions(p) {
     store.resetProgress(p);
     nav('#/accueil');
   };
+}
+
+// Bandeau du mode test (js/test.js), visible sur tous les écrans pour ne pas l'oublier
+function renderTestBar() {
+  document.querySelector('.test-bar')?.remove();
+  if (!store.isTest()) return;
+  root.insertAdjacentHTML('beforebegin', '<div class="test-bar"><b>🧪 Test</b><button>Quitter</button></div>');
+  document.querySelector('.test-bar button').onclick = () => { store.stopTest(); nav('#/accueil'); };
 }
 
 // ---------- Démarrage ----------

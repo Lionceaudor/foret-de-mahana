@@ -60,6 +60,7 @@ js/heure/clock.js                           horloge SVG (aiguille des heures tou
 js/heure/levels.js                          les 9 étapes, leçons, questions, indices
 js/worlds.js                                liste des mondes, niveaux suivants, déblocage
 js/shell.js                                 cadre commun des jeux (Mahana, consigne, pièces, fin de manche)
+js/test.js                                  mode test caché : 5 touches sur le titre « Options » + code parent (tout ouvert, rien d'enregistré)
 js/heure/game.js                            leçon + jeu de questions (lire / placer / durées)
 js/heure/memory.js, order.js, durees.js     étapes 7, 8 et 9
 js/anglais/levels.js                        vocabulaire, chapitres et niveaux d'anglais
@@ -79,6 +80,7 @@ tools/check_anglais.py                      idem pour l'anglais
 tools/check_cp.py                           idem pour le CP (et recalcule les réponses)
 tools/check_tables.py                       idem pour les multiplications (et recalcule les réponses)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
+tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas
 tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie la voix française et la migration en CE2
 ```
 

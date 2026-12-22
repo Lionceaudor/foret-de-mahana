@@ -8,7 +8,7 @@ import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS_CP } from './cp/francais
 import * as cp from './cp/game.js';
 import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
-import { classeOf } from './store.js';
+import { classeOf, isTest } from './store.js';
 
 // classe : les mondes de chaque classe (l'accueil n'affiche que ceux de la classe du joueur)
 export const WORLDS = [
@@ -54,6 +54,7 @@ export function findLevel(id) {
 export function isUnlocked(w, i, stars) {
   const l = w.levels[i], prev = w.levels[i - 1];
   if (l.soon) return false;
+  if (isTest()) return true;
   if (!prev || prev.chapter !== l.chapter) return true;
   return stars(prev.id) > 0;
 }
