@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeu » des mondes du CP (maths et français).
 // L'enfant ne sait pas encore bien lire : chaque consigne est lue à voix haute (voix française),
 // et un bouton 🔊 permet toujours de la réécouter.
-import { sayFr, sayBtn, bindSay, canSpeak, hasFrenchVoice, plain } from '../anglais/voice.js';
+import { sayFr, soon, sayBtn, bindSay, canSpeak, hasFrenchVoice, plain } from '../anglais/voice.js';
 import { gameShell, PRAISE, AGAIN, GO, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
@@ -14,7 +14,6 @@ const NEXT = ['Et maintenant ?', 'À toi !', 'On continue !'];
 // Forme de la consigne, sans le mot écouté ni les nombres : sert à voir si elle se répète
 const frame = (q) => q.say.replace(q.audio || '\0', '').replace(/\d+/g, '#');
 const sayFrBtn = (text, cls = '') => sayBtn(plain(text), cls, 'fr');
-const hush = () => globalThis.speechSynthesis?.cancel();
 // Le CE2 lit seul : pas de voix ni de bouton 🔊 (le CP, level.fr, entend tout)
 const voice = (level) => (level.fr ? [sayFr, sayFrBtn] : [() => {}, () => '']);
 
@@ -38,9 +37,9 @@ export function renderLesson(root, level, p, nav) {
     <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
   bindSay(root);
-  setTimeout(() => say(level.sayIntro || level.intro), 300);
+  soon(() => say(level.sayIntro || level.intro));
   if (level.fr) noVoiceWarning(root.querySelector('[data-novoice]'));
-  root.querySelector('[data-back]').onclick = () => { sfx.tap(); hush(); nav(`#/monde/${level.world}`); };
+  root.querySelector('[data-back]').onclick = () => { sfx.tap(); nav(`#/monde/${level.world}`); };
   root.querySelector('[data-play]').onclick = () => { sfx.tap(); nav(`#/jeu/${level.id}`); };
 }
 
@@ -95,7 +94,7 @@ export function renderGame(root, level, p, nav) {
     // Même consigne que la question d'avant : on ne dit que l'essentiel (le 🔊 relit toute la consigne)
     const said = !prev || frame(q) !== frame(prev) ? q.say : q.short || q.audio || (q.say === prev.say ? pick(NEXT) : q.say);
     prev = q;
-    setTimeout(() => say(said), 250);
+    soon(() => say(said));
 
     const answers = $('[data-answers]');
     const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words' }[q.layout] || '';
@@ -170,8 +169,6 @@ export function renderGame(root, level, p, nav) {
     S.sheet('reveal', '<span>On la retient ensemble !</span>', [{ label: 'Continuer ➜', fn: next }]);
   }
 
-  // Quitter le jeu coupe la voix
-  root.querySelector('[data-quit]').addEventListener('click', hush);
   S.progress(0);
   next();
 }

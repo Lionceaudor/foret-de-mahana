@@ -6,7 +6,7 @@ import { isNoel, dodos, garlandHTML, snowHTML } from './noel.js';
 import { AMIS, amiOf, amiSVG, amiProgress, checkAmis, unlockOf } from './amis.js';
 import { world, worldsFor, findLevel, isUnlocked } from './worlds.js';
 import { badgesFor, checkBadges } from './badges.js';
-import { sayFr } from './anglais/voice.js';
+import { sayFr, soon, hush } from './anglais/voice.js';
 import { esc, modal, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, parentGate } from './ui.js';
 import { confetti } from './confetti.js';
 import './emojis.js';
@@ -26,6 +26,7 @@ function route() {
   const p = store.current();
   const [, page, arg] = hash.split('/');
   window.scrollTo(0, 0);
+  hush();
   document.querySelector('.snow')?.remove();
   document.querySelectorAll('.modal').forEach((m) => m.remove()); // ferme les fenêtres restées ouvertes
 
@@ -242,7 +243,7 @@ function renderHome(p) {
   root.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => { sfx.tap(); nav(`#/monde/${b.dataset.world}`); }));
   if (noel) document.body.insertAdjacentHTML('beforeend', snowHTML());
   // Au CP, Mahana dit bonjour à voix haute (une fois par visite)
-  if (store.classeOf(p) === 'CP' && !spokenHello.has(p.id)) { spokenHello.add(p.id); setTimeout(() => sayFr(msg), 500); }
+  if (store.classeOf(p) === 'CP' && !spokenHello.has(p.id)) { spokenHello.add(p.id); soon(() => sayFr(msg)); }
   // Amis déjà mérités (progression d'avant leur arrivée, ou badge gagné ailleurs)
   const fresh = checkAmis(p);
   if (fresh.length) { store.save(); setTimeout(() => showAmis(fresh).then(() => nav('#/accueil')), 400); }
@@ -524,6 +525,7 @@ function renderOptions(p) {
 // ---------- Démarrage ----------
 
 addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); }); // jeu quitté ou écran éteint
 route();
 
 // Empêche le « tirer pour rafraîchir » du navigateur (Firefox ignore la règle CSS overscroll-behavior) :

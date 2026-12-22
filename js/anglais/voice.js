@@ -44,6 +44,11 @@ export function speak(text, { manual = false, queue = false, lang = 'en' } = {})
   synth.speak(u);
 }
 
+// Lecture automatique, juste après l'affichage d'un écran ; hush() l'annule si l'enfant est déjà parti
+let later;
+export function soon(fn) { clearTimeout(later); later = setTimeout(fn, 300); }
+export function hush() { clearTimeout(later); synth?.cancel(); }
+
 export const sayBtn = (text, cls = '', lang = 'en') =>
   `<button class="say ${cls}" data-say="${text.replace(/"/g, '&quot;')}" data-lang="${lang}" aria-label="Écouter">🔊</button>`;
 
