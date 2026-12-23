@@ -62,7 +62,7 @@ async def main():
             if (l.id === 'cp-ma-longueurs' && !q.stage && +q.answer !== Math[/long/.test(q.say) ? 'max' : 'min'](...keys)) bad(l, 'long ou court faux', q);
             const angle = (h) => (h.match(/data-hand="h" transform="rotate\\((\\d+)/)[1] / 30) || 12;
             if (l.id === 'cp-ma-heure' && (q.stage.includes('clock') ? angle(q.stage) !== +q.answer : q.options.some(o => angle(o.html) !== +o.key))) bad(l, 'heure fausse', q);
-            const nom = (e) => WORDS.find(w => w.e === e).m, cellules = [...q.stage.matchAll(/<i class="[^"]*">([^<]+)</g)].map(x => nom(x[1]));
+            const nom = (e) => WORDS.find(w => w.e === e)?.m, cellules = [...q.stage.matchAll(/<i class="[^"]*">([^<]+)</g)].map(x => nom(x[1]));
             if (l.id === 'cp-ma-places') {
               const i = cellules.findIndex(m => new RegExp(m + ' \\\\?$').test(q.say)), pas = /gauche/.test(q.say) ? -1 : /droite/.test(q.say) ? 1 : /dessus/.test(q.say) ? -3 : 3;
               if (cellules[i + pas] !== q.answer) bad(l, 'place fausse', q);
@@ -72,6 +72,37 @@ async def main():
               const r = q.layout === 'pics' ? f.indexOf(q.answer) : dit;
               const ord = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième'];
               if (q.layout === 'pics' ? !q.say.includes(ord[r]) : +q.answer !== r + (/place/.test(q.say) ? 1 : 0)) bad(l, 'rang faux', q);
+            }
+            const LJ = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'], LM = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], LS = ['printemps','été','automne','hiver'];
+            const liste = { 'cp-ma-jours': LJ, 'cp-ma-mois': LM, 'cp-ma-saisons': LS }[l.id];
+            if (liste) {
+              const at = (x) => liste.indexOf(x), N = liste.length, ok = at(q.answer);
+              const v = q.say.match(/juste (après|avant) (?:l'|le )?(\\p{L}+)/u), e = q.say.match(/entre (\\p{L}+) et (\\p{L}+)/u);
+              if (v && ok !== (at(v[2]) + (v[1] === 'après' ? 1 : N - 1)) % N) bad(l, 'voisin faux', q);
+              if (e && (ok !== (at(e[1]) + 1) % N || ok !== (at(e[2]) + N - 1) % N)) bad(l, 'entre faux', q);
+            }
+            if (l.id === 'cp-ma-hier-demain') {
+              const T = { Hier: -1, Aujourd: 0, Demain: 1 }, [a, c] = q.say.split('. ').map(x => T[x.match(/^\\p{L}+/u)[0]]);
+              if (LJ.indexOf(q.answer) !== (LJ.indexOf(q.say.match(/(\\p{L}+)\\./u)[1]) + c - a + 7) % 7) bad(l, 'jour faux', q);
+            }
+            if (l.id === 'cp-ma-calendrier') {
+              const c = document.createElement('div'); c.innerHTML = q.stage;
+              const cases = [...c.querySelectorAll('i')], col = (d) => LJ[cases.findIndex(x => x.textContent === String(d)) % 7], nb = +cases.at(-1).textContent;
+              const j = q.say.match(/semaine est le (\\d+)/), t = q.say.match(/tombe un (\\p{L}+)/u), s = q.say.match(/le (\\d+)\\. Quelle sera la date dans (une semaine|deux|trois)/);
+              if (!j && !t && !s && +q.answer !== nb) bad(l, 'durée fausse', q);
+              if (nb !== new Date(2027, LM.indexOf(c.querySelector('b').textContent) + 1, 0).getDate()) bad(l, 'mois trop long ou trop court', q);
+              if (j && col(j[1]) !== q.answer) bad(l, 'jour faux', q);
+              if (t && keys.some(k => (col(k) === t[1]) !== (k === q.answer))) bad(l, 'date fausse', q);
+              if (s && +q.answer !== +s[1] + { 'une semaine': 7, deux: 2, trois: 3 }[s[2]]) bad(l, 'date fausse', q);
+            }
+            if (l.id === 'cp-ma-agenda') {
+              const c = document.createElement('div'); c.innerHTML = q.stage;
+              const pris = [...c.querySelectorAll('.cp-agenda > span')].map(x => [x.querySelector('small').textContent, x.querySelector('svg')?.getAttribute('aria-label')?.split(',')[0] || x.querySelector('.pic-emoji')?.textContent]).filter(x => x[1]);
+              const nomDe = (x) => WORDS.find(w => w.e === x)?.m || x, qui = pris.map(([d, x]) => [d, nomDe(x)]);
+              const dit = (re) => q.say.match(re)?.[1].replace(/^l[ea] /, '');
+              const a = dit(/^Quel jour vient (.+) \\?/), b = dit(/Mahana le (.+) \\?/), d = dit(/juste après (.+) \\?/);
+              const bon = a ? qui.find(x => x[1] === a)?.[0] : b ? qui.find(x => x[0] === b)?.[1] : qui[qui.findIndex(x => x[1] === d) + 1]?.[1];
+              if (pris.length !== 4 || bon?.toLowerCase() !== q.answer) bad(l, 'agenda faux', q);
             }
             const ap = q.say.match(/juste (après|avant) (\\d+)/); if (ap && +q.answer !== +ap[2] + (ap[1] === 'après' ? 1 : -1)) bad(l, 'voisin faux', q);
             if (l.id.startsWith('cp-ma-lettres') && q.stage.includes('cp-word') && !q.stage.includes(enLettres(+q.answer))) bad(l, 'lettres', q);

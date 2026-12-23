@@ -4,6 +4,8 @@ import { enLettres, rand, pick, shuffle, blocks, collection, dots, crayon, regle
 import { ANIMAUX, picOpt } from './francais.js';
 import { argent } from '../argent.js';
 import { createClock } from '../heure/clock.js';
+import { AMIS, amiSVG } from '../amis.js'; // amis.js lit aussi LEVELS : ne s'en servir qu'au moment de fabriquer une question
+import { current } from '../store.js';
 
 export const CHAPTERS = [
   { id: 'nombres', emoji: '🔢', title: 'Les nombres', subtitle: 'Compter, lire et comparer' },
@@ -11,6 +13,7 @@ export const CHAPTERS = [
   { id: 'malin', emoji: '🧠', title: 'Calculer malin', subtitle: 'Soustraire, jouer avec les dizaines' },
   { id: 'mesures', emoji: '🪙', title: 'Mesurer', subtitle: 'Les euros, l\'heure et la règle' },
   { id: 'espace', emoji: '🔎', title: 'Formes et places', subtitle: 'Les formes, la file, gauche et droite' },
+  { id: 'temps', emoji: '⏳', title: 'Le temps qui passe', subtitle: 'Les jours, les mois, les saisons' },
 ];
 
 export const num = (n) => `<span class="cp-num">${n}</span>`;
@@ -554,6 +557,166 @@ function places() {
   };
 }
 
+// ---------- Le temps qui passe ----------
+
+const JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const mod = (i, n) => (i + n) % n;
+const motOpt = (m, correct) => ({ key: m, html: `<span class="cp-word cp-word--opt">${m}</span>`, correct, say: m });
+// 4 mots de la liste : le bon, les pièges choisis, puis d'autres au hasard
+const motOptions = (liste, ok, pieges = []) =>
+  shuffle([...new Set([ok, ...pieges, ...shuffle(liste)])].slice(0, 4)).map((m) => motOpt(m, m === ok));
+const trouMot = '<span class="blank">?</span>';
+const bande = (mots) => `<div class="cp-suite">${mots.map((m) => (m ? `<span>${m}</span>` : trouMot)).join('')}</div>`;
+
+// Jours ou mois : ce qui vient juste après, juste avant, ou entre les deux
+function suite(liste, quel, sens) {
+  return () => {
+    const n = liste.length, i = rand(0, n - 1), ok = liste[i];
+    const avant = liste[mod(i - 1, n)], apres = liste[mod(i + 1, n)];
+    const kind = pick(['apres', 'apres', 'avant', 'entre']);
+    const base = { layout: 'mots', optSay: true, answer: ok, fill: ok };
+    const chante = `Récite ${sens} dans l'ordre, depuis le début : ${liste.slice(0, 3).join(', ')}…`;
+    if (kind === 'entre') {
+      return { ...base, say: `Quel ${quel} se trouve entre ${avant} et ${apres} ?`, short: `Entre ${avant} et ${apres} ?`, goal: `Quel ${quel} manque ?`,
+        stage: bande([avant, null, apres]), options: motOptions(liste, ok, [avant, apres]),
+        good: { html: `<b>${avant}, ${ok}, ${apres}</b>`, say: `${avant}, ${ok}, ${apres}.` }, hint: () => ({ html: chante, say: chante }) };
+    }
+    const after = kind === 'apres', ref = after ? avant : apres, mot = after ? 'après' : 'avant';
+    return { ...base, say: `Quel ${quel} vient juste ${mot} ${ref} ?`, short: `Juste ${mot} ${ref} ?`, goal: `Quel ${quel} vient juste <b>${mot}</b> ${ref} ?`,
+      stage: bande(after ? [ref, null] : [null, ref]),
+      options: motOptions(liste, ok, [liste[mod(i + (after ? -2 : 2), n)], ref]), // le piège : le voisin de l'autre côté
+      good: { html: `Juste ${mot} <b>${ref}</b>, c'est <b>${ok}</b>.`, say: `Juste ${mot} ${ref}, c'est ${ok}.` }, hint: () => ({ html: chante, say: chante }) };
+  };
+}
+
+function hierDemain() {
+  const i = rand(0, 6), jour = (k) => JOURS[mod(i + k, 7)]; // jour(0) : aujourd'hui
+  const [connu, cache] = pick([[0, 1], [0, -1], [-1, 0], [1, 0], [-1, 1]]); // [−1, 1] : hier → demain
+  const PHRASE = { '-1': 'Hier, c\'était', 0: 'Aujourd\'hui, c\'est', 1: 'Demain, ce sera' };
+  const ok = jour(cache);
+  const carte = (k, nom) => `<span class="${k ? '' : 'is-jour'}"><small>${nom}</small>${k === connu ? `<b>${jour(k)}</b>` : k === cache ? trouMot : '<b>…</b>'}</span>`;
+  const dit = `${PHRASE[-1]} ${jour(-1)}. ${PHRASE[0]} ${jour(0)}. ${PHRASE[1]} ${jour(1)}.`;
+  const aide = { 1: 'Demain, c\'est le jour juste après aujourd\'hui.', '-1': 'Hier, c\'est le jour juste avant aujourd\'hui.', 0: connu < 0 ? 'Aujourd\'hui, c\'est le jour juste après hier.' : 'Aujourd\'hui, c\'est le jour juste avant demain.' }[cache];
+  return {
+    say: `${PHRASE[connu]} ${jour(connu)}. ${PHRASE[cache]} quel jour ?`,
+    goal: 'Trouve le jour qui manque',
+    stage: `<div class="cp-jours">${carte(-1, 'hier')}${carte(0, 'aujourd\'hui')}${carte(1, 'demain')}</div>`,
+    layout: 'mots', optSay: true,
+    options: motOptions(JOURS, ok, [jour(-cache || -connu), jour(connu)]),
+    answer: ok, fill: ok,
+    good: { html: `Hier : <b>${jour(-1)}</b>. Aujourd'hui : <b>${jour(0)}</b>. Demain : <b>${jour(1)}</b>.`, say: dit },
+    hint: () => ({ html: aide, say: aide }),
+  };
+}
+
+// a : avec son article · mois : seulement ceux qui sont en entier dans la saison (mars, juin, septembre et décembre en ont deux)
+const SAISONS = [
+  { m: 'printemps', a: 'le printemps', e: '🌸', mois: ['avril', 'mai'], c: [['🪺', 'Les oiseaux font leur nid.'], ['🌱', 'Les graines germent, et les feuilles repoussent sur les arbres.']] },
+  { m: 'été', a: 'l\'été', e: '🌞', mois: ['juillet', 'août'], c: [['🏊', 'Il fait très chaud, on se baigne dans la mer.'], ['🎒', 'L\'école est finie : ce sont les grandes vacances.']] },
+  { m: 'automne', a: 'l\'automne', e: '🍂', mois: ['octobre', 'novembre'], c: [['🌰', 'On ramasse les châtaignes dans la forêt.'], ['🍄', 'Les champignons poussent, et les feuilles tombent des arbres.']] },
+  { m: 'hiver', a: 'l\'hiver', e: '⛄', mois: ['janvier', 'février'], c: [['🧣', 'Il fait très froid, on met une écharpe et des gants.'], ['🌙', 'La nuit tombe très tôt, et parfois il neige.']] },
+];
+const saisonHTML = (s) => `<span class="opt-pic"><span class="cp-saison">${s.e}<b>${s.m}</b></span></span>`;
+
+function saisons() {
+  const i = rand(0, 3), s = SAISONS[i];
+  const base = { layout: 'pics', optSay: true, answer: s.m,
+    options: shuffle(SAISONS).map((x) => ({ key: x.m, html: saisonHTML(x), correct: x === s, say: x.a })) };
+  const kind = pick(['indice', 'indice', 'mois', 'suite']);
+  if (kind === 'indice') {
+    const [e, texte] = pick(s.c);
+    return { ...base, say: `${texte} C'est quelle saison ?`, goal: 'C\'est quelle saison ?',
+      stage: `<div class="cp-problem"><span class="cp-problem__e">${e}</span><p>${texte}</p></div>`,
+      good: { html: `C'est <b>${s.a}</b> !`, say: `C'est ${s.a}.` },
+      hint: (k) => { const x = SAISONS.find((y) => y.m === k); return { html: `<b>${cap(x.a)}</b>, c'est plutôt ça : ${x.c[0][1]}`, say: `${cap(x.a)}, c'est plutôt ça :| ${x.c[0][1]}` }; } };
+  }
+  if (kind === 'mois') {
+    const m = pick(s.mois);
+    return { ...base, say: `Au mois ${/^[ao]/.test(m) ? 'd\'' : 'de '}${m}, c'est quelle saison ?`, goal: `Au mois ${/^[ao]/.test(m) ? 'd\'' : 'de '}<b>${m}</b>, c'est quelle saison ?`,
+      stage: big(`<span class="cp-word">${m}</span>`),
+      good: { html: `<b>${cap(m)}</b>, c'est <b>${s.a}</b>.`, say: `${cap(m)}, c'est ${s.a}.` },
+      hint: () => ({ html: 'Quel temps fait-il ce mois-là ?<br>Janvier, c\'est l\'hiver. Juillet, c\'est l\'été.', say: 'Quel temps fait-il ce mois-là ? Janvier, c\'est l\'hiver. Juillet, c\'est l\'été.' }) };
+  }
+  const after = Math.random() < 0.5, ref = SAISONS[mod(i + (after ? -1 : 1), 4)], mot = after ? 'après' : 'avant';
+  return { ...base, say: `Quelle saison vient juste ${mot} ${ref.a} ?`, goal: `Quelle saison vient juste <b>${mot}</b> ${ref.a} ?`,
+    stage: `<div class="cp-suite">${after ? `<span>${ref.e} ${ref.m}</span>${trouMot}` : `${trouMot}<span>${ref.e} ${ref.m}</span>`}</div>`, fill: `${s.e} ${s.m}`,
+    good: { html: `Juste ${mot} ${ref.a}, c'est <b>${s.a}</b>.`, say: `Juste ${mot} ${ref.a}, c'est ${s.a}.` },
+    hint: () => ({ html: 'Printemps, été, automne, hiver… et ça recommence !', say: 'Printemps, été, automne, hiver, et ça recommence.' }) };
+}
+
+// Un mois : la colonne du premier jour (0 = lundi) et le nombre de jours ; ici : le jour à entourer
+const DUREES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const calendrier = (nom, debut, duree, ici = 0) => `<div class="cp-cal"><b>${nom}</b>${JOURS.map((j) => `<small>${j.slice(0, 3)}</small>`).join('')}${'<i></i>'.repeat(debut)}${
+  Array.from({ length: duree }, (_, k) => `<i${k + 1 === ici ? ' class="is-ici"' : ''}>${k + 1}</i>`).join('')}</div>`;
+
+function calendrierQ() {
+  const m = rand(0, 11), debut = rand(0, 6), duree = DUREES[m];
+  const jourDu = (d) => JOURS[(debut + d - 1) % 7];
+  const kind = pick(['jour', 'jour', 'date', 'plus', 'duree']);
+  const cal = (ici) => calendrier(MOIS[m], debut, duree, ici);
+  if (kind === 'jour') {
+    const d = rand(2, duree), ok = jourDu(d), j = JOURS.indexOf(ok);
+    return { say: `Quel jour de la semaine est le ${d} ?`, short: `Et le ${d} ?`, goal: `Quel jour de la semaine est le <b>${d}</b> ?`, stage: cal(),
+      layout: 'mots', optSay: true, options: motOptions(JOURS, ok, [JOURS[mod(j - 1, 7)], JOURS[mod(j + 1, 7)]]), answer: ok,
+      good: { html: `Le <b>${d}</b> est un <b>${ok}</b>.`, say: `Le ${d},| c'est un ${ok}.` },
+      hint: () => ({ html: `Trouve le <b>${d}</b>, puis monte tout en haut de sa colonne.`, say: `Trouve le ${d},| puis monte tout en haut de sa colonne.` }) };
+  }
+  if (kind === 'date') {
+    const d = rand(2, duree), ok = jourDu(d);
+    const autres = shuffle(Array.from({ length: duree - 1 }, (_, k) => k + 2).filter((x) => jourDu(x) !== ok)).slice(0, 3);
+    return { say: `Touche une date qui tombe un ${ok}.`, short: `Un ${ok}.`, goal: `Touche une date qui tombe un <b>${ok}</b>`, stage: cal(),
+      options: shuffle([d, ...autres]).map((x) => ({ key: String(x), html: num(x), correct: x === d })), answer: String(d),
+      good: { html: `Le <b>${d}</b> est un <b>${ok}</b>.`, say: `Le ${d},| c'est un ${ok}.` },
+      hint: (k) => ({ html: `Le <b>${k}</b>, c'est un ${jourDu(+k)}.<br>Cherche dans la colonne « ${ok.slice(0, 3)} ».`, say: `Le ${k},| c'est un ${jourDu(+k)}. Cherche dans la colonne du ${ok}.` }) };
+  }
+  if (kind === 'plus') {
+    const [t, quand] = pick([[7, 'dans une semaine'], [7, 'dans une semaine'], [2, 'dans deux jours'], [3, 'dans trois jours']]);
+    const d = rand(2, duree - t), ans = d + t;
+    return { say: `Aujourd'hui, c'est le ${d}.| Quelle sera la date ${quand} ?`, goal: `C'est le <b>${d}</b>. Quelle sera la date <b>${quand}</b> ?`, stage: cal(d),
+      options: numOptions(ans, [d + 1, d + (t === 7 ? 6 : 7), d + 10], 1, duree), answer: String(ans),
+      good: { html: `${cap(quand)}, ce sera le <b>${ans}</b>.`, say: `${cap(quand)}, ce sera| le ${ans}.` },
+      hint: () => (t === 7
+        ? { html: 'Une semaine, c\'est <b>7 jours</b>.<br>Descends d\'une ligne : c\'est le même jour !', say: 'Une semaine, c\'est 7 jours. Descends d\'une ligne : c\'est le même jour.' }
+        : { html: `Pars du <b>${d}</b> et avance de <b>${t}</b> cases.`, say: `Pars du ${d},| et avance de ${t} cases.` }) };
+  }
+  return { say: 'Combien de jours y a-t-il dans ce mois ?', goal: `Combien de jours y a-t-il en <b>${MOIS[m]}</b> ?`, stage: cal(),
+    options: numOptions(duree, [28, 30, 31, 7], 1, 31), answer: String(duree),
+    good: { html: `En <b>${MOIS[m]}</b>, il y a <b>${duree} jours</b>.`, say: `En ${MOIS[m]}, il y a| ${duree} jours.` },
+    hint: () => ({ html: 'Regarde le <b>dernier</b> nombre du calendrier.', say: 'Regarde le dernier nombre du calendrier.' }) };
+}
+
+// Les visiteurs de Mahana : les amis déjà gagnés (les autres restent secrets), complétés par des animaux.
+// Sans joueur (tools/voix.py, tools/check_cp.py) : tout le monde
+const ami = (a) => ({ m: a.id, n: a.name, html: amiSVG(a, 60) });
+const animal = (w) => ({ m: w.m, n: le(w), html: `<span class="pic-emoji">${w.e}</span>` });
+function visiteurs() {
+  const p = current(), gagnes = AMIS.filter((a) => !p || p.amis?.includes(a.id)).map(ami), animaux = ANIMAUX.map(animal);
+  return p ? [...shuffle(gagnes), ...shuffle(animaux)].slice(0, 4) : shuffle([...gagnes, ...animaux]).slice(0, 4);
+}
+const agendaHTML = (jours, qui) => `<div class="cp-agenda">${JOURS.map((j, k) => `<span><small>${j}</small>${jours.includes(k) ? qui[jours.indexOf(k)].html : ''}</span>`).join('')}</div>`;
+
+function agenda() {
+  const qui = shuffle(visiteurs()), jours = shuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, 4).sort((a, b) => a - b); // qui[i] vient le jours[i]
+  const i = rand(0, 3), v = qui[i], jour = JOURS[jours[i]];
+  const stage = agendaHTML(jours, qui);
+  const good = { html: `<b>${cap(v.n)}</b> vient le <b>${jour}</b>.`, say: `${cap(v.n)}| vient le ${jour}.` };
+  const pics = { layout: 'pics', optSay: true, options: shuffle(qui).map((x) => ({ key: x.m, html: `<span class="opt-pic">${x.html}</span>`, correct: x === v, say: x.n })), answer: v.m };
+  const kind = pick(['jour', 'qui', 'apres']);
+  if (kind === 'jour') {
+    return { say: `Quel jour vient ${v.n} ?`, goal: `Quel jour vient <b>${v.n}</b> ?`, stage, good,
+      layout: 'mots', optSay: true, options: motOptions(JOURS, jour, jours.filter((k) => k !== jours[i]).map((k) => JOURS[k]).slice(0, 2)), answer: jour,
+      hint: () => ({ html: `Cherche <b>${v.n}</b>, puis lis le jour écrit au-dessus.`, say: `Cherche ${v.n},| puis lis le jour écrit au-dessus.` }) };
+  }
+  if (kind === 'qui' || !i) {
+    return { ...pics, say: `Qui vient voir Mahana le ${jour} ?`, short: `Et le ${jour} ?`, goal: `Qui vient voir Mahana le <b>${jour}</b> ?`, stage, good,
+      hint: () => ({ html: `Cherche la case où il est écrit <b>${jour}</b>.`, say: `Cherche la case où il est écrit ${jour}.` }) };
+  }
+  const avant = qui[i - 1];
+  return { ...pics, say: `Qui vient juste après ${avant.n} ?`, goal: `Qui vient juste <b>après</b> ${avant.n} ?`, stage, good,
+    hint: () => ({ html: `Pars de <b>${avant.n}</b> et avance, jour après jour, jusqu'au prochain visiteur.`, say: `Pars de ${avant.n},| et avance, jour après jour, jusqu'au prochain visiteur.` }) };
+}
+
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example = '', sayIntro = null) => ({ id: `cp-ma-${id}`, chapter, emoji, title, subtitle, make, intro, example, sayIntro });
@@ -631,4 +794,22 @@ export const LEVELS = [
   L('places', 'espace', '✋', 'Gauche ou droite ?', 'à côté, au-dessus…', places,
     'Pour trouver ta <b>gauche</b>, écarte tes pouces, le dos de tes mains vers toi : la main gauche dessine un <b>L</b> !',
     `<div class="cp-calc cp-calc--ex"><span class="cp-txt">gauche</span><span class="cp-op">← →</span><span class="cp-txt">droite</span></div>`),
+
+  L('jours', 'temps', '🌞', 'Les jours', 'lundi, mardi, mercredi…', suite(JOURS, 'jour', 'les jours'),
+    'Dans une semaine, il y a <b>7 jours</b> : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.<br>Après <b>dimanche</b>, ça recommence : c\'est <b>lundi</b> !',
+    `<div class="cp-words">${JOURS.map((j) => `<span>${j}</span>`).join('')}</div>`),
+  L('hier-demain', 'temps', '👣', 'Hier et demain', 'hier, aujourd\'hui, demain', hierDemain,
+    '<b>Hier</b>, c\'est le jour juste avant aujourd\'hui. <b>Demain</b>, c\'est le jour juste après.<br>Si aujourd\'hui c\'est mardi, hier c\'était lundi, et demain ce sera mercredi.',
+    '<div class="cp-jours"><span><small>hier</small><b>lundi</b></span><span class="is-jour"><small>aujourd\'hui</small><b>mardi</b></span><span><small>demain</small><b>mercredi</b></span></div>'),
+  L('mois', 'temps', '🎂', 'Les mois', 'janvier, février, mars…', suite(MOIS, 'mois', 'les mois'),
+    'Dans une année, il y a <b>12 mois</b> : janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre.<br>Et toi, quel est le mois de ton anniversaire ?',
+    `<div class="cp-words">${MOIS.map((m, i) => `<span><b>${i + 1}</b> ${m}</span>`).join('')}</div>`),
+  L('saisons', 'temps', '🍂', 'Les saisons', 'printemps, été, automne, hiver', saisons,
+    'Dans une année, il y a <b>4 saisons</b> : le printemps, l\'été, l\'automne et l\'hiver. Après l\'hiver, le printemps revient !',
+    `<div class="cp-examples">${SAISONS.map((s) => `<span>${s.e}<b>${s.m}</b></span>`).join('')}</div>`),
+  L('calendrier', 'temps', '📅', 'Le calendrier', 'trouver une date', calendrierQ,
+    'Sur un calendrier, chaque ligne est une <b>semaine</b>, et chaque colonne est un <b>jour</b>.<br>Pour savoir quel jour est le <b>14</b>, trouve le 14, puis monte en haut de sa colonne : c\'est un <b>jeudi</b> !',
+    calendrier('octobre', 4, 31, 14)),
+  L('agenda', 'temps', '🐾', 'L\'agenda de Mahana', 'qui vient, et quel jour ?', agenda,
+    'Toute la semaine, des amis viennent voir Mahana. Regarde bien l\'agenda : qui vient, et quel jour ?<br>Les amis que tu as gagnés viennent aussi !'),
 ];
