@@ -10,10 +10,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 async def icons(browser):
     svg = (ROOT / 'icons/icon.svg').read_text()
-    for size, name, pad in [(192, 'icon-192.png', 0), (512, 'icon-512.png', 0), (512, 'icon-maskable-512.png', 60)]:
+    for size, name, pad in [(192, 'icon-192.png', 0), (512, 'icon-512.png', 0), (512, 'icon-maskable-512.png', 36)]:
         pg = await browser.new_page(viewport={'width': size, 'height': size})
         inner = size - 2 * pad
-        await pg.set_content(f'<body style="margin:0;background:#9bd88f;display:grid;place-items:center;height:100vh">'
+        await pg.set_content(f'<body style="margin:0;background:#55a552;display:grid;place-items:center;height:100vh">'
                              f'<div style="width:{inner}px;height:{inner}px">{svg.replace("<svg ", f"<svg width={inner} height={inner} ", 1)}</div></body>')
         await pg.screenshot(path=str(ROOT / 'icons' / name), omit_background=False)
         await pg.close()
