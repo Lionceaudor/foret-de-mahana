@@ -7,14 +7,15 @@ from playwright.async_api import async_playwright
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8765/'
 OUT = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/fb-cp'); OUT.mkdir(parents=True, exist_ok=True)
 
-# Fausse synthèse vocale : on note ce qui est dit et dans quelle langue
+# On note les fichiers de voix demandés, et si le lecteur joue ; la voix du téléphone ne doit jamais servir
 SPY = """
 window.__said = [];
-class U { constructor(t) { this.text = t; this.lang = ''; } }
-window.SpeechSynthesisUtterance = U;
-Object.defineProperty(window, 'speechSynthesis', { value: {
-  speak: (u) => { window.__said.push([u.lang, u.text]); window.__on = true; }, cancel() { window.__on = false; }, getVoices: () => [
-    { lang: 'fr-FR', name: 'Française' }, { lang: 'en-GB', name: 'English' }], addEventListener() {} } });
+const get = window.fetch;
+window.fetch = (u, ...a) => { if (String(u).startsWith('voix/')) window.__said.push(u); return get(u, ...a); };
+HTMLMediaElement.prototype.play = function () { window.__on = true; return Promise.resolve(); };
+HTMLMediaElement.prototype.pause = function () { window.__on = false; };
+window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => window.__said.push('téléphone : ' + u.text), cancel() {} } });
 """
 
 OLD = {"version": 4, "currentId": "t", "muted": True, "voiceOff": False, "profiles": [{
@@ -57,7 +58,7 @@ async def main():
             for qi in range(14):
                 if await pg.locator('.end').count(): break
                 said = await pg.evaluate('window.__said.slice(-1)[0]')
-                if not said or said[0] != 'fr-FR': problems.append(f'{lid} : consigne pas lue en français ({said})')
+                if not said or not said.startswith('voix/fr/'): problems.append(f'{lid} : consigne pas lue en français ({said})')
                 if qi == 0: await shot(f'20-{lid}-question')
                 ans = await pg.get_attribute('[data-stage]', 'data-answer')
                 opts = pg.locator('.option')
@@ -77,6 +78,9 @@ async def main():
             for _ in range(4):
                 if await pg.locator('.modal [data-close]').count():
                     await pg.locator('.modal [data-close]').first.click(); await pg.wait_for_timeout(300)
+
+        phone = await pg.evaluate("window.__said.filter(s => s.startsWith('téléphone'))")
+        if phone: problems.append(f'lu par la voix du téléphone : {phone[:5]}')
 
         # Le bouton retour du téléphone coupe la voix, même si l'on part avant qu'elle commence
         for wait in (50, 600):

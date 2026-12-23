@@ -266,7 +266,8 @@ function renderHome(p) {
   root.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => { sfx.tap(); nav(`#/monde/${b.dataset.world}`); }));
   if (noel) document.body.insertAdjacentHTML('beforeend', snowHTML());
   // Au CP, Mahana dit bonjour à voix haute (une fois par visite)
-  if (store.classeOf(p) === 'CP' && !spokenHello.has(p.id)) { spokenHello.add(p.id); soon(() => sayFr(msg)); }
+  const said = msg.replace(` <b>${esc(p.name)}</b>`, '').replace(` ${esc(p.name)} !`, ' !'); // sans le prénom : il n'a pas de fichier audio
+  if (store.classeOf(p) === 'CP' && !spokenHello.has(p.id)) { spokenHello.add(p.id); soon(() => sayFr(said)); }
   // Amis déjà mérités (progression d'avant leur arrivée, ou badge gagné ailleurs)
   const fresh = checkAmis(p);
   if (fresh.length) { store.save(); setTimeout(() => showAmis(fresh).then(() => nav('#/accueil')), 400); }
@@ -362,7 +363,7 @@ function renderMap(p, w) {
     sfx.oops();
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
     dock(l, note);
-    if (w.fr) sayFr(`${note} ${l.title}`);
+    if (w.fr) sayFr(`${note}| ${l.title}`);
   }));
   // Fait défiler jusqu'au niveau à jouer
   if (play) setTimeout(() => root.querySelector(`[data-level="${play.id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
@@ -514,6 +515,7 @@ function renderOptions(p) {
       <h2>🔊 Son</h2>
       ${toggle('sfx', !st.muted, 'Bruitages', 'Pièces, bravo, confettis…')}
       ${toggle('voice', !st.voiceOff, 'Voix', store.classeOf(p) === 'CP' ? 'Les consignes lues à voix haute toutes seules' : 'Les mots anglais lus à voix haute tout seuls')}
+      <p class="soon">Voix : Piper, d'après les corpus SIWIS et Hi-Fi TTS (CC BY 4.0).</p>
     </section>
     <section class="opt">
       <h2>📈 Progression</h2>

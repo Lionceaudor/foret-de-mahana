@@ -1,6 +1,6 @@
 // La Cabane des Mots (français CP) : sons, syllabes, lecture de mots, mots-outils, un/une, un/des, phrases et petites histoires.
 // D'après le programme de français du cycle 2 (2024), attendus du CP. L'enfant ne sait pas encore bien lire :
-// toutes les consignes sont lues par la voix française de l'appareil.
+// toutes les consignes sont lues par la voix française du jeu.
 import { pick, shuffle, rand } from './pics.js';
 
 export const CHAPTERS = [
@@ -121,8 +121,8 @@ function memeSon() {
     layout: 'pics', optSay: true,
     options: shuffle([picOpt(good, true), ...others.map((o) => picOpt(o, false))]),
     answer: good.m,
-    good: { html: `<b>${ref.m}</b> et <b>${good.m}</b> commencent par le même son !`, say: `${ref.m}, ${good.m}. Ils commencent par le même son.` },
-    hint: (k) => ({ html: `Ça, c'est <b>${k}</b>.<br>Écoute bien le début : <b>${ref.m}</b>…`, say: `Ça, c'est ${k}. ${k}, ${ref.m}. Ça ne commence pas pareil.` }),
+    good: { html: `<b>${ref.m}</b> et <b>${good.m}</b> commencent par le même son !`, say: `${ref.m},| ${good.m}. Ils commencent par le même son.` },
+    hint: (k) => ({ html: `Ça, c'est <b>${k}</b>.<br>Écoute bien le début : <b>${ref.m}</b>…`, say: `Ça, c'est ${k}. ${k},| ${ref.m}. Ça ne commence pas pareil.` }),
   };
 }
 
@@ -158,7 +158,7 @@ function compterSyllabes() {
     audio: w.m,
     options: [1, 2, 3, 4].map((k) => ({ key: String(k), html: claps(k), correct: k === n })),
     answer: String(n),
-    good: { html: `<span class="cp-syl">${w.syl.map((s) => `<i>${s}</i>`).join('')}</span><br><b>${n}</b> syllabe${n > 1 ? 's' : ''} !`, say: `${w.dit.join(', ')}. ${n} syllabe${n > 1 ? 's' : ''}.` },
+    good: { html: `<span class="cp-syl">${w.syl.map((s) => `<i>${s}</i>`).join('')}</span><br><b>${n}</b> syllabe${n > 1 ? 's' : ''} !`, say: `${w.dit.join(',| ')}. ${n} syllabe${n > 1 ? 's' : ''}.` },
     hint: () => ({ html: 'Dis le mot doucement en frappant dans tes mains à chaque morceau 👏', say: `Dis le mot doucement, en frappant dans tes mains. ${w.m}.` }),
   };
 }
@@ -319,7 +319,7 @@ function bonneImage() {
     options: shuffle(all.map((x, i) => ({ key: phrase(x), html: scene(x), correct: !i }))),
     answer: s,
     good: { html: `<b>${s}</b>`, say: s },
-    hint: (k) => ({ html: `Ça, c'est : <b>${k}</b><br>Relis la phrase jusqu'au bout.`, say: `Ça, c'est : ${k} Relis la phrase jusqu'au bout.` }),
+    hint: (k) => ({ html: `Ça, c'est : <b>${k}</b><br>Relis la phrase jusqu'au bout.`, say: `Ça, c'est :| ${k} Relis la phrase jusqu'au bout.` }),
   };
 }
 
@@ -333,7 +333,7 @@ function bonnePhrase() {
     options: shuffle(all.map((x, i) => ({ key: phrase(x), html: word(phrase(x), 'cp-word--opt'), correct: !i }))),
     answer: s,
     good: { html: `<b>${s}</b>`, say: s },
-    hint: (k) => ({ html: `Tu as lu : <b>${k}</b><br>Regarde bien l'image.`, say: `Tu as lu : ${k} Regarde bien l'image.` }),
+    hint: (k) => ({ html: `Tu as lu : <b>${k}</b><br>Regarde bien l'image.`, say: `Tu as lu :| ${k} Regarde bien l'image.` }),
   };
 }
 
@@ -476,14 +476,14 @@ function famille() {
   const [ok, ...reste] = shuffle(mots), trois = reste.slice(0, 3);
   const opt = ([e, m]) => ({ key: m, html: `<span class="opt-pic"><span class="pic-emoji">${e}</span></span>`, correct: m === ok[1], say: m });
   return {
-    say: `Voici la famille ${nom} : ${trois.map(([, m]) => m).join(', ')}. Qui va avec eux ?`,
+    say: `Voici la famille ${nom} :| ${trois.map(([, m]) => m).join(',| ')}. Qui va avec eux ?`,
     goal: `Qui va dans la famille <b>${nom}</b> ?`,
     stage: `<div class="cp-pic cp-pic--many">${trois.map(([e]) => `<span class="pic-emoji">${e}</span>`).join('')}</div>`,
     layout: 'pics', optSay: true,
     options: shuffle([opt(ok), ...autres.slice(0, 3).map(([, l]) => opt(pick(l)))]),
     answer: ok[1],
-    good: { html: `<b>${[...trois, ok].map(([, m]) => m).join(', ')}</b> : c'est la famille ${nom} !`, say: `${[...trois, ok].map(([, m]) => m).join(', ')} : c'est la famille ${nom}.` },
-    hint: (k) => ({ html: `<b>${k}</b> : c'est la famille ${FAMILLES.find(([, l]) => l.some(([, m]) => m === k))[0]}.`, say: `${k} : c'est la famille ${FAMILLES.find(([, l]) => l.some(([, m]) => m === k))[0]}.` }),
+    good: { html: `<b>${[...trois, ok].map(([, m]) => m).join(', ')}</b> : c'est la famille ${nom} !`, say: `${[...trois, ok].map(([, m]) => m).join(',| ')},| c'est la famille ${nom}.` },
+    hint: (k) => ({ html: `<b>${k}</b> : c'est la famille ${FAMILLES.find(([, l]) => l.some(([, m]) => m === k))[0]}.`, say: `${k},| c'est la famille ${FAMILLES.find(([, l]) => l.some(([, m]) => m === k))[0]}.` }),
   };
 }
 
@@ -510,7 +510,7 @@ function contraire() {
     audio: m, optSay: true,
     options: shuffle([ok, ...wrong]).map((x) => ({ key: x, html: word(x, 'cp-word--opt'), correct: x === ok, say: x })),
     answer: ok,
-    good: { html: `<b>${m}</b> et <b>${ok}</b> sont des contraires.`, say: `${m}, ${ok}. Ce sont des contraires.` },
+    good: { html: `<b>${m}</b> et <b>${ok}</b> sont des contraires.`, say: `${m},| ${ok}. Ce sont des contraires.` },
     hint: () => ({ html: phraseAide, say: phraseAide }),
   };
 }

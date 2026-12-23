@@ -1,0 +1,9 @@
+Fichiers audio fabriqués avec Piper (https://github.com/OHF-Voice/piper1-gpl) par tools/voix.py.
+Ce sont des voix de synthèse.
+
+voix/fr : modèle fr_FR-siwis-medium (https://huggingface.co/rhasspy/piper-voices).
+  Corpus : The SIWIS French Speech Synthesis Database, Honnet, Lazaridis, Garner et Yamagishi, Université d'Édimbourg,
+  https://datashare.ed.ac.uk/handle/10283/2353, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Modèle de départ : corpus Hi-Fi TTS, lectrice 92 (http://www.openslr.org/109/), licence CC BY 4.0.
+
+voix/en : modèle en_GB-cori-high (même adresse), corpus LibriVox, domaine public.

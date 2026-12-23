@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeu » des mondes du CP (maths et français).
 // L'enfant ne sait pas encore bien lire : chaque consigne est lue à voix haute (voix française),
 // et un bouton 🔊 permet toujours de la réécouter.
-import { sayFr, soon, sayBtn, bindSay, canSpeak, hasFrenchVoice, plain } from '../anglais/voice.js';
+import { sayFr, soon, sayBtn, bindSay, plain } from '../anglais/voice.js';
 import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
@@ -9,7 +9,7 @@ import { save } from '../store.js';
 import { esc, coinsHTML, keypadHTML, bindKeypad } from '../ui.js';
 
 export const ROUND_SIZE = 8;
-const NEXT = ['Et maintenant ?', 'À toi !', 'On continue !'];
+export const NEXT = ['Et maintenant ?', 'À toi !', 'On continue !'];
 // Forme de la consigne, sans le mot écouté ni les nombres : sert à voir si elle se répète
 const frame = (q) => q.say.replace(q.audio || '\0', '').replace(/\d+/g, '#');
 const sayFrBtn = (text, cls = '') => sayBtn(plain(text), cls, 'fr');
@@ -31,23 +31,13 @@ export function renderLesson(root, level, p, nav) {
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
       <div class="bubble">${nb(level.intro)} ${btn(level.sayIntro || level.intro, 'say--inline')}</div>
     </div>
-    <div data-novoice></div>
     ${level.example ? `<div class="card cp-example">${level.example}</div>` : ''}
     <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
   bindSay(root);
   soon(() => say(level.sayIntro || level.intro));
-  if (level.fr) noVoiceWarning(root.querySelector('[data-novoice]'));
   root.querySelector('[data-back]').onclick = () => { sfx.tap(); nav(`#/monde/${level.world}`); };
   root.querySelector('[data-play]').onclick = () => { sfx.tap(); nav(`#/jeu/${level.id}`); };
-}
-
-function noVoiceWarning(el) {
-  setTimeout(() => {
-    if (canSpeak() && hasFrenchVoice()) return;
-    el.innerHTML = `<div class="card card--tip"><span class="card__icon">🔇</span><p>Cet appareil n'a pas de voix française : les consignes ne pourront pas être lues à voix haute.
-      <small>Pour l'ajouter : Paramètres › Langues › Synthèse vocale, puis installer « Français (France) ».</small></p></div>`;
-  }, 1200);
 }
 
 // ---------------- Jeu ----------------

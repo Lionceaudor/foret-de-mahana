@@ -15,7 +15,7 @@ python3 -m http.server 8765
 Chaque profil a une **classe** (CP ou CE2), choisie à la création et modifiable dans Options › Modifier.
 L'accueil n'affiche que les mondes de la classe du joueur.
 
-### CP (consignes lues par la voix française du téléphone : l'enfant ne sait pas encore lire)
+### CP (consignes lues par la voix française du jeu : l'enfant ne sait pas encore lire)
 
 - **La Prairie des Nombres** (maths) : *Les nombres* (compter jusqu'à 20 · dizaines et unités, 23 ≠ 32 · nombres en lettres jusqu'à 20 puis 50 ·
   comparer avec <, >, = · avant, après, entre) et *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute),
@@ -35,7 +35,7 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   6. matin ou après-midi (24 h) · 7. memory horloge ↔ réveil · 8. la journée de Mahana (ranger dans l'ordre)
   9. les durées (heure de fin, durée entre deux heures, placer l'heure de fin, conversions h/min/s/jour) · 10. la vraie horloge (la petite aiguille avance avec les minutes)
 - **Le Sentier de la Découverte** (anglais) : 4 chapitres, consignes en français et mots en anglais,
-  chaque mot prononcé par la voix anglaise (britannique) du téléphone.
+  chaque mot prononcé par une voix britannique.
   - *My body* (7 étapes) : je découvre · j'écoute · je lis · memory · « Can you show me your… ? » (toucher le dessin) · hand/hands, foot/feet · « This is my… »
   - *Numbers* 1 à 20 (6 étapes, dont « How many? ») · *Colours* (5 étapes, dont « What colour is it? ») · *Animals* (5 étapes, dont « What's this? »)
   - Le premier niveau de chaque chapitre est ouvert : on peut suivre l'ordre de la classe.
@@ -77,7 +77,8 @@ js/heure/memory.js, order.js, durees.js     étapes 7, 8 et 9
 js/anglais/levels.js                        vocabulaire, chapitres et niveaux d'anglais
 js/anglais/game.js                          leçon + jeux d'anglais (quiz, « show me », memory)
 js/anglais/body.js                          les enfants dessinés en SVG, style « peluche » (parties du corps à entourer / toucher)
-js/anglais/voice.js                         voix de l'appareil : anglais (en-GB) et français (consignes du CP)
+js/anglais/voice.js                         voix du jeu : lit les fichiers audio de voix/ (la voix du téléphone en secours)
+voix/fr, voix/en                            une phrase ou un mot par fichier MP3, gardé sur le téléphone dès qu'il a servi
 js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, fabrication des questions
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
@@ -86,6 +87,7 @@ js/argent.js                                pièces et billets (images de img/ar
 js/ce2/monnaie.js                           Marché des Écureuils : pièces et billets, étal, questions
 js/ce2/mesures.js                           Rivière des Mesures : chapitres, niveaux, questions, dessins (règle, balance, verre, figures)
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
+tools/voix.py                               à relancer après un changement de texte lu à voix haute : fabrique les MP3 manquants avec Piper
 tools/emojis.py                             à relancer après l'ajout d'un émoji : copie son image et refait la liste
 tools/capture.py                            parcours de base + captures (Galaxy S21 simulé) + icônes PNG
 tools/test_etapes.py                        joue les étapes 7 à 9 et prend des captures
@@ -99,9 +101,11 @@ tools/test_sauvegarde.py                    enregistre, efface, recharge ; refus
 tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas
 tools/test_double_appui.py                  un double appui ne saute ni l'explication, ni une question, ni un badge (chromium ou firefox)
 tools/test_bilan.py                         vérifie le classement des niveaux et l'écran, avec une sauvegarde pleine, vide et ancienne
-tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie la voix française et la migration en CE2
+tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie les fichiers de voix et la migration en CE2
 ```
 
 Lors d'une mise en ligne, changer `VERSION` dans `sw.js`.
 
 Images des émojis : [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft, licence MIT (`img/emojis-LICENSE.txt`).
+
+Voix : fabriquées avec [Piper](https://github.com/OHF-Voice/piper1-gpl), modèles [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) (français, CC BY 4.0) et Cori (anglais britannique, domaine public) ; détails dans `voix/LICENSE.txt`.
