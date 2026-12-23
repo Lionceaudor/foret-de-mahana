@@ -1,12 +1,18 @@
 // La Montagne des Nombres (CE2) : les nombres jusqu'à 10 000, le calcul malin et les opérations posées.
+// Les problèmes sont dans problemes.js, les fractions dans fractions.js.
 // D'après le programme de mathématiques du cycle 2 (2024). Les questions passent par le moteur du CP (cp/game.js).
 import { enLettres, pick, rand, shuffle } from '../cp/pics.js';
 import { LECTURE, SIGNES, choix, nombre } from './mesures.js';
+import * as P from './problemes.js';
+import * as F from './fractions.js';
 
 export const CHAPTERS = [
   { id: 'grands', emoji: '🏔️', title: 'Les grands nombres', subtitle: 'Lire et ranger jusqu\'à 10 000' },
   { id: 'malin', emoji: '🧠', title: 'Calculer malin', subtitle: 'Des astuces pour aller vite' },
   { id: 'poser', emoji: '✏️', title: 'Poser une opération', subtitle: 'En colonnes, comme sur le cahier' },
+  { id: 'problemes', emoji: '💡', title: 'Les problèmes', subtitle: 'Bien lire, puis calculer' },
+  { id: 'fractions', emoji: '🍕', title: 'Les fractions', subtitle: 'Des parts égales' },
+  { id: 'sommet', emoji: '🚩', title: 'Le sommet', subtitle: 'Tout ce que tu sais faire' },
 ];
 
 const BLANK = '<span class="blank">?</span>';
@@ -82,7 +88,7 @@ function lettres() {
   if (enChiffres) return { ...q, goal: 'Écris ce nombre en chiffres', stage: grand(`<span class="cp-word">${enLettres(n)}</span>`), options: choix(n, pieges(n)) };
   return {
     ...q, goal: 'Lis ce nombre', stage: grand(`<span class="cp-num">${nombre(n)}</span>`), layout: 'words',
-    options: choix(n, pieges(n).filter((x) => enLettres(x).length <= 32)).map((o) => ({ ...o, html: `<span class="cp-word cp-word--opt">${enLettres(Number(o.key))}</span>` })),
+    options: choix(n, [...pieges(n), 1000 + n % 1000, 2000 + n % 1000].filter((x) => enLettres(x).length <= 32)).map((o) => ({ ...o, html: `<span class="cp-word cp-word--opt">${enLettres(Number(o.key))}</span>` })),
   };
 }
 
@@ -307,6 +313,19 @@ const poser = (signe, min, max) => () => {
 };
 const melange = () => poser(pick(['+', '−']), 0, 3)();
 
+// ---------- Le sommet ----------
+
+const PROBLEMES = [P.reunir, P.plusMoins, P.foisPlusMoins, P.partager, P.SANS_TABLEAU];
+const guide = () => P.probleme(...pick([PROBLEMES, P.DEUX_ETAPES, P.TROIS_ETAPES]))();
+
+// Au pavé de chiffres : on ne peut pas deviner. Il faut donc une réponse en chiffres.
+function sommet() {
+  const make = pick([compterBlocs, place, decomposer, graduee, parDizaine('+', [9, 19, 29, 39]), parDizaine('−', [9, 19, 29, 39]), foisDix, doublesMoities, P.probleme(...PROBLEMES), P.probleme(...P.DEUX_ETAPES)]);
+  let q;
+  do q = make(); while (Number.isNaN(Number(q.answer)));
+  return { ...q, pad: true, hint: () => ({ html: q.hint().html.split('<div class="ce2-barres')[0] }) }; // pas la place pour un schéma au-dessus du pavé
+}
+
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({
@@ -357,4 +376,33 @@ export const LEVELS = [
     '4 − 6, on ne peut pas ! Alors on <b>casse une dizaine</b> : on barre le 3, il reste <b>2</b> dizaines. Et on a 10 unités de plus : 4 devient <b>14</b>. Maintenant, 14 − 6 = <b>8</b>.', modele(3834, 1356, '−')),
   L('melange', 'poser', '🏆', 'Tout mélanger', 'additions et soustractions', melange,
     'Regarde bien le <b>signe</b> avant de commencer ! Avec +, on garde une retenue. Avec −, on casse une dizaine.'),
+
+  L('sens', 'problemes', '🤔', 'Ajouter ou enlever ?', 'choisir le signe', P.sens,
+    'Mahana a donné 56 images. Il lui en reste 217. Combien en avait-elle <b>au début</b> ?<br>Elle a donné, mais on cherche le <b>tout</b> : il faut donc <b>ajouter</b> !', P.barres(['', ['? au début', 1]], ['', [217, 0.7], [56, 0.3]])),
+  L('plus-moins', 'problemes', '📊', 'De plus, de moins', 'qui en a le plus ?', P.probleme(P.plusMoins),
+    'Bao a 188 étoiles. C\'est 75 <b>de plus</b> que Lani. Attention au piège : c\'est <b>Bao</b> qui en a le plus ! Lani en a donc moins : 188 − 75 = <b>113</b>.', P.barres(['Bao', [188, 1]], ['Lani', ['?', 0.6], [75, 0.4, 'is-ecart']])),
+  L('etapes', 'problemes', '👣', 'En deux étapes', 'la question cachée', P.probleme(...P.DEUX_ETAPES),
+    'Il y a 83 livres. 18 arrivent, puis 27 partent.<br>On cherche d\'abord la <b>question cachée</b> : combien de livres quand les 18 sont arrivés ?', fiche('83 + 18 = <b>101</b>', '101 − 27 = <b>74</b>')),
+  L('fois', 'problemes', '×3', 'Fois plus, fois moins', '« fois plus » ou « de plus »', P.probleme(P.foisPlusMoins),
+    'Bao a 24 images. Lani en a <b>4 fois moins</b>. On coupe 24 en <b>4 parts pareilles</b> : 4 × 6 = 24, alors Lani en a <b>6</b>.', P.barres(['Bao', [6, 1], [6, 1], [6, 1], [6, 1]], ['Lani', ['?', 1], ['', 3, 'is-rien']])),
+  L('partager', 'problemes', '🍪', 'Partager', 'avec les tables', P.probleme(P.partager),
+    'On range 42 œufs dans des boîtes de 6. On cherche dans la table de 6 : combien de fois <b>6</b> pour faire <b>42</b> ?', fiche('5 × 6 = 30', '6 × 6 = 36', '<b>7 × 6 = 42</b> : 7 boîtes')),
+  L('facons', 'problemes', '👕', 'Combien de façons ?', 'lire un tableau', P.probleme(P.AVEC_TABLEAU, P.SANS_TABLEAU),
+    'Avec 3 pantalons et 4 tee-shirts, Mahana peut faire <b>4 tenues</b> par pantalon. Il y a 3 lignes : 3 × 4 = <b>12 tenues</b> !', P.TENUES),
+
+  L('fraction', 'fractions', '🍕', 'Lire une fraction', '3 parts sur 8', F.lire,
+    `On coupe en <b>8</b> parts égales, et on en colorie <b>3</b>. On écrit ${F.frac(3, 8)} : trois huitièmes.`, F.bande(3, 8)),
+  L('bande', 'fractions', '📏', 'La bande graduée', 'plus qu\'une unité', F.mesurer,
+    `De 0 à 1, c'est <b>1 unité</b>. Elle est coupée en 4 parts : chacune vaut ${F.frac(1, 4)}. La bande mesure <b>1 unité et</b> ${F.frac(3, 4)}.`, F.graduee(1, 3, 4)),
+  L('egales', 'fractions', '👯', 'Fractions égales', 'découper autrement', F.egales,
+    `On peut couper la même longueur en plus de parts. ${F.frac(1, 2)} et ${F.frac(4, 8)}, c'est <b>pareil</b> !`, F.deuxBandes([1, 2], [4, 8])),
+  L('comparer-fractions', 'fractions', '⚖️', 'Comparer des fractions', '&lt;, &gt; ou =', F.comparer,
+    `Plus on coupe en parts, plus les parts sont <b>petites</b>. Alors ${F.frac(5, 12)} est plus petit que ${F.frac(5, 8)}.`, F.deuxBandes([5, 12], [5, 8])),
+  L('calculer-fractions', 'fractions', '🧮', 'Ajouter et enlever', 'des parts de même taille', F.calculer,
+    `1 dixième + 3 dixièmes = <b>4 dixièmes</b>. On ajoute les nombres du <b>haut</b>. Celui du <b>bas</b> ne change pas : les parts ont toujours la même taille !`, F.bande(4, 10)),
+
+  L('guide', 'sommet', '🧭', 'Les problèmes du guide', 'jusqu\'à 3 étapes', guide,
+    'Le guide de la montagne prend son temps : il lit le problème <b>deux fois</b>, il cherche la question cachée, puis il calcule. Fais comme lui !'),
+  L('sommet', 'sommet', '🏁', 'Le grand mélange', 'au pavé de chiffres', sommet,
+    'Te voilà tout près du sommet ! Nombres, calculs et problèmes : tape ta réponse avec les chiffres, puis touche <b>OK</b>.'),
 ];

@@ -23,6 +23,37 @@ async def main():
           const rangs = (t) => [...t.matchAll(/(\\d+)\\s(unité|dizaine|centaine|millier)/g)].reduce((s, [, k, r]) => s + k * RANG[r], 0);
 
           // L'opération posée, refaite sur le papier : on relit les chiffres affichés, puis on vérifie chaque retenue
+          const fracs = (e) => [...e.querySelectorAll('.ce2-frac')].map((f) => f.textContent);
+          const quot = (f) => { const [a, b] = f.split('/').map(Number); return a / b; };
+          const part = (svg) => { const c = [...svg.querySelectorAll('[fill]')]; return c.filter((x) => x.getAttribute('fill') !== '#fff').length + '/' + c.length; };
+          const pres = (a, b) => Math.abs(a - b) < 1e-9;
+          const total = (html) => { // un calcul affiché, avec ou sans fractions
+            const t = html.replace('?', '').replace(/\\s/g, '').replace(/×/g, '*').replace(/−/g, '-');
+            return /^[\\d+*/-]+$/.test(t) ? Function('return ' + t)() : NaN;
+          };
+          const vues = {}; // chaque sorte de problème, à relire à l'œil
+          const probleme = (q, s) => {
+            const p = s.querySelector('p').textContent.replace(/\\u2060/g, ''), dits = (p + ' 2 3').match(/\\d+/g).map(Number);
+            vues[p.replace(/\\d+/g, '#').replace(/Bao|Lani|Hina|Nalu|Momo|Koa/g, 'X').replace(/images|coquillages|étoiles|châtaignes|livres|fraises/g, 'O')] ??= p + ' → ' + el(q.good.html.replace(/<br>/g, ' ; ')).textContent;
+            const connus = new Set(dits);
+            const ok = q.good.html.split('<br>').every((l) => { // chaque calcul est juste et part de nombres connus
+              const m = el(l).textContent.replace(/^\\S+ : /, '').match(/^([\\d\\s+−×]+)=\\s*(\\d+)/);
+              if (!m || total(m[1]) !== Number(m[2])) return false;
+              const sur = m[1].match(/\\d+/g).map(Number).every((x) => connus.has(x) || x === int(q.good.html.match(/<b>(\\d+)/)[1]));
+              connus.add(Number(m[2])); return sur;
+            });
+            const t = s.querySelector('table');
+            return ok && Number(el(q.good.html).querySelector('b').textContent.match(/\\d+/)[0]) === Number(q.order ? q.order[1] : q.answer) && (!t || t.querySelectorAll('tr + tr td').length === Number(q.answer));
+          };
+          const fraction = (q, s, goal) => {
+            const parts = [...s.querySelectorAll('.ce2-part')].map(part), fs = fracs(s), mots = { demi: 2, tiers: 3, quart: 4, cinquième: 5, sixième: 6, huitième: 8, dixième: 10, douzième: 12 };
+            if (/Quelle part/.test(goal)) return parts[0] === q.answer;
+            if (/Quel dessin/.test(goal)) return fs[0] === q.answer && q.options.every((o) => part(el(o.html)) === o.key);
+            if (/Écris/.test(goal)) { const [, k, n] = s.textContent.match(/(\\d+)\\s(tiers|[a-zè]+?)s?$/); return q.answer === k + '/' + mots[n]; }
+            if (/égale/.test(goal)) return parts[0] === fs[0] && parts[1] === '0/' + q.answer.split('/')[1] && pres(quot(fs[0]), quot(q.answer)) && q.options.filter((o) => pres(quot(o.key), quot(q.answer))).length === 1;
+            const [g, d] = s.querySelector('.cp-calc').textContent.replace('?', q.answer).split('='); // « Calcule » et « Trouve ce qui manque »
+            return pres(total(g), total(d)) && q.options.filter((o) => pres(quot(o.key), quot(q.answer))).length === 1;
+          };
           const posee = (q) => {
             const s = el(q.stage).querySelector('.ce2-posee'), signe = s.firstElementChild.textContent;
             const cols = [...s.children].slice(1).reverse();
@@ -41,6 +72,10 @@ async def main():
           const juste = (q, id) => {
             const s = el(q.stage), txt = s.textContent, goal = el(q.goal).textContent;
             if (s.querySelector('.ce2-posee')) return posee(q);
+            if (s.querySelector('.cp-problem')) return probleme(q, s);
+            if (/bande bleue/.test(goal)) { const [u, k, d] = q.answer.split(' ').map(Number), large = Number(s.querySelector('rect').getAttribute('width')) / 140; return pres(large, u + k / d) && q.options.filter((o) => { const [a, x, y] = o.key.split(' ').map(Number); return pres(a + x / y, large); }).length === 1; }
+            if (s.querySelector('.ce2-frac') && s.querySelector('.blank--sign')) { const [x, y] = fracs(s).map(quot); return (pres(x, y) ? 0 : Math.sign(x - y)) === Number(q.answer); }
+            if (s.querySelector('.ce2-frac, .ce2-part') || id === 'ce2-nb-fraction') return fraction(q, s, goal);
             if (s.querySelector('.ce2-blocs')) return [...s.querySelectorAll('.ce2-blocs div')].reduce((t, d) => t + d.querySelectorAll('svg').length * { 9: 1, 5: 10, 46: 100, 58: 1000 }[d.firstChild.getAttribute('width')], 0) === int(q.answer);
             if (q.order) { const v = q.order.map(int); return v.every((x, i) => !i || (/petit au plus grand/.test(goal) ? x > v[i - 1] : x < v[i - 1])); }
             if (s.querySelector('.blank--sign')) { const [x, y] = [...s.querySelectorAll('.ce2-mesure')].map((e) => val(e.textContent)); return Math.sign(x - y) === Number(q.answer); }
@@ -59,6 +94,7 @@ async def main():
             const [g, d] = txt.replace('?', q.answer).split('=');
             return val(g) === val(d);
           };
+          const id5 = new Set(['ce2-nb-sens']); // deux signes et trois nombres
           for (const l of LEVELS) {
             for (let k = 0; k < 300; k++) {
               const round = makeRound(l);
@@ -67,19 +103,19 @@ async def main():
                 n++;
                 const keys = q.options.map((o) => o.key), hints = q.order ? q.order.map((_, i) => q.hint('', i).html) : [q.hint(keys.find((x) => x !== q.answer)).html];
                 const bad = (why) => pb.push([l.id, why, el(q.goal + ' ' + q.stage).textContent, q.answer, keys, hints]);
-                const nbKeys = q.layout === 'three' ? 3 : q.layout === 'chiffres' ? 10 : 4;
+                const nbKeys = q.layout === 'three' ? 3 : q.layout === 'chiffres' ? 10 : id5.has(l.id) ? 5 : 4;
                 if (keys.length !== nbKeys || new Set(keys).size !== nbKeys) bad('réponses différentes');
                 if (q.order ? !q.order.every((x) => keys.includes(x)) : q.options.filter((o) => o.correct).length !== 1 || !q.options.find((o) => o.correct && o.key === q.answer)) bad('bonne réponse');
                 if (!juste(q, l.id)) bad('réponse fausse');
-                const txt = el([q.goal, q.stage, q.good.html, ...hints, ...q.options.map((o) => o.html)].join(' ')).textContent;
+                const txt = el([q.goal, q.stage, q.good.html, ...hints, ...q.options.map((o) => o.html)].join(' ').replace(/</g, ' <')).textContent;
                 if (hints.some((h) => !h) || /undefined|NaN|null|÷|\\d[.,]\\d|-\\d/.test(txt)) bad('texte');
                 const egal = el(q.good.html).textContent.split('=').map(val);
-                if (egal.length === 2 && egal[0] !== egal[1]) bad('explication fausse');
+                if (egal.length === 2 && !/ce2-frac|unité|ième|quart|tiers|demi|cp-/.test(q.good.html) && !q.stage.includes('cp-problem') && egal[0] !== egal[1]) bad('explication fausse');
                 if (q.fill !== undefined && (q.stage.match(/class="blank/g) || []).length !== 1) bad('un seul trou');
               }
             }
           }
-          return [LEVELS.length + ' niveaux, ' + n + ' questions testées', pb.length + ' problèmes', ...pb.slice(0, 12).map((x) => x.join(' | '))];
+          return [LEVELS.length + ' niveaux, ' + n + ' questions testées', pb.length + ' problèmes', ...pb.slice(0, 12).map((x) => x.join(' | ')), ...Object.values(vues)];
         }""")
         for line in r: print(line)
         await b.close()
