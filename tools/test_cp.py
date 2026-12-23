@@ -66,8 +66,9 @@ async def main():
                     wrong = next(i for i, k in enumerate(keys) if k != ans)
                     await opts.nth(wrong).click(); await pg.wait_for_timeout(300)
                     if li in (1, 4, 13, 15): await shot(f'21-{lid}-erreur')
-                if not await pg.locator('.sheet.is-open').count():
-                    await opts.nth(keys.index(ans)).click(); await pg.wait_for_timeout(300)
+                while not await pg.locator('.sheet.is-open').count():  # une seule réponse, ou une étiquette après l'autre
+                    ans = await pg.get_attribute('[data-stage]', 'data-answer')
+                    await pg.locator(f'.option[data-key="{ans}"]').first.click(); await pg.wait_for_timeout(300 if len(keys) <= 4 else 50)
                 if qi == 0 and li in (0, 1, 2, 4, 8, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25): await shot(f'22-{lid}-bravo')
                 await pg.locator('.sheet.is-open .btn').last.click(); await pg.wait_for_timeout(450)
             await pg.wait_for_timeout(2200)
@@ -96,7 +97,7 @@ async def main():
         st = await pg.evaluate("JSON.parse(localStorage.getItem('foret-bambou-v1'))")
         if st['version'] != 5 or st['profiles'][0].get('classe') != 'CE2': problems.append(f"migration : {st['version']} {st['profiles'][0].get('classe')}")
         ids = await pg.eval_on_selector_all('[data-world]', 'els => els.map(e => e.dataset.world)')
-        if ids != ['heure', 'anglais', 'tables', 'monnaie', 'conjugaison']: problems.append(f'mondes affichés au CE2 : {ids}')
+        if ids != ['heure', 'anglais', 'tables', 'monnaie', 'conjugaison', 'mesures']: problems.append(f'mondes affichés au CE2 : {ids}')
         await shot('50-accueil-ce2')
         # « Modifier » : passer en CP puis revenir en CE2
         await pg.goto(URL + '#/modifier'); await pg.wait_for_timeout(400)

@@ -228,7 +228,7 @@ const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({
 const ER_LIST = Object.keys(ER);
 const GROUPS = [
   ['etre-avoir', '⭐', 'Être et avoir', 'les deux verbes les plus utiles', ['être', 'avoir']],
-  ['er', '🎵', 'Les verbes en -er', 'chanter, jouer, danser…', ER_LIST],
+  ['er', '🎵', 'Les verbes en -\u2060er', 'chanter, jouer, danser…', ER_LIST],
   ['aller-faire', '🎒', 'Aller, faire, dire', 'des verbes qui n\'en font qu\'à leur tête', ['aller', 'faire', 'dire']],
   ['venir-voir', '🔭', 'Venir, voir, prendre…', 'et partir, pouvoir, vouloir', ['venir', 'partir', 'prendre', 'pouvoir', 'voir', 'vouloir']],
 ];

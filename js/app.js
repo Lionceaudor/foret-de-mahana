@@ -7,9 +7,10 @@ import { AMIS, amiOf, amiSVG, amiProgress, checkAmis, unlockOf } from './amis.js
 import { nb } from './shell.js';
 import { world, worldsFor, findLevel, isUnlocked, levelToPlay } from './worlds.js';
 import { renderReview, toReview } from './revoir.js';
+import { renderBilan } from './bilan.js';
 import { badgesFor, checkBadges } from './badges.js';
 import { sayFr, soon, hush } from './anglais/voice.js';
-import { esc, modal, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, parentGate } from './ui.js';
+import { esc, modal, calm, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, parentGate } from './ui.js';
 import { confetti } from './confetti.js';
 import './emojis.js';
 
@@ -28,6 +29,7 @@ function route() {
   const p = store.current();
   const [, page, arg] = hash.split('/');
   window.scrollTo(0, 0);
+  calm(root);
   hush();
   document.querySelector('.snow')?.remove();
   document.querySelectorAll('.modal').forEach((m) => m.remove()); // ferme les fenêtres restées ouvertes
@@ -54,6 +56,7 @@ function route() {
     case 'amis': return renderAmis(p);
     case 'badges': return renderBadges(p);
     case 'options': return renderOptions(p);
+    case 'bilan': return renderBilan(root, p, nav);
     case 'modifier': return renderNewProfile(false, p);
     default: return renderHome(p);
   }
@@ -519,6 +522,7 @@ function renderOptions(p) {
         <div><b>${time}</b><small>de jeu</small></div>
         <div><b>${p.stats.correct}</b><small>bonnes réponses</small></div>
       </div>
+      <button class="opt-row" data-bilan><span class="opt-row__txt"><b>Bilan pour les parents</b><small>Ce qui est acquis et ce qui coince</small></span><span class="pill">Voir</span></button>
       <button class="opt-row" data-save><span class="opt-row__txt"><b>Enregistrer dans un fichier</b><small>Tous les profils, à garder en cas de perte</small></span><span class="pill">Enregistrer</span></button>
       <button class="opt-row" data-load><span class="opt-row__txt"><b>Recharger une sauvegarde</b><small>Remplace les profils de cet appareil</small></span><span class="pill">Choisir</span></button>
       <button class="opt-row" data-reset-world><span class="opt-row__txt"><b>Recommencer un monde</b><small>Remet ses étoiles à zéro, garde les pièces et les objets</small></span><span class="pill">Choisir</span></button>
@@ -543,6 +547,7 @@ function renderOptions(p) {
     sfx.tap();
     renderOptions(p);
   }));
+  root.querySelector('[data-bilan]').onclick = () => { sfx.tap(); nav('#/bilan'); };
   root.querySelector('[data-save]').onclick = () => { sfx.tap(); saveBackup(); };
   root.querySelector('[data-load]').onclick = loadBackup;
   root.querySelector('[data-reset-world]').onclick = async () => {

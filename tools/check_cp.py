@@ -23,12 +23,21 @@ async def main():
             n++;
             if (l.id === 'cp-fr-lettre' && q.answer === 'ch' && q.options.some(o => o.key === 'c')) bad(l, 'c est juste aussi', q);
             const keys = q.options.map(o => o.key);
+            if (q.order) { // étiquettes à poser dans l'ordre : toutes sont là, et les cases aussi
+              const reste = [...keys]; q.order.forEach(x => { const i = reste.indexOf(x); if (i < 0) bad(l, 'étiquette absente', q); reste.splice(i, 1); });
+              if (reste.some(x => q.order.includes(x))) bad(l, 'étiquette en trop déjà dans le mot', q);
+              if (q.order.join(q.stage.includes('--mots') ? ' ' : '') !== q.answer || q.stage.split('<b></b>').length - 1 !== q.order.length) bad(l, 'ordre ou cases', q);
+              if (!q.good.say || !q.say || /undefined|NaN|null/.test(q.say + q.stage + q.hint().say)) bad(l, 'texte', q);
+              continue;
+            }
             if (keys.length < 2 || keys.length > 4) bad(l, 'nombre de réponses', q);
             if (new Set(keys).size !== keys.length) bad(l, 'réponses en double', q);
+            const faux = q.options.find(o => !o.correct).key, h2 = q.hint(faux);
+            if (/undefined|NaN|null/.test(h2.html + h2.say)) bad(l, 'indice', q);
             if (q.options.filter(o => o.correct).length !== 1 || !q.options.find(o => o.correct && o.key === q.answer)) bad(l, 'bonne réponse', q);
             if (!q.say || !q.goal || !q.good?.html || !q.good?.say) bad(l, 'texte manquant', q);
             if (/undefined|NaN|null/.test(q.say + q.goal + q.stage + q.good.html + q.good.say + q.options.map(o => o.html).join(''))) bad(l, 'undefined/NaN dans le texte', q);
-            if (l.id.startsWith('cp-ma-') && l.id !== 'cp-ma-comparer') {
+            if (l.id.startsWith('cp-ma-') && l.id !== 'cp-ma-comparer' && !keys.every(x => /^\\p{L}+$/u.test(x))) {
               if (keys.some(x => !/^\\d+$/.test(x) || +x > 100)) bad(l, 'nombre hors du champ du CP', q);
             }
             if (new Set(q.options.map(o => o.html)).size !== q.options.length) bad(l, 'réponses affichées en double', q);
@@ -41,7 +50,28 @@ async def main():
             if (cmp) { const [a, c] = [+cmp[1], +cmp[2]]; if ((a < c ? '<' : a > c ? '>' : '=') !== q.answer) bad(l, 'signe faux', q); }
             const d = q.say.match(/^Quel est le double de (\\d+)/); if (d && +q.answer !== 2 * d[1]) bad(l, 'double faux', q);
             const h = q.say.match(/^Quelle est la moitié de (\\d+)/); if (h && +q.answer * 2 !== +h[1]) bad(l, 'moitié fausse', q);
-            const t = q.say.match(/^(\\d+) (plus|moins) 10 \\?$/); if (t && +q.answer !== +t[1] + (t[2] === 'plus' ? 10 : -10)) bad(l, '±10 faux', q);
+            const t = q.say.match(/^(\\d+) (plus|moins) (\\d+) \\?$/); if (t && +q.answer !== +t[1] + (t[2] === 'plus' ? +t[3] : -t[3])) bad(l, '± dizaines faux', q);
+            const mo = q.say.match(/^(\\d+) moins (\\d+|combien) égale (\\d+|combien) \\?$/);
+            if (mo) { const [a, bb, c] = mo.slice(1).map(x => x === 'combien' ? +q.answer : +x); if (a - bb !== c) bad(l, 'soustraction fausse', q); }
+            const textes = (h) => [...h.matchAll(/argent\\/(\\d+)\\.svg/g)].reduce((s, x) => s + x[1] / 100, 0);
+            if (l.id === 'cp-ma-monnaie') {
+              if (q.stage ? textes(q.stage) !== +q.answer : q.options.some(o => textes(o.html) !== +o.key)) bad(l, 'somme fausse', q);
+              if (!q.stage && +q.answer !== Math[/plus/.test(q.say) ? 'max' : 'min'](...keys)) bad(l, 'plus ou moins faux', q);
+            }
+            if (l.id === 'cp-ma-longueurs' && !q.stage && +q.answer !== Math[/long/.test(q.say) ? 'max' : 'min'](...keys)) bad(l, 'long ou court faux', q);
+            const angle = (h) => (h.match(/data-hand="h" transform="rotate\\((\\d+)/)[1] / 30) || 12;
+            if (l.id === 'cp-ma-heure' && (q.stage.includes('clock') ? angle(q.stage) !== +q.answer : q.options.some(o => angle(o.html) !== +o.key))) bad(l, 'heure fausse', q);
+            const nom = (e) => WORDS.find(w => w.e === e).m, cellules = [...q.stage.matchAll(/<i class="[^"]*">([^<]+)</g)].map(x => nom(x[1]));
+            if (l.id === 'cp-ma-places') {
+              const i = cellules.findIndex(m => new RegExp(m + ' \\\\?$').test(q.say)), pas = /gauche/.test(q.say) ? -1 : /droite/.test(q.say) ? 1 : /dessus/.test(q.say) ? -3 : 3;
+              if (cellules[i + pas] !== q.answer) bad(l, 'place fausse', q);
+            }
+            if (l.id === 'cp-ma-file') {
+              const f = [...q.stage.matchAll(/<i>([^<]+)</g)].map(x => nom(x[1])), dit = f.findIndex(m => q.say.includes(' ' + m)) ;
+              const r = q.layout === 'pics' ? f.indexOf(q.answer) : dit;
+              const ord = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième'];
+              if (q.layout === 'pics' ? !q.say.includes(ord[r]) : +q.answer !== r + (/place/.test(q.say) ? 1 : 0)) bad(l, 'rang faux', q);
+            }
             const ap = q.say.match(/juste (après|avant) (\\d+)/); if (ap && +q.answer !== +ap[2] + (ap[1] === 'après' ? 1 : -1)) bad(l, 'voisin faux', q);
             if (l.id.startsWith('cp-ma-lettres') && q.stage.includes('cp-word') && !q.stage.includes(enLettres(+q.answer))) bad(l, 'lettres', q);
            }

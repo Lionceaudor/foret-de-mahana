@@ -2,7 +2,7 @@
 import { article } from './levels.js';
 import { bodyBoard, nextCharacter } from './body.js';
 import { speak, soon, sayBtn, bindSay, canSpeak, hasEnglishVoice } from './voice.js';
-import { gameShell, roundOf, PRAISE, AGAIN, pick } from '../shell.js';
+import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
@@ -36,7 +36,7 @@ export function renderLesson(root, level, p, nav) {
     </header>
     <div class="talk">
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
-      <div class="bubble">Aujourd'hui : <b>${esc(level.subtitle)}</b> !<br>${level.intro}</div>
+      <div class="bubble">${nb(`Aujourd'hui : <b>${esc(level.subtitle)}</b> !<br>${level.intro}`)}</div>
     </div>
     <div data-novoice></div>
     ${level.phrases ? `<div class="card phrases">${level.phrases.map(([en, fr]) => `
@@ -179,12 +179,15 @@ function renderQuiz(root, level, p, nav, replay, review) {
     });
   }
 
+  // La réponse prend la place du « ? » dans la phrase
+  const fill = (q) => $('.blank')?.replaceWith(Object.assign(document.createElement('b'), { textContent: q.answer, className: 'filled' }));
+
   function success(q, attempts, fromEl) {
     done++; S.progress(done / total);
     S.found(q, attempts);
     sfx.good();
     speak(q.after);
-    $('.blank')?.replaceWith(Object.assign(document.createElement('b'), { textContent: q.answer, className: 'filled' }));
+    fill(q);
     S.setMood('cheer');
     S.burst(fromEl);
     const won = S.addCoins(attempts === 0 ? 2 : 1);
@@ -224,6 +227,7 @@ function renderQuiz(root, level, p, nav, replay, review) {
       return;
     }
     reveal();
+    fill(q);
     S.setMood('happy');
     speak(q.after, { queue: q.type === 'listen' });
     S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>La réponse : <b lang="en">${esc(q.after)}</b> ${sayBtn(q.after, 'say--inline')}`);

@@ -1,13 +1,14 @@
 // Horloge à aiguilles en SVG, affichage ou manipulable au doigt.
 // La petite aiguille pointe toujours exactement sur l'heure (pas d'avance avec les minutes),
 // et les deux aiguilles se manipulent indépendamment, chacune aimantée sur son cran.
+// Avec real (dernière étape), c'est une vraie horloge : la petite aiguille avance avec la grande.
 // Code couleur constant dans toute l'appli :
 //   petite aiguille ORANGE = les heures, grande aiguille BLEUE = les minutes.
 import { sfx } from '../sound.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
-export function createClock({ h = 12, m = 0, interactive = false, step = 5, minuteLabels = false, onChange } = {}) {
+export function createClock({ h = 12, m = 0, interactive = false, step = 5, minuteLabels = false, real = false, onChange } = {}) {
   let t = ((h % 12) * 60 + m) % 720; // minutes depuis 12 h 00
 
   const wrap = document.createElement('div');
@@ -55,9 +56,10 @@ export function createClock({ h = 12, m = 0, interactive = false, step = 5, minu
   const hh = wrap.querySelector('[data-hand="h"]');
   const mh = wrap.querySelector('[data-hand="m"]');
   svg.setAttribute('aria-label', 'Horloge');
+  if (real) mh.after(hh); // les aiguilles se croisent : la petite, dessus, reste visible et facile à attraper
 
   function render() {
-    hh.setAttribute('transform', `rotate(${(Math.floor(t / 60) % 12) * 30})`);
+    hh.setAttribute('transform', `rotate(${real ? t / 2 : Math.floor(t / 60) * 30})`);
     mh.setAttribute('transform', `rotate(${(t % 60) * 6})`);
   }
   render();
@@ -99,9 +101,11 @@ export function createClock({ h = 12, m = 0, interactive = false, step = 5, minu
       const before = t;
       if (dragging === 'm') {
         const nm = (Math.round(a / 6 / step) * step) % 60;
-        t = Math.floor(t / 60) * 60 + nm;
+        // Vraie horloge : par le chemin le plus court, donc passer le 12 change d'heure
+        if (real) t = (t + ((nm - (t % 60) + 89) % 60) - 29 + 720) % 720;
+        else t = Math.floor(t / 60) * 60 + nm;
       } else {
-        const nh = Math.round(a / 30) % 12;
+        const nh = Math.round((a - (real ? (t % 60) / 2 : 0) + 360) / 30) % 12;
         t = nh * 60 + (t % 60);
       }
       if (t !== before) { render(); sfx.tick(); onChange?.(api.get()); }

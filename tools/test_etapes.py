@@ -1,6 +1,6 @@
-"""Joue automatiquement les étapes 7, 8 et 9 (Galaxy S21 simulé) et prend des captures.
+"""Joue automatiquement les étapes 7 à 10 (Galaxy S21 simulé) et prend des captures.
 Usage : uv run --with playwright python tools/test_etapes.py [url] [dossier]"""
-import sys, asyncio, pathlib, math, json
+import re, sys, asyncio, pathlib, math, json
 from playwright.async_api import async_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8765/'
@@ -125,6 +125,55 @@ async def main():
           return [n, bad.length, bad.slice(0, 4)];
         }""")
         print('DURÉES', r)
+
+        # ---- Étape 10 : la vraie horloge ----
+        await pg.goto(URL + '#/lecon/heure-10'); await pg.wait_for_timeout(500); await shot('34-lecon-vraie-horloge')
+        await pg.evaluate("window.scrollTo(0, 900)"); await pg.wait_for_timeout(300); await shot('35-lecon-vraie-horloge-suite')
+        # La petite aiguille suit la grande, passer le 12 change d'heure, et la déplacer garde les minutes
+        r = await pg.evaluate("""async () => {
+          const { createClock } = await import('./js/heure/clock.js');
+          const c = createClock({ h: 2, m: 45, real: true, interactive: true });
+          c.el.style.cssText = 'position:fixed;inset:0 auto auto 0;width:200px;z-index:9999'; document.body.append(c.el);
+          const svg = c.el.querySelector('svg'), box = svg.getBoundingClientRect(), out = [];
+          svg.setPointerCapture = () => {};
+          const turn = (hand, angle) => {
+            const a = angle * Math.PI / 180, at = { bubbles: true, clientX: box.left + box.width / 2 + Math.sin(a) * 60, clientY: box.top + box.height / 2 - Math.cos(a) * 60 };
+            c.el.querySelector(`[data-hand="${hand}"]`).dispatchEvent(new PointerEvent('pointerdown', at)); svg.dispatchEvent(new PointerEvent('pointerup', at));
+            out.push(`${c.get().h}:${c.get().m} ${c.el.querySelector('[data-hand="h"]').getAttribute('transform')}`);
+          };
+          turn('m', 30); turn('m', 330); turn('h', 25); turn('m', 30); turn('m', 210); turn('m', 30); turn('m', 330); turn('h', 357); turn('m', 0);
+          c.el.remove(); return out;
+        }""")
+        want = ['3:5 rotate(92.5)', '2:55 rotate(87.5)', '12:55 rotate(27.5)', '1:5 rotate(32.5)', '1:35 rotate(47.5)', '2:5 rotate(62.5)', '1:55 rotate(57.5)', '11:55 rotate(357.5)', '12:0 rotate(0)']
+        assert r == want, r
+        await pg.goto(URL + '#/jeu/heure-10'); await pg.wait_for_timeout(500)
+        seen = set()
+        for step in range(12):
+            if await pg.locator('.end').count(): break
+            kind = 'placer' if await pg.locator('[data-check]').count() else 'lire'
+            h, mi = map(int, (await pg.locator('[data-stage]').get_attribute('data-target')).split(':'))
+            if kind == 'lire':
+                angle = float((await pg.get_attribute('.clock__hand--h', 'transform'))[7:-1])
+                assert angle == (h % 12) * 30 + mi / 2, (h, mi, angle)
+                if kind not in seen:
+                    await shot('36-vraie-horloge-lire')
+                    piege = f'{h % 12 + 1} h {mi:02}'  # l'heure d'après : la grosse erreur à travailler
+                    await pg.locator('.option').filter(has_text=re.compile(f'^{piege.replace(" ", chr(92) + "s")}$')).click(); await pg.wait_for_timeout(400)
+                    assert 'pas encore arrivée' in await pg.inner_text('[data-bubble]'); await shot('37-vraie-horloge-indice')
+                await pg.locator('[data-ok]').click()
+            else:
+                if kind not in seen: await shot('38-vraie-horloge-placer')
+                box = await pg.locator('.clock__svg').bounding_box()
+                cx, cy, R = box['x'] + box['width']/2, box['y'] + box['height']/2, box['width']/2
+                await tap(mi * 6, 0.75)
+                at = lambda angle: (cx + math.sin(math.radians(angle))*R*.3, cy - math.cos(math.radians(angle))*R*.3)
+                await pg.mouse.move(*at(float((await pg.get_attribute('.clock__hand--h', 'transform'))[7:-1]))); await pg.mouse.down()
+                await pg.mouse.move(*at((h % 12) * 30 + mi / 2)); await pg.mouse.up()
+                await pg.click('[data-check]')
+            seen.add(kind); await pg.wait_for_timeout(400)
+            await pg.locator('.sheet.is-open .btn').last.click(); await pg.wait_for_timeout(500)  # les appuis sont ignorés pendant 0,4 s (calm, js/ui.js)
+        assert seen == {'lire', 'placer'} and await pg.locator('.end').count(), seen
+        print('VRAIE HORLOGE : bonne')
         print('ERREURS:', errors or 'aucune')
         await b.close()
 

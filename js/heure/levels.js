@@ -136,6 +136,23 @@ export const LEVELS = [
       { tip: 'Astuce de Mahana : pour calculer une durée, passe par l\'heure pile !' },
     ],
   },
+  {
+    id: 'heure-10', emoji: '🕰️', title: 'La vraie horloge', subtitle: 'La petite aiguille avance aussi', real: true,
+    lesson: [
+      { text: `Jusqu'ici, la ${H_} restait sur l'heure pour t'aider.<br>Sur une <b>vraie horloge</b>, elle avance tout doucement <b>avec les minutes</b>&nbsp;!`,
+        clocks: [{ h: 2, m: 0, label: '2 h' }, { h: 2, m: 30, label: '2 h 30' }] },
+      { text: `À <b>2 h 30</b>, la moitié de l'heure est passée : la ${H_} est <b>au milieu</b>, entre le 2 et le 3.` },
+      { text: `À <b>2 h 45</b>, elle est <b>presque sur le 3</b>. Mais elle n'y est pas encore : il est toujours <b>2 heures</b> et 45 minutes&nbsp;!`, clock: { h: 2, m: 45 } },
+      { tip: "Astuce de Mahana : si la petite aiguille est entre deux nombres, l'heure est celui qu'elle vient de passer\u00a0!" },
+    ],
+    types: ['read', 'set'], fmts: ['written'], step: 5,
+    time: () => {
+      let h, m;
+      do { h = rnd(1, 12); m = pick([10, 15, 20, 30, 35, 40, 45, 50, 55]); } while (Math.abs((h % 12) * 5 + m / 12 - m) < 3); // jamais une aiguille sous l'autre
+      return { h, m };
+    },
+    distract: (h, m) => [{ h: norm(h + 1), m }, { h: norm(h - 1), m }, { h, m: (m + 30) % 60 }],
+  },
 ];
 
 export const ROUND_SIZE = 8;
@@ -227,6 +244,9 @@ export function hintFor(level, q, answer) {
   }
   const goodH = answer.h === q.h;
   const goodM = answer.m === q.m;
+  if (level.real && goodM) {
+    return { text: `Les minutes sont justes 👍<br>La ${H_} ${q.type === 'set' ? 'doit être' : 'est'} <b>entre le ${q.h} et le ${norm(q.h + 1)}</b> : elle n'est pas encore arrivée au ${norm(q.h + 1)} !`, hand: 'h' };
+  }
   if (q.type === 'set') {
     if (!goodM) return { text: `La ${M_} doit aller ${minuteTarget(q.m)}.`, hand: 'm' };
     return { text: `Bravo pour la grande aiguille ! 👍<br>Maintenant, la ${H_} doit être ${hourTarget(q.h)}.`, hand: 'h' };

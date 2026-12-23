@@ -30,6 +30,8 @@ async def play(b, classe, part):
         await go(f'#/jeu/{lid}'); await pg.wait_for_timeout(100)
         bas = await pg.evaluate("Math.round(document.querySelector('.game__panel').getBoundingClientRect().bottom)")
         assert bas <= 640, f'{lid} : réponses hors de l\'écran ({bas} px)'
+        coupees = await pg.evaluate("[...document.querySelectorAll('.option')].filter(o => o.scrollHeight > o.clientHeight + 2).length")
+        assert not coupees, f'{lid} : {coupees} réponses débordent de leur bouton'
         for i in range(80):
             if await pg.locator('.end').count(): break
             if lid in ('heure-1', 'ce2-mu-table-2') and i == 0: await shot(lid)

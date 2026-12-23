@@ -6,13 +6,21 @@ import { amiSVG } from './amis.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Un double appui ne doit pas toucher ce qui vient d'apparaître sous le doigt
+export function calm(el) {
+  el.style.pointerEvents = 'none';
+  setTimeout(() => { el.style.pointerEvents = ''; }, 400);
+}
+
 export function modal(html, { onClose, cls = '' } = {}) {
   const el = document.createElement('div');
   el.className = 'modal';
   el.innerHTML = `<div class="modal__box ${cls}" role="dialog" aria-modal="true">${html}</div>`;
   const close = () => { el.classList.add('is-out'); setTimeout(() => el.remove(), 200); onClose?.(); };
+  const box = el.firstElementChild;
+  calm(box);
   el.addEventListener('click', (e) => {
-    if (e.target === el || e.target.closest('[data-close]')) { sfx.tap(); close(); }
+    if ((e.target === el && !box.style.pointerEvents) || e.target.closest('[data-close]')) { sfx.tap(); close(); }
   });
   document.body.append(el);
   return { el, close };

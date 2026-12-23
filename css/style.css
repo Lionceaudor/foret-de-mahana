@@ -361,7 +361,10 @@ small { font-weight: 600; }
   .game__say { font-size: 1rem; line-height: 1.3; margin-bottom: 8px; }
   .game .options { gap: 9px; }
   .game .option { min-height: 54px; padding: 4px 8px; }
+  .game__panel:is(.is-good, .is-reveal) .option .clock { width: 74px; } /* trois horloges de front */
   .game .options--pics .option { height: 88px; }
+  .game .options--pics .cp-scene:is(.cp-scene--sur, .cp-scene--sous) { font-size: 1.7rem; }
+  .options--pics .blocks--opt { height: 76px; }
   .game .options--words .option { min-height: 44px; }
   .game .options--words .cp-word--opt { font-size: 1.2rem; }
   .game .btn { min-height: 52px; padding: 6px 16px; }
@@ -432,7 +435,7 @@ small { font-weight: 600; }
 .opt { background: #fff; border-radius: 20px; padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 4px 0 var(--bois); }
 .opt h2 { font-size: 1.05rem; margin: 2px 0 4px; color: var(--forest-d); }
 .opt-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 0; text-align: left; border-top: 1px solid #f0ebe3; }
-.opt h2 + .opt-row { border-top: 0; }
+.opt h2 + .opt-row, .opt-row:first-child { border-top: 0; }
 .opt-row__icon { font-size: 1.6rem; width: 42px; height: 42px; display: grid; place-items: center; background: #f7e8c8; border-radius: 12px; flex: none; }
 .opt-row__txt { flex: 1; line-height: 1.25; }
 .opt-row__txt small { display: block; color: var(--muted); font-size: 0.9rem; }
@@ -446,6 +449,28 @@ small { font-weight: 600; }
 .opt-stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 4px 0 8px; }
 .opt-stats b { font-family: 'Baloo 2'; font-size: 1.25rem; display: block; }
 .opt-stats small { color: var(--muted); font-size: 0.88rem; }
+
+/* Bilan pour les parents : une couleur par état, toujours écrit en toutes lettres à côté */
+.etat--acquis { --e: #3f8f3a; }
+.etat--cours { --e: #ffb320; }
+.etat--coince { --e: #b4503b; }
+.etat--rien { --e: #e6d8b8; }
+.etat { white-space: nowrap; }
+.etat::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 4px; background: var(--e); }
+.settings .opt-stats:has(.etat) { grid-template-columns: repeat(3, auto); }
+.bilan__note { margin: 4px 0; font-size: 0.95rem; line-height: 1.35; }
+.opt-row__txt .bilan__why { color: #9a3f2c; font-weight: 800; }
+.bilan__world + .bilan__world { border-top: 1px solid #f0ebe3; }
+.bilan__world summary { cursor: pointer; list-style: none; }
+.bilan__world summary::-webkit-details-marker { display: none; }
+.bilan__world summary::after { content: '▾'; font-size: 1.4rem; color: var(--muted); }
+.bilan__world[open] summary::after { rotate: 180deg; }
+.bilan__world h3 { margin: 10px 0 2px; font-size: 1rem; color: var(--forest-d); }
+.bilan__level { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 5px 0; line-height: 1.25; }
+.bilan__level .etat { flex: none; font-size: 0.9rem; }
+/* La tige de bambou : un segment par niveau */
+.tige { display: flex; gap: 2px; margin-top: 6px; }
+.tige i { flex: 1; height: 12px; border-radius: 3px; background: var(--e); }
 
 /* Code parent */
 .gate { text-align: center; }
@@ -691,13 +716,15 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-big .cp-num { font-size: 3.4rem; }
 .cp-word { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--ink); }
 .cp-word--read { font-size: 2.8rem; letter-spacing: 0.04em; color: var(--forest-d); }
-.cp-word--opt { font-size: 1.7rem; }
-.game--conjugaison .cp-word--opt { font-size: min(1.7rem, 6.2vw); } /* « regarderons » tient sur un petit écran */
+.cp-word--opt { font-size: min(1.7rem, 8vw); }
+:is(.game--conjugaison, .game--mesures) .cp-word--opt { font-size: min(1.7rem, 6.2vw); } /* « regarderons » tient sur un petit écran */
 .options--words { grid-template-columns: 1fr; }
 .options--words .cp-word--opt { font-size: 1.4rem; }
 .options--three { grid-template-columns: 1fr 1fr 1fr; }
 .options--cp .option { min-height: 72px; }
 .options--pics .option .pic-emoji { font-size: 3.6rem; }
+@media (max-height: 700px) { .options--pics .option .pic-emoji { font-size: 2.9rem; } }
+.options--pics .cp-scene { font-size: 2.4rem; }
 .cp-letter { font-family: 'Baloo 2', sans-serif; font-size: 2.4rem; line-height: 1; }
 .cp-letter small { font-size: 1.1rem; color: var(--muted); margin-left: 6px; }
 .cp-sign { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1; color: #c0392b; }
@@ -738,6 +765,43 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-claps { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .cp-claps b { font-family: 'Baloo 2', sans-serif; font-size: 1.8rem; line-height: 1; }
 .cp-claps { font-size: 1rem; }
+.cp-dots .is-out { opacity: 0.55; background: linear-gradient(45deg, transparent 42%, var(--ink) 42% 58%, transparent 58%), var(--c); }
+.cp-argent { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-width: 270px; }
+/* Pièces et billets (js/argent.js) */
+.argent { display: block; flex: none; filter: drop-shadow(0 3px 0 rgba(59, 47, 42, 0.3)); }
+.cp-regle text { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; text-anchor: middle; fill: var(--ink); }
+.option .cp-argent { zoom: 0.75; }
+.game .option:has(.cp-argent) { padding: 24px 4px 8px; } /* place pour ✔ et ✕ */
+.cp-unite { font-size: 1.4rem; }
+.option:has(.opt-say) .cp-word--opt { font-size: min(1.45rem, 5.6vw); } /* « descendre » ne passe pas sous le 🔊 */
+.cp-verbes { display: grid; grid-template-columns: auto auto; gap: 4px 28px; font-size: 1.15rem; }
+.cp-big:has(.cp-regle) { width: 100%; padding: 14px 4px; }
+.cp-regle, .cp-crayon { display: block; width: 100%; height: auto; }
+.game .opt-pic .clock { width: 104px; }
+.cp-example .clock { width: 170px; }
+.game .options--pics:has(.clock) .option { height: 114px; padding: 4px; }
+.cp-forme { width: 100%; height: 100%; }
+.cp-pic .cp-forme { padding: 14px; }
+.cp-examples .cp-forme { width: 72px; height: 72px; }
+.cp-solide .clair { fill: rgba(255, 255, 255, 0.4); }
+.cp-solide .fonce { fill: rgba(40, 25, 10, 0.28); }
+.opt-pic .cp-forme { max-height: 100px; }
+.cp-file { display: flex; align-items: flex-end; gap: 3px; padding: 14px 10px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); font-size: min(8.4vw, 2.4rem); line-height: 1; }
+.cp-file--droite { flex-direction: row-reverse; }
+.cp-file b { font-size: 1.5em; }
+.cp-file i, .cp-grille i { font-style: normal; }
+.cp-grille { display: grid; grid-template-columns: repeat(3, 72px); gap: 6px; padding: 10px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); font-size: 2.8rem; line-height: 1; }
+.cp-grille i { display: grid; place-items: center; height: 64px; border-radius: 14px; background: #f7e8c8; }
+.cp-grille .is-ref { background: #ffd76a; box-shadow: inset 0 0 0 4px #b86a00; }
+/* Étiquettes à poser dans les cases */
+.cp-cases { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cp-cases b { min-width: 42px; height: 48px; padding: 0 6px; display: grid; place-items: center; border-radius: 12px; background: #fff8e8; box-shadow: inset 0 0 0 3px #b98a45; font-size: 1.7rem; line-height: 1; }
+.cp-cases--mots b { min-width: 56px; height: 42px; font-size: 1.35rem; }
+.game .options--tiles { display: flex; flex-wrap: wrap; justify-content: center; }
+.game .options--tiles .option { min-width: 62px; min-height: 54px; padding: 4px 14px; }
+.options--tiles .option:disabled:not(.is-bad) { visibility: hidden; } /* posée : sa place reste vide, les autres ne bougent pas */
+.game .game__panel:is(.is-good, .is-reveal) .options--tiles { display: none; }
+.cp-cases b:empty:not(b:empty ~ b) { background: #ffd76a; } /* la case à remplir */
 .cp-pic { display: grid; place-items: center; width: min(46vw, 170px); aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
 .cp-pic .pic-emoji { font-size: 5.2rem; }
 .cp-pic--many { width: auto; min-width: min(46vw, 170px); aspect-ratio: auto; min-height: 130px; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
@@ -782,8 +846,6 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .article { font-size: 1.1rem; line-height: 1.2; }
 .article .emoji { font-size: 1.7rem; }
 
-/* Pièces et billets (js/argent.js) */
-.argent { display: block; flex: none; filter: drop-shadow(0 3px 0 rgba(59, 47, 42, 0.3)); }
 .tas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .game__stage > .tas { max-width: 330px; padding: 16px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
 
@@ -813,6 +875,23 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--tables .node.is-done { background: #ffe9d2; }
 .map--tables .chapter { background: #fffaf0; border: 3px solid #e0a96d; }
 .map--tables .node__emoji { font-family: 'Baloo 2', sans-serif; font-weight: 800; }
+
+/* ---------- La Rivière des Mesures : le sentier est une rivière, les étapes sont des nénuphars ---------- */
+.map--mesures, .game--mesures { --haut: url(../img/fonds/riviere-haut.svg); --fond: url(../img/fonds/riviere.svg); }
+.map--mesures .trail__path path { stroke: #6cc5e8; stroke-width: 44; filter: drop-shadow(0 4px 0 #f0dca8); }
+.map--mesures .node { border-color: #5cb270; box-shadow: 0 5px 0 #3c8a50; }
+.map--mesures .node.is-done { background: #d3f0f2; }
+.map--mesures .chapter { background: #fffaf0; border: 3px solid #7cc5d6; }
+.ce2-mesure { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: min(1.6rem, 7.4vw); line-height: 1.1; white-space: nowrap; }
+.cp-example .cp-calc { box-shadow: none; padding: 0; }
+.ce2-dessin { display: block; width: 100%; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; fill: var(--ink); text-anchor: middle; }
+.game__stage > .ce2-dessin, .game__stage > .cp-calc:has(.ce2-dessin) { width: 100%; }
+.ce2-balance { font-size: 14px; }
+.ce2-verre { max-width: 260px; margin: 0 auto; }
+.ce2-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.ce2-cartes span { padding: 8px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); text-align: center; font-size: 1.9rem; line-height: 1.2; }
+.ce2-cartes b { display: block; font-size: 1.25rem; }
+.ce2-fiche { display: grid; gap: 6px; font-size: 1.2rem; line-height: 1.7; }
 
 /* ---------- Le Jardin des Verbes : prairie fleurie et papillons ---------- */
 .map--conjugaison, .game--conjugaison { --haut: url(../img/fonds/jardin-haut.svg); --fond: url(../img/fonds/jardin.svg); }

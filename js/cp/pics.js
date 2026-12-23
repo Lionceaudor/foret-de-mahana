@@ -47,5 +47,38 @@ export const collection = (n, emoji) =>
     `<span>${emoji.repeat(Math.min(5, n - r * 5))}</span>`).join('')}</div>`;
 
 // Points d'un dé / d'une boîte de 10, pour les doubles
-export const dots = (n, color = '#ff8fab') =>
-  `<span class="cp-dots" style="--c:${color}">${'<i></i>'.repeat(n)}</span>`;
+export const dots = (n, color = '#ff8fab', barres = 0) => // barres : les derniers sont barrés (soustraction)
+  `<span class="cp-dots" style="--c:${color}">${'<i></i>'.repeat(n - barres)}${'<i class="is-out"></i>'.repeat(barres)}</span>`;
+
+// ---------- Mesures et formes ----------
+
+export const COULEURS = ['#e4574c', '#3a8ee6', '#f0a322', '#7b5cc4', '#3f9b4f'];
+
+// Un crayon de n cm, et une règle de 12 cm (1 cm = 24 points)
+const CM = 24;
+const crayonG = (n, c) => { const w = n * CM; return `<rect width="10" height="20" rx="4" fill="#ff8fab"/><rect x="8" width="${w - 24}" height="20" fill="${c}"/><path d="M${w - 16} 0L${w} 10L${w - 16} 20Z" fill="#f2cf9b"/><path d="M${w - 6} 6.3L${w} 10L${w - 6} 13.7Z" fill="#4a3a2c"/>`; };
+export const crayon = (n, c) => `<svg class="cp-crayon" viewBox="0 0 ${12 * CM} 20" aria-hidden="true">${crayonG(n, c)}</svg>`;
+export const regle = (n, c) => `<svg class="cp-regle" viewBox="0 0 ${13 * CM} 88" role="img" aria-label="Un crayon posé sur une règle"><g transform="translate(${CM / 2} 0)">
+  <rect x="-10" y="32" width="${12 * CM + 20}" height="52" rx="6" fill="#ffe08a" stroke="#c99a2e" stroke-width="2"/>
+  <path d="M0 4V44M${n * CM} 10V44" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>${crayonG(n, c)}
+  ${Array.from({ length: 13 }, (_, i) => `<path d="M${i * CM} 32v16" stroke="#4a3a2c" stroke-width="2"/><text x="${i * CM}" y="68">${i}</text>`).join('')}</g></svg>`;
+
+const TRIANGLES = ['50,14 90,82 10,82', '16,16 84,82 16,82', '30,20 94,78 8,78'];
+const FORMES = {
+  disque: () => '<circle cx="50" cy="50" r="40"/>',
+  'carré': () => '<rect x="21" y="21" width="58" height="58"/>',
+  rectangle: () => '<rect x="10" y="30" width="80" height="40"/>',
+  triangle: () => `<polygon points="${pick(TRIANGLES)}"/>`,
+};
+export const forme = (nom) => `<svg class="cp-forme" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${pick([0, 0, 20, -20, 45])} 50 50)" fill="${pick(COULEURS)}" stroke="#4a3a2c" stroke-width="3" stroke-linejoin="round">${FORMES[nom]()}</g></svg>`;
+
+// Les faces : la couleur, puis une plus claire (au-dessus) et une plus foncée (sur le côté)
+const boite = (x, y, w, h, d) => `<path d="M${x} ${y}h${w}v${h}h${-w}z"/><path d="M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z"/><path class="clair" d="M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z"/><path d="M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z"/><path class="fonce" d="M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z"/>`;
+const SOLIDES = {
+  cube: boite(14, 36, 50, 50, 20),
+  'pavé': boite(4, 48, 70, 32, 20),
+  boule: '<circle cx="50" cy="50" r="40"/><path class="fonce" d="M78 22A40 40 0 0 1 22 78A44 44 0 0 0 78 22Z"/><ellipse class="clair" cx="36" cy="32" rx="12" ry="8" transform="rotate(-35 36 32)"/>',
+  cylindre: '<path d="M22 22V78A28 11 0 0 0 78 78V22Z"/><path class="fonce" d="M60 32V88A28 11 0 0 0 78 78V22Z"/><ellipse cx="50" cy="22" rx="28" ry="11"/><ellipse class="clair" cx="50" cy="22" rx="28" ry="11"/>',
+  'cône': '<path d="M50 6L82 78A32 12 0 0 1 18 78Z"/><path class="fonce" d="M50 6L82 78A32 12 0 0 1 60 89Z"/>',
+};
+export const solide = (nom) => `<svg class="cp-forme cp-solide" viewBox="0 0 100 100" aria-hidden="true"><g fill="${pick(COULEURS)}">${SOLIDES[nom]}</g></svg>`;

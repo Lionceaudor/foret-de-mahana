@@ -1,10 +1,16 @@
 // La Prairie des Nombres (maths CP) : chapitres, niveaux et fabrication des questions.
 // D'après le programme de mathématiques du cycle 2 (2024), attendus du CP.
-import { enLettres, rand, pick, shuffle, blocks, collection, dots } from './pics.js';
+import { enLettres, rand, pick, shuffle, blocks, collection, dots, crayon, regle, forme, solide, COULEURS } from './pics.js';
+import { ANIMAUX, picOpt } from './francais.js';
+import { argent } from '../argent.js';
+import { createClock } from '../heure/clock.js';
 
 export const CHAPTERS = [
   { id: 'nombres', emoji: '🔢', title: 'Les nombres', subtitle: 'Compter, lire et comparer' },
   { id: 'calcul', emoji: '➕', title: 'Calculer', subtitle: 'Additions, doubles et problèmes' },
+  { id: 'malin', emoji: '🧠', title: 'Calculer malin', subtitle: 'Soustraire, jouer avec les dizaines' },
+  { id: 'mesures', emoji: '🪙', title: 'Mesurer', subtitle: 'Les euros, l\'heure et la règle' },
+  { id: 'espace', emoji: '🔎', title: 'Formes et places', subtitle: 'Les formes, la file, gauche et droite' },
 ];
 
 export const num = (n) => `<span class="cp-num">${n}</span>`;
@@ -255,23 +261,25 @@ function moities() {
   };
 }
 
-function plusMoins10() {
+const plusMoins = (max) => () => { // max : nombre de dizaines à ajouter ou à enlever, au plus
+  const k = max > 1 ? rand(2, max) : 1, t = 10 * k;
   const plus = Math.random() < 0.5;
-  const n = plus ? rand(1, 89) : rand(11, 99);
-  const ans = plus ? n + 10 : n - 10;
+  const n = plus ? rand(1, 99 - t) : rand(t + 1, 99);
+  const ans = plus ? n + t : n - t;
+  const une = k > 1 ? `${k} dizaines` : 'une dizaine';
   const d = Math.floor(n / 10), u = n % 10;
   return {
-    say: plus ? `${n} plus 10 ?` : `${n} moins 10 ?`,
-    goal: plus ? 'J\'ajoute une dizaine' : 'J\'enlève une dizaine',
-    stage: `<div class="cp-calc">${num(n)}<span class="cp-op">${plus ? '+' : '−'}</span>${num(10)}<span class="cp-op">=</span><span class="blank">?</span></div>${n < 60 ? blocks(d, u, 'blocks--small') : ''}`,
-    options: numOptions(ans, [plus ? n + 1 : n - 1, plus ? n - 10 : n + 10, ans + 1, ans - 1], 0, 100),
+    say: plus ? `${n} plus ${t} ?` : `${n} moins ${t} ?`,
+    goal: plus ? `J'ajoute ${une}` : `J'enlève ${une}`,
+    stage: `<div class="cp-calc">${num(n)}<span class="cp-op">${plus ? '+' : '−'}</span>${num(t)}<span class="cp-op">=</span><span class="blank">?</span></div>${n < 60 ? blocks(d, u, 'blocks--small') : ''}`,
+    options: numOptions(ans, [plus ? n + k : n - k, plus ? n - t : n + t, ans + 1, ans - 1], 0, 100),
     answer: String(ans), fill: ans,
-    good: { html: `<b>${n} ${plus ? '+' : '−'} 10 = ${ans}</b><br>${plus ? 'Une dizaine de plus' : 'Une dizaine de moins'} : seul le chiffre des dizaines change !`,
-      say: `${n} ${plus ? 'plus' : 'moins'} 10 égale ${ans}. Seul le chiffre des dizaines change.` },
-    hint: () => ({ html: `${n}, c'est ${dizaines(n)}.<br>${plus ? 'Ajoute' : 'Enlève'} <b>une barre</b> : les unités ne bougent pas.`,
-      say: `${n}, c'est ${dizaines(n)}. ${plus ? 'Ajoute' : 'Enlève'} une dizaine : les unités ne bougent pas.` }),
+    good: { html: `<b>${n} ${plus ? '+' : '−'} ${t} = ${ans}</b><br>${une[0].toUpperCase()}${une.slice(1)} de ${plus ? 'plus' : 'moins'} : seul le chiffre des dizaines change !`,
+      say: `${n} ${plus ? 'plus' : 'moins'} ${t} égale ${ans}. Seul le chiffre des dizaines change.` },
+    hint: () => ({ html: `${n}, c'est ${dizaines(n)}.<br>${plus ? 'Ajoute' : 'Enlève'} <b>${k > 1 ? `${k} barres` : 'une barre'}</b> : les unités ne bougent pas.`,
+      say: `${n}, c'est ${dizaines(n)}. ${plus ? 'Ajoute' : 'Enlève'} ${une} : les unités ne bougent pas.` }),
   };
-}
+};
 
 // Petits problèmes lus à voix haute (ajout, retrait, parties-tout, comparaison, groupes)
 const KIDS = [['Léo', 'il'], ['Nina', 'elle'], ['Malik', 'il'], ['Jade', 'elle'], ['Hugo', 'il'], ['Aya', 'elle'], ['Sacha', 'il'], ['Lina', 'elle'], ['Noé', 'il'], ['Inès', 'elle']];
@@ -303,6 +311,246 @@ function probleme() {
     answer: String(p.ans),
     good: { html: `<b>${p.calc}</b>`, say: p.calc.replace(/\+/g, 'plus').replace(/−/g, 'moins').replace(/=/g, 'égale') },
     hint: () => ({ html: 'Écoute encore l\'histoire, et imagine-la dans ta tête.<br>On en <b>ajoute</b> ou on en <b>enlève</b> ?', say: `Écoute encore. ${p.text}` }),
+  };
+}
+
+// ---------- Calculer malin ----------
+
+function soustraire() {
+  const a = rand(4, 18), b = rand(Math.max(1, a - 10), Math.min(10, a - 1)), c = a - b;
+  const cache = Math.random() < 0.25; // 13 − ? = 7
+  const ans = cache ? b : c;
+  const trou = '<span class="blank">?</span>';
+  return {
+    say: cache ? `${a} moins combien égale ${c} ?` : `${a} moins ${b} égale combien ?`,
+    goal: cache ? 'Trouve le nombre qui manque' : 'Combien reste-t-il ?',
+    stage: `<div class="cp-calc">${num(a)}<span class="cp-op">−</span>${cache ? trou : num(b)}<span class="cp-op">=</span>${cache ? num(c) : trou}</div>${a <= 10 && !cache ? dots(a, undefined, b) : ''}`,
+    options: numOptions(ans, [a, a + b, cache ? c : b], 0, 20),
+    answer: String(ans), fill: ans,
+    good: { html: `<b>${a} − ${b} = ${c}</b>, car ${b} + ${c} = ${a}.`, say: `${a} moins ${b} égale ${c}, car ${b} plus ${c} égale ${a}.` },
+    hint: () => ({ html: `Pense à l'addition : <b>${cache ? c : b} + ? = ${a}</b>`, say: `Pense à l'addition : ${cache ? c : b} plus combien égale ${a} ?` }),
+  };
+}
+
+function dizaineSuivante() {
+  const d = rand(1, 9), u = rand(1, 9), n = d * 10 + u, ans = 10 - u, but = d * 10 + 10;
+  return {
+    say: `${n} plus combien égale ${but} ?`,
+    goal: `Combien faut-il ajouter pour arriver à <b>${but}</b> ?`,
+    stage: `<div class="cp-calc">${num(n)}<span class="cp-op">+</span><span class="blank">?</span><span class="cp-op">=</span>${num(but)}</div>${n < 60 ? blocks(d, u, 'blocks--small') : ''}`,
+    options: numOptions(ans, [u, 10], 1, 10),
+    answer: String(ans), fill: ans,
+    good: { html: `<b>${n} + ${ans} = ${but}</b>, car ${u} + ${ans} = 10.`, say: `${n} plus ${ans} égale ${but}, car ${u} plus ${ans} égale 10.` },
+    hint: () => ({ html: `Regarde les unités : <b>${u} + ? = 10</b>`, say: `Regarde les unités. ${u} plus combien égale 10 ?` }),
+  };
+}
+
+// ---------- Mesurer ----------
+
+const avec = (unite, options) => options.map((o) => ({ ...o, html: `<span class="cp-unite">${o.html} ${unite}</span>` }));
+// Des pièces et des billets, en euros (js/argent.js compte en centimes)
+const tas = (l) => `<span class="cp-argent">${l.map((v) => argent(v * 100)).join('')}</span>`;
+const somme = (l) => l.reduce((a, b) => a + b, 0);
+const pieces = (n) => Array.from({ length: n }, () => rand(1, 2)).sort((a, b) => b - a);
+
+function monnaie() {
+  if (Math.random() < 0.3) { // un petit tas peut valoir plus qu'un grand
+    let a, b;
+    do { a = [pick([5, 10]), ...pieces(rand(0, 2))]; b = pieces(rand(4, 6)); } while (somme(a) === somme(b));
+    const plus = Math.random() < 0.5;
+    const [ok, ko] = (somme(a) > somme(b)) === plus ? [a, b] : [b, a];
+    const opt = (l) => ({ key: String(somme(l)), html: tas(l), correct: l === ok });
+    return {
+      say: `Où y a-t-il le ${plus ? 'plus' : 'moins'} d'argent ?`,
+      goal: `Où y a-t-il le <b>${plus ? 'plus' : 'moins'}</b> d'argent ?`,
+      stage: '',
+      layout: 'two',
+      options: shuffle([opt(ok), opt(ko)]),
+      answer: String(somme(ok)),
+      good: { html: `<b>${somme(ok)} €</b>, c'est ${plus ? 'plus' : 'moins'} que <b>${somme(ko)} €</b>.`, say: `${somme(ok)} euros, c'est ${plus ? 'plus' : 'moins'} que ${somme(ko)} euros.` },
+      hint: () => ({ html: '', say: '' }),
+    };
+  }
+  const l = [...Array(rand(0, 4)).fill(10), ...(Math.random() < 0.5 ? [5] : []), ...pieces(rand(1, 3))];
+  const n = somme(l);
+  return {
+    say: 'Combien d\'euros y a-t-il ?',
+    goal: 'Combien d\'euros y a-t-il ?',
+    stage: `<div class="cp-big">${tas(l)}</div>`,
+    options: avec('€', numOptions(n, [l.length, n + 10, n - 10], 1, 99)),
+    answer: String(n),
+    good: { html: `<b>${l.join(' + ')}${l.length > 1 ? ` = ${n}` : ''}</b> euros`, say: `Il y a ${n} euros.` },
+    hint: () => ({ html: 'Compte d\'abord les <b>billets</b>, puis ajoute les <b>pièces</b>.<br>Regarde bien le nombre écrit dessus !', say: 'Compte d\'abord les billets, puis ajoute les pièces. Regarde bien le nombre écrit dessus.' }),
+  };
+}
+
+const horloge = (h) => createClock({ h }).el.outerHTML;
+const heures = (h) => (h === 12 ? 'midi' : `${h} heure${h > 1 ? 's' : ''}`);
+
+function heurePile() {
+  const h = rand(1, 12);
+  const good = { html: `La petite aiguille montre <b>${h}</b> : il est <b>${heures(h)}</b>.`, say: `La petite aiguille montre ${h}. Il est ${heures(h)}.` };
+  const set = numOptions(h, [12, h + 6, h - 6], 1, 12);
+  if (Math.random() < 0.5) {
+    return {
+      say: 'Quelle heure est-il ?',
+      goal: 'Quelle heure est-il ?',
+      stage: horloge(h),
+      options: set.map((o) => ({ ...o, html: `<span class="cp-word cp-word--opt">${heures(Number(o.key))}</span>` })),
+      answer: String(h), good,
+      hint: () => ({ html: 'Regarde la <b>petite aiguille orange</b> : c\'est elle qui montre l\'heure.', say: 'Regarde la petite aiguille orange : c\'est elle qui montre l\'heure.' }),
+    };
+  }
+  return {
+    say: `Touche l'horloge qui montre ${heures(h)}.`,
+    goal: 'Touche la bonne horloge',
+    stage: big(`<span class="cp-word">${heures(h)}</span>`),
+    layout: 'pics',
+    options: set.map((o) => ({ ...o, html: `<span class="opt-pic">${horloge(Number(o.key))}</span>` })),
+    answer: String(h), good,
+    hint: (k) => ({ html: `Cette horloge montre <b>${heures(Number(k))}</b>.<br>Cherche la petite aiguille orange sur le <b>${h}</b>.`, say: `Cette horloge montre ${heures(Number(k))}. Cherche la petite aiguille orange sur le ${h}.` }),
+  };
+}
+
+function longueurs() {
+  if (Math.random() < 0.3) {
+    const long = Math.random() < 0.5, mot = long ? 'long' : 'court';
+    const l = shuffle([3, 4, 5, 6, 7, 8, 9, 10, 11]).slice(0, 4), ok = Math[long ? 'max' : 'min'](...l);
+    const c = shuffle(COULEURS);
+    return {
+      say: `Touche le crayon le plus ${mot}.`,
+      goal: `Touche le crayon le plus <b>${mot}</b>`,
+      stage: '',
+      layout: 'words',
+      options: l.map((n, i) => ({ key: String(n), html: crayon(n, c[i]), correct: n === ok })),
+      answer: String(ok),
+      good: { html: `C'est le crayon le plus <b>${mot}</b> !`, say: `C'est le crayon le plus ${mot}.` },
+      hint: () => ({ html: `Les crayons commencent tous au même endroit.<br>Lequel va le <b>${long ? 'plus' : 'moins'} loin</b> ?`, say: `Les crayons commencent tous au même endroit. Lequel va le ${long ? 'plus' : 'moins'} loin ?` }),
+    };
+  }
+  const n = rand(2, 12);
+  return {
+    say: 'Combien de centimètres mesure le crayon ?',
+    goal: 'Combien mesure le crayon ?',
+    stage: `<div class="cp-big">${regle(n, pick(COULEURS))}</div>`,
+    options: avec('cm', numOptions(n, [n + 1, n - 1], 1, 12)),
+    answer: String(n),
+    good: { html: `Le crayon va de 0 à <b>${n}</b> : il mesure <b>${n} cm</b>.`, say: `Le crayon va de zéro à ${n}. Il mesure ${n} centimètres.` },
+    hint: () => ({ html: 'Le crayon commence à <b>0</b>.<br>Quel nombre y a-t-il sous sa pointe ?', say: 'Le crayon commence à zéro. Quel nombre y a-t-il sous sa pointe ?' }),
+  };
+}
+
+// ---------- Formes et places ----------
+
+const NOMS_FORMES = { disque: 'tout rond, sans côté', 'carré': '4 côtés de la même longueur', rectangle: '4 côtés : 2 longs et 2 courts', triangle: '3 côtés' };
+const NOMS_SOLIDES = { boule: 'toute ronde : elle roule', cube: 'des faces carrées, comme un dé', 'pavé': 'comme une boîte à chaussures', cylindre: 'comme une boîte de conserve', 'cône': 'comme un chapeau pointu' };
+const leNom = (n) => `${n === 'boule' ? 'la' : 'le'} ${n}`;
+
+// Trouver la forme dont on dit le nom, ou le nom de la forme dessinée
+function reconnaitre(noms, dessin, quoi) {
+  const [n, ...autres] = shuffle(Object.keys(noms));
+  const set = shuffle([n, ...autres.slice(0, 3)]);
+  const good = { html: `C'est <b>${leNom(n)}</b> : ${noms[n]}.`, say: `C'est ${leNom(n)} : ${noms[n]}.` };
+  const hint = (k) => ({ html: `Ça, c'est <b>${leNom(k)}</b> : ${noms[k]}.`, say: `Ça, c'est ${leNom(k)} : ${noms[k]}.` });
+  if (Math.random() < 0.4) {
+    return {
+      say: `Touche ${leNom(n)}.`, goal: 'Lis et touche le bon dessin', stage: big(`<span class="cp-word">${leNom(n)}</span>`), layout: 'pics',
+      options: set.map((k) => ({ key: k, html: `<span class="opt-pic">${dessin(k)}</span>`, correct: k === n })),
+      answer: n, good, hint,
+    };
+  }
+  return {
+    say: `Comment s'appelle ${quoi} ?`, goal: `Comment s'appelle ${quoi} ?`, stage: `<div class="cp-pic">${dessin(n)}</div>`, optSay: true,
+    options: set.map((k) => ({ key: k, html: `<span class="cp-word cp-word--opt">${k}</span>`, correct: k === n, say: k })),
+    answer: n, good, hint: (k) => ({ html: `${leNom(k)[0].toUpperCase()}${leNom(k).slice(1)}, c'est ${noms[k]}.`, say: `${leNom(k)}, c'est ${noms[k]}.` }),
+  };
+}
+
+function formes() {
+  if (Math.random() < 0.7) return reconnaitre(NOMS_FORMES, forme, 'cette forme');
+  const n = pick(['carré', 'rectangle', 'triangle']), c = n === 'triangle' ? 3 : 4;
+  const mot = pick(['côtés', 'sommets']);
+  return {
+    say: `Combien de ${mot} a ce ${n} ?`,
+    goal: `Combien de <b>${mot}</b> a ce ${n} ?`,
+    stage: `<div class="cp-pic">${forme(n)}</div>`,
+    options: numOptions(c, [], 2, 5),
+    answer: String(c),
+    good: { html: `Un ${n} a <b>${c} côtés</b> et <b>${c} sommets</b>.`, say: `Un ${n} a ${c} côtés, et ${c} sommets.` },
+    hint: () => (mot === 'côtés'
+      ? { html: 'Les <b>côtés</b> sont les traits droits. Suis-les avec ton doigt !', say: 'Les côtés sont les traits droits. Suis-les avec ton doigt.' }
+      : { html: 'Les <b>sommets</b> sont les pointes. Compte-les avec ton doigt !', say: 'Les sommets sont les pointes. Compte-les avec ton doigt.' }),
+  };
+}
+
+const OBJETS = [['⚽', 'le ballon', 'boule'], ['🌍', 'la Terre', 'boule'], ['🍊', 'l\'orange', 'boule'], ['🎲', 'le dé', 'cube'], ['🥁', 'le tambour', 'cylindre'], ['🎄', 'le sapin', 'cône']];
+
+function solides() {
+  if (Math.random() < 0.6) return reconnaitre(NOMS_SOLIDES, solide, 'ce solide');
+  const [e, objet, n] = pick(OBJETS);
+  const set = shuffle([n, ...shuffle(Object.keys(NOMS_SOLIDES).filter((k) => k !== n)).slice(0, 3)]);
+  return {
+    say: `Quel solide ressemble à : ${objet} ?`,
+    goal: `Quel solide ressemble à ${objet} ?`,
+    stage: `<div class="cp-pic"><span class="pic-emoji">${e}</span></div>`,
+    layout: 'pics',
+    options: set.map((k) => ({ key: k, html: `<span class="opt-pic">${solide(k)}</span>`, correct: k === n })),
+    answer: n,
+    good: { html: `${objet[0].toUpperCase()}${objet.slice(1)} ressemble à <b>${n === 'boule' ? 'une' : 'un'} ${n}</b>.`, say: `${objet} ressemble à ${n === 'boule' ? 'une' : 'un'} ${n}.` },
+    hint: (k) => ({ html: `Ça, c'est <b>${leNom(k)}</b> : ${NOMS_SOLIDES[k]}.`, say: `Ça, c'est ${leNom(k)} : ${NOMS_SOLIDES[k]}.` }),
+  };
+}
+
+const ORDINAUX = ['', 'premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième'];
+const rangHTML = (r) => `${r}<sup>${r === 1 ? 'er' : 'e'}</sup>`;
+const le = (w) => `${w.g === 'f' ? 'la' : 'le'} ${w.m}`;
+
+function file() {
+  const N = 7, animaux = shuffle(ANIMAUX).slice(0, N), r = rand(1, N), w = animaux[r - 1];
+  const rangs = [...new Set([r, N + 1 - r, ...shuffle([1, 2, 3, 4, 5, 6, 7])])].slice(0, 4); // N + 1 − r : compté depuis le mauvais bout
+  const base = {
+    stage: `<div class="cp-file ${Math.random() < 0.5 ? 'cp-file--droite' : ''}"><b>🏠</b>${animaux.map((x) => `<i>${x.e}</i>`).join('')}</div>`,
+    good: { html: `En partant de la maison, <b>${le(w)}</b> est <b>${rangHTML(r)}</b>.`, say: `En partant de la maison, ${le(w)} est à la ${r === 1 ? 'première' : ORDINAUX[r]} place.` },
+    hint: () => ({ html: 'Le <b>1<sup>er</sup></b> est juste à côté de la maison 🏠.<br>Compte à partir de lui.', say: 'Le premier est juste à côté de la maison. Compte à partir de lui.' }),
+  };
+  const kind = rand(1, 3);
+  if (kind === 1) {
+    return { ...base, say: `Les animaux font la queue devant la maison. Qui est le ${ORDINAUX[r]} ?`, short: `Qui est le ${ORDINAUX[r]} ?`, goal: `Qui est le <b>${rangHTML(r)}</b> de la file ?`,
+      layout: 'pics', options: shuffle(rangs).map((k) => picOpt(animaux[k - 1], k === r)), answer: w.m };
+  }
+  if (kind === 2) {
+    return { ...base, say: `Les animaux font la queue devant la maison. À quelle place est ${le(w)} ?`, short: `À quelle place est ${le(w)} ?`, goal: `À quelle place est <b>${le(w)}</b> ?`,
+      options: shuffle(rangs).map((k) => ({ key: String(k), html: `<span class="cp-num">${rangHTML(k)}</span>`, correct: k === r })), answer: String(r) };
+  }
+  return { ...base, say: `Les animaux font la queue devant la maison. Combien d'animaux sont devant ${le(w)} ?`, short: `Combien d'animaux sont devant ${le(w)} ?`, goal: `Combien d'animaux sont devant <b>${le(w)}</b> ?`,
+    options: numOptions(r - 1, [r, N - r], 0, N), answer: String(r - 1),
+    good: { html: `${cap(le(w))} est <b>${rangHTML(r)}</b> : il y a <b>${r - 1}</b> ${plural(r - 1, 'animal', 'animaux')} devant.`, say: `Il y a ${r - 1} ${plural(r - 1, 'animal', 'animaux')} devant ${le(w)}.` },
+    hint: () => ({ html: `Devant, c'est entre <b>${le(w)}</b> et la maison 🏠.`, say: `Devant, c'est entre ${le(w)} et la maison.` }) };
+}
+
+// [mot, ligne, colonne, indice] : où regarder depuis l'animal de départ
+const PLACES = [
+  ['à gauche', 0, -1, 'Écarte tes pouces, le dos de tes mains vers toi : ta main <b>gauche</b> dessine un <b>L</b>.'],
+  ['à droite', 0, 1, 'Écarte tes pouces, le dos de tes mains vers toi : ta main gauche dessine un L. La <b>droite</b>, c\'est l\'autre côté.'],
+  ['au-dessus', -1, 0, '<b>Au-dessus</b>, c\'est plus haut.'],
+  ['en dessous', 1, 0, '<b>En dessous</b>, c\'est plus bas.'],
+];
+
+function places() {
+  const g = shuffle(ANIMAUX).slice(0, 9), [mot, dl, dc, aide] = pick(PLACES);
+  const l = dl ? 1 : rand(0, 2), c = dc ? 1 : rand(0, 2);
+  const at = (k) => g[(l + k * dl) * 3 + c + k * dc];
+  const ref = at(0), ok = at(1), autre = at(-1);
+  const de = `${mot} ${ref.g === 'f' ? 'de la' : 'du'} ${ref.m}`;
+  return {
+    say: `Qui est juste ${de} ?`,
+    goal: `Qui est juste <b>${mot}</b> ${ref.g === 'f' ? 'de la' : 'du'} ${ref.m} ?`,
+    stage: `<div class="cp-grille">${g.map((w) => `<i class="${w === ref ? 'is-ref' : ''}">${w.e}</i>`).join('')}</div>`,
+    layout: 'pics',
+    options: shuffle([ok, autre, ...shuffle(g.filter((w) => ![ref, ok, autre].includes(w))).slice(0, 2)]).map((w) => picOpt(w, w === ok)),
+    answer: ok.m,
+    good: { html: `<b>${cap(le(ok))}</b> est juste ${de}.`, say: `${le(ok)} est juste ${de}.` },
+    hint: () => ({ html: `Pars ${ref.g === 'f' ? 'de la' : 'du'} <b>${ref.m}</b>. ${aide}`, say: `Pars ${ref.g === 'f' ? 'de la' : 'du'} ${ref.m}. ${aide.replace(/<[^>]*>/g, '')}` }),
   };
 }
 
@@ -343,9 +591,44 @@ export const LEVELS = [
   L('moities', 'calcul', '🍰', 'Les moitiés', 'moitié de 8 = 4', moities,
     'La <b>moitié</b>, c\'est partager en deux parts égales : la moitié de 8, c\'est <b>4</b>, car 4 + 4 = 8.',
     `<div class="cp-double">${dots(4)}${dots(4, '#7cc576')}</div>`),
-  L('dix', 'calcul', '🧱', 'Plus 10, moins 10', '37 + 10 = 47', plusMoins10,
+  L('dix', 'calcul', '🧱', 'Plus 10, moins 10', '37 + 10 = 47', plusMoins(1),
     'Ajouter 10, c\'est ajouter <b>une dizaine</b> : 37 + 10 = <b>47</b>. Enlever 10, c\'est enlever une dizaine : 37 − 10 = <b>27</b>.<br>Seul le chiffre des dizaines change !',
     `<div class="cp-pair"><figure>${blocks(3, 7, 'blocks--small')}<figcaption>37</figcaption></figure><figure>${blocks(4, 7, 'blocks--small')}<figcaption>47</figcaption></figure></div>`),
   L('problemes', 'calcul', '🧩', 'Petits problèmes', 'écouter et calculer', probleme,
     'Mahana va te lire une petite histoire. Écoute bien : est-ce qu\'on <b>ajoute</b> ou est-ce qu\'on <b>enlève</b> ?<br>Tu peux réécouter avec le bouton 🔊.'),
+
+  L('moins', 'malin', '🍪', 'Soustraire', '13 − 7 = 6', soustraire,
+    'Soustraire, c\'est <b>enlever</b>. J\'ai 8 points, j\'en barre 3 : il en reste <b>5</b>.<br>Astuce : 8 − 3 = 5, car 3 + 5 = 8.',
+    `<div class="cp-calc cp-calc--ex">${num(8)}<span class="cp-op">−</span>${num(3)}<span class="cp-op">=</span>${num(5)}${dots(8, undefined, 3)}</div>`,
+    'Soustraire, c\'est enlever. J\'ai 8 points, j\'en barre 3 : il en reste 5. Astuce : 8 moins 3 égale 5, car 3 plus 5 égale 8.'),
+  L('dizaine-suivante', 'malin', '🎯', 'Jusqu\'à la dizaine', '37 + ? = 40', dizaineSuivante,
+    'Pour aller de <b>37</b> à <b>40</b>, on regarde les unités : 7 et encore <b>3</b>, ça fait 10 !',
+    `<div class="cp-calc cp-calc--ex">${num(37)}<span class="cp-op">+</span>${num(3)}<span class="cp-op">=</span>${num(40)}</div>`),
+  L('dizaines-entieres', 'malin', '🚀', 'Des dizaines d\'un coup', '76 − 30 = 46', plusMoins(8),
+    'Pour enlever <b>30</b>, on enlève <b>3 dizaines</b> : 7 dizaines moins 3 dizaines, il en reste 4. Donc 76 − 30 = <b>46</b>.<br>Les unités ne bougent pas !',
+    `<div class="cp-calc cp-calc--ex">${num(76)}<span class="cp-op">−</span>${num(30)}<span class="cp-op">=</span>${num(46)}</div>`,
+    'Pour enlever 30, on enlève 3 dizaines : 7 dizaines moins 3 dizaines, il en reste 4. Donc 76 moins 30 égale 46. Les unités ne bougent pas !'),
+
+  L('monnaie', 'mesures', '🪙', 'La monnaie', 'compter des euros', monnaie,
+    'Regarde bien le nombre écrit sur chaque pièce et chaque billet. Ici : 10, et 2, et 1, ça fait <b>13 euros</b>.',
+    tas([10, 2, 1])),
+  L('heure', 'mesures', '🕐', 'L\'heure pile', 'il est 3 heures', heurePile,
+    'La <b>petite aiguille orange</b> montre l\'heure. Quand la grande aiguille bleue est sur le 12, c\'est une heure pile. Ici, il est <b>3 heures</b>.',
+    horloge(3)),
+  L('longueurs', 'mesures', '✏️', 'La règle', 'mesurer en centimètres', longueurs,
+    'Pour mesurer, on place le début du crayon sur le <b>0</b>. Puis on lit le nombre sous la pointe : ce crayon mesure <b>7 centimètres</b>.',
+    regle(7, COULEURS[1])),
+
+  L('formes', 'espace', '🎨', 'Les formes', 'carré, triangle, disque…', formes,
+    'Le <b>triangle</b> a 3 côtés. Le <b>carré</b> a 4 côtés pareils. Le <b>rectangle</b> a 2 côtés longs et 2 côtés courts. Le <b>disque</b> est tout rond.<br>Même penché, un carré reste un carré !',
+    `<div class="cp-examples">${Object.keys(NOMS_FORMES).map((n) => `<span>${forme(n)}<b>${n}</b></span>`).join('')}</div>`),
+  L('solides', 'espace', '🎲', 'Les solides', 'cube, boule, cône…', solides,
+    'Les <b>solides</b>, on peut les prendre dans la main : une <b>boule</b> comme un ballon, un <b>cube</b> comme un dé, un <b>pavé</b> comme une boîte à chaussures.',
+    `<div class="cp-examples">${Object.keys(NOMS_SOLIDES).map((n) => `<span>${solide(n)}<b>${n}</b></span>`).join('')}</div>`),
+  L('file', 'espace', '🏠', 'Dans la file', 'premier, deuxième…', file,
+    'Les animaux font la queue. Le <b>premier</b> est juste à côté de la maison. Attention : la maison peut être à gauche ou à droite !',
+    `<div class="cp-file"><b>🏠</b>${ANIMAUX.slice(0, 3).map((w) => `<i>${w.e}</i>`).join('')}</div>`),
+  L('places', 'espace', '✋', 'Gauche ou droite ?', 'à côté, au-dessus…', places,
+    'Pour trouver ta <b>gauche</b>, écarte tes pouces, le dos de tes mains vers toi : la main gauche dessine un <b>L</b> !',
+    `<div class="cp-calc cp-calc--ex"><span class="cp-txt">gauche</span><span class="cp-op">← →</span><span class="cp-txt">droite</span></div>`),
 ];

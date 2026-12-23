@@ -6,6 +6,7 @@ import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS } from './cp/francais.js
 import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
+import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
 import { findItem } from './mahana.js';
 import { classeOf } from './store.js';
 
@@ -28,6 +29,7 @@ export const BADGES = [
   { id: 'main-verte', classe: 'CE2', emoji: '🌼', name: 'Main verte', desc: 'Finir un chapitre du Jardin des Verbes', test: (p) => chapterDone(p, VERBES, CH_VERBES) },
   { id: 'panier-champignons', classe: 'CE2', emoji: '🍄', name: 'Panier de champignons', desc: 'Finir un chapitre du Bois des Multiplications', test: (p) => chapterDone(p, TABLES, CH_TABLES) },
   { id: 'petit-marchand', classe: 'CE2', emoji: '🧺', name: 'Petit marchand', desc: 'Finir un chapitre du Marché des Écureuils', test: (p) => chapterDone(p, MONNAIE, CH_MONNAIE) },
+  { id: 'gardien-riviere', classe: 'CE2', emoji: '💧', name: 'Gardien de la rivière', desc: 'Finir un chapitre de la Rivière des Mesures', test: (p) => chapterDone(p, MESURES, CH_MESURES) },
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de la Prairie des Nombres', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de la Cabane des Mots', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
   { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir les deux mondes du CP', test: (p) => allDone(p, MATHS_CP) && allDone(p, FRANCAIS_CP) },

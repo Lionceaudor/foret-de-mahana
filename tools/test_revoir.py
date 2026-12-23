@@ -29,6 +29,7 @@ PAGE = """() => {
     }
     if (one('[data-check]')) return one('[data-check]').click();
     all('.option').find((o) => good(o) === ok).click();
+    if (ok && one('.cp-cases') && !one('.sheet.is-open')) window.answer(true); // étiquettes : jusqu'à la dernière
   };
 }"""
 

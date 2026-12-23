@@ -29,7 +29,7 @@ export function renderLesson(root, level, p, nav) {
     </header>
     <div class="talk">
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
-      <div class="bubble">${level.intro} ${btn(level.sayIntro || level.intro, 'say--inline')}</div>
+      <div class="bubble">${nb(level.intro)} ${btn(level.sayIntro || level.intro, 'say--inline')}</div>
     </div>
     <div data-novoice></div>
     ${level.example ? `<div class="card cp-example">${level.example}</div>` : ''}
@@ -117,28 +117,39 @@ export function renderGame(root, level, p, nav, review) {
       };
       return;
     }
-    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words' }[q.layout] || '';
+    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles' }[q.layout] || '';
     answers.innerHTML = `<div class="options options--cp ${cls}">${q.options.map((o, i) => `<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}${q.optSay && o.say ? `<span class="opt-say" data-osay="${esc(o.say)}" aria-label="Écouter">🔊</span>` : ''}</button>`).join('')}</div>`;
     const opts = [...answers.querySelectorAll('.option')];
+    const order = [...(q.order || [])]; // étiquettes : ce qui reste à poser, dans l'ordre
+    if (q.order) stage.dataset.answer = order[0];
     opts.forEach((btn, i) => {
       btn.onclick = (e) => {
         // le petit 🔊 d'une image dit son nom, sans répondre
         const ear = e.target.closest('[data-osay]');
         if (ear) { sayFr(ear.dataset.osay, { manual: true }); return; }
-        if (over) return;
+        if (over || btn.classList.contains('is-bad')) return; // un double appui ne compte qu'une fois
         const o = q.options[i];
-        if (o.correct) {
+        if (o.key === order[0]) {
+          sfx.tap();
+          stage.querySelectorAll('.cp-cases b')[q.order.length - order.length].textContent = order.shift();
+          btn.disabled = true; delete btn.dataset.key;
+          if (order.length) { stage.dataset.answer = order[0]; return; }
+        }
+        if (o.correct || (q.order && !order.length)) {
           over = true;
           btn.classList.add('is-good');
           opts.forEach((b) => (b.disabled = true));
           return success(q, attempts, btn);
         }
         attempts++;
-        btn.classList.add('is-bad'); btn.disabled = true;
+        btn.classList.add('is-bad');
+        // une étiquette touchée trop tôt servira peut-être plus tard
+        if (q.order) setTimeout(() => btn.classList.remove('is-bad'), 600); else btn.disabled = true;
         const left = opts.filter((b) => !b.disabled).length;
         fail(q, attempts, o, left, () => {
           over = true;
           opts.forEach((b, j) => { b.disabled = true; if (q.options[j].correct) b.classList.add('is-good'); });
+          stage.querySelectorAll('.cp-cases b').forEach((b, j) => { b.textContent = q.order[j]; });
         });
       };
     });
@@ -165,13 +176,13 @@ export function renderGame(root, level, p, nav, review) {
   }
 
   function fail(q, attempts, wrong, left, reveal) {
-    errors++;
+    if (!q.order || attempts === 1) errors++; // un mot raté ne compte qu'une erreur
     S.missed(q);
     sfx.oops();
     S.setMood('cheerup');
     const h = q.hint(wrong.key);
     // Un indice, puis un deuxième essai ; s'il ne reste qu'une réponse (un/une…), on la montre directement
-    if (attempts < 2 && left > 1 && h.html) {
+    if (attempts < (q.order ? 3 : 2) && left > 1 && h.html) {
       const again = pick(AGAIN);
       S.say(`<b>${again}</b><br>${h.html} ${btn(h.say || q.say, 'say--inline')}`);
       bindSay($('[data-bubble]'));

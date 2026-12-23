@@ -18,18 +18,22 @@ L'accueil n'affiche que les mondes de la classe du joueur.
 ### CP (consignes lues par la voix française du téléphone : l'enfant ne sait pas encore lire)
 
 - **La Prairie des Nombres** (maths) : *Les nombres* (compter jusqu'à 20 · dizaines et unités, 23 ≠ 32 · nombres en lettres jusqu'à 20 puis 50 ·
-  comparer avec <, >, = · avant, après, entre) et *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute).
+  comparer avec <, >, = · avant, après, entre) et *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute),
+  *Calculer malin* (soustraire jusqu'à 18 · aller à la dizaine suivante · ajouter ou enlever des dizaines), *Mesurer* (euros · heure pile · règle en centimètres)
+  et *Formes et places* (formes · solides · rang dans une file · gauche, droite, au-dessus, en dessous).
 - **La Cabane des Mots** (français) : *Les sons* (même premier son · première lettre · compter les syllabes · première syllabe),
-  *Je lis* (mots simples · mots avec ou, on, ch, eau · mots-outils), *Un, une, des*
-  et *Je lis des phrases* (image ↔ phrase · vrai ou faux · mot manquant · petites histoires ; la voix ne lit la phrase qu'après la réponse).
+  *Je lis* (mots simples · mots avec ou, on, ch, eau · mots-outils), *Un, une, des*,
+  *Je lis des phrases* (image ↔ phrase · vrai ou faux · mot manquant · petites histoires ; la voix ne lit la phrase qu'après la réponse),
+  *J'écris* (étiquettes à toucher dans l'ordre : lettres, puis ou/on/ch/eau, puis les mots d'une phrase)
+  et *Jouer avec les mots* (familles · contraires · être et avoir au présent).
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
 
 ### CE2
 
-- **La Clairière du Temps** (lire l'heure) : 9 étapes jouables
+- **La Clairière du Temps** (lire l'heure) : 10 étapes jouables
   1. les aiguilles / heures pile · 2. demi-heures · 3. quarts d'heure · 4. minutes de 5 en 5 · 5. à la minute près
   6. matin ou après-midi (24 h) · 7. memory horloge ↔ réveil · 8. la journée de Mahana (ranger dans l'ordre)
-  9. les durées (heure de fin, durée entre deux heures, placer l'heure de fin, conversions h/min/s/jour)
+  9. les durées (heure de fin, durée entre deux heures, placer l'heure de fin, conversions h/min/s/jour) · 10. la vraie horloge (la petite aiguille avance avec les minutes)
 - **Le Sentier de la Découverte** (anglais) : 4 chapitres, consignes en français et mots en anglais,
   chaque mot prononcé par la voix anglaise (britannique) du téléphone.
   - *My body* (7 étapes) : je découvre · j'écoute · je lis · memory · « Can you show me your… ? » (toucher le dessin) · hand/hands, foot/feet · « This is my… »
@@ -40,10 +44,13 @@ L'accueil n'affiche que les mondes de la classe du joueur.
 - **Le Marché des Écureuils** (la monnaie) : *Pièces et billets* (compter · 100 centimes = 1 € · prix à virgule, 2,05 € ≠ 2,50 €), *Comparer* (porte-monnaie · prix),
   *Faire ses courses* (payer en touchant les pièces et les billets · additionner deux prix), *Rendre la monnaie* (en euros · en centimes · « tu es le marchand »)
   et *Le grand marché* (problèmes · mélange). Sans voix.
+- **La Rivière des Mesures** : *Les longueurs* (choisir l'unité · mesurer à la règle, en cm puis au mm · changer d'unité · 2 m 15 cm = 215 cm · comparer · périmètre),
+  *Les masses* (unité · balance · changer d'unité · comparer), *Les contenances* (unité · verre gradué · changer d'unité · comparer)
+  et *Tout mélanger* (petits problèmes · grand mélange au pavé de chiffres). Sans voix, sans virgule ni tableau de conversion (programme 2024).
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
 - Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 39 objets, un porté par onglet, essayés d'un toucher avant achat), 9 amis de Mahana gagnés en apprenant, badges, confettis.
-- Options : prénom et animal, bruitages et voix anglaise séparés, recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
+- Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
   (ou depuis l'écran d'accueil si le navigateur a tout effacé) ;
@@ -59,10 +66,11 @@ js/store.js                                 profils et progression
 js/dessin.js                                le style « peluche » en SVG : volume, yeux, bouche, corps, 4 humeurs
 js/mahana.js                                Mahana (accessoires) et catalogue de la garde-robe
 js/amis.js                                  les 9 amis de Mahana (dessins SVG, conditions de déblocage)
-js/heure/clock.js                           horloge SVG (aiguille des heures toujours pile sur le nombre)
-js/heure/levels.js                          les 9 étapes, leçons, questions, indices
+js/heure/clock.js                           horloge SVG (aiguille des heures pile sur le nombre, sauf avec `real` : étape 10)
+js/heure/levels.js                          les 10 étapes, leçons, questions, indices
 js/worlds.js                                liste des mondes, niveaux suivants, déblocage
 js/shell.js                                 cadre commun des jeux (Mahana, consigne, pièces, fin de manche)
+js/bilan.js                                 bilan pour les parents (Options) : niveaux acquis, en cours, à retravailler, pour tous les mondes de la classe
 js/test.js                                  mode test caché : 5 touches sur le titre « Options » + code parent (tout ouvert, rien d'enregistré)
 js/heure/game.js                            leçon + jeu de questions (lire / placer / durées)
 js/heure/memory.js, order.js, durees.js     étapes 7, 8 et 9
@@ -76,6 +84,7 @@ js/cp/pics.js                               barres de dizaines, collections, nom
 js/ce2/tables.js                            Bois des Multiplications : chapitres, niveaux, questions, astuces
 js/argent.js                                pièces et billets (images de img/argent, proportions réelles)
 js/ce2/monnaie.js                           Marché des Écureuils : pièces et billets, étal, questions
+js/ce2/mesures.js                           Rivière des Mesures : chapitres, niveaux, questions, dessins (règle, balance, verre, figures)
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
 tools/emojis.py                             à relancer après l'ajout d'un émoji : copie son image et refait la liste
 tools/capture.py                            parcours de base + captures (Galaxy S21 simulé) + icônes PNG
@@ -85,8 +94,11 @@ tools/check_anglais.py                      idem pour l'anglais
 tools/check_cp.py                           idem pour le CP (et recalcule les réponses)
 tools/check_tables.py                       idem pour les multiplications (et recalcule les réponses)
 tools/check_monnaie.py                      idem pour la monnaie (et recalcule les réponses)
+tools/check_mesures.py                      idem pour les mesures (et recalcule les réponses)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas
+tools/test_double_appui.py                  un double appui ne saute ni l'explication, ni une question, ni un badge (chromium ou firefox)
+tools/test_bilan.py                         vérifie le classement des niveaux et l'écran, avec une sauvegarde pleine, vide et ancienne
 tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie la voix française et la migration en CE2
 ```
 

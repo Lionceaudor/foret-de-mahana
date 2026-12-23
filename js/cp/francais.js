@@ -8,6 +8,8 @@ export const CHAPTERS = [
   { id: 'lire', emoji: '📖', title: 'Je lis', subtitle: 'Des mots et des mots-outils' },
   { id: 'petits-mots', emoji: '🔤', title: 'Un, une, des', subtitle: 'Les petits mots devant les noms' },
   { id: 'phrases', emoji: '💬', title: 'Je lis des phrases', subtitle: 'Phrases et petites histoires' },
+  { id: 'ecrire', emoji: '✏️', title: 'J\'écris', subtitle: 'Poser les étiquettes dans l\'ordre' },
+  { id: 'sens', emoji: '🧺', title: 'Jouer avec les mots', subtitle: 'Familles, contraires, être et avoir' },
 ];
 
 // ---------- Les mots illustrés ----------
@@ -100,7 +102,7 @@ WORDS.forEach((w) => { w.s1 = w.s1 || (w.syl && w.syl.length > 1 ? w.syl[0] : nu
 const art = (w) => (w.g === 'f' ? 'une' : 'un');
 const plur = (w) => w.pl || `${w.m}s`;
 const pic = (w, cls = '') => `<span class="pic-emoji ${cls}">${w.e}</span>`;
-const picOpt = (w, correct) => ({ key: w.m, html: `<span class="opt-pic">${pic(w)}</span>`, correct, say: w.m });
+export const picOpt = (w, correct) => ({ key: w.m, html: `<span class="opt-pic">${pic(w)}</span>`, correct, say: w.m });
 const word = (s, cls = '') => `<span class="cp-word ${cls}">${s}</span>`;
 const stageWord = (w) => `<div class="cp-pic">${pic(w)}</div>`;
 
@@ -286,7 +288,7 @@ function unDes() {
 // ---------- Je lis des phrases ----------
 // La voix lit la consigne, mais la phrase seulement après la réponse : c'est l'enfant qui la lit.
 
-const ANIMAUX = WORDS.filter((w) => ['chat', 'chien', 'lapin', 'loup', 'lion', 'poule', 'canard', 'souris', 'renard', 'mouton', 'cochon', 'vache', 'singe'].includes(w.m));
+export const ANIMAUX = WORDS.filter((w) => ['chat', 'chien', 'lapin', 'loup', 'lion', 'poule', 'canard', 'souris', 'renard', 'mouton', 'cochon', 'vache', 'singe'].includes(w.m));
 // t : la fin de la phrase (son dernier mot peut être caché) · e : l'image · pos : l'animal est dessiné sur ou sous l'image
 const ACTIONS = [
   ...[['le lit', '🛏️'], ['la chaise', '🪑'], ['la voiture', '🚗'], ['le sapin', '🎄']].flatMap(([o, e]) => ['sur', 'sous'].map((pos) => ({ t: `est ${pos} ${o}`, e, pos }))),
@@ -414,6 +416,126 @@ function histoire(pioche = []) {
   };
 }
 
+// ---------- J'écris ----------
+// order : les étiquettes à toucher, dans l'ordre (le jeu les pose une par une dans les cases)
+
+const cases = (order, cls = '') => `<div class="cp-cases ${cls}" aria-live="polite">${order.map(() => '<b></b>').join('')}</div>`;
+const etiquettes = (l) => shuffle(l).map((x) => ({ key: x, html: word(x, 'cp-word--opt') }));
+
+// Des mots où chaque lettre s'entend (sauf le e de la fin), puis des mots avec ou, on, ch, eau… et parfois une lettre muette
+const LETTRES = ['lune', 'moto', 'bébé', 'bus', 'vélo', 'pomme', 'tomate', 'robe', 'ananas', 'olive', 'micro', 'koala'].map((m) => [...m]);
+const SONS = 'l-ou-p m-ou-t-on ch-a-t b-a-t-eau ch-i-en s-a-p-in l-a-p-in p-ou-l-e c-o-ch-on t-r-ain p-oi-ss-on f-l-eu-r m-ai-s-on p-ou-ss-in g-â-t-eau c-a-d-eau'.split(' ').map((x) => x.split('-'));
+// Étiquettes en trop. Jamais un son qui s'écrirait aussi comme ça : « eau » pour le o de cochon, « in » pour train
+const EN_TROP = { lettres: [...'aeiloumnprst'], sons: ['ou', 'on', 'ch', 'eau', 'in', 'oi', 'an'] };
+const PAREIL = { eau: ['o'], in: ['ain', 'en'] };
+
+const ecrireMot = (mots, enTrop) => () => {
+  const order = pick(mots), m = order.join(''), w = WORDS.find((x) => x.m === m);
+  const trop = shuffle(enTrop.filter((x) => !order.includes(x) && !PAREIL[x]?.some((y) => order.includes(y)))).slice(0, 2);
+  return {
+    say: `Écris le mot : ${m}.`,
+    short: `${m}.`,
+    goal: 'Écris le mot avec les étiquettes ✏️',
+    stage: stageWord(w) + cases(order),
+    audio: m,
+    layout: 'tiles', order,
+    options: etiquettes([...order, ...trop]),
+    answer: m,
+    good: { html: `<b>${m}</b> ${w.e}`, say: `${m}.` },
+    hint: () => ({ html: 'Écoute encore le mot, tout doucement.<br>Quel son vient maintenant ?', say: `Écoute encore, tout doucement. ${w.dit ? `${w.dit.join('… ')}… ` : ''}${m}.` }),
+  };
+};
+
+function rangerPhrase() {
+  const [x] = scenes(), s = phrase(x), order = s.split(' ');
+  return {
+    say: 'Regarde l\'image, et range les mots pour faire la phrase.',
+    goal: 'Range les mots pour faire la phrase ✏️',
+    stage: `<div class="cp-big">${scene(x)}</div>${cases(order, 'cp-cases--mots')}`,
+    layout: 'tiles', order,
+    options: etiquettes(order),
+    answer: s,
+    good: { html: `<b>${s}</b>`, say: s },
+    hint: () => ({ html: 'Le premier mot a une <b>majuscule</b>. Le dernier a un <b>point</b>.', say: 'Le premier mot a une majuscule. Le dernier a un point.' }),
+  };
+}
+
+// ---------- Jouer avec les mots ----------
+
+const FAMILLES = [
+  ['des fruits', [['🍎', 'pomme'], ['🍌', 'banane'], ['🍓', 'fraise'], ['🍊', 'orange'], ['🍇', 'raisin'], ['🍒', 'cerise'], ['🍍', 'ananas']]],
+  ['des animaux', [['🐱', 'chat'], ['🐷', 'cochon'], ['🐄', 'vache'], ['🐰', 'lapin'], ['🐢', 'tortue'], ['🦁', 'lion'], ['🐘', 'éléphant']]],
+  ['des habits', [['👖', 'pantalon'], ['👗', 'robe'], ['🧣', 'écharpe'], ['🎩', 'chapeau']]],
+  ['des véhicules', [['🚗', 'voiture'], ['🚌', 'bus'], ['🚲', 'vélo'], ['🚂', 'train'], ['🏍️', 'moto'], ['✈️', 'avion'], ['⛵', 'bateau']]],
+  ['de l\'école', [['🎒', 'cartable'], ['🖍️', 'crayon'], ['📖', 'livre'], ['🖊️', 'stylo']]],
+  ['du corps', [['👂', 'oreille'], ['👃', 'nez'], ['✋', 'main'], ['🦶', 'pied'], ['👀', 'yeux']]],
+];
+
+function famille() {
+  const [[nom, mots], ...autres] = shuffle(FAMILLES);
+  const [ok, ...reste] = shuffle(mots), trois = reste.slice(0, 3);
+  const opt = ([e, m]) => ({ key: m, html: `<span class="opt-pic"><span class="pic-emoji">${e}</span></span>`, correct: m === ok[1], say: m });
+  return {
+    say: `Voici la famille ${nom} : ${trois.map(([, m]) => m).join(', ')}. Qui va avec eux ?`,
+    goal: `Qui va dans la famille <b>${nom}</b> ?`,
+    stage: `<div class="cp-pic cp-pic--many">${trois.map(([e]) => `<span class="pic-emoji">${e}</span>`).join('')}</div>`,
+    layout: 'pics', optSay: true,
+    options: shuffle([opt(ok), ...autres.slice(0, 3).map(([, l]) => opt(pick(l)))]),
+    answer: ok[1],
+    good: { html: `<b>${[...trois, ok].map(([, m]) => m).join(', ')}</b> : c'est la famille ${nom} !`, say: `${[...trois, ok].map(([, m]) => m).join(', ')} : c'est la famille ${nom}.` },
+    hint: (k) => ({ html: `<b>${k}</b> : c'est la famille ${FAMILLES.find(([, l]) => l.some(([, m]) => m === k))[0]}.`, say: `${k} : c'est la famille ${FAMILLES.find(([, l]) => l.some(([, m]) => m === k))[0]}.` }),
+  };
+}
+
+// [mot, son contraire, une phrase pour comprendre, thème] : pas de piège du même thème, il pourrait être juste aussi
+const CONTRAIRES = [
+  ['grand', 'petit', 'L\'éléphant est grand, la souris est…', 'taille'], ['long', 'court', 'Le serpent est long, le ver est…', 'taille'], ['haut', 'bas', 'L\'oiseau vole haut, le chien reste en…', 'taille'],
+  ['lourd', 'léger', 'La pierre est lourde. Un ballon plein d\'air est…'], ['chaud', 'froid', 'Le feu est chaud. Le bonhomme de neige est…'],
+  ['content', 'triste', 'Mahana rit : il est content. Mahana pleure : il est…', 'humeur'], ['gentil', 'méchant', 'Le chien gentil fait des bisous. Le loup de l\'histoire est…', 'humeur'],
+  ['rapide', 'lent', 'Le lapin est rapide. L\'escargot est…'], ['ouvert', 'fermé', 'J\'entre si c\'est ouvert. Je reste dehors si c\'est…'],
+  ['plein', 'vide', 'Je bois tout mon verre plein. Maintenant, il est…'], ['propre', 'sale', 'Après le bain, je suis propre. Après la boue, je suis…'],
+  ['vieux', 'jeune', 'Papi est vieux. Le bébé est…'],
+  ['monter', 'descendre', 'Je grimpe à l\'arbre pour monter. Ensuite, il faut…', 'verbe'], ['rire', 'pleurer', 'Une blague me fait rire. Une chute me fait…', 'verbe'],
+  ['entrer', 'sortir', 'J\'ouvre la porte pour entrer. Je l\'ouvre aussi pour…', 'verbe'], ['gagner', 'perdre', 'Un joueur va gagner. L\'autre va…', 'verbe'],
+];
+
+function contraire() {
+  const pair = pick(CONTRAIRES), [m, ok, phraseAide, theme] = pair;
+  // un verbe parmi des verbes, sinon un mot d'un autre thème
+  const wrong = shuffle(CONTRAIRES.filter((x) => x !== pair && (theme === 'verbe' ? x[3] === 'verbe' : x[3] !== 'verbe' && !(theme && x[3] === theme)))).slice(0, 3).map((x) => x[1]);
+  return {
+    say: `Quel est le contraire de : ${m} ?`,
+    goal: `Quel est le <b>contraire</b> ?`,
+    stage: `<div class="cp-big">${word(m, 'cp-word--read')}</div>`,
+    audio: m, optSay: true,
+    options: shuffle([ok, ...wrong]).map((x) => ({ key: x, html: word(x, 'cp-word--opt'), correct: x === ok, say: x })),
+    answer: ok,
+    good: { html: `<b>${m}</b> et <b>${ok}</b> sont des contraires.`, say: `${m}, ${ok}. Ce sont des contraires.` },
+    hint: () => ({ html: phraseAide, say: phraseAide }),
+  };
+}
+
+// Être et avoir au présent : [pronom, être, avoir]
+const PERSONNES = [['Je', 'suis', 'ai'], ['Tu', 'es', 'as'], ['Il', 'est', 'a'], ['Elle', 'est', 'a'], ['Nous', 'sommes', 'avons'], ['Vous', 'êtes', 'avez'], ['Ils', 'sont', 'ont'], ['Elles', 'sont', 'ont']];
+const SUITES = [null, ['dans la forêt', 'à l\'école', 'en avance', 'sous un arbre'], ['un ballon', 'une pomme', 'un vélo', 'faim']];
+
+function etreAvoir() {
+  const v = rand(1, 2), p = pick(PERSONNES), suite = pick(SUITES[v]), ok = p[v];
+  const dire = (q, f) => (q[0] === 'Je' && v === 2 ? `J'${f}` : `${q[0]} ${f}`);
+  const debut = p[0] === 'Je' && v === 2 ? 'J\'' : `${p[0]} `;
+  const wrong = shuffle([...new Set(PERSONNES.map((q) => q[v]))].filter((f) => f !== ok)).slice(0, 3);
+  const s = `${dire(p, ok)} ${suite}.`;
+  return {
+    say: 'Lis la phrase. Quel mot manque ?',
+    goal: `Quel mot manque ? C'est le verbe <b>${v === 1 ? 'être' : 'avoir'}</b>`,
+    stage: `<div class="cp-sentence">${debut}<span class="blank">?</span> ${suite}.</div>`,
+    options: shuffle([ok, ...wrong]).map((f) => ({ key: f, html: word(f, 'cp-word--opt'), correct: f === ok })),
+    answer: ok, fill: ok,
+    good: { html: `<b>${s}</b>`, say: s },
+    hint: (k) => { const d = dire(PERSONNES.find((q) => q[v] === k), k); return { html: `On dit : <b>${d}</b>. Mais ici, c'est <b>${p[0].toLowerCase()}</b>.`, say: `On dit : ${d}. Mais ici, c'est ${p[0].toLowerCase()}.` }; },
+  };
+}
+
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({ id: `cp-fr-${id}`, chapter, emoji, title, subtitle, make, intro, example });
@@ -461,4 +583,24 @@ export const LEVELS = [
     'Oh, un mot s\'est envolé ! Regarde l\'image, lis la phrase, et trouve le <b>mot qui manque</b>.'),
   L('histoires', 'phrases', '📚', 'Petites histoires', 'lire et comprendre', histoire,
     'Lis la <b>petite histoire</b> tout doucement. Ensuite, réponds à la question. Tu peux relire l\'histoire autant que tu veux !'),
+
+  L('ecrire-lettres', 'ecrire', '✏️', 'J\'écris un mot', 'une lettre après l\'autre', ecrireMot(LETTRES, EN_TROP.lettres),
+    'Écoute le mot, puis touche les lettres <b>dans l\'ordre</b>. Attention, il y a des lettres en trop !',
+    `<div class="cp-cases">${[...'moto'].map((x) => `<b>${x}</b>`).join('')}</div>`),
+  L('ecrire-sons', 'ecrire', '🖍️', 'J\'écris avec ou, on, ch…', 'un son après l\'autre', ecrireMot(SONS, EN_TROP.sons),
+    'Maintenant, une étiquette peut avoir plusieurs lettres : <b>ou</b>, <b>on</b>, <b>ch</b>, <b>eau</b>.<br>Parfois, la dernière lettre ne s\'entend pas, comme le <b>t</b> de <b>chat</b>.',
+    `<div class="cp-cases">${['m', 'ou', 't', 'on'].map((x) => `<b>${x}</b>`).join('')}</div>`),
+  L('ranger-phrase', 'ecrire', '🧩', 'La phrase en désordre', 'ranger les mots', rangerPhrase,
+    'Les mots se sont mélangés ! Touche-les <b>dans l\'ordre</b>.<br>Le premier mot a une <b>majuscule</b>, le dernier a un <b>point</b>.',
+    `<div class="cp-cases cp-cases--mots">${['Le', 'chat', 'mange.'].map((x) => `<b>${x}</b>`).join('')}</div>`),
+
+  L('familles', 'sens', '🧺', 'Les familles de mots', 'fruits, animaux, habits…', famille,
+    'Une pomme, une banane, une fraise : ce sont des <b>fruits</b>. Trouve l\'image qui va dans la même famille !',
+    ex('pomme', 'banane', 'fraise')),
+  L('contraires', 'sens', '👯', 'Les contraires', 'grand et petit', contraire,
+    'L\'éléphant est <b>grand</b>, la souris est <b>petite</b>. <b>Grand</b> et <b>petit</b> sont des contraires !',
+    '<div class="cp-examples"><span>🐘<b>grand</b></span><span>🐭<b>petit</b></span></div>'),
+  L('etre-avoir', 'sens', '💬', 'Être et avoir', 'je suis, tu as…', etreAvoir,
+    'Le verbe change avec la personne. <b>Être</b> : je suis, tu es, il est… <b>Avoir</b> : j\'ai, tu as, il a…',
+    `<div class="cp-verbes"><b>être</b><b>avoir</b>${PERSONNES.filter(([q]) => !q.startsWith('Elle')).map(([q, e, a]) => `<span>${q.toLowerCase()} <b>${e}</b></span><span>${q === 'Je' ? 'j\'' : `${q.toLowerCase()} `}<b>${a}</b></span>`).join('')}</div>`),
 ];

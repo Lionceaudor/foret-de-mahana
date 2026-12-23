@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeu » du Sentier de l'Heure.
 import { createClock, digitalHTML } from './clock.js';
 import { makeRound, hintFor, solutionText, shuffle } from './levels.js';
-import { gameShell, roundOf, PRAISE, AGAIN, pick } from '../shell.js';
+import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { renderMemory } from './memory.js';
 import { renderOrder } from './order.js';
 import { fmtDur } from './durees.js';
@@ -22,7 +22,7 @@ export function renderLesson(root, level, p, nav) {
     </header>
     <div class="talk">
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
-      <div class="bubble">Aujourd'hui, on apprend : <b>${esc(level.subtitle)}</b> !</div>
+      <div class="bubble">Aujourd'hui, on apprend : <b>${nb(esc(level.subtitle))}</b>&nbsp;!</div>
     </div>
     <div class="lesson__cards"></div>
     ${level.video ? `<h2 class="section-title">Revoir la leçon en vidéo</h2>${videoCard(level.video)}` : ''}
@@ -41,7 +41,7 @@ export function renderLesson(root, level, p, nav) {
       vis.className = 'card__visual' + (clocks.length > 1 ? ' card__visual--two' : '');
       clocks.forEach((c) => {
         const fig = document.createElement('figure');
-        fig.append(createClock({ h: c.h, m: c.m, minuteLabels: c.minuteLabels }).el);
+        fig.append(createClock({ h: c.h, m: c.m, minuteLabels: c.minuteLabels, real: level.real }).el);
         if (c.label) fig.insertAdjacentHTML('beforeend', `<figcaption>${c.label}</figcaption>`);
         vis.append(fig);
       });
@@ -121,7 +121,7 @@ function renderQuiz(root, level, p, nav, replay, review) {
         do { start = { h: 1 + Math.floor(Math.random() * 12), m: Math.floor(Math.random() * 12) * 5 }; }
         while ((start.h === q.h && start.m === q.m) || !separated(start.h, start.m) || start.m === q.m);
       }
-      clock = createClock({ h: start.h, m: start.m, interactive: isSet, step: level.step || 5, minuteLabels: !!level.minuteLabels });
+      clock = createClock({ h: start.h, m: start.m, interactive: isSet, step: level.step || 5, minuteLabels: !!level.minuteLabels, real: level.real });
       stage.append(clock.el);
       if (q.visual === 'start') stage.insertAdjacentHTML('beforeend', `<span class="chip chip--dur">⏳ dure ${fmtDur(q.dur)}</span>`);
     }
@@ -130,7 +130,7 @@ function renderQuiz(root, level, p, nav, replay, review) {
       S.goal(q.goal || (q.scene
         ? `Mahana fait ça à <b class="goal__time">${esc(q.prompt)}</b> : place les aiguilles !`
         : `Place les aiguilles sur <b class="goal__time">${esc(q.prompt)}</b>`));
-      answers.innerHTML = `<p class="hint-line">Fais tourner les aiguilles avec ton doigt 👆</p><button class="btn btn--big btn--block" data-check>Valider ✔</button>`;
+      answers.innerHTML = `<p class="hint-line">${level.real ? 'La petite aiguille suit la grande 👆' : 'Fais tourner les aiguilles avec ton doigt 👆'}</p><button class="btn btn--big btn--block" data-check>Valider ✔</button>`;
       const check = $('[data-check]');
       S.setClock = () => clock.set(q.h, q.m); // mode test
       check.onclick = () => {

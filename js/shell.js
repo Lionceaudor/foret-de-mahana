@@ -4,7 +4,7 @@ import { sfx } from './sound.js';
 import { confetti } from './confetti.js';
 import { save, markDay } from './store.js';
 import { checkBadges } from './badges.js';
-import { coinsHTML, showBadges, showAmis, confirmDialog } from './ui.js';
+import { calm, coinsHTML, showBadges, showAmis, confirmDialog } from './ui.js';
 import { AMIS, amiSVG, amiProgress, checkAmis } from './amis.js';
 import { testToolsHTML, bindTestTools } from './test.js';
 import { sayFr } from './anglais/voice.js';
@@ -12,8 +12,8 @@ import { sayFr } from './anglais/voice.js';
 export const PRAISE = ['Bravo !', 'Génial !', 'Super !', 'Bien joué !', 'Excellent !', 'Parfait !', 'Waouh, bravo !', 'Mahana fait la fête !'];
 export const AGAIN = ['Presque !', 'Tu y es presque !', 'Pas de souci, on réessaie !', 'Courage, tu vas trouver !'];
 export const pick = (a) => a[Math.floor(Math.random() * a.length)];
-// Espace insécable avant ! ? : pour éviter qu'ils partent seuls à la ligne
-export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
+// Espace insécable avant ! ? : pour éviter qu'ils partent seuls à la ligne, et pas de coupure après le tiret de « -er » (\u2060)
+export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/(^|[\s>])-(?=\p{L})/gu, '$1-\u2060');
 
 // Hasard rejouable : avec la même graine, « make » refait exactement les mêmes questions
 function seeded(seed, make) {
@@ -106,15 +106,17 @@ export function gameShell(root, level, p, nav, replay, review) {
     },
     // Question terminée : l'explication reste affichée, les boutons arrivent sous les réponses
     sheet(kind, buttons, coins) {
+      calm(root);
       const s = $('[data-sheet]');
       s.className = `sheet sheet--${kind} is-open`;
       $('[data-panel]').className = `game__panel is-${kind}`;
       s.innerHTML = buttons.map((b, i) => `<button class="btn ${b.ghost ? 'btn--ghost' : ''}" data-b="${i}">${b.label}${coins && !b.ghost ? ` <small>+${coins} 🪙</small>` : ''}</button>`).join('');
       buttons.forEach((b, i) => { s.querySelector(`[data-b="${i}"]`).onclick = () => { sfx.tap(); b.fn(); }; });
     },
-    closeSheet() { $('[data-sheet]').className = 'sheet'; $('[data-panel]').className = 'game__panel'; },
+    closeSheet() { calm(root); $('[data-sheet]').className = 'sheet'; $('[data-panel]').className = 'game__panel'; },
     // seuils : nombre d'erreurs maximum pour 3 étoiles, puis pour 2 étoiles
     finish(errors, [three, two] = [1, 4]) {
+      calm(root);
       if (review) return review.next(shell);
       const stars = errors <= three ? 3 : errors <= two ? 2 : 1;
       const prev = p.levels[level.id] || { stars: 0, plays: 0 };
