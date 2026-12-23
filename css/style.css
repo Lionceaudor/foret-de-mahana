@@ -322,9 +322,9 @@ small { font-weight: 600; }
 .option.is-bad::after { content: '✕'; color: #80513a; }
 /* Question terminée : seules les réponses touchées et la bonne restent */
 .game__panel:is(.is-good, .is-reveal) .option:not(.is-good, .is-bad),
-.game__panel:is(.is-good, .is-reveal) :is(.hint-line, [data-check], .gate__screen, .gate__pad, [data-pay], .poser[aria-pressed="false"]) { display: none; }
+.game__panel:is(.is-good, .is-reveal) :is(.hint-line, .opt-say, [data-check], .gate__screen, .gate__pad, [data-pay], .poser[aria-pressed="false"]) { display: none; }
 .game__panel:is(.is-good, .is-reveal) .options:not(.options--words) { display: flex; flex-wrap: wrap; }
-.game__panel:is(.is-good, .is-reveal) .option { flex: 1 0 28%; }
+.game__panel:is(.is-good, .is-reveal) .option { flex: 1 0 28%; margin-left: 0; border-radius: 18px; }
 .game__panel:is(.is-good, .is-reveal) .options--pics .pic-emoji { font-size: 2.2rem; }
 .hint-line { text-align: center; color: var(--ink); margin: 0 0 10px; }
 .sheet { display: none; }
@@ -773,7 +773,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .option .cp-argent { zoom: 0.75; }
 .game .option:has(.cp-argent) { padding: 24px 4px 8px; } /* place pour ✔ et ✕ */
 .cp-unite { font-size: 1.4rem; }
-.option:has(.opt-say) .cp-word--opt { font-size: min(1.45rem, 5.6vw); } /* « descendre » ne passe pas sous le 🔊 */
+.options--say .cp-word--opt { font-size: min(1.45rem, 5.6vw); } /* « descendre » tient à côté du 🔊 */
 .cp-verbes { display: grid; grid-template-columns: auto auto; gap: 4px 28px; font-size: 1.15rem; }
 .cp-big:has(.cp-regle) { width: 100%; padding: 14px 4px; }
 .cp-regle, .cp-crayon { display: block; width: 100%; height: auto; }
@@ -811,7 +811,11 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-problem { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 16px; font-size: 1.15rem; line-height: 1.4; font-weight: 700; }
 .cp-problem p { margin: 0; }
 .cp-problem__e { font-size: 2.6rem; }
-.opt-say { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #e8f1ff; font-size: 0.95rem; }
+/* Réponses à écouter : le 🔊 et sa réponse se touchent presque, mais ce sont deux boutons */
+.options--say { grid-template-columns: 46px 1fr 46px 1fr; }
+.options--say .opt-say { width: auto; height: auto; margin-right: -4px; border-radius: 18px 6px 6px 18px; box-shadow: inset 0 0 0 3px #bcd3f5, 0 5px 0 #8fb2e3; }
+.options--say .opt-say:active { transform: translateY(4px); box-shadow: inset 0 0 0 3px #bcd3f5, 0 1px 0 #8fb2e3; }
+.options--say .option { min-width: 0; margin-left: -4px; padding-inline: 2px; border-radius: 6px 18px 18px 6px; }
 .bubble .cp-double, .bubble .cp-syl { margin-top: 6px; }
 
 /* Le Jardin des Verbes (CE2) */

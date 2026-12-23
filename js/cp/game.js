@@ -108,15 +108,15 @@ export function renderGame(root, level, p, nav, review) {
       return;
     }
     const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles' }[q.layout] || '';
-    answers.innerHTML = `<div class="options options--cp ${cls}">${q.options.map((o, i) => `<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}${q.optSay && o.say ? `<span class="opt-say" data-osay="${esc(o.say)}" aria-label="Écouter">🔊</span>` : ''}</button>`).join('')}</div>`;
+    // 🔊 : un vrai bouton à côté de la réponse, pour écouter sans répondre
+    const ear = (o) => (q.optSay ? `<button class="say opt-say" data-say="${esc(o.say)}" data-lang="fr" aria-label="Écouter : ${esc(o.say)}">🔊</button>` : '');
+    answers.innerHTML = `<div class="options options--cp ${cls} ${q.optSay ? 'options--say' : ''}">${q.options.map((o, i) => `${ear(o)}<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;
+    bindSay(answers);
     const opts = [...answers.querySelectorAll('.option')];
     const order = [...(q.order || [])]; // étiquettes : ce qui reste à poser, dans l'ordre
     if (q.order) stage.dataset.answer = order[0];
     opts.forEach((btn, i) => {
-      btn.onclick = (e) => {
-        // le petit 🔊 d'une image dit son nom, sans répondre
-        const ear = e.target.closest('[data-osay]');
-        if (ear) { sayFr(ear.dataset.osay, { manual: true }); return; }
+      btn.onclick = () => {
         if (over || btn.classList.contains('is-bad')) return; // un double appui ne compte qu'une fois
         const o = q.options[i];
         if (o.key === order[0]) {
