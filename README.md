@@ -42,7 +42,9 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   - Le premier niveau de chaque chapitre est ouvert : on peut suivre l'ordre de la classe.
 - **La Montagne des Nombres** : *Les grands nombres* jusqu'à 10 000 (blocs · en lettres · place des chiffres · décomposer · comparer · ranger · ligne graduée),
   *Calculer malin* (ajouter 9, 19, 38… · enlever 9, 19, 29… · fois 10, fois 100 · doubles et moitiés)
-  et *Poser une opération* (additions et soustractions en colonnes, case par case ; soustraction « par cassage »). Sans voix ni signe ÷.
+  *Poser une opération* (additions et soustractions en colonnes, case par case ; soustraction « par cassage »),
+  *Les problèmes* (ajouter ou enlever · de plus, de moins · deux étapes · fois plus, fois moins · partager · combien de façons ; un schéma en barres sert d'indice),
+  *Les fractions* (lire · bande graduée · fractions égales · comparer · ajouter et enlever) et *Le sommet* (problèmes jusqu'à 3 étapes · grand mélange au pavé de chiffres). Sans voix ni signe ÷.
 - **Le Bois des Multiplications** : *Les doubles* (doubles · table de 2), *Comprendre* (groupes égaux · 3 × 5 = 5 × 3), *Tables faciles* (5, 10), *moyennes* (3, 4, 6),
   *Grandes tables* (7, 8, 9) et *Tout retrouver* (nombre caché · « fois plus » · grand mélange au pavé de chiffres). Sans voix, et pas encore de signe ÷.
 - **Le Marché des Écureuils** (la monnaie) : *Pièces et billets* (compter · 100 centimes = 1 € · prix à virgule, 2,05 € ≠ 2,50 €), *Comparer* (porte-monnaie · prix),
@@ -87,6 +89,7 @@ js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, f
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
+js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/tables.js                            Bois des Multiplications : chapitres, niveaux, questions, astuces
 js/argent.js                                pièces et billets (images de img/argent, proportions réelles)
 js/ce2/monnaie.js                           Marché des Écureuils : pièces et billets, étal, questions
