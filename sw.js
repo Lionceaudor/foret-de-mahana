@@ -1,7 +1,8 @@
 // Service worker : l'appli fonctionne hors ligne (sauf les vidéos YouTube).
 // Penser à changer VERSION à chaque mise en ligne.
-const VERSION = 'v30';
+const VERSION = 'v31';
 const CACHE = `foret-bambou-${VERSION}`;
+const VOIX = 'foret-bambou-voix-1'; // gardé d'une version à l'autre ; changer le numéro si on change de voix
 importScripts('js/emojis-liste.js'); // EMOJIS, emojiFile
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
@@ -25,7 +26,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== VOIX).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -34,6 +35,17 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Voix (42 Mo en tout) : chaque fichier est gardé la première fois qu'on l'entend, puis relu sans réseau
+  if (url.pathname.includes('/voix/')) {
+    e.respondWith(caches.open(VOIX).then(async (c) => {
+      const kept = await c.match(e.request);
+      if (kept) return kept;
+      const res = await fetch(e.request);
+      if (res.ok) c.put(e.request, res.clone()).catch(() => {}); // mémoire pleine : on l'entend quand même
+      return res;
+    }));
+    return;
+  }
   e.respondWith(
     fetch(e.request)
       .then((res) => {

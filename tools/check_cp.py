@@ -21,6 +21,7 @@ async def main():
            if (new Set(round.map(q => q.goal + q.stage + q.audio)).size !== 8) bad(l, 'question répétée dans la manche', round[0]);
            for (const q of round) {
             n++;
+            q.say = q.say.replaceAll('|', ''); // coupures des fichiers audio
             if (l.id === 'cp-fr-lettre' && q.answer === 'ch' && q.options.some(o => o.key === 'c')) bad(l, 'c est juste aussi', q);
             const keys = q.options.map(o => o.key);
             if (q.order) { // étiquettes à poser dans l'ordre : toutes sont là, et les cases aussi

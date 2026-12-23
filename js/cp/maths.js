@@ -133,18 +133,18 @@ function comparer() {
   const sign = a < b ? '<' : a > b ? '>' : '=';
   const ta = Math.floor(a / 10), tb = Math.floor(b / 10);
   return {
-    say: `Compare ${a} et ${b}. Choisis le bon signe.`,
-    short: `${a} et ${b}.`,
+    say: `Compare ${a}| et ${b}. Choisis le bon signe.`,
+    short: `${a}| et ${b}.`,
     goal: 'Choisis le bon signe : &lt;, &gt; ou =',
     stage: big(`${num(a)}<span class="blank blank--sign">?</span>${num(b)}`),
     layout: 'three',
     options: ['<', '=', '>'].map((s) => ({ key: s, html: `<span class="cp-sign">${s === '<' ? '&lt;' : s === '>' ? '&gt;' : '='}</span>`, correct: s === sign })),
     answer: sign,
     fill: sign === '<' ? '&lt;' : sign === '>' ? '&gt;' : '=',
-    good: { html: `<b>${a} ${sign === '<' ? '&lt;' : sign === '>' ? '&gt;' : '='} ${b}</b> : ${a} ${SIGN_SAY[sign]} ${b}.`, say: `${a} ${SIGN_SAY[sign]} ${b}.` },
+    good: { html: `<b>${a} ${sign === '<' ? '&lt;' : sign === '>' ? '&gt;' : '='} ${b}</b> : ${a} ${SIGN_SAY[sign]} ${b}.`, say: `${a}| ${SIGN_SAY[sign]} ${b}.` },
     hint: () => (ta !== tb
-      ? { html: `Regarde d'abord les dizaines : <b>${ta}</b> et <b>${tb}</b>.<br>La pointe du signe montre toujours le plus petit.`, say: `Regarde d'abord les dizaines : ${ta} et ${tb}. La pointe du signe montre toujours le plus petit.` }
-      : { html: `Les dizaines sont pareilles : regarde les unités, <b>${a % 10}</b> et <b>${b % 10}</b>.`, say: `Les dizaines sont pareilles. Regarde les unités : ${a % 10} et ${b % 10}.` }),
+      ? { html: `Regarde d'abord les dizaines : <b>${ta}</b> et <b>${tb}</b>.<br>La pointe du signe montre toujours le plus petit.`, say: `Regarde d'abord les dizaines :| ${ta}| et ${tb}. La pointe du signe montre toujours le plus petit.` }
+      : { html: `Les dizaines sont pareilles : regarde les unités, <b>${a % 10}</b> et <b>${b % 10}</b>.`, say: `Les dizaines sont pareilles. Regarde les unités :| ${a % 10}| et ${b % 10}.` }),
   };
 }
 
@@ -161,7 +161,7 @@ function avantApres() {
       stage: `<div class="cp-band">${num(a)}<span class="blank">?</span>${num(c)}</div>`,
       options: numOptions(n, [n + 10, n - 10, a, c], 0, 100),
       answer: String(n), fill: n,
-      good: { html: `<b>${a}, ${n}, ${c}</b>`, say: `${a}, ${n}, ${c}.` },
+      good: { html: `<b>${a}, ${n}, ${c}</b>`, say: `${a},| ${n},| ${c}.` },
       hint: () => ({ html: `Compte à voix haute à partir de <b>${a}</b>.`, say: `Compte à voix haute à partir de ${a}.` }),
     };
   }
@@ -174,7 +174,7 @@ function avantApres() {
     stage: `<div class="cp-band">${after ? `${num(n)}<span class="blank">?</span>` : `<span class="blank">?</span>${num(n)}`}</div>`,
     options: numOptions(ans, [after ? n - 1 : n + 1, n + 10, n - 10, after && n % 10 === 9 ? Number(`${Math.floor(n / 10)}10`) : null], 0, 100),
     answer: String(ans), fill: ans,
-    good: { html: after ? `Après <b>${n}</b>, il y a <b>${ans}</b>.` : `Avant <b>${n}</b>, il y a <b>${ans}</b>.`, say: after ? `Après ${n}, il y a ${ans}.` : `Avant ${n}, il y a ${ans}.` },
+    good: { html: after ? `Après <b>${n}</b>, il y a <b>${ans}</b>.` : `Avant <b>${n}</b>, il y a <b>${ans}</b>.`, say: after ? `Après ${n},| il y a ${ans}.` : `Avant ${n},| il y a ${ans}.` },
     hint: () => (after
       ? { html: `Juste après, c'est <b>un de plus</b>.${n % 10 === 9 ? '<br>Après 9 unités, on passe à la dizaine suivante !' : ''}`, say: `Juste après, c'est un de plus.${n % 10 === 9 ? ' Après 9 unités, on passe à la dizaine suivante.' : ''}` }
       : { html: `Juste avant, c'est <b>un de moins</b>.${n % 10 === 0 ? '<br>On casse une dizaine : il reste 9 unités.' : ''}`, say: `Juste avant, c'est un de moins.${n % 10 === 0 ? ' On casse une dizaine : il reste 9 unités.' : ''}` }),
@@ -197,17 +197,17 @@ function tables(big) {
     const sayK = (k) => (k === hide ? 'combien' : String(v[k]));
     const line = flip ? `${show('c')}<span class="cp-op">=</span>${show('a')}<span class="cp-op">+</span>${show('b')}`
       : `${show('a')}<span class="cp-op">+</span>${show('b')}<span class="cp-op">=</span>${show('c')}`;
-    const said = flip ? `${sayK('c')} égale ${sayK('a')} plus ${sayK('b')}` : `${sayK('a')} plus ${sayK('b')} égale ${sayK('c')}`;
+    const said = flip ? `${sayK('c')}| égale ${sayK('a')}| plus ${sayK('b')}` : `${sayK('a')}| plus ${sayK('b')}| égale ${sayK('c')}`;
     return {
       say: `${said[0].toUpperCase()}${said.slice(1)} ?`,
       goal: 'Trouve le nombre qui manque',
       stage: `<div class="cp-calc">${line}</div>`,
       options: numOptions(ans, [c, a + b + 1, hide === 'c' ? Math.abs(a - b) : c - ans + 1], 0, 20),
       answer: String(ans), fill: ans,
-      good: { html: `<b>${a} + ${b} = ${c}</b>`, say: `${a} plus ${b} égale ${c}.` },
+      good: { html: `<b>${a} + ${b} = ${c}</b>`, say: `${a}| plus ${b}| égale ${c}.` },
       hint: () => (hide === 'c'
-        ? { html: `Pars du plus grand nombre, <b>${Math.max(a, b)}</b>, et avance de <b>${Math.min(a, b)}</b>.`, say: `Pars du plus grand nombre, ${Math.max(a, b)}, et avance de ${Math.min(a, b)}.` }
-        : { html: `Combien faut-il ajouter à <b>${hide === 'a' ? b : a}</b> pour arriver à <b>${c}</b> ?<br>Compte sur tes doigts !`, say: `Combien faut-il ajouter à ${hide === 'a' ? b : a} pour arriver à ${c} ? Compte sur tes doigts.` }),
+        ? { html: `Pars du plus grand nombre, <b>${Math.max(a, b)}</b>, et avance de <b>${Math.min(a, b)}</b>.`, say: `Pars du plus grand nombre, ${Math.max(a, b)},| et avance de ${Math.min(a, b)}.` }
+        : { html: `Combien faut-il ajouter à <b>${hide === 'a' ? b : a}</b> pour arriver à <b>${c}</b> ?<br>Compte sur tes doigts !`, say: `Combien faut-il ajouter à ${hide === 'a' ? b : a}| pour arriver à ${c} ? Compte sur tes doigts.` }),
     };
   };
 }
@@ -269,13 +269,13 @@ const plusMoins = (max) => () => { // max : nombre de dizaines à ajouter ou à 
   const une = k > 1 ? `${k} dizaines` : 'une dizaine';
   const d = Math.floor(n / 10), u = n % 10;
   return {
-    say: plus ? `${n} plus ${t} ?` : `${n} moins ${t} ?`,
+    say: plus ? `${n}| plus ${t} ?` : `${n}| moins ${t} ?`,
     goal: plus ? `J'ajoute ${une}` : `J'enlève ${une}`,
     stage: `<div class="cp-calc">${num(n)}<span class="cp-op">${plus ? '+' : '−'}</span>${num(t)}<span class="cp-op">=</span><span class="blank">?</span></div>${n < 60 ? blocks(d, u, 'blocks--small') : ''}`,
     options: numOptions(ans, [plus ? n + k : n - k, plus ? n - t : n + t, ans + 1, ans - 1], 0, 100),
     answer: String(ans), fill: ans,
     good: { html: `<b>${n} ${plus ? '+' : '−'} ${t} = ${ans}</b><br>${une[0].toUpperCase()}${une.slice(1)} de ${plus ? 'plus' : 'moins'} : seul le chiffre des dizaines change !`,
-      say: `${n} ${plus ? 'plus' : 'moins'} ${t} égale ${ans}. Seul le chiffre des dizaines change.` },
+      say: `${n}| ${plus ? 'plus' : 'moins'} ${t}| égale ${ans}. Seul le chiffre des dizaines change.` },
     hint: () => ({ html: `${n}, c'est ${dizaines(n)}.<br>${plus ? 'Ajoute' : 'Enlève'} <b>${k > 1 ? `${k} barres` : 'une barre'}</b> : les unités ne bougent pas.`,
       say: `${n}, c'est ${dizaines(n)}. ${plus ? 'Ajoute' : 'Enlève'} ${une} : les unités ne bougent pas.` }),
   };
@@ -294,7 +294,7 @@ const PROBLEMS = [
   () => { const t = rand(8, 16), f = rand(2, t - 3);
     return { e: '🧒', text: `Dans la classe, il y a ${t} enfants. ${f} enfants sont des filles. Combien y a-t-il de garçons ?`, ans: t - f, calc: `${t} − ${f} = ${t - f}`, traps: [t + f, f, t] }; },
   () => { const [k] = pick(KIDS); const [k2] = pick(KIDS.filter((x) => x[0] !== k)); const a = rand(4, 10), b = rand(2, 6);
-    return { e: '🃏', text: `${k} a ${a} cartes. ${k2} a ${b} cartes de plus que ${k}. Combien de cartes a ${k2} ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a - b, b, a] }; },
+    return { e: '🃏', text: `${k} a ${a} cartes. ${k2} a ${b} cartes de plus| que ${k}. Combien de cartes a ${k2} ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a - b, b, a] }; },
   () => { const n = rand(2, 4), each = rand(2, 5);
     return { e: '🍪', text: `Il y a ${n} assiettes. Sur chaque assiette, il y a ${each} biscuits. Combien de biscuits y a-t-il en tout ?`, ans: n * each, calc: `${Array(n).fill(each).join(' + ')} = ${n * each}`, traps: [n + each, n, each] }; },
   () => { const [k] = pick(KIDS); const a = rand(2, 5) * 10, b = rand(1, 9);
@@ -306,10 +306,10 @@ function probleme() {
   return {
     say: p.text,
     goal: 'Écoute le problème 👂',
-    stage: `<div class="cp-problem"><span class="cp-problem__e">${p.e}</span><p>${p.text}</p></div>`,
+    stage: `<div class="cp-problem"><span class="cp-problem__e">${p.e}</span><p>${p.text.replaceAll('|', '')}</p></div>`,
     options: numOptions(p.ans, p.traps, 0, 100),
     answer: String(p.ans),
-    good: { html: `<b>${p.calc}</b>`, say: p.calc.replace(/\+/g, 'plus').replace(/−/g, 'moins').replace(/=/g, 'égale') },
+    good: { html: `<b>${p.calc}</b>`, say: p.calc.replace(/ \+/g, '| plus').replace(/ −/g, '| moins').replace(/ =/g, '| égale') },
     hint: () => ({ html: 'Écoute encore l\'histoire, et imagine-la dans ta tête.<br>On en <b>ajoute</b> ou on en <b>enlève</b> ?', say: `Écoute encore. ${p.text}` }),
   };
 }
@@ -322,26 +322,26 @@ function soustraire() {
   const ans = cache ? b : c;
   const trou = '<span class="blank">?</span>';
   return {
-    say: cache ? `${a} moins combien égale ${c} ?` : `${a} moins ${b} égale combien ?`,
+    say: cache ? `${a}| moins combien| égale ${c} ?` : `${a}| moins ${b}| égale combien ?`,
     goal: cache ? 'Trouve le nombre qui manque' : 'Combien reste-t-il ?',
     stage: `<div class="cp-calc">${num(a)}<span class="cp-op">−</span>${cache ? trou : num(b)}<span class="cp-op">=</span>${cache ? num(c) : trou}</div>${a <= 10 && !cache ? dots(a, undefined, b) : ''}`,
     options: numOptions(ans, [a, a + b, cache ? c : b], 0, 20),
     answer: String(ans), fill: ans,
-    good: { html: `<b>${a} − ${b} = ${c}</b>, car ${b} + ${c} = ${a}.`, say: `${a} moins ${b} égale ${c}, car ${b} plus ${c} égale ${a}.` },
-    hint: () => ({ html: `Pense à l'addition : <b>${cache ? c : b} + ? = ${a}</b>`, say: `Pense à l'addition : ${cache ? c : b} plus combien égale ${a} ?` }),
+    good: { html: `<b>${a} − ${b} = ${c}</b>, car ${b} + ${c} = ${a}.`, say: `${a}| moins ${b}| égale ${c},| car ${b}| plus ${c}| égale ${a}.` },
+    hint: () => ({ html: `Pense à l'addition : <b>${cache ? c : b} + ? = ${a}</b>`, say: `Pense à l'addition :| ${cache ? c : b}| plus combien| égale ${a} ?` }),
   };
 }
 
 function dizaineSuivante() {
   const d = rand(1, 9), u = rand(1, 9), n = d * 10 + u, ans = 10 - u, but = d * 10 + 10;
   return {
-    say: `${n} plus combien égale ${but} ?`,
+    say: `${n}| plus combien| égale ${but} ?`,
     goal: `Combien faut-il ajouter pour arriver à <b>${but}</b> ?`,
     stage: `<div class="cp-calc">${num(n)}<span class="cp-op">+</span><span class="blank">?</span><span class="cp-op">=</span>${num(but)}</div>${n < 60 ? blocks(d, u, 'blocks--small') : ''}`,
     options: numOptions(ans, [u, 10], 1, 10),
     answer: String(ans), fill: ans,
-    good: { html: `<b>${n} + ${ans} = ${but}</b>, car ${u} + ${ans} = 10.`, say: `${n} plus ${ans} égale ${but}, car ${u} plus ${ans} égale 10.` },
-    hint: () => ({ html: `Regarde les unités : <b>${u} + ? = 10</b>`, say: `Regarde les unités. ${u} plus combien égale 10 ?` }),
+    good: { html: `<b>${n} + ${ans} = ${but}</b>, car ${u} + ${ans} = 10.`, say: `${n}| plus ${ans}| égale ${but},| car ${u}| plus ${ans}| égale 10.` },
+    hint: () => ({ html: `Regarde les unités : <b>${u} + ? = 10</b>`, say: `Regarde les unités. ${u}| plus combien| égale 10 ?` }),
   };
 }
 
@@ -367,7 +367,7 @@ function monnaie() {
       layout: 'two',
       options: shuffle([opt(ok), opt(ko)]),
       answer: String(somme(ok)),
-      good: { html: `<b>${somme(ok)} €</b>, c'est ${plus ? 'plus' : 'moins'} que <b>${somme(ko)} €</b>.`, say: `${somme(ok)} euros, c'est ${plus ? 'plus' : 'moins'} que ${somme(ko)} euros.` },
+      good: { html: `<b>${somme(ok)} €</b>, c'est ${plus ? 'plus' : 'moins'} que <b>${somme(ko)} €</b>.`, say: `${somme(ok)} euros,| c'est ${plus ? 'plus' : 'moins'} que ${somme(ko)} euros.` },
       hint: () => ({ html: '', say: '' }),
     };
   }
@@ -510,7 +510,7 @@ function file() {
   const rangs = [...new Set([r, N + 1 - r, ...shuffle([1, 2, 3, 4, 5, 6, 7])])].slice(0, 4); // N + 1 − r : compté depuis le mauvais bout
   const base = {
     stage: `<div class="cp-file ${Math.random() < 0.5 ? 'cp-file--droite' : ''}"><b>🏠</b>${animaux.map((x) => `<i>${x.e}</i>`).join('')}</div>`,
-    good: { html: `En partant de la maison, <b>${le(w)}</b> est <b>${rangHTML(r)}</b>.`, say: `En partant de la maison, ${le(w)} est à la ${r === 1 ? 'première' : ORDINAUX[r]} place.` },
+    good: { html: `En partant de la maison, <b>${le(w)}</b> est <b>${rangHTML(r)}</b>.`, say: `En partant de la maison,| ${le(w)}| est à la ${r === 1 ? 'première' : ORDINAUX[r]} place.` },
     hint: () => ({ html: 'Le <b>1<sup>er</sup></b> est juste à côté de la maison 🏠.<br>Compte à partir de lui.', say: 'Le premier est juste à côté de la maison. Compte à partir de lui.' }),
   };
   const kind = rand(1, 3);
@@ -549,7 +549,7 @@ function places() {
     layout: 'pics',
     options: shuffle([ok, autre, ...shuffle(g.filter((w) => ![ref, ok, autre].includes(w))).slice(0, 2)]).map((w) => picOpt(w, w === ok)),
     answer: ok.m,
-    good: { html: `<b>${cap(le(ok))}</b> est juste ${de}.`, say: `${le(ok)} est juste ${de}.` },
+    good: { html: `<b>${cap(le(ok))}</b> est juste ${de}.`, say: `${le(ok)}| est juste ${de}.` },
     hint: () => ({ html: `Pars ${ref.g === 'f' ? 'de la' : 'du'} <b>${ref.m}</b>. ${aide}`, say: `Pars ${ref.g === 'f' ? 'de la' : 'du'} ${ref.m}. ${aide.replace(/<[^>]*>/g, '')}` }),
   };
 }

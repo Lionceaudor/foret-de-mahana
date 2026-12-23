@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeux » du Sentier de la Découverte (anglais).
 import { article } from './levels.js';
 import { bodyBoard, nextCharacter } from './body.js';
-import { speak, soon, sayBtn, bindSay, canSpeak, hasEnglishVoice } from './voice.js';
+import { speak, soon, sayBtn, bindSay } from './voice.js';
 import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
@@ -38,7 +38,6 @@ export function renderLesson(root, level, p, nav) {
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
       <div class="bubble">${nb(`Aujourd'hui : <b>${esc(level.subtitle)}</b> !<br>${level.intro}`)}</div>
     </div>
-    <div data-novoice></div>
     ${level.phrases ? `<div class="card phrases">${level.phrases.map(([en, fr]) => `
       <div class="phrase">${sayBtn(en)}<span><b lang="en">${esc(en)}</b><small>${esc(fr)}</small></span></div>`).join('')}</div>` : ''}
     <div class="vocab">
@@ -52,18 +51,8 @@ export function renderLesson(root, level, p, nav) {
     <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
   bindSay(root);
-  noVoiceWarning(root.querySelector('[data-novoice]'));
   root.querySelector('[data-back]').onclick = () => { sfx.tap(); nav(`#/monde/${level.world}`); };
   root.querySelector('[data-play]').onclick = () => { sfx.tap(); nav(`#/jeu/${level.id}`); };
-}
-
-function noVoiceWarning(el) {
-  // Les voix se chargent un peu après l'ouverture de la page
-  setTimeout(() => {
-    if (canSpeak() && hasEnglishVoice()) return;
-    el.innerHTML = `<div class="card card--tip"><span class="card__icon">🔇</span><p>Cet appareil n'a pas de voix anglaise : les mots ne pourront pas être prononcés.
-      <small>Pour l'ajouter : Paramètres › Langues › Synthèse vocale, puis installer « English (United Kingdom) ».</small></p></div>`;
-  }, 1200);
 }
 
 // ---------------- Jeux ----------------
@@ -199,7 +188,7 @@ function renderQuiz(root, level, p, nav, replay, review) {
   function hint(q, wrong) {
     switch (q.type) {
       case 'listen':
-        speak(wrong.key); speak(q.audio, { queue: true });
+        speak(`${wrong.key}. ${q.audio}`);
         return `Ça, c'est <b lang="en">${esc(wrong.key)}</b>.<br>Écoute encore le mot à trouver 👂`;
       case 'readpic':
         speak(wrong.key);
@@ -229,7 +218,7 @@ function renderQuiz(root, level, p, nav, replay, review) {
     reveal();
     fill(q);
     S.setMood('happy');
-    speak(q.after, { queue: q.type === 'listen' });
+    speak(q.after);
     S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>La réponse : <b lang="en">${esc(q.after)}</b> ${sayBtn(q.after, 'say--inline')}`);
     bindSay($('[data-bubble]'));
     if (requeued < 2) { queue.push(makeQuestion(level, q.type, q.type === 'colourof' ? level.things.find((t) => t[1] === q.answer) : q.w)); requeued++; }
@@ -301,7 +290,7 @@ function renderPoint(root, level, p, nav, replay, review) {
       S.setMood('cheerup');
       draw([{ part: got, side: el.dataset.side || null }]);
       if (attempts < 2) {
-        speak(got); speak(question, { queue: true });
+        speak(`${got}. ${question}`);
         S.say(`<b>${pick(AGAIN)}</b><br>Ça, c'est <b lang="en">${esc(got)}</b>. Écoute encore : <b lang="en">${esc(question)}</b>`);
         return;
       }
