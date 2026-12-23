@@ -252,8 +252,8 @@ export function hintFor(level, q, answer) {
     return { text: `Bravo pour la grande aiguille ! 👍<br>Maintenant, la ${H_} doit être ${hourTarget(q.h)}.`, hand: 'h' };
   }
   if (goodM && !goodH) {
-    if (q.m >= 45 && answer.h === norm(q.h + 1)) {
-      return { text: `Les minutes sont justes 👍 Regarde bien la ${H_} : elle n'est pas sur le ${answer.h}.<br>Attention : « moins le quart » se dit avec l'heure <b>suivante</b> !`, hand: 'h' };
+    if (q.m > 30 && q.m % 5 === 0 && answer.h === norm(q.h + 1)) {
+      return { text: `Les minutes sont justes 👍 Regarde bien la ${H_} : elle n'est pas sur le ${answer.h}.<br>Attention : « moins ${q.m === 45 ? 'le quart' : 60 - q.m} » se dit avec l'heure <b>suivante</b> !`, hand: 'h' };
     }
     return { text: `Les minutes sont justes 👍<br>Regarde bien la ${H_} : sur quel nombre est-elle ?`, hand: 'h' };
   }

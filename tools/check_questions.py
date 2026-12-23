@@ -1,4 +1,4 @@
-"""Génère 300 manches par niveau et vérifie les questions (4 réponses distinctes, une seule juste, minutes du niveau).
+"""Génère 300 manches par niveau et vérifie les questions (4 réponses distinctes, une seule juste, minutes du niveau, indice juste).
 Usage : uv run --with playwright python tools/check_questions.py  (serveur local lancé sur le port 8765)"""
 import asyncio
 from playwright.async_api import async_playwright
@@ -7,7 +7,7 @@ async def main():
         b = await p.chromium.launch(); pg = await b.new_page()
         await pg.goto('http://127.0.0.1:8765/')
         r = await pg.evaluate("""async () => {
-          const { LEVELS, makeRound } = await import('./js/heure/levels.js');
+          const { LEVELS, makeRound, hintFor } = await import('./js/heure/levels.js');
           const pb = []; let n = 0;
           for (const l of LEVELS.filter(l => l.types || l.make)) for (let k = 0; k < 300; k++) for (const q of makeRound(l)) {
             n++;
@@ -15,6 +15,11 @@ async def main():
               const t = new Set(q.options.map(o => o.text));
               if (t.size !== 4 || q.options.filter(o => o.correct).length !== 1) pb.push([l.id, JSON.stringify(q)]);
               if (l.okM && q.options.some(o => !l.okM(o.m))) pb.push([l.id, 'minutes hors niveau', q.options.map(o=>o.text).join(' | ')]);
+              // L'indice « moins … » dit la même chose que l'horloge : le quart à 45, 10 à 50, rien à 52
+              if (q.type === 'read' && !q.hint) for (const o of q.options.filter(o => !o.correct)) {
+                const dit = hintFor(l, q, o).text.match(/« moins (.+?) »/)?.[1];
+                if (dit && dit !== (q.m === 45 ? 'le quart' : String(q.m % 5 ? '' : 60 - q.m))) pb.push([l.id, `indice « moins ${dit} » à ${q.h} h ${q.m}`]);
+              }
             }
           }
           return [n + ' questions testées', pb.length + ' problèmes', ...pb.slice(0, 5)];
