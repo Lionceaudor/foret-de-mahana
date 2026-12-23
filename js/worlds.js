@@ -7,6 +7,7 @@ import { LEVELS as MATHS_CP, CHAPTERS as CH_MATHS_CP } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS_CP } from './cp/francais.js';
 import * as cp from './cp/game.js';
 import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
+import { LEVELS as NOMBRES, CHAPTERS as CH_NOMBRES } from './ce2/nombres.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
@@ -23,6 +24,8 @@ export const WORLDS = [
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,
     levels: ANGLAIS, chapters: CH_ANGLAIS, lesson: anglais.renderLesson, game: anglais.renderGame },
+  { id: 'nombres', classe: 'CE2', emoji: '🏔️', name: 'La Montagne des Nombres', topic: 'Nombres et calculs', short: 'Nombres', color: '#4a62a8', open: true,
+    levels: NOMBRES, chapters: CH_NOMBRES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'tables', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#a55a0b', open: true,
     levels: TABLES, chapters: CH_TABLES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie', color: '#b5305f', open: true,

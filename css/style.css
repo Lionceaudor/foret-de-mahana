@@ -800,8 +800,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .game .options--tiles { display: flex; flex-wrap: wrap; justify-content: center; }
 .game .options--tiles .option { min-width: 62px; min-height: 54px; padding: 4px 14px; }
 .options--tiles .option:disabled:not(.is-bad) { visibility: hidden; } /* posée : sa place reste vide, les autres ne bougent pas */
-.game .game__panel:is(.is-good, .is-reveal) .options--tiles { display: none; }
-.cp-cases b:empty:not(b:empty ~ b) { background: #ffd76a; } /* la case à remplir */
+.game .game__panel:is(.is-good, .is-reveal) :is(.options--tiles, .options--chiffres) { display: none; }
+.cp-cases .is-ici { background: #ffd76a; } /* la case à remplir */
 .cp-pic { display: grid; place-items: center; width: min(46vw, 170px); aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
 .cp-pic .pic-emoji { font-size: 5.2rem; }
 .cp-pic--many { width: auto; min-width: min(46vw, 170px); aspect-ratio: auto; min-height: 130px; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
@@ -896,6 +896,34 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-cartes span { padding: 8px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); text-align: center; font-size: 1.9rem; line-height: 1.2; }
 .ce2-cartes b { display: block; font-size: 1.25rem; }
 .ce2-fiche { display: grid; gap: 6px; font-size: 1.2rem; line-height: 1.7; }
+
+/* ---------- La Montagne des Nombres : un sentier de neige entre les sapins ---------- */
+.map--nombres, .game--nombres { --haut: url(../img/fonds/montagne-haut.svg); --fond: url(../img/fonds/montagne.svg); }
+.map--nombres .trail__path path { stroke: #fff; stroke-width: 26; filter: drop-shadow(0 3px 0 rgba(70, 100, 150, 0.35)); }
+.map--nombres .node { border-color: #7f9ad6; box-shadow: 0 5px 0 #5a75b3; }
+.map--nombres .node.is-done { background: #dfe9ff; }
+.map--nombres .chapter { background: #fffaf0; border: 3px solid #7f9ad6; }
+.map--nombres .node__emoji { font-family: 'Baloo 2', sans-serif; font-weight: 800; }
+.ce2-blocs { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.ce2-blocs div { display: flex; justify-content: center; align-items: flex-end; gap: 7px; }
+/* Opération posée : une colonne par rang, avec les retenues au-dessus */
+.ce2-posee { flex-wrap: nowrap; gap: 4px; padding: 8px 16px 12px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font: 800 2rem/1 'Baloo 2', sans-serif; }
+.ce2-posee > span { display: grid; grid-template-rows: 30px 38px 42px 50px; justify-items: center; align-items: center; min-width: 54px; }
+.ce2-posee > span:first-child { grid-template-rows: 110px; align-items: end; min-width: 26px; padding-bottom: 4px; }
+.ce2-posee > span > span { position: relative; display: flex; align-items: center; }
+.ce2-posee i { font-style: normal; }
+.ce2-posee--moins :has(> .ce2-posee__aide > .is-haut:not(:empty)) i { color: var(--muted); text-decoration: line-through 3px #b4503b; }
+.ce2-posee b { min-width: 24px; height: 28px; padding: 0; border-radius: 7px; font-size: 1.25rem; color: #a03d29; }
+.ce2-posee b:not(.is-res, .is-ici) { background: none; box-shadow: none; } /* les retenues n'apparaissent qu'à leur tour */
+.ce2-posee .is-dix { position: absolute; right: 100%; min-width: 14px; }
+.ce2-posee .is-dix.is-ici { min-width: 20px; }
+.ce2-posee .is-res { align-self: end; min-width: 46px; height: 46px; font-size: 2rem; color: var(--ink); }
+.ce2-posee > span:not(:first-child) { background: linear-gradient(var(--ink), var(--ink)) 0 108px / 100% 3px no-repeat; }
+.options--chiffres { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.game .options--chiffres .option { min-height: 52px; padding: 2px; }
+.options--chiffres .cp-num { font-size: 1.9rem; line-height: 1; }
+.game__stage > .ce2-ligne { padding: 12px 4px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.cp-example :is(.ce2-posee, .ce2-blocs) { padding: 0; box-shadow: none; }
 
 /* ---------- Le Jardin des Verbes : prairie fleurie et papillons ---------- */
 .map--conjugaison, .game--conjugaison { --haut: url(../img/fonds/jardin-haut.svg); --fond: url(../img/fonds/jardin.svg); }
