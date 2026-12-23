@@ -1,4 +1,4 @@
-# 🐼 La Forêt de Bambou
+# 🐼 La Forêt de Mahana
 
 Webapp de révisions pour le CP et le CE2, avec **Mahana le panda**.
 Mobile d'abord, installable (PWA), sans compte, sans pub, sans traqueur.
