@@ -1,4 +1,4 @@
-// La Forêt de Bambou — point d'entrée, navigation et écrans principaux.
+// La Forêt de Mahana — point d'entrée, navigation et écrans principaux.
 import * as store from './store.js';
 import { sfx } from './sound.js';
 import { mahanaSVG, itemSVG, look, TABS, CATALOG, findItem } from './mahana.js';
@@ -73,7 +73,7 @@ function renderProfiles() {
       <div class="bubble" data-ask>Qui vient jouer avec moi&nbsp;?</div>
     </div>
     <div class="home__panel">
-    <h1 class="logo">La Forêt de Bambou</h1>
+    <h1 class="logo">La Forêt de Mahana</h1>
     <div class="profile-list">
       ${profiles.map((p) => `
         <button class="profile" data-id="${p.id}">
@@ -165,7 +165,7 @@ function renderNewProfile(first = false, edit = null) {
 function saveBackup() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([store.backup()], { type: 'application/json' }));
-  a.download = `foret-de-bambou-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `foret-de-mahana-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
 }
 
