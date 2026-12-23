@@ -53,7 +53,7 @@ async def main():
           return [...MA, ...FR].map(l => l.id); }""")
         for li, lid in enumerate(levels):
             await pg.goto(f'{URL}#/lecon/{lid}'); await pg.wait_for_timeout(450)
-            if li in (0, 1, 4, 12, 14, 21): await shot(f'10-lecon-{lid}')
+            if li in (0, 1, 4, 12, 14, 21) or li in range(22, 28): await shot(f'10-lecon-{lid}')
             await pg.click('[data-play]'); await pg.wait_for_timeout(400)
             for qi in range(14):
                 if await pg.locator('.end').count(): break

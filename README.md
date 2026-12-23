@@ -20,7 +20,8 @@ L'accueil n'affiche que les mondes de la classe du joueur.
 - **La Prairie des Nombres** (maths) : *Les nombres* (compter jusqu'à 20 · dizaines et unités, 23 ≠ 32 · nombres en lettres jusqu'à 20 puis 50 ·
   comparer avec <, >, = · avant, après, entre) et *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute),
   *Calculer malin* (soustraire jusqu'à 18 · aller à la dizaine suivante · ajouter ou enlever des dizaines), *Mesurer* (euros · heure pile · règle en centimètres)
-  et *Formes et places* (formes · solides · rang dans une file · gauche, droite, au-dessus, en dessous).
+  *Formes et places* (formes · solides · rang dans une file · gauche, droite, au-dessus, en dessous)
+  et *Le temps qui passe* (jours · hier et demain · mois · saisons · calendrier · agenda de Mahana, avec les amis déjà gagnés).
 - **La Cabane des Mots** (français) : *Les sons* (même premier son · première lettre · compter les syllabes · première syllabe),
   *Je lis* (mots simples · mots avec ou, on, ch, eau · mots-outils), *Un, une, des*,
   *Je lis des phrases* (image ↔ phrase · vrai ou faux · mot manquant · petites histoires ; la voix ne lit la phrase qu'après la réponse),
