@@ -11,12 +11,12 @@ export const CHAPTERS = [
 ];
 
 const BLANK = '<span class="blank">?</span>';
-const nombre = (n) => n.toLocaleString('fr').replace('\u202f', '\u00a0'); // l'espace fine se voit à peine
+export const nombre = (n) => n.toLocaleString('fr').replace('\u202f', '\u00a0'); // l'espace fine se voit à peine
 const mes = (n, u) => `${nombre(n)}\u00a0${u}`; // une mesure ne se coupe pas en fin de ligne
 const calc = (gauche, signe, droite) => `<div class="cp-calc">${[gauche, signe, droite].map((x) => `<span class="ce2-mesure">${x}</span>`).join('')}</div>`;
 
 // Quatre réponses : la bonne, puis les premiers pièges qui en sont différents
-const choix = (bonne, pieges) => shuffle([...new Set([bonne, ...pieges])].slice(0, 4)).map((v) => ({
+export const choix = (bonne, pieges) => shuffle([...new Set([bonne, ...pieges])].slice(0, 4)).map((v) => ({
   key: String(v), html: `<span class="cp-word cp-word--opt">${typeof v === 'number' ? nombre(v) : v}</span>`, correct: v === bonne,
 }));
 
@@ -167,8 +167,8 @@ const parmi = (...jeux) => () => pick(jeux)();
 // ---------- Comparer ----------
 
 const ANIMAUX = [['🐸', 'La grenouille'], ['🐰', 'Le lapin'], ['🐿️', "L'écureuil"], ['🦊', 'Le renard']];
-const SIGNES = { '-1': '&lt;', 0: '=', 1: '&gt;' };
-const LECTURE = { '-1': 'plus petit que', 0: 'égal à', 1: 'plus grand que' };
+export const SIGNES = { '-1': '&lt;', 0: '=', 1: '&gt;' };
+export const LECTURE = { '-1': 'plus petit que', 0: 'égal à', 1: 'plus grand que' };
 
 // 1 m 20 cm ? 95 cm ; saut : le pas entre deux mesures
 const signe = (paire, saut) => () => {
