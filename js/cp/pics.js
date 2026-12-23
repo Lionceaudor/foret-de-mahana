@@ -5,10 +5,11 @@ const UNITS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 
   'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];
 const TENS = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante' };
 
-export function enLettres(n) {
+export function enLettres(n) { // jusqu'à 9 999
   if (n <= 16) return UNITS[n];
   if (n < 20) return `dix-${UNITS[n - 10]}`;
-  if (n === 100) return 'cent';
+  if (n >= 1000) return [n >= 2000 && UNITS[Math.floor(n / 1000)], 'mille', n % 1000 && enLettres(n % 1000)].filter(Boolean).join('-');
+  if (n >= 100) return [n >= 200 && UNITS[Math.floor(n / 100)], n >= 200 && !(n % 100) ? 'cents' : 'cent', n % 100 && enLettres(n % 100)].filter(Boolean).join('-');
   const d = Math.floor(n / 10), u = n % 10;
   if (d === 7) return `soixante-${u === 1 ? 'et-onze' : enLettres(10 + u)}`;
   if (d === 8) return u === 0 ? 'quatre-vingts' : `quatre-vingt-${UNITS[u]}`;

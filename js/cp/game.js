@@ -107,23 +107,28 @@ export function renderGame(root, level, p, nav, review) {
       };
       return;
     }
-    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles' }[q.layout] || '';
+    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles', chiffres: 'options--chiffres' }[q.layout] || '';
     // 🔊 : un vrai bouton à côté de la réponse, pour écouter sans répondre
     const ear = (o) => (q.optSay ? `<button class="say opt-say" data-say="${esc(o.say)}" data-lang="fr" aria-label="Écouter : ${esc(o.say)}">🔊</button>` : '');
     answers.innerHTML = `<div class="options options--cp ${cls} ${q.optSay ? 'options--say' : ''}">${q.options.map((o, i) => `${ear(o)}<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;
     bindSay(answers);
     const opts = [...answers.querySelectorAll('.option')];
     const order = [...(q.order || [])]; // étiquettes : ce qui reste à poser, dans l'ordre
-    if (q.order) stage.dataset.answer = order[0];
+    // Les cases, dans l'ordre où on les remplit : de gauche à droite, ou selon data-i (opération posée)
+    const cases = [...stage.querySelectorAll('.cp-cases b')].sort((a, b) => a.dataset.i - b.dataset.i || 0);
+    const place = () => { stage.dataset.answer = order[0] || ''; cases.forEach((b, j) => b.classList.toggle('is-ici', j === q.order.length - order.length)); };
+    if (q.order) place();
     opts.forEach((btn, i) => {
       btn.onclick = () => {
         if (over || btn.classList.contains('is-bad')) return; // un double appui ne compte qu'une fois
         const o = q.options[i];
         if (o.key === order[0]) {
           sfx.tap();
-          stage.querySelectorAll('.cp-cases b')[q.order.length - order.length].textContent = order.shift();
-          btn.disabled = true; delete btn.dataset.key;
-          if (order.length) { stage.dataset.answer = order[0]; return; }
+          cases[q.order.length - order.length].textContent = order.shift();
+          if (q.layout !== 'chiffres') { btn.disabled = true; delete btn.dataset.key; } // un chiffre peut resservir
+          place();
+          $('[data-bubble]').innerHTML = ''; // l'indice parlait de la case d'avant
+          if (order.length) return;
         }
         if (o.correct || (q.order && !order.length)) {
           over = true;
@@ -136,10 +141,10 @@ export function renderGame(root, level, p, nav, review) {
         // une étiquette touchée trop tôt servira peut-être plus tard
         if (q.order) setTimeout(() => btn.classList.remove('is-bad'), 600); else btn.disabled = true;
         const left = opts.filter((b) => !b.disabled).length;
-        fail(q, attempts, o, left, () => {
+        fail(q, attempts, { ...o, i: q.order?.length - order.length }, left, () => {
           over = true;
           opts.forEach((b, j) => { b.disabled = true; if (q.options[j].correct) b.classList.add('is-good'); });
-          stage.querySelectorAll('.cp-cases b').forEach((b, j) => { b.textContent = q.order[j]; });
+          cases.forEach((b, j) => { b.textContent = q.order[j]; b.classList.remove('is-ici'); });
         });
       };
     });
@@ -170,7 +175,7 @@ export function renderGame(root, level, p, nav, review) {
     S.missed(q);
     sfx.oops();
     S.setMood('cheerup');
-    const h = q.hint(wrong.key);
+    const h = q.hint(wrong.key, wrong.i); // i : la case à remplir
     // Un indice, puis un deuxième essai ; s'il ne reste qu'une réponse (un/une…), on la montre directement
     if (attempts < (q.order ? 3 : 2) && left > 1 && h.html) {
       const again = pick(AGAIN);

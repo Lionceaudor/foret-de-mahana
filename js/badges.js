@@ -4,6 +4,7 @@ import { LEVELS as ANGLAIS, CHAPTERS } from './anglais/levels.js';
 import { LEVELS as MATHS_CP, CHAPTERS as CH_MATHS } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS } from './cp/francais.js';
 import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
+import { LEVELS as NOMBRES, CHAPTERS as CH_NOMBRES } from './ce2/nombres.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
@@ -27,6 +28,7 @@ export const BADGES = [
   { id: 'explorateur', classe: 'CE2', emoji: '🧭', name: 'Petit explorateur', desc: "Finir un chapitre d'anglais", test: (p) => CHAPTERS.some((c) => ANGLAIS.filter((l) => l.chapter === c.id).every((l) => p.levels[l.id]?.stars)) },
   { id: 'globe-trotteur', classe: 'CE2', emoji: '🇬🇧', name: 'Globe-trotteur', desc: "Finir tous les chapitres d'anglais", test: (p) => ANGLAIS.every((l) => p.levels[l.id]?.stars) },
   { id: 'main-verte', classe: 'CE2', emoji: '🌼', name: 'Main verte', desc: 'Finir un chapitre du Jardin des Verbes', test: (p) => chapterDone(p, VERBES, CH_VERBES) },
+  { id: 'alpiniste', classe: 'CE2', emoji: '🏔️', name: 'Alpiniste', desc: 'Finir un chapitre de la Montagne des Nombres', test: (p) => chapterDone(p, NOMBRES, CH_NOMBRES) },
   { id: 'panier-champignons', classe: 'CE2', emoji: '🍄', name: 'Panier de champignons', desc: 'Finir un chapitre du Bois des Multiplications', test: (p) => chapterDone(p, TABLES, CH_TABLES) },
   { id: 'petit-marchand', classe: 'CE2', emoji: '🧺', name: 'Petit marchand', desc: 'Finir un chapitre du Marché des Écureuils', test: (p) => chapterDone(p, MONNAIE, CH_MONNAIE) },
   { id: 'gardien-riviere', classe: 'CE2', emoji: '💧', name: 'Gardien de la rivière', desc: 'Finir un chapitre de la Rivière des Mesures', test: (p) => chapterDone(p, MESURES, CH_MESURES) },

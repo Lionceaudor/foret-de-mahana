@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230">
+<defs>
+<linearGradient id="l8fc3f5eaf4ffeaf4ff" x2="0" y2="1"><stop offset="0.00" stop-color="#8fc3f5"/><stop offset="0.50" stop-color="#eaf4ff"/><stop offset="1.00" stop-color="#eaf4ff"/></linearGradient>
+<radialGradient id="hfff0a890"><stop offset="0" stop-color="#fff0a8" stop-opacity="0.9"/><stop offset="1" stop-color="#fff0a8" stop-opacity="0"/></radialGradient>
+<radialGradient id="vffd45c" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#ffe397"/><stop offset=".5" stop-color="#ffd45c"/><stop offset="1" stop-color="#d0a958"/></radialGradient>
+<linearGradient id="lffffffe3eefb" x2="0" y2="1"><stop offset="0.00" stop-color="#ffffff"/><stop offset="1.00" stop-color="#e3eefb"/></linearGradient>
+<linearGradient id="la9bfe2d3e2f6" x2="0" y2="1"><stop offset="0.00" stop-color="#a9bfe2"/><stop offset="1.00" stop-color="#d3e2f6"/></linearGradient>
+<radialGradient id="vef6f6c" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#f5a3a1"/><stop offset=".5" stop-color="#ef6f6c"/><stop offset="1" stop-color="#c45c64"/></radialGradient>
+<radialGradient id="v3c7f6b" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#82ada0"/><stop offset=".5" stop-color="#3c7f6b"/><stop offset="1" stop-color="#3c6863"/></radialGradient>
+<linearGradient id="lffffffdbe9f8" x2="0" y2="1"><stop offset="0.00" stop-color="#ffffff"/><stop offset="1.00" stop-color="#dbe9f8"/></linearGradient>
+<radialGradient id="v468d77" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#89b6a8"/><stop offset=".5" stop-color="#468d77"/><stop offset="1" stop-color="#43736c"/></radialGradient>
+<radialGradient id="v539c85" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#91c0b1"/><stop offset=".5" stop-color="#539c85"/><stop offset="1" stop-color="#4d7e77"/></radialGradient>
+<linearGradient id="lc08a5594643a" x2="0" y2="1"><stop offset="0.00" stop-color="#c08a55"/><stop offset="1.00" stop-color="#94643a"/></linearGradient>
+<linearGradient id="fondu" x2="0" y2="1"><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="360" height="230" fill="url(#fondu)"/></mask>
+<g id="soleil"><circle r="52" fill="url(#hfff0a890)"/><circle r="21" fill="url(#vffd45c)"/></g>
+<g id="nuage"><g fill="url(#lffffffe3eefb)"><path d="M-34 8 a13 13 0 0 1 4 -25 a20 20 0 0 1 37 -7 a15 15 0 0 1 25 12 a10.500 10.500 0 0 1 2 20Z"/></g></g>
+<g id="pic"><path d="M-120 60 L-70 -6 L-48 14 L0 -84 L46 6 L74 -20 L130 60Z" fill="url(#la9bfe2d3e2f6)"/><path d="M0 -84 L-24 -35 L-11 -41 L-2 -27 L9 -40 L22 -32 L25 -35Z M-70 -6 L-88 18 L-75 13 L-66 20 L-56 6Z M74 -20 L57 -4 L68 -5 L76 4 L92 4Z" fill="#fff"/><g transform="translate(0 -83) scale(.6)"><ellipse cy="0" rx="9" ry="3" fill="#2f4a2a" opacity=".16"/><path d="M0 0 V-46" stroke="#7a5029" stroke-width="3.500" stroke-linecap="round"/><path d="M1 -45 Q12 -50 27 -41 Q14 -36 1 -28Z" fill="url(#vef6f6c)"/></g></g>
+<g id="sapinneige"><ellipse cy="0" rx="24" ry="5.76" fill="#2f4a2a" opacity=".16"/><rect x="-4" y="-14" width="8" height="14" fill="#7a5a48"/><path d="M0 -54 Q10.4 -20 26 -10 Q0 -2 -26 -10 Q-10.4 -20 0 -54Z" fill="url(#v3c7f6b)"/><path d="M0 -54 Q7.8 -26 16.12 -19 Q7.8 -16 0 -22 Q-7.8 -16 -16.12 -19 Q-7.8 -26 0 -54Z" fill="url(#lffffffdbe9f8)"/><path d="M0 -68 Q8.4 -38 21 -28 Q0 -20 -21 -28 Q-8.4 -38 0 -68Z" fill="url(#v468d77)"/><path d="M0 -68 Q6.3 -44 13.02 -37 Q6.3 -34 0 -40 Q-6.3 -34 -13.02 -37 Q-6.3 -44 0 -68Z" fill="url(#lffffffdbe9f8)"/><path d="M0 -82 Q6 -56 15 -46 Q0 -38 -15 -46 Q-6 -56 0 -82Z" fill="url(#v539c85)"/><path d="M0 -82 Q4.5 -62 9.3 -55 Q4.5 -52 0 -58 Q-4.5 -52 -9.3 -55 Q-4.5 -62 0 -82Z" fill="url(#lffffffdbe9f8)"/></g>
+<g id="chalet"><ellipse cy="0" rx="34" ry="6" fill="#2f4a2a" opacity=".16"/><rect x="-26" y="-30" width="52" height="30" fill="url(#lc08a5594643a)"/><path d="M-26 -20H26 M-26 -10H26" stroke="#7c5433" stroke-width="1.500" opacity=".6"/><path d="M-36 -26 L0 -58 L36 -26 L30 -22 L0 -48 L-30 -22Z" fill="#7a5029"/><path d="M-36 -28 L0 -62 L36 -28 Q30 -24 25 -31 L0 -53 L-25 -31 Q-30 -24 -36 -28Z" fill="url(#lffffffdbe9f8)"/><rect x="-6" y="-19" width="13" height="19" rx="3" fill="#6f4522"/><g fill="#ffe08a" stroke="#fff6e8" stroke-width="2"><rect x="-21" y="-19" width="10" height="10" rx="2"/><rect x="12" y="-19" width="10" height="10" rx="2"/></g></g>
+</defs>
+<g mask="url(#m)">
+<rect width="360" height="230" fill="url(#l8fc3f5eaf4ffeaf4ff)"/>
+<use href="#soleil" transform="translate(300 46)"/>
+<use href="#nuage" transform="translate(70 64) scale(0.7 0.7)"/>
+<use href="#nuage" transform="translate(200 40) scale(0.5 0.5)" opacity="0.85"/>
+<path d="M0 128 Q70 92 150 118 Q240 84 360 116 V230 H0Z" fill="#c3d5f0"/>
+<use href="#pic" transform="translate(150 112)"/>
+<path d="M0 152 Q110 124 210 146 Q290 160 360 138 V230 H0Z" fill="#d8e6f8"/>
+<use href="#sapinneige" transform="translate(20 168) scale(0.7 0.7)"/>
+<use href="#sapinneige" transform="translate(46 160) scale(0.5 0.5)"/>
+<use href="#chalet" transform="translate(326 162) scale(0.62 0.62)"/>
+<use href="#sapinneige" transform="translate(290 154) scale(0.5 0.5)"/>
+<path d="M0 182 Q100 160 200 178 Q290 192 360 172 V230 H0Z" fill="#d3e2f6"/>
+</g>
+</svg>
