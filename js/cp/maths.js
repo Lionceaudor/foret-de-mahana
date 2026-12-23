@@ -714,7 +714,7 @@ function agenda() {
   }
   const avant = qui[i - 1];
   return { ...pics, say: `Qui vient juste après ${avant.n} ?`, goal: `Qui vient juste <b>après</b> ${avant.n} ?`, stage, good,
-    hint: () => ({ html: `Pars de <b>${avant.n}</b> et avance, jour après jour, jusqu'au prochain visiteur.`, say: `Pars de ${avant.n},| et avance, jour après jour, jusqu'au prochain visiteur.` }) };
+    hint: () => ({ html: `Trouve <b>${avant.n}</b>, puis avance, jour après jour, jusqu'au prochain visiteur.`, say: `Trouve ${avant.n},| puis avance, jour après jour, jusqu'au prochain visiteur.` }) };
 }
 
 // ---------- Niveaux ----------
