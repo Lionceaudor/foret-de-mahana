@@ -341,9 +341,12 @@ export function mahanaSVG({ mood, hat, eyes: glasses, neck, fur = 'noir', size =
   return peluche(panda(furOf(fur)), { mood, size, corps, cls: 'mahana', label: 'Mahana le panda', tenue: accessory(neck) + accessory(glasses) + accessory(hat) });
 }
 
-// Le coffre au bout de chaque chapitre
-export const coffreSVG = (open) => objetSVG(`${open ? '<path d="M14 44 Q14 8 60 8 Q106 8 106 44 Z" fill="#8a5a2c" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/><path d="M24 44 Q26 20 60 20 Q94 20 96 44 Z" fill="#4a2c14"/><g fill="#ffd54f" stroke="#d99a14" stroke-width="2.5"><circle cx="38" cy="42" r="10"/><circle cx="82" cy="42" r="10"/><circle cx="60" cy="36" r="12"/></g>'
+// Le coffre au bout de chaque chapitre ; ouvert, le couvercle basculé en arrière montre son intérieur, derrière les pièces
+export const coffreSVG = (open) => objetSVG(`${open ? `<path d="M25 42 C13 34 8 20 13 9 Q15 5 20 5 H100 Q105 5 107 9 C112 20 107 34 95 42 Z" fill="#a86b34" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M30 42 C21 35 17 24 20 16 H100 C103 24 99 35 90 42 Z" fill="#6b3a1c"/><path d="M34 7 V14 M86 7 V14" stroke="#ffca28" stroke-width="8"/>
+  <path d="M14 52 L25 40 H95 L106 52 Z" fill="#3b2110" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#ffd54f" stroke="#d99a14" stroke-width="2">${[[46, 34], [74, 34], [60, 29], [32, 43], [88, 43], [52, 42], [70, 43]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g>`
   : '<path d="M14 50 Q14 14 60 14 Q106 14 106 50 Z" fill="#a86b34" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/>'}
   <path d="M14 48 H106 V84 Q106 92 98 92 H22 Q14 92 14 84 Z" fill="#a86b34" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/>
   <path d="M32 50 V90 M88 50 V90${open ? '' : ' M32 23 V48 M88 23 V48'}" stroke="#ffca28" stroke-width="8"/><path d="M14 50 H106" stroke="#5d3a1a" stroke-width="4"/>
-  <rect x="50" y="44" width="20" height="22" rx="5" fill="#ffd54f" stroke="#b97f00" stroke-width="3"/><circle cx="60" cy="54" r="3.5" fill="#5d3a1a"/>`, '8 2 104 94');
+  <rect x="50" y="${open ? 50 : 44}" width="20" height="22" rx="5" fill="#ffd54f" stroke="#b97f00" stroke-width="3"/><circle cx="60" cy="${open ? 60 : 54}" r="3.5" fill="#5d3a1a"/>`, '8 2 104 94');
