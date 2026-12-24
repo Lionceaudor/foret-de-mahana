@@ -111,17 +111,19 @@ export function renderGame(root, level, p, nav, review) {
       });
       return;
     }
-    if (q.tray) { // l'enfant pose des pièces et des billets ; toutes les façons de faire la somme sont bonnes
-      answers.innerHTML = `<div class="tray">${q.tray}</div><button class="btn btn--block" data-pay>C'est bon ✔</button>`;
-      const all = [...answers.querySelectorAll('[data-v]')];
+    if (q.tray || q.cases) { // l'enfant pose des pièces et des billets (toutes les façons de faire la somme sont bonnes), ou colorie des cases du dessin
+      answers.innerHTML = `${q.tray ? `<div class="tray">${q.tray}</div>` : ''}<button class="btn btn--block" data-pay>C'est bon ✔</button>`;
+      if (q.cases) S.say('Touche les cases à colorier.');
+      const all = [...(q.cases ? stage : answers).querySelectorAll('[data-v]')], fausse = (b) => isOn(b) !== ('ok' in b.dataset);
       const press = (b, on) => b.setAttribute('aria-pressed', on);
       const isOn = (b) => b.getAttribute('aria-pressed') === 'true';
-      all.forEach((b) => (b.onclick = () => { if (over) return; sfx.tap(); press(b, !isOn(b)); }));
+      all.forEach((b) => (b.onclick = () => { if (over) return; sfx.tap(); $('.game').classList.remove('is-vu'); press(b, !isOn(b)); }));
       $('[data-pay]').onclick = () => {
         const given = all.filter(isOn).reduce((n, b) => n + Number(b.dataset.v), 0);
         if (over || !given) return;
-        if (given === Number(q.answer)) { over = true; return success(q, attempts, answers); }
-        fail(q, ++attempts, { key: given }, 2, () => { over = true; all.forEach((b) => press(b, 'ok' in b.dataset)); });
+        if (q.cases) all.forEach((b) => b.classList.toggle('is-bad', fausse(b))); // à corriger
+        if (q.cases ? !all.some(fausse) : given === Number(q.answer)) { over = true; return success(q, attempts, answers); }
+        fail(q, ++attempts, { key: given }, 2, () => { over = true; all.forEach((b) => { press(b, 'ok' in b.dataset); b.classList.remove('is-bad'); }); });
       };
       return;
     }
