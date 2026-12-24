@@ -62,10 +62,12 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   et *Tout mélanger* (petits problèmes · grand mélange au pavé de chiffres). Sans voix, sans virgule ni tableau de conversion (programme 2024).
 - **Le Chantier des Castors** (géométrie) : *Points et polygones* (point, droite, segment, milieu · polygone ou pas · compter les côtés · côté, sommet, diagonale, angle),
   *Les angles* (l'angle droit · aigu, droit ou obtus, avec l'équerre · compter les angles droits)
-  et *Les figures* (carré, rectangle, losange · triangle rectangle · les codes · le sommet qui manque · le cercle · du rayon au diamètre · devinettes). Sans voix.
+  *Les figures* (carré, rectangle, losange · triangle rectangle · les codes · le sommet qui manque · le cercle · du rayon au diamètre · devinettes),
+  *La symétrie* (axe ou pas · combien d'axes · l'autre moitié · compléter le quadrillage, axe debout puis couché), *Les solides* (leur nom · face, arête, sommet · compter ce qui est caché · quelles faces · le patron du cube · devinettes)
+  et *Le grand chantier* (vrai ou faux · grand mélange). Sans voix.
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 39 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 40 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -108,6 +110,7 @@ js/argent.js                                pièces et billets (images de img/ar
 js/ce2/monnaie.js                           Marché des Écureuils : pièces et billets, étal, questions
 js/ce2/mesures.js                           Rivière des Mesures : chapitres, niveaux, questions, dessins (règle, balance, verre, figures)
 js/ce2/geometrie.js                         Chantier des Castors : chapitres, niveaux, questions, dessins à toucher
+js/ce2/dessins.js, symetrie.js, solides.js     ses outils de dessin, puis les questions sur la symétrie et les solides
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
 tools/voix.py                               à relancer après un changement de texte lu à voix haute : fabrique les MP3 manquants avec Piper
 tools/emojis.py                             à relancer après l'ajout d'un émoji : copie son image et refait la liste

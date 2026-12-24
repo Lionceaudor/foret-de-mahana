@@ -38,6 +38,7 @@ export const HATS = [
   { id: 'champignon', name: 'Chapeau champignon', monde: 'tables', box: '18 -22 164 82' },
   { id: 'papillons', name: 'Couronne de papillons', monde: 'conjugaison', box: '20 -8 160 88' },
   { id: 'abeille', name: "Antennes d'abeille", monde: 'phrases', box: '38 -26 124 84' },
+  { id: 'chantier', name: 'Casque de chantier', monde: 'geometrie', box: '24 -20 152 80' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -288,6 +289,11 @@ function accessory(id) {
         <circle cx="54" cy="-4" r="11" fill="#ffca28" stroke="#b97f00" stroke-width="3"/><circle cx="146" cy="-4" r="11" fill="#ffca28" stroke="#b97f00" stroke-width="3"/>
         <path d="M56 50 Q100 24 144 50" fill="none" stroke="#ffca28" stroke-width="13" stroke-linecap="round"/>
         <path d="M71 36 L76 49 M90 31 L92 44 M110 31 L108 44 M129 36 L124 49" stroke="#33231f" stroke-width="6"/>`;
+    case 'chantier':
+      return `<path d="M46 42 Q44 -14 100 -14 Q156 -14 154 42 Z" fill="#ffca28" stroke="#b97f00" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M66 36 Q62 6 74 -5 M134 36 Q138 6 126 -5" fill="none" stroke="#e0a21b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M89 34 V-16 Q100 -21 111 -16 V34 Z" fill="#ffe082" stroke="#b97f00" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 48 Q34 36 100 32 Q166 36 170 48 Q170 55 160 54 Q100 42 40 54 Q30 55 30 48 Z" fill="#ffb300" stroke="#b97f00" stroke-width="3" stroke-linejoin="round"/>`;
     case 'livres':
       return two((t) => `<g ${t}><path d="M44 78 Q58 70 73 78 Q88 70 96 76 L96 108 Q86 104 73 111 Q58 104 44 110 Z" fill="none" stroke="#2b72ad" stroke-width="6" stroke-linejoin="round"/>
         <path d="M44 78 Q58 70 73 78 Q88 70 96 76 L96 108 Q86 104 73 111 Q58 104 44 110 Z" fill="rgba(255,250,225,.5)" stroke="#8cc4ee" stroke-width="2" stroke-linejoin="round"/>

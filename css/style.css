@@ -909,7 +909,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .geo, .geo-mini { display: block; max-width: 100%; height: auto; font: 800 17px 'Baloo 2', sans-serif; fill: var(--ink); text-anchor: middle; }
 .geo { border-radius: 20px; background: #fffdf5; box-shadow: 0 4px 0 var(--bois); }
 .geo-mini { width: 100%; }
-.options--pics:has(.geo-mini) { --h: clamp(96px, 19dvh, 150px); }
+.options--pics:has(.geo-mini) { --h: clamp(84px, 30dvh - 80px, 150px); }
 .game .options--pics:has(.geo-mini) .option { height: var(--h); }
 .opt-pic .geo-mini { height: calc(var(--h) - 14px); }
 .cp-examples .geo-mini { width: 96px; height: 72px; }
@@ -942,9 +942,56 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .geo-pose { visibility: hidden; }
 .is-vu .geo-pose { visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .geo-equerre { transition: none; } }
+/* La symétrie : la figure se plie le long du trait rouge */
+.geo-axe { stroke: #c0392b; stroke-width: 4; stroke-dasharray: 12 8; }
+.geo-pli, .patron, .quad { position: relative; border-radius: 20px; background: #fffdf5; box-shadow: 0 4px 0 var(--bois); perspective: 900px; }
+.geo-pli { width: 300px; height: 210px; }
+.geo-pli svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.geo-pli .geo-plein { fill: #ffd894; stroke: none; }
+.geo-pli .geo-pli__ombre .geo-plein { fill: #fff3d9; }
+.is-vu .geo-pli__ombre .geo-plein { stroke: #b9824f; stroke-width: 2; stroke-dasharray: 6 6; }
+.geo-pli__mobile { transition: transform 1.2s ease-in-out; }
+.geo-pli .geo-pli__mobile .geo-plein { transition: fill 0.6s 0.3s; }
+.is-vu .geo-pli__mobile { transform: rotate3d(var(--ax), var(--ay), 0, 180deg); }
+.is-vu .geo-pli__mobile .geo-plein { fill: #3a8ee6; fill-opacity: 0.6; }
+/* Le quadrillage à colorier */
+.quad { --t: 46px; padding: 8px; }
+.quad__cases, .quad__pli { display: grid; grid-template-columns: repeat(var(--w), var(--t)); }
+.quad :is(i, button) { width: var(--t); height: var(--t); min-width: 0; min-height: 0; padding: 0; border-radius: 0; background: #fff; box-shadow: inset 0 0 0 1px #cdbb99; }
+.quad :is(i.on, [aria-pressed="true"]) { background: #e07a2f; box-shadow: inset 0 0 0 1px #a8541a; }
+.is-vu .quad .is-bad { position: relative; z-index: 1; box-shadow: inset 0 0 0 5px #a3271b; } /* par-dessus la feuille pliée */
+.is-vu .quad .is-bad:not([aria-pressed="true"]) { background: none; }
+.quad button:focus-visible { outline-offset: -4px; }
+.quad__pli { position: absolute; top: 8px; left: 8px; pointer-events: none; opacity: 0; transform-origin: bottom; transition: transform 1s ease-in-out, opacity 0.2s; }
+.quad__pli i:not(.on) { background: none; box-shadow: none; }
+.quad__pli i.on { background: #ffb320; }
+.quad--debout .quad__pli { grid-template-columns: repeat(3, var(--t)); transform-origin: right; }
+.is-vu .quad__pli { opacity: 0.55; transform: rotateX(-180deg); }
+.is-vu .quad--debout .quad__pli { transform: rotateY(180deg); }
+.quad__axe { position: absolute; inset: calc(50% - 2px) 0; background: #c0392b; pointer-events: none; }
+.quad--debout .quad__axe { inset: 0 calc(50% - 2px); }
+/* Les solides */
+.geo-face { fill: #ffc46b; } .geo-face--1 { fill: #ffe0a6; } .geo-face--2 { fill: #e59f3c; }
+.geo .is-good .geo-face { fill: #8fd07f; } .geo .is-bad .geo-face { fill: #efb29b; }
+.geo-cache { stroke-width: 3.5; stroke-dasharray: 2 9; }
+.is-vu .geo-cache { stroke: #a3271b; }
+.geo-petit .geo-trait { stroke-width: 8; } .geo-petit .geo-cache { stroke-width: 5; stroke-dasharray: 3 14; }
+.geo-pastilles { font-size: 14px; }
+/* Le patron du cube : chaque carré tourne autour du bord qui le tient */
+.patron { width: 300px; height: 210px; }
+.patron * { transform-style: preserve-3d; } /* pas .patron : sous Firefox, sa feuille cacherait les faces de derrière */
+.patron__objet { position: absolute; width: var(--t); height: var(--t); transform-origin: 50% 50% calc(var(--t) / -2); transition: transform 1.6s ease-in-out; }
+.carre { position: absolute; inset: 0; background: rgba(255, 185, 50, 0.94); border: 2px solid #8a4b00; transition: transform 1.6s ease-in-out; }
+.carre .carre { inset: -2px; }
+.carre--droite { translate: var(--t); transform-origin: left; } .carre--gauche { translate: calc(-1 * var(--t)); transform-origin: right; }
+.carre--bas { translate: 0 var(--t); transform-origin: top; } .carre--haut { translate: 0 calc(-1 * var(--t)); transform-origin: bottom; }
+.is-vu .patron__objet { transform: translate(var(--dx), var(--dy)) rotateX(-32deg) rotateY(-32deg) scale3d(var(--k), var(--k), var(--k)); }
+.is-vu .carre--droite { transform: rotateY(90deg); } .is-vu .carre--gauche { transform: rotateY(-90deg); }
+.is-vu .carre--bas { transform: rotateX(-90deg); } .is-vu .carre--haut { transform: rotateX(90deg); }
+@media (prefers-reduced-motion: reduce) { :is(.geo-pli__mobile, .quad__pli, .patron__objet, .carre) { transition: none; } }
 .options--quatre { grid-template-columns: repeat(4, 1fr); }
 .options--one { grid-template-columns: 1fr; }
-.game .options--one .option { flex-basis: 100%; min-height: 50px; }
+.game .options--one .option { flex-basis: 100%; min-height: 50px; font-size: 1.05rem; }
 .options--mots .cp-word--opt { font-size: min(1.4rem, 6vw); } /* « quadrilatère » tient dans son bouton */
 
 /* ---------- La Montagne des Nombres : un sentier de neige entre les sapins ---------- */

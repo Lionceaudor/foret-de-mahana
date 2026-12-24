@@ -1,88 +1,21 @@
-// Le Chantier des Castors (CE2) : points et polygones, angles, figures.
+// Le Chantier des Castors (CE2) : points et polygones, angles, figures, puis symetrie.js, solides.js et la révision.
 // D'après le programme de mathématiques du cycle 2 (2024). Le périmètre est dans la Rivière des Mesures.
 // Les figures sont tirées au hasard et tournées dans tous les sens. Deux réponses ne sont jamais justes : un carré
 // est aussi un rectangle et un losange, alors on demande « le nom le plus précis ». Moteur : cp/game.js.
 import { pick, rand, shuffle } from '../cp/pics.js';
 import { choix, parmi } from './mesures.js';
+import { FIGURES, angleEn, cadrer, chemin, codeDroit, codeEgal, codesCotes, codesDroits, dessin, droit, figure, ligne, milieu, n1, partie, petite, point, polaire, RAD, texte, tire, touche, uneOption, xy, zone } from './dessins.js';
+import * as Y from './symetrie.js';
+import * as V from './solides.js';
 
 export const CHAPTERS = [
   { id: 'polygones', emoji: '📍', title: 'Points et polygones', subtitle: 'Segment, côté, sommet…' },
   { id: 'angles', emoji: '📐', title: 'Les angles', subtitle: 'Aigu, droit ou obtus' },
   { id: 'figures', emoji: '🔷', title: 'Les figures', subtitle: 'Carré, rectangle, losange, cercle…' },
+  { id: 'symetrie', emoji: '🦋', title: 'La symétrie', subtitle: 'Plier, et ça se superpose' },
+  { id: 'solides', emoji: '🎲', title: 'Les solides', subtitle: 'Cube, pavé, pyramide…' },
+  { id: 'chantier', emoji: '🏗️', title: 'Le grand chantier', subtitle: 'Tout mélanger' },
 ];
-
-// ---------- Outils de dessin ----------
-
-const RAD = Math.PI / 180;
-const polaire = (r, deg, [x, y] = [0, 0]) => [x + r * Math.cos(deg * RAD), y + r * Math.sin(deg * RAD)];
-const n1 = (n) => Math.round(n * 10) / 10;
-const xy = (p) => p.map(n1).join(' ');
-const chemin = (pts, ferme = true) => `M${pts.map(xy).join('L')}${ferme ? 'Z' : ''}`;
-const milieu = ([a, b], [c, d]) => [(a + c) / 2, (b + d) / 2];
-const ligne = (d, cls = '') => `<path class="geo-trait ${cls}" d="${d}"/>`;
-const point = (p, r = 7) => `<circle class="geo-point" cx="${n1(p[0])}" cy="${n1(p[1])}" r="${r}"/>`;
-const texte = (p, t) => `<text x="${n1(p[0])}" y="${n1(p[1])}">${t}</text>`;
-const dessin = (w, h, corps) => `<svg class="geo" viewBox="0 0 ${w} ${h}" width="${w}">${corps}</svg>`;
-// Une partie du dessin que l'enfant peut toucher ; zone : la forme invisible, plus large que le trait
-const partie = (id, nom, corps) => `<g data-part="${id}" role="button" tabindex="0" aria-label="${nom}">${corps}</g>`;
-const zone = (d) => `<path class="geo-zone" d="${d}"/>`;
-const touche = (p) => `<circle class="geo-zone-point" cx="${n1(p[0])}" cy="${n1(p[1])}" r="20"/>${point(p)}`;
-
-// Tourne la figure, puis l'agrandit pour remplir le cadre
-function cadrer(pts, W = 300, H = 200, marge = 26, tour = rand(0, 359)) {
-  const t = pts.map(([x, y]) => [x * Math.cos(tour * RAD) - y * Math.sin(tour * RAD), x * Math.sin(tour * RAD) + y * Math.cos(tour * RAD)]);
-  const [X, Y] = [0, 1].map((i) => t.map((p) => p[i]));
-  const [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)];
-  const k = Math.min((W - 2 * marge) / (x1 - x0), (H - 2 * marge) / (y1 - y0));
-  return t.map(([x, y]) => [W / 2 + (x - (x0 + x1) / 2) * k, H / 2 + (y - (y0 + y1) / 2) * k]);
-}
-
-// L'angle au sommet i, en degrés
-export function angleEn(pts, i) {
-  const n = pts.length, s = pts[i], [a, b] = [pts[(i + n - 1) % n], pts[(i + 1) % n]].map((p) => Math.atan2(p[1] - s[1], p[0] - s[0]) / RAD);
-  const d = Math.abs(a - b) % 360;
-  return Math.min(d, 360 - d);
-}
-const droit = (a) => Math.abs(a - 90) < 1;
-const net = (a) => droit(a) || Math.abs(a - 90) > 14; // ni droit ni presque droit : on ne pose pas de question douteuse
-// Le petit carré qui code un angle droit
-const codeDroit = (pts, i, cls = '') => {
-  const n = pts.length, s = pts[i], cote = (p) => { const l = Math.hypot(p[0] - s[0], p[1] - s[1]); return [(p[0] - s[0]) / l * 15, (p[1] - s[1]) / l * 15]; };
-  const a = cote(pts[(i + n - 1) % n]), b = cote(pts[(i + 1) % n]);
-  return ligne(`M${xy([s[0] + a[0], s[1] + a[1]])}L${xy([s[0] + a[0] + b[0], s[1] + a[1] + b[1]])}L${xy([s[0] + b[0], s[1] + b[1]])}`, `geo-code ${cls}`);
-};
-const codesDroits = (pts, cls) => pts.map((_, i) => (droit(angleEn(pts, i)) ? codeDroit(pts, i, cls) : '')).join('');
-// n petits traits au milieu d'un côté : les côtés qui en ont autant sont égaux
-const codeEgal = (a, b, n, cls = '') => {
-  const m = milieu(a, b), l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
-  return Array.from({ length: n }, (_, i) => { const d = (i - (n - 1) / 2) * 7, c = [m[0] + u[0] * d, m[1] + u[1] * d];
-    return ligne(`M${xy([c[0] - u[1] * 9, c[1] + u[0] * 9])}L${xy([c[0] + u[1] * 9, c[1] - u[0] * 9])}`, `geo-code ${cls}`); }).join('');
-};
-
-// ---------- Les figures ----------
-
-// n sommets sur un ovale, à des distances inégales
-const irregulier = (n) => Array.from({ length: n }, (_, i) => polaire(1, (i * 360 + rand(-70, 70)) / n)).map(([x, y]) => [x * 1.3, y]);
-const FIGURES = {
-  'carré': () => [[0, 0], [1, 0], [1, 1], [0, 1]],
-  rectangle: () => { const h = rand(40, 65) / 100; return [[0, 0], [1, 0], [1, h], [0, h]]; },
-  losange: () => { const h = rand(45, 65) / 100; return [[-1, 0], [0, -h], [1, 0], [0, h]]; },
-  triangle: () => irregulier(3),
-  'triangle rectangle': () => [[0, 0], [1, 0], [0, rand(55, 100) / 100]],
-  'quadrilatère': () => irregulier(4),
-  pentagone: () => irregulier(5),
-  hexagone: () => irregulier(6),
-};
-// Un modèle dont tous les angles sont nets, et les autres que droits si la figure n'en a pas
-function figure(nom) {
-  for (;;) {
-    const f = FIGURES[nom]();
-    const a = f.map((_, i) => angleEn(f, i));
-    if (a.every(net) && (!/^(triangle|quadrilatère)$/.test(nom) || !a.some(droit)) && Math.min(...a) > 25 && Math.max(...a) < 165) return f;
-  }
-}
-const uneOption = (key, corps, correct) => ({ key, correct, html: `<span class="opt-pic"><svg class="geo-mini" viewBox="0 0 120 90" role="img" aria-label="Figure">${corps}</svg></span>` });
-const petite = (f) => cadrer(f, 120, 90, 9);
 
 // ---------- Points et polygones ----------
 
@@ -251,8 +184,6 @@ const PORTRAIT = {
   losange: '4 côtés égaux, mais pas d\'angle droit', triangle: '3 côtés',
 };
 const FAMILLE = Object.keys(PORTRAIT);
-// Les côtés égaux, codés par le même nombre de petits traits
-const codesCotes = (nom, pts) => pts.map((p, i) => codeEgal(p, pts[(i + 1) % 4], nom === 'rectangle' ? 1 + (i % 2) : 1)).join('');
 function reconnaitre() {
   const nom = pick(['carré', 'rectangle', 'losange']), pts = cadrer(figure(nom));
   return {
@@ -393,17 +324,60 @@ export const DEVINETTES = [
   ['Je suis le point à égale distance des deux bouts d\'un segment.', 'milieu', ['sommet', 'angle', 'côté'], 'Je suis juste entre les deux bouts.'],
   ['Je suis le coin où deux côtés se rencontrent.', 'sommet', ['milieu', 'centre', 'diagonale'], 'Un triangle en a 3, un carré en a 4.'],
 ];
-function quiSuisJe() {
-  const [texteD, bon, pieges, indice] = pick(DEVINETTES);
+const quiSuisJe = (jeu) => () => {
+  const [texteD, bon, pieges, indice] = pick(jeu);
   return {
     say: '', answer: bon, layout: 'mots',
     goal: 'Qui suis-je ?',
     stage: `<div class="cp-problem"><span class="cp-problem__e">🦫</span><p>${texteD}</p></div>`,
     options: choix(bon, pieges),
-    good: { html: `C'est ${/^[aeiouh]/.test(bon) ? 'l\'' : /^(diagonale|droite)$/.test(bon) ? 'la ' : 'le '}<b>${bon}</b> !` },
+    good: { html: `C'est ${/^[aeiouh]/.test(bon) ? 'l\'' : /^(diagonale|droite|boule|pyramide)$/.test(bon) ? 'la ' : 'le '}<b>${bon}</b> !` },
     hint: () => ({ html: indice }),
   };
+};
+
+// ---------- Le grand chantier ----------
+
+// [phrase, vrai ?, pourquoi, figure à montrer]. Un carré est aussi un rectangle et un losange : aucune phrase ne dit le contraire.
+export const VRAI_FAUX = [
+  ['C\'est un carré, car ses 4 côtés sont égaux.', false, 'Il faut aussi 4 angles droits. C\'est un losange.', 'losange'],
+  ['Ce n\'est pas un carré, car ses angles ne sont pas droits.', true, 'Un carré a 4 angles droits.', 'losange'],
+  ['C\'est un losange, car ses 4 côtés sont égaux.', true, 'Un losange a 4 côtés égaux.', 'losange'],
+  ['C\'est un carré, car il a 4 angles droits.', false, 'Il faut aussi 4 côtés égaux. C\'est un rectangle.', 'rectangle'],
+  ['C\'est un rectangle, car il a 4 angles droits.', true, 'Un rectangle a 4 angles droits.', 'rectangle'],
+  ['Ce n\'est pas un carré, car ses côtés ne sont pas tous égaux.', true, 'Un carré a 4 côtés égaux.', 'rectangle'],
+  ['C\'est un carré, car il a 4 côtés égaux et 4 angles droits.', true, 'Il a tout ce qu\'il faut.', 'carré'],
+  ['Ce n\'est pas un carré, car il est penché.', false, 'Un carré penché reste un carré.', 'carré'],
+  ['C\'est un triangle rectangle, car il a un angle droit.', true, 'Un triangle rectangle a un angle droit.', 'triangle rectangle'],
+  ['C\'est un rectangle, car il a un angle droit.', false, 'Il n\'a que 3 côtés. C\'est un triangle rectangle.', 'triangle rectangle'],
+  ['C\'est un pentagone, car il a 6 côtés.', false, 'Avec 6 côtés, c\'est un hexagone.', 'hexagone'],
+  ['C\'est un polygone, car il est fermé et ses côtés sont droits.', true, 'C\'est ce qui fait un polygone.', 'pentagone'],
+  ['Un cercle est un polygone.', false, 'Un polygone a des côtés droits. Le cercle est rond.'],
+  ['Le diamètre est aussi long que 2 rayons.', true, 'Il va d\'un bord à l\'autre en passant par le centre.'],
+  ['Un angle obtus est plus petit qu\'un angle droit.', false, 'Il est plus ouvert que l\'angle droit.'],
+  ['Un rectangle a toujours 4 axes de symétrie.', false, 'Souvent, il n\'en a que 2 : ses diagonales n\'en sont pas.'],
+  ['Un carré a 4 axes de symétrie.', true, 'Debout, couché, et ses 2 diagonales.'],
+  ['Les 6 faces d\'un cube sont des carrés.', true, 'Elles sont toutes pareilles.'],
+  ['Un cube a 8 faces.', false, 'Il a 6 faces. Ce sont ses sommets qui sont 8.'],
+  ['Une boule n\'a pas de sommet.', true, 'Elle est toute ronde : pas de pointe, pas d\'arête.'],
+  ['Un cylindre a 6 faces plates.', false, 'Il a 2 disques, et une surface courbe qui roule.'],
+  ['Un triangle a 3 côtés et 3 sommets.', true, 'Chaque sommet est au bout de deux côtés.'],
+];
+function vraiFaux(pioche = []) {
+  const [phrase, vrai, pourquoi, nom] = tire(pioche, VRAI_FAUX), pts = nom && cadrer(figure(nom), 260, 140, 14);
+  return {
+    say: '', layout: 'two', answer: vrai ? 'Vrai' : 'Faux',
+    goal: 'Vrai ou faux ?',
+    stage: (nom ? dessin(260, 140, ligne(chemin(pts), 'geo-plein') + codesDroits(pts) + (/^(carré|rectangle|losange)$/.test(nom) ? codesCotes(nom, pts) : '')) : '')
+      + `<div class="cp-problem"><span class="cp-problem__e">🦫</span><p>${phrase}</p></div>`,
+    options: ['Vrai', 'Faux'].map((k) => ({ key: k, html: k, correct: (k === 'Vrai') === vrai })),
+    good: { html: `C'est <b>${vrai ? 'vrai' : 'faux'}</b>. ${pourquoi}` },
+    hint: () => ({ html: pourquoi }),
+  };
 }
+// Une question de chaque sorte, avant de reprendre
+const grandMelange = (pioche = []) => tire(pioche, [vocabulaire, sorteAngle, compterDroits, reconnaitre, memeLongueur, sommetManquant, cercle, rayonDiametre,
+  Y.axe, Y.combien, Y.moitie, Y.completer(true), V.parties, V.compter, V.faces, V.patron, vraiFaux])();
 
 // ---------- Niveaux ----------
 
@@ -444,6 +418,35 @@ export const LEVELS = [
     'Le <b>centre</b> est au milieu du cercle. Tu vas <b>toucher</b> chaque partie sur le dessin.', fiche(...Object.values(CERCLE).map(([, d]) => d))),
   L('diametre', 'figures', '🛞', 'Du rayon au diamètre', 'le double ou la moitié', rayonDiametre,
     'Le diamètre est aussi long que <b>2 rayons</b>. Si le rayon mesure 3\u00a0cm, le diamètre mesure <b>6\u00a0cm</b>.'),
-  L('devinettes', 'figures', '❓', 'Qui suis-je ?', 'les devinettes des castors', quiSuisJe,
+  L('devinettes', 'figures', '❓', 'Qui suis-je ?', 'les devinettes des castors', quiSuisJe(DEVINETTES),
     'Les castors te posent des devinettes. Lis bien tous les mots : chaque détail compte !'),
+
+  L('axe', 'symetrie', '🦋', 'Axe ou pas ?', 'plier la figure', Y.axe,
+    'Le trait rouge est un <b>axe de symétrie</b> si, quand on plie dessus, les deux moitiés se posent <b>pile</b> l\'une sur l\'autre.', vignettes([Y.exemple('cœur', 90), 'axe'], [Y.exemple('rectangle', 'piege'), 'pas un axe'])),
+  L('combien', 'symetrie', '✂️', 'Combien d\'axes ?', 'debout, couché ou en biais', Y.combien,
+    'Une figure peut avoir <b>plusieurs</b> axes de symétrie, ou aucun. Plie-la dans ta tête : debout, couchée, puis en biais.', vignettes([Y.exemple('losange', 0, 90), '2 axes'])),
+  L('moitie', 'symetrie', '🪞', 'L\'autre moitié', 'comme dans un miroir', Y.moitie,
+    'Le trait rouge est comme un <b>miroir</b>. L\'autre moitié est retournée, et chaque pointe est à la même distance du trait.'),
+  L('debout', 'symetrie', '🟧', 'L\'axe debout', 'colorier les cases', Y.completer(true),
+    'Colorie les cases de l\'autre côté du trait rouge. Compte bien : une case collée au trait va avec une case <b>collée au trait</b>.'),
+  L('couche', 'symetrie', '🛶', 'L\'axe couché', 'comme un reflet dans l\'eau', Y.completer(false),
+    'Le trait rouge est couché, comme le bord de l\'eau. Le dessin du bas est le <b>reflet</b> du dessin du haut.'),
+
+  L('nommer-solides', 'solides', '🎲', 'Le nom des solides', 'cube, pavé, pyramide, boule…', parmi(V.nommer, V.trouver),
+    'Les castors rangent leurs solides. Chacun a un nom !', vignettes(...V.NOMS.map((n) => [V.mini(n), n]))),
+  L('parties', 'solides', '👉', 'Face, arête, sommet', 'à toucher sur le solide', V.parties,
+    'Tu vas <b>toucher</b> une partie du solide avec ton doigt.', fiche(...Object.values(V.PARTIES).map(([, d]) => d))),
+  L('compter-solides', 'solides', '🔎', 'Compter ce qui est caché', 'faces, arêtes, sommets', V.compter,
+    'Les traits en <b>pointillés</b> sont cachés derrière le solide. Il faut les compter aussi !'),
+  L('faces', 'solides', '🟨', 'Quelles faces ?', 'des carrés, des triangles, des disques', V.faces,
+    'Chaque solide a ses faces. Une <b>pyramide</b> posée sur un carré a 1 carré et 4 triangles.'),
+  L('patron', 'solides', '📦', 'Le patron du cube', 'plier 6 carrés', V.patron,
+    'Un <b>patron</b>, c\'est le solide mis à plat. Plie les 6 carrés dans ta tête : est-ce qu\'ils ferment le cube ?'),
+  L('devinettes-solides', 'solides', '🕵️', 'Quel solide suis-je ?', 'les devinettes des castors', quiSuisJe(V.DEVINETTES),
+    'Les castors ont caché un solide. Lis bien l\'indice pour le retrouver !'),
+
+  L('vrai-faux', 'chantier', '⚖️', 'Vrai ou faux ?', 'lire et vérifier', vraiFaux,
+    'Lis la phrase, regarde le dessin, et vérifie avant de répondre.'),
+  L('melange', 'chantier', '🏆', 'Le grand mélange', 'tout le Chantier des Castors', grandMelange,
+    'Le village des castors est presque fini. Il faut un peu de tout pour le terminer !'),
 ];
