@@ -773,7 +773,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .option .cp-argent { zoom: 0.75; }
 .game .option:has(.cp-argent) { padding: 24px 4px 8px; } /* place pour ✔ et ✕ */
 .cp-unite { font-size: 1.4rem; }
-.options--say .cp-word--opt { font-size: min(1.45rem, 5.6vw); } /* « descendre » tient à côté du 🔊 */
+.options--say .cp-word--opt { font-size: min(1.45rem, 4.9vw); } /* « intelligente » tient à côté du 🔊 */
 .cp-verbes { display: grid; grid-template-columns: auto auto; gap: 4px 28px; font-size: 1.15rem; }
 .cp-big:has(.cp-regle) { width: 100%; padding: 14px 4px; }
 .cp-regle, .cp-crayon { display: block; width: 100%; height: auto; }
