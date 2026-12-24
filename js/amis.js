@@ -11,6 +11,7 @@ const playable = (L) => L.filter((l) => !l.soon);
 const done = (p, L) => playable(L).filter((l) => p.levels[l.id]?.stars).length;
 const chaptersDone = (p) => CHAPTERS.filter((c) => ANGLAIS.filter((l) => l.chapter === c.id && !l.soon).every((l) => p.levels[l.id]?.stars)).length;
 const mondeCP = (p, L, id) => { const l = L.filter((x) => x.world === id); return [done(p, l), l.length, 'niveaux']; }; // x.world : posé par worlds.js
+const parClasse = (p, cp, ce2) => (classeOf(p) === 'CP' ? cp : ce2);
 // progrès vers le déblocage : [valeur, objectif, unité]
 const PROGRESS = {
   bao: (p) => [totalStars(p), 10, '⭐'],
@@ -22,7 +23,12 @@ const PROGRESS = {
   poe: (p) => [p.badges.length, 6, 'badges'],
   vai: (p) => [(p.days || []).length, 7, 'jours'],
   koa: (p) => [totalStars(p), 80, '⭐'],
-  ahi: (p) => [badgesFor(p).filter((b) => p.badges.includes(b.id)).length, badgesFor(p).length, 'badges'],
+  // paliers propres à chaque classe : le CP a moins de niveaux
+  hoku: (p) => [totalStars(p), parClasse(p, 100, 130), '⭐'],
+  yuki: (p) => [totalStars(p), parClasse(p, 120, 200), '⭐'],
+  kai: (p) => [totalStars(p), parClasse(p, 140, 280), '⭐'],
+  lulu: (p) => [totalStars(p), parClasse(p, 160, 360), '⭐'],
+  ahi: (p) => [badgesFor(p).filter((b) => p.badges.includes(b.id)).length, parClasse(p, 12, 18), 'badges'],
 };
 const stripes = (d, c, w = 7) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 
@@ -94,7 +100,41 @@ export const AMIS = [
         + `<ellipse cx="85" cy="126" rx="21" ry="18" fill="#fff8ee"/><ellipse cx="115" cy="126" rx="21" ry="18" fill="#fff8ee"/><ellipse cx="100" cy="140" rx="22" ry="15" fill="#fff8ee"/>` + eyes(m) + nose(113, '#e8647a') + mouth(m, 123) }),
   },
   {
-    id: 'ahi', name: 'Ahi', animal: 'le petit dragon', sens: '« le feu »', unlock: '🏆 Tous les badges',
+    id: 'hoku', name: 'Hoku', animal: 'le hérisson', sens: '« l’étoile »', unlock: '⭐ 130 étoiles', unlockCP: '⭐ 100 étoiles',
+    fact: 'Quand il a peur, le hérisson se roule en boule : ses milliers de piquants le protègent.',
+    dessin: (k, m) => ({ head: '#f6dfc2', limb: '#e6bf97', belly: '#fff3e2', pad: '#f3a396',
+      back: `<path d="${Array.from({ length: 31 }, (_, i) => { const a = Math.PI * (0.86 + (1.28 * i) / 30), r = i % 2 ? 84 : 106; return `${i ? 'L' : 'M'}${(100 + Math.cos(a) * r).toFixed(1)} ${(100 + Math.sin(a) * r).toFixed(1)}`; }).join(' ')} Z" fill="${k('#7a5138')}" stroke="#7a5138" stroke-width="5" stroke-linejoin="round"/>`
+        + two((t) => `<g ${t}><circle cx="32" cy="66" r="17" fill="${k('#e6bf97')}"/><circle cx="33" cy="68" r="9" fill="#f3a396"/></g>`),
+      face: `<path d="M34 72 C44 44 70 32 100 32 C130 32 156 44 166 72 L150 62 L142 76 L128 60 L116 74 L100 58 L84 74 L72 60 L58 76 L50 62 Z" fill="${k('#7a5138')}" stroke="#7a5138" stroke-width="4" stroke-linejoin="round"/>`
+        + `<ellipse cx="100" cy="126" rx="28" ry="22" fill="#fff3e2"/>` + eyes(m, { y: 98 }) + nose(114) + mouth(m, 125) }),
+  },
+  {
+    id: 'yuki', name: 'Yuki', animal: 'la renarde polaire', sens: '« la neige » en japonais', unlock: '⭐ 200 étoiles', unlockCP: '⭐ 120 étoiles',
+    fact: 'Le renard polaire est blanc en hiver et brun en été : il se cache dans la neige, puis dans les rochers.',
+    dessin: (k, m) => ({ head: '#f2f6fd', limb: '#dbe5f4', belly: '#ffffff', pad: '#9db4d6', tail: '#f2f6fd', tip: '#c3d3ea',
+      back: two((t) => `<g ${t}><path d="M26 82 C16 46 24 14 38 8 C56 12 76 30 86 48Z" fill="${k('#e6eefa')}"/><path d="M36 62 C30 40 34 26 41 22 C52 26 64 38 70 48Z" fill="#a9bfe0"/><path d="M26 100 L6 116 L22 118 L10 134 L32 134 L44 150 Z" fill="${k('#e6eefa')}"/></g>`),
+      face: `<path d="M100 104 C84 96 40 104 34 128 C46 158 72 168 100 168 C128 168 154 158 166 128 C160 104 116 96 100 104Z" fill="#fff"/><path d="M86 40 Q100 62 114 40 Q108 68 100 74 Q92 68 86 40Z" fill="#c3d3ea"/>`
+        + eyes(m, { iris: '#3f86c9' }) + nose(114) + mouth(m, 125) }),
+  },
+  {
+    id: 'kai', name: 'Kai', animal: 'le dauphin', sens: '« la mer »', unlock: '⭐ 280 étoiles', unlockCP: '⭐ 140 étoiles',
+    fact: 'Le dauphin ne dort que d’une moitié de cerveau à la fois : l’autre reste réveillée pour respirer !',
+    dessin: (k, m) => ({ head: '#5aa9e0', limb: '#3f8fcb', belly: '#e6f5ff', pad: '#a9d8f5',
+      back: `<path d="M84 44 C84 20 100 2 128 0 C118 14 118 30 124 46Z" fill="${k('#3f8fcb')}"/>` + two((t) => `<path ${t} d="M30 96 C12 96 -2 108 -6 126 C10 130 28 128 38 118Z" fill="${k('#3f8fcb')}"/>`),
+      face: `<path d="M26 118 C44 104 70 112 100 112 C130 112 156 104 174 118 C166 156 134 171 100 171 C66 171 34 156 26 118Z" fill="${k('#e6f5ff')}"/>`
+        + `<path d="M66 120 C70 104 86 100 100 100 C114 100 130 104 134 120 C134 130 118 134 100 134 C82 134 66 130 66 120Z" fill="${k('#5aa9e0')}"/><ellipse cx="88" cy="108" rx="9" ry="3.5" fill="#fff" opacity=".4"/>`
+        + eyes(m, { y: 88, x: 34, iris: '#1f5f9e' }) + mouth(m, 137, 15) }),
+  },
+  {
+    id: 'lulu', name: 'Lulu', animal: 'le koala', sens: '« le calme »', unlock: '⭐ 360 étoiles', unlockCP: '⭐ 160 étoiles',
+    fact: 'Le koala est un champion de la sieste : il peut dormir vingt heures par jour !',
+    dessin: (k, m) => ({ head: '#a9afc0', limb: '#8f96a9', belly: '#f1f2f7', pad: '#f3b3bd',
+      back: two((t) => `<g ${t}><path d="M50 26 C30 14 6 24 2 46 C-10 56 -6 76 6 82 C10 98 34 102 48 90 C70 80 74 40 50 26Z" fill="${k('#a9afc0')}"/><path d="M46 42 C32 34 18 42 18 54 C10 62 16 76 26 76 C36 84 50 76 52 66 C58 56 56 46 46 42Z" fill="#f6cbd2"/></g>`),
+      face: `<path d="M62 136 C70 122 130 122 138 136 C136 158 118 166 100 166 C82 166 64 158 62 136Z" fill="#f1f2f7"/>` + eyes(m, { x: 34, y: 98 })
+        + `<path d="M100 82 C114 82 119 98 118 112 C117 124 109 129 100 129 C91 129 83 124 82 112 C81 98 86 82 100 82Z" fill="${k('#3d3a48')}"/><ellipse cx="94" cy="93" rx="5" ry="7" fill="#fff" opacity=".35"/>` + mouth(m, 137, 12) }),
+  },
+  {
+    id: 'ahi', name: 'Ahi', animal: 'le petit dragon', sens: '« le feu »', unlock: '🏆 18 badges', unlockCP: '🏆 12 badges',
     fact: 'Le dragon n’existe que dans les légendes… mais le dragon de Komodo, un lézard géant, existe vraiment !',
     dessin: (k, m) => ({ head: '#45bfb0', limb: '#2fa597', belly: '#fff0b8', pad: '#a5e8de', tail: '#45bfb0', tip: '#ff8a5c', wings: '#a783dd',
       back: two((t) => `<g ${t}><path d="M62 52 C44 34 42 10 50 0 C62 8 78 24 84 42Z" fill="${k('#ffd257')}"/><path d="M30 92 C14 88 4 74 2 60 C16 58 34 66 42 80Z M28 104 C14 108 4 104 -2 96 C8 90 22 88 32 92Z" fill="${k('#a783dd')}"/></g>`)
@@ -104,7 +144,7 @@ export const AMIS = [
   },
 ];
 
-// Condition affichée : au CP, Hina et Momo se gagnent dans les mondes du CP
+// Condition affichée : certaines changent au CP
 export const unlockOf = (p, a) => (classeOf(p) === 'CP' && a.unlockCP) || a.unlock;
 
 export const amiOf = (id) => AMIS.find((a) => a.id === id);

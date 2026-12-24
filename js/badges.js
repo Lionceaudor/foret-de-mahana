@@ -15,6 +15,9 @@ import { classeOf } from './store.js';
 
 const allDone = (p, L) => L.every((l) => p.levels[l.id]?.stars);
 const chapterDone = (p, L, CH) => CH.some((c) => allDone(p, L.filter((l) => l.chapter === c.id)));
+// Un monde où tous les niveaux ont leurs 3 étoiles (l.world est posé par worlds.js)
+const TOUS = [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES];
+const mondeEnOr = (p) => [...new Set(TOUS.map((l) => l.world))].some((w) => TOUS.filter((l) => l.world === w).every((l) => p.levels[l.id]?.stars >= 3));
 const bought = (p) => p.owned.filter((id) => (findItem(id)?.price || 0) > 0);
 
 export const BADGES = [
@@ -24,6 +27,12 @@ export const BADGES = [
   { id: 'sans-faute', emoji: '🌟', name: 'Sans faute !', desc: 'Finir un niveau sans aucune erreur', test: (p) => p.stats.perfect >= 1 },
   { id: 'triple', emoji: '⭐', name: 'Triple étoile', desc: 'Gagner 3 étoiles à un niveau', test: (p) => Object.values(p.levels).some((l) => l.stars >= 3) },
   { id: 'bambou-50', emoji: '🎋', name: 'Forêt de bonnes réponses', desc: '50 bonnes réponses', test: (p) => p.stats.correct >= 50 },
+  { id: 'bambou-200', emoji: '🌳', name: 'Grande forêt', desc: '200 bonnes réponses', test: (p) => p.stats.correct >= 200 },
+  { id: 'bambou-1000', emoji: '🌴', name: 'Jungle géante', desc: '1 000 bonnes réponses', test: (p) => p.stats.correct >= 1000 },
+  { id: 'detective', emoji: '🔍', name: 'Détective', desc: 'Corriger 10 erreurs dans « Revoir mes erreurs »', test: (p) => p.stats.fixed >= 10 },
+  { id: 'reparateur', emoji: '🔧', name: 'Grand réparateur', desc: 'Corriger 50 erreurs dans « Revoir mes erreurs »', test: (p) => p.stats.fixed >= 50 },
+  { id: 'campeur', emoji: '🏕️', name: 'Ami de la forêt', desc: 'Jouer 30 jours différents', test: (p) => p.days.length >= 30 },
+  { id: 'monde-en-or', emoji: '👑', name: 'Monde en or', desc: "Avoir 3 étoiles à tous les niveaux d'un monde", test: mondeEnOr },
   { id: 'styliste', emoji: '🎀', name: 'Styliste', desc: 'Offrir un accessoire à Mahana', test: (p) => bought(p).length >= 1 },
   // classe : badge propre à une classe (les autres sont pour tout le monde)
   { id: 'maitre-temps', classe: 'CE2', emoji: '🕐', name: 'Maître du temps', desc: "Finir tous les niveaux de l'heure", test: (p) => LEVELS.filter((l) => !l.soon).every((l) => p.levels[l.id]?.stars) },
