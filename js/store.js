@@ -116,7 +116,7 @@ const freshProgress = () => ({
   amis: [],            // amis de Mahana gagnés
   friend: null,        // l'ami qui accompagne Mahana
   days: [],            // jours où l'enfant a joué (AAAA-MM-JJ)
-  stats: { correct: 0, wrong: 0, recovered: 0, videos: 0, rounds: 0, perfect: 0, seconds: 0 },
+  stats: { correct: 0, wrong: 0, recovered: 0, fixed: 0, videos: 0, rounds: 0, perfect: 0, seconds: 0 },
 });
 
 export function resetProgress(p) { Object.assign(p, freshProgress()); save(); }

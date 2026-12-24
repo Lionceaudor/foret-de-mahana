@@ -37,7 +37,7 @@ PAGE = """() => {
 async def play(b, classe):
     ctx = await b.new_context(viewport={'width': 360, 'height': 640}, service_workers='block')
     pg = await ctx.new_page()
-    problems, n = [], 0
+    problems, n, fixed = [], 0, 0
     pg.on('pageerror', lambda e: problems.append(str(e)))
     await pg.goto(URL)
     await pg.evaluate('([k, v]) => localStorage.setItem(k, v)', [KEY, json.dumps(SAVE(classe))])
@@ -61,12 +61,14 @@ async def play(b, classe):
         if await pg.locator('[data-check]').count():  # aiguilles à placer : on vide la liste sans répondre
             await pg.evaluate("async () => { const s = await import('./js/store.js'); s.current().errors = []; s.save(); }")
         else:
-            await pg.evaluate('answer(true)')
+            await pg.evaluate('answer(true)'); fixed += 1
             await pg.evaluate("document.querySelector('.sheet.is-open .btn').click()"); await pg.wait_for_timeout(30)
             if 'Plus aucune erreur' not in await pg.inner_text('#app'): problems.append(f'{lid} : fin inattendue')
             if await pg.evaluate('errors()'): problems.append(f'{lid} : toujours à revoir')
         await go('#/accueil'); await pg.wait_for_timeout(40)
         if await pg.locator('.review').count(): problems.append(f"{lid} : bouton resté à l'accueil")
+    got = await pg.evaluate("async () => (await import('./js/store.js')).current().stats.fixed")
+    if got != fixed: problems.append(f'{classe} : {fixed} erreurs corrigées, {got} comptées')
     print(classe, n, 'niveaux')
     return problems
 
