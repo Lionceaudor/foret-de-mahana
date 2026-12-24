@@ -8,7 +8,7 @@ const blob = (c) => `<svg class="pic-blob" viewBox="0 0 100 100" aria-hidden="tr
 // ---------- Vocabulaire ----------
 // en : le mot ; fr : la traduction (montrée dans la leçon) ; pic() : l'image ; pl / plPic() : le pluriel
 
-const BODY = [
+export const BODY = [
   { en: 'head', fr: 'la tête' },
   { en: 'neck', fr: 'le cou' },
   { en: 'back', fr: 'le dos' },
@@ -23,16 +23,16 @@ const BODY = [
 
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-const NUMBERS = NUMBER_WORDS.map((en, i) => ({ en, n: i + 1, pic: () => num(i + 1) }));
+export const NUMBERS = NUMBER_WORDS.map((en, i) => ({ en, n: i + 1, pic: () => num(i + 1) }));
 
-const COLOURS = [
+export const COLOURS = [
   ['red', 'rouge', '#e53935'], ['blue', 'bleu', '#1e6fd9'], ['yellow', 'jaune', '#fdd835'], ['green', 'vert', '#43a047'],
   ['orange', 'orange', '#fb8c00'], ['purple', 'violet', '#8e44ad'], ['pink', 'rose', '#f48fb1'], ['brown', 'marron', '#8d5a3b'],
   ['black', 'noir', '#222222'], ['white', 'blanc', '#ffffff'], ['grey', 'gris', '#9e9e9e'],
 ].map(([en, fr, c]) => ({ en, fr, c, pic: () => blob(c) }));
 
 // Objets d'une seule couleur, pour « What colour is it? »
-const THINGS = [
+export const THINGS = [
   ['🍎', 'red'], ['🍓', 'red'], ['🍅', 'red'], ['🐳', 'blue'], ['👖', 'blue'], ['🍌', 'yellow'], ['🌻', 'yellow'], ['🐥', 'yellow'],
   ['🐸', 'green'], ['🥦', 'green'], ['🍀', 'green'], ['🥕', 'orange'], ['🍊', 'orange'], ['🎃', 'orange'], ['🍇', 'purple'],
   ['🍆', 'purple'], ['🐷', 'pink'], ['🌸', 'pink'], ['🐻', 'brown'], ['🌰', 'brown'], ['🎱', 'black'], ['🕷️', 'black'],

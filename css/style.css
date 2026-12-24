@@ -1017,6 +1017,20 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--malins-cp .node { border-color: #d9773a; box-shadow: 0 5px 0 #8a4b32; }
 .map--malins-cp .node.is-done { background: #ffe6cc; }
 .map--malins-cp .chapter { background: #fffaf0; border: 3px solid #8a5a3c; }
+.map--anglais-cp, .game--anglais-cp { --haut: url(../img/fonds/perroquets-haut.svg); --fond: url(../img/fonds/perroquets.svg); }
+/* Le sentier est un banc de sable qui affleure */
+.map--anglais-cp .trail__path path { stroke: #fdeec3; stroke-width: 26; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 3px 0 rgba(20, 110, 120, 0.35)); }
+.map--anglais-cp .node { border-color: #f0a030; box-shadow: 0 5px 0 #b96f12; }
+.map--anglais-cp .node.is-done { background: #ffe9c2; }
+.map--anglais-cp .chapter { background: #fffaf0; border: 3px solid #a83279; }
+/* Leçon : images plus petites, pour les voir presque toutes d'un coup */
+.lesson--anglais-cp .vocab { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.lesson--anglais-cp :is(.vocab__pic, .vocab__pic .kid, .vocab__pic .pic-blob) { height: 58px; }
+/* How many? : les groupes, par rangées de 5, tiennent dans leur bouton */
+.game--anglais-cp .option .cp-count { padding: 0; background: none; box-shadow: none; }
+.game--anglais-cp .option .cp-count, .game--anglais-cp .option .cp-count span { font-size: min(1.45rem, 6.3vw); line-height: 1.2; letter-spacing: 0; }
+.game--anglais-cp .option .cp-count { width: max-content; margin: 0 auto; }
+.game--anglais-cp .option:has(.cp-count)::after { top: -8px; left: -4px; width: 26px; line-height: 26px; border-radius: 50%; background: #fff; } /* la coche ne cache aucun objet à compter */
 
 /* ---------- Émojis en images (js/emojis.js) ---------- */
 .emoji { width: 1.15em; height: 1.15em; vertical-align: -0.22em; pointer-events: none; }

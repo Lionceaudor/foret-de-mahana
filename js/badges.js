@@ -3,6 +3,7 @@ import { LEVELS } from './heure/levels.js';
 import { LEVELS as ANGLAIS, CHAPTERS } from './anglais/levels.js';
 import { LEVELS as MATHS_CP, CHAPTERS as CH_MATHS } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS } from './cp/francais.js';
+import { LEVELS as ANGLAIS_CP, CHAPTERS as CH_ANGLAIS_CP } from './anglais/cp.js';
 import { LEVELS as VERBES, CHAPTERS as CH_VERBES } from './ce2/verbes.js';
 import { LEVELS as PHRASES, CHAPTERS as CH_PHRASES } from './ce2/phrases.js';
 import { LEVELS as NOMBRES, CHAPTERS as CH_NOMBRES } from './ce2/nombres.js';
@@ -15,7 +16,7 @@ import { classeOf } from './store.js';
 const allDone = (p, L) => L.every((l) => p.levels[l.id]?.stars);
 const chapterDone = (p, L, CH) => CH.some((c) => allDone(p, L.filter((l) => l.chapter === c.id)));
 // Un monde où tous les niveaux ont leurs 3 étoiles (l.world est posé par worlds.js)
-const TOUS = [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES];
+const TOUS = [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES];
 const mondeEnOr = (p) => [...new Set(TOUS.map((l) => l.world))].some((w) => TOUS.filter((l) => l.world === w).every((l) => p.levels[l.id]?.stars >= 3));
 const bought = (p) => p.owned.filter((id) => (findItem(id)?.price || 0) > 0);
 
@@ -45,7 +46,8 @@ export const BADGES = [
   { id: 'gardien-riviere', classe: 'CE2', emoji: '💧', name: 'Gardien de la rivière', desc: 'Finir un chapitre de la Rivière des Mesures', test: (p) => chapterDone(p, MESURES, CH_MESURES) },
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de maths', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de français', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
-  { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir tous les mondes du CP', test: (p) => allDone(p, MATHS_CP) && allDone(p, FRANCAIS_CP) },
+  { id: 'petit-perroquet', classe: 'CP', emoji: '🦜', name: 'Petit perroquet', desc: "Finir un chapitre d'anglais", test: (p) => chapterDone(p, ANGLAIS_CP, CH_ANGLAIS_CP) },
+  { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir tous les mondes du CP', test: (p) => allDone(p, [...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP]) },
 ];
 
 // Les badges proposés au joueur : ceux de tout le monde et ceux de sa classe

@@ -364,7 +364,7 @@ function renderMap(p, w) {
     sfx.oops();
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
     dock(l, note);
-    if (w.fr) sayFr(`${note}| ${l.title}`);
+    if (w.fr) sayFr(`${note}| ${l.sayTitle || l.title}`);
   }));
   root.querySelectorAll('[data-coffre]').forEach((b) => (b.onclick = () => {
     const gain = ouvrirCoffre(p, w, w.coffres.find((c) => c.id === b.dataset.coffre));
