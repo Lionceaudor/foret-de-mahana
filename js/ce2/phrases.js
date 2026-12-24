@@ -1,21 +1,19 @@
-// La Ruche des Phrases (grammaire CE2) : la phrase, la nature des mots, le sujet et le verbe.
+// La Ruche des Phrases (grammaire et orthographe CE2) : la phrase, la nature des mots, le sujet et le verbe,
+// puis les chapitres d'orthographe.js : les accords, les mots qui se ressemblent, écrire sans faute.
 // D'après le programme de français du cycle 2 (2024), attendus du CE2. Les questions passent par le moteur du CP (cp/game.js).
 import { pick, shuffle } from '../cp/pics.js';
 import { form } from './verbes.js';
+import * as O from './orthographe.js';
+import { BLANK, Q, cap, choix, html, melange, word } from './orthographe.js';
 
 export const CHAPTERS = [
   { id: 'phrase', emoji: '💬', title: 'La phrase', subtitle: 'L\'ordre des mots et les points' },
   { id: 'nature', emoji: '🧺', title: 'La nature des mots', subtitle: 'Nom, déterminant, adjectif, adverbe' },
   { id: 'accord', emoji: '🐝', title: 'Le sujet et le verbe', subtitle: 'Qui fait l\'action ?' },
+  { id: 'accords', emoji: '🎀', title: 'Les accords', subtitle: 'Féminin et pluriel' },
+  { id: 'homophones', emoji: '🦉', title: 'Les mots qui se ressemblent', subtitle: 'a ou à, et ou est…' },
+  { id: 'ecrire', emoji: '✏️', title: 'Écrire sans faute', subtitle: 'Les sons et les petits mots' },
 ];
-
-const BLANK = '<span class="blank">?</span>';
-const html = (s) => `<div class="cp-sentence ce2-sentence">${s}</div>`;
-const word = (s) => `<span class="cp-word cp-word--opt">${s}</span>`;
-const choix = (ok, wrong) => shuffle([ok, ...wrong]).map((k) => ({ key: k, html: word(k), correct: k === ok }));
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
-// Le CE2 lit seul : rien à dire à voix haute
-const Q = (q) => ({ say: '', ...q, good: { html: q.good, say: '' }, hint: (...a) => ({ html: q.hint(...a) }) });
 
 // ---------- La phrase ----------
 
@@ -341,7 +339,13 @@ function accorder() {
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({ id: `ce2-gr-${id}`, chapter, emoji, title, subtitle, make, intro, example });
-const melange = (...makes) => () => pick(makes)();
+
+const fiche = (...lignes) => `<div class="ce2-fiche">${lignes.map(([x, y]) => `<span>${x} : ${y}</span>`).join('')}</div>`;
+// La leçon d'une paire : l'astuce et un exemple pour chaque mot
+const lecon = (paire) => {
+  const mots = Object.entries(O.PAIRES[paire]);
+  return [mots.map(([m, [astuce]]) => `<b>${m}</b> : ${astuce}`).join('<br>'), html(mots.map(([m, [, , [s]]]) => s.replace('_', `<u>${m}</u>`)).join('<br>'))];
+};
 
 export const LEVELS = [
   L('ordre', 'phrase', '🧩', 'La phrase en désordre', 'remettre les mots à leur place', ranger,
@@ -358,7 +362,7 @@ export const LEVELS = [
 
   L('nom', 'nature', '🏰', 'Le nom', 'commun ou propre ?', melange(trouver('n'), communOuPropre),
     `Un <b>nom</b> désigne une personne, un animal, une chose ou un lieu.<br>${NATURES.N[1]}`,
-    '<div class="ce2-fiche"><span><b>nom commun</b> : un panda</span><span><b>nom propre</b> : Mahana</span></div>'),
+    fiche(['<b>nom commun</b>', 'un panda'], ['<b>nom propre</b>', 'Mahana'])),
   L('determinant', 'nature', '👆', 'Le déterminant', 'le petit mot avant le nom', melange(trouver('d'), bonDeterminant),
     `${NATURES.d[1]}<br>Il montre si le nom est masculin ou féminin, et s'il y en a un ou plusieurs.`,
     html('<u>le</u> chat, <u>ma</u> pomme<br><u>ces</u> petits lapins')),
@@ -370,15 +374,56 @@ export const LEVELS = [
     html('Je cours <u>vite</u>.<br>Nous courons <u>vite</u>.')),
   L('tri', 'nature', '🧺', 'Le grand tri', 'quelle est sa nature ?', nature,
     'La <b>nature</b> d\'un mot, c\'est sa famille : nom, déterminant, adjectif, verbe, pronom ou adverbe. À toi de trier !',
-    `<div class="ce2-fiche">${[['le, une, mes', 'd'], ['chat, école', 'n'], ['Léa, Paris', 'N'], ['petit, rouge', 'a'], ['dort, jouons', 'v'], ['je, elle, nous', 'p'], ['vite, demain', 'r']].map(([m, c]) => `<span><b>${NATURES[c][0]}</b> : ${m}</span>`).join('')}</div>`),
+    fiche(...[['d', 'le, une, mes'], ['n', 'chat, école'], ['N', 'Léa, Paris'], ['a', 'petit, rouge'], ['v', 'dort, jouons'], ['p', 'je, elle, nous'], ['r', 'vite, demain']].map(([c, m]) => [`<b>${NATURES[c][0]}</b>`, m]))),
 
   L('sujet', 'accord', '👤', 'Trouver le sujet', 'qui fait l\'action ?', trouverSujet,
     'Le <b>sujet</b> fait l\'action du verbe. C\'est parfois un seul mot, parfois tout un groupe. Attention, il n\'est pas toujours au début de la phrase !',
     html('Le matin, <u>le petit chat</u> dort.')),
   L('fonction', 'accord', '🔎', 'Sujet, verbe, complément', 'le rôle de chaque groupe', fonction,
     'Dans la phrase, chaque groupe a un rôle. Le <b>sujet</b> fait l\'action, le <b>verbe</b> dit l\'action, et le <b>complément</b> ajoute une information.',
-    '<div class="ce2-fiche"><span><b>sujet</b> : Le chat</span><span><b>verbe</b> : mange</span><span><b>complément</b> : une souris</span></div>'),
+    fiche(['<b>sujet</b>', 'Le chat'], ['<b>verbe</b>', 'mange'], ['<b>complément</b>', 'une souris'])),
   L('accord', 'accord', '👯', 'Accorder le verbe', 'le chat joue, les chats jouent', accorder,
     'Le verbe s\'accorde avec son <b>sujet</b>. S\'il y en a <b>plusieurs</b>, le verbe finit par <b>-nt</b>, même si on ne l\'entend pas toujours !',
     html('Le chat jou<u>e</u>.<br>Les chats jou<u>ent</u>.')),
+
+  L('feminin-nom', 'accords', '🦁', 'Le féminin des noms', 'un lion, une lionne', O.femininNom,
+    'Pour mettre un nom au féminin, on ajoute souvent un <b>e</b>. Parfois, toute la fin du mot change !',
+    fiche(['ami', 'ami<b>e</b>'], ['fermier', 'ferm<b>ière</b>'], ['nageur', 'nag<b>euse</b>'], ['lecteur', 'lec<b>trice</b>'])),
+  L('feminin-adjectif', 'accords', '👗', 'Le féminin des adjectifs', 'joyeux, joyeuse', O.femininAdjectif,
+    'L\'adjectif prend un <b>e</b> au féminin. Parfois, la dernière lettre change aussi. Écoute bien la fin du mot dans ta tête !',
+    fiche(['grand', 'grand<b>e</b>'], ['joyeux', 'joyeu<b>se</b>'], ['sportif', 'sporti<b>ve</b>'], ['gros', 'gros<b>se</b>'])),
+  L('pluriel', 'accords', '🎁', 'Le pluriel en -s et en -x', 'des chats, des cadeaux', O.pluriel,
+    'Au pluriel, on ajoute un <b>s</b>, qu\'on n\'entend pas. Les noms en <b>-eau</b> et en <b>-eu</b> prennent un <b>x</b>. Ceux qui finissent par s, x ou z ne changent pas.',
+    fiche(['un chat', 'des chat<b>s</b>'], ['un cadeau', 'des cadeau<b>x</b>'], ['un nez', 'des nez'])),
+  L('pluriel-al', 'accords', '🐴', 'Un cheval, des chevaux', 'les noms en -al', O.plurielAl,
+    'Les noms en <b>-al</b> font <b>-aux</b> au pluriel. Quelques-uns prennent juste un <b>s</b> : des bals, des carnavals, des festivals, des récitals.',
+    fiche(['un anim<b>al</b>', 'des anim<b>aux</b>'], ['un bal', 'des bal<b>s</b>'])),
+  L('groupe', 'accords', '🚂', 'Accorder tout le groupe', 'les petites fleurs jaunes', O.accorderGroupe,
+    'Le déterminant, le nom et les adjectifs se tiennent comme les wagons d\'un train. Si le nom est au <b>pluriel</b>, tout le groupe est au pluriel !',
+    html('un petit chat noir<br>deux petit<u>s</u> chat<u>s</u> noir<u>s</u>')),
+
+  L('a', 'homophones', '🚲', 'a ou à', 'Léa a un vélo', O.homophone('a'), ...lecon('a')),
+  L('est', 'homophones', '☀️', 'et ou est', 'le ciel est bleu', O.homophone('est'), ...lecon('est')),
+  L('son', 'homophones', '🎵', 'son ou sont', 'ils sont amis', O.homophone('son'), ...lecon('son')),
+  L('on', 'homophones', '👥', 'on ou ont', 'on joue, ils ont joué', O.homophone('on'), ...lecon('on')),
+  L('ou', 'homophones', '🧭', 'ou ou où', 'avec ou sans accent', O.homophone('ou'), ...lecon('ou')),
+  L('homophones', 'homophones', '🎲', 'Tout mélangé', 'choisir la bonne astuce', melange(...Object.keys(O.PAIRES).map(O.homophone)),
+    'Essaie de <b>remplacer</b> le mot. Si la phrase garde son sens, tu as trouvé !',
+    fiche(['a', 'avait'], ['est', 'était'], ['et', 'et puis'], ['son', 'mon'], ['sont', 'étaient'], ['on', 'il'], ['ont', 'avaient'], ['ou', 'ou bien'])),
+
+  L('son-s', 'ecrire', '🐍', 'Le son « s »', 's, ss, c ou ç', O.ecrireSon('s'),
+    `${O.SONS.s[2].ss}<br>${O.SONS.s[2]['ç']}`,
+    html('<u>s</u>apin, ta<u>ss</u>e<br><u>c</u>itron, gar<u>ç</u>on')),
+  L('son-o', 'ecrire', '💧', 'Le son « o »', 'o, au ou eau', O.ecrireSon('o'),
+    'Le son « o » s\'écrit <b>o</b>, <b>au</b> ou <b>eau</b>. On trouve souvent <b>eau</b> à la fin des noms, et jamais au début, sauf dans le mot « eau » !',
+    html('m<u>o</u>to, d<u>au</u>phin,<br>bat<u>eau</u>')),
+  L('son-an', 'ecrire', '🐘', 'Le son « an »', 'an, en, am ou em', O.ecrireSon('an'),
+    'Le son « an » s\'écrit <b>an</b> ou <b>en</b>. Mais devant <b>m</b>, <b>b</b> et <b>p</b>, le n devient un <b>m</b> !',
+    html('p<u>an</u>talon, d<u>en</u>t<br>ch<u>am</u>bre, t<u>em</u>pête')),
+  L('invariables', 'ecrire', '💎', 'Les mots invariables', 'toujours, avec, dans…', O.invariable,
+    'Ces petits mots sont partout, et ils s\'écrivent <b>toujours pareil</b>. Regarde bien leurs lettres muettes et leurs accents !',
+    html('toujour<u>s</u>, beaucou<u>p</u>,<br>d<u>é</u>j<u>à</u>, tr<u>è</u>s')),
+  L('melange', 'ecrire', '🏆', 'Le grand mélange', 'tout ce que tu sais écrire',
+    melange(O.femininNom, O.femininAdjectif, O.pluriel, O.plurielAl, O.accorderGroupe, O.invariable, ...Object.keys(O.PAIRES).map(O.homophone), ...Object.keys(O.SONS).map(O.ecrireSon)),
+    'Accords, petits mots, sons… Tout est mélangé ! Lis bien la consigne avant de répondre.'),
 ];
