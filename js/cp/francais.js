@@ -6,10 +6,10 @@ import { pick, shuffle, rand } from './pics.js';
 export const CHAPTERS = [
   { id: 'sons', emoji: '👂', title: 'Les sons', subtitle: 'Premier son, syllabes' },
   { id: 'lire', emoji: '📖', title: 'Je lis', subtitle: 'Des mots et des mots-outils' },
-  { id: 'petits-mots', emoji: '🔤', title: 'Un, une, des', subtitle: 'Les petits mots devant les noms' },
+  { id: 'petits-mots', emoji: '🔤', title: 'Un, une, des', subtitle: 'Les noms, et les mots qui vont avec' },
   { id: 'phrases', emoji: '💬', title: 'Je lis des phrases', subtitle: 'Phrases et petites histoires' },
   { id: 'ecrire', emoji: '✏️', title: 'J\'écris', subtitle: 'Poser les étiquettes dans l\'ordre' },
-  { id: 'sens', emoji: '🧺', title: 'Jouer avec les mots', subtitle: 'Familles, contraires, être et avoir' },
+  { id: 'sens', emoji: '🧺', title: 'Jouer avec les mots', subtitle: 'Familles, contraires, alphabet' },
 ];
 
 // ---------- Les mots illustrés ----------
@@ -285,6 +285,45 @@ function unDes() {
   };
 }
 
+// Le féminin qu'on entend (petit, petite). Des animaux seulement : l'adjectif va avec tous les dessins
+const ADJECTIFS = ['petit', 'grand', 'content', 'méchant', 'bavard', 'intelligent']; // les deux premiers se placent avant le nom
+const FEMELLES = WORDS.filter((w) => ['poule', 'souris', 'vache', 'tortue', 'girafe', 'abeille'].includes(w.m));
+
+function feminin() {
+  const f = Math.random() < 0.6, w = pick(f ? FEMELLES : ANIMAUX.filter((x) => x.g === 'm')), adj = pick(ADJECTIFS), ok = f ? `${adj}e` : adj;
+  const groupe = (x) => (ADJECTIFS.indexOf(adj) < 2 ? `${art(w)} ${x} ${w.m}` : `${art(w)} ${w.m} ${x}`);
+  return {
+    say: `${adj}, ou ${adj}e ? Regarde : ${art(w)} ${w.m}.`,
+    goal: `<b>${adj}</b> ou <b>${adj}e</b> ?`,
+    stage: `${stageWord(w)}<div class="cp-sentence">${groupe('<span class="blank">?</span>')}</div>`,
+    layout: 'two', optSay: true,
+    options: [adj, `${adj}e`].map((x) => ({ key: x, html: word(x, 'cp-word--opt'), correct: x === ok, say: x })),
+    answer: ok, fill: ok,
+    good: { html: `<b>${groupe(f ? `${adj}<u>e</u>` : adj)}</b>${f ? '<br><small>Avec <b>une</b>, on ajoute un <b>e</b> !</small>' : ''}`, say: `${groupe(ok)}.${f ? ' Avec une, on ajoute un e.' : ''}` },
+    hint: () => ({ html: '', say: '' }),
+  };
+}
+
+const VERBES = ['mange', 'joue', 'saute', 'danse', 'chante'];
+
+function verbePluriel() {
+  const w = pick(ANIMAUX), v = pick(VERBES), many = Math.random() < 0.6, ok = many ? `${v}nt` : v;
+  const sujet = many ? `Les ${plur(w)}` : `${w.g === 'f' ? 'La' : 'Le'} ${w.m}`;
+  return {
+    say: 'Lis la phrase. Comment finit le verbe ?',
+    goal: 'Comment finit le <b>verbe</b> ?',
+    stage: `<div class="cp-pic cp-pic--many">${pic(w).repeat(many ? rand(2, 3) : 1)}</div><div class="cp-sentence">${sujet} <span class="blank">?</span>.</div>`,
+    layout: 'two',
+    options: [v, `${v}nt`].map((x) => ({ key: x, html: word(x, 'cp-word--opt'), correct: x === ok })),
+    answer: ok, fill: ok,
+    good: {
+      html: `<b>${sujet} ${many ? `${v.slice(0, -1)}<u>ent</u>` : v}.</b>${many ? '<br><small>Plusieurs : le verbe finit par <b>ent</b>, mais on ne l\'entend pas !</small>' : ''}`,
+      say: `${sujet} ${ok}.${many ? ' Il y en a plusieurs : la fin du verbe change, mais on ne l\'entend pas.' : ''}`,
+    },
+    hint: () => ({ html: '', say: '' }),
+  };
+}
+
 // ---------- Je lis des phrases ----------
 // La voix lit la consigne, mais la phrase seulement après la réponse : c'est l'enfant qui la lit.
 
@@ -536,6 +575,44 @@ function etreAvoir() {
   };
 }
 
+// L'ordre alphabétique
+const ALPHABET = [...'abcdefghijklmnopqrstuvwxyz'];
+const ALPHABET_HTML = `<div class="cp-alphabet">${ALPHABET.map((l) => `<span>${l}</span>`).join('')}</div>`;
+
+function alphabet() {
+  const after = Math.random() < 0.6, i = after ? rand(1, 25) : rand(0, 24), ok = ALPHABET[i], ref = ALPHABET[i + (after ? -1 : 1)], mot = after ? 'après' : 'avant';
+  const debut = ALPHABET.slice(Math.max(0, i - 3), i).join(', ');
+  const trou = '<span class="blank">?</span>', bande = after ? [...ALPHABET.slice(Math.max(0, i - 2), i).map((l) => word(l)), trou] : [trou, ...ALPHABET.slice(i + 1, i + 3).map((l) => word(l))];
+  const pieges = [ALPHABET[i + (after ? -2 : 2)], ALPHABET[i + (after ? 1 : -1)]].filter(Boolean);
+  const set = [...new Set([ok, ...pieges, ...shuffle(ALPHABET.filter((l) => l !== ref))])].slice(0, 4);
+  return {
+    say: `Quelle lettre vient juste ${mot} ${ref} ?`,
+    short: `Juste ${mot} ${ref} ?`,
+    goal: `Quelle lettre vient juste <b>${mot}</b> ${ref} ?`,
+    stage: `<div class="cp-band">${bande.join('')}</div>`,
+    optSay: true,
+    options: shuffle(set).map((l) => ({ key: l, html: letterHTML(l), correct: l === ok, say: l })),
+    answer: ok, fill: ok,
+    good: { html: `Juste ${mot} <b>${ref}</b>, il y a <b>${ok}</b>.`, say: `Juste ${mot} ${ref}, il y a ${ok}.` },
+    hint: () => { const h = debut ? `Récite l'alphabet : ${debut}…` : 'C\'est la première lettre de l\'alphabet !'; return { html: h, say: h }; },
+  };
+}
+
+function rangerMots() {
+  const mots = shuffle(WORDS.filter((w) => w.lire && /^[a-z]/.test(w.m))).filter((w, i, l) => l.findIndex((x) => x.m[0] === w.m[0]) === i).slice(0, 4).map((w) => w.m);
+  const order = [...mots].sort();
+  return {
+    say: 'Range les mots dans l\'ordre de l\'alphabet.',
+    goal: 'Range les mots dans l\'ordre de l\'<b>alphabet</b>',
+    stage: `${ALPHABET_HTML}<div class="cp-cases cp-cases--mots" role="group" aria-label="À ranger : ${mots.join(', ')}" aria-live="polite">${'<b></b>'.repeat(4)}</div>`,
+    layout: 'tiles', order,
+    options: mots.map((x) => ({ key: x, html: word(x, 'cp-word--opt') })),
+    answer: order.join(' '),
+    good: { html: `<b>${order.map((m) => `<u>${m[0]}</u>${m.slice(1)}`).join(', ')}</b>`, say: `${order.join(',| ')}.` },
+    hint: () => ({ html: 'Regarde la <b>première lettre</b> de chaque mot.<br>Laquelle vient en premier dans l\'alphabet ?', say: 'Regarde la première lettre de chaque mot. Laquelle vient en premier dans l\'alphabet ?' }),
+  };
+}
+
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({ id: `cp-fr-${id}`, chapter, emoji, title, subtitle, make, intro, example });
@@ -571,6 +648,12 @@ export const LEVELS = [
   L('un-des', 'petits-mots', '🍓', 'Un ou des ?', 'un seul ou plusieurs', unDes,
     'Un seul : <b>un</b> chat. Plusieurs : <b>des</b> chat<b>s</b>.<br>Quand il y en a plusieurs, on écrit souvent un <b>s</b> à la fin… mais on ne l\'entend pas !',
     '<div class="cp-examples"><span>🐱<b>un chat</b></span><span>🐱🐱🐱<b>des chats</b></span></div>'),
+  L('feminin', 'petits-mots', '🐭', 'Petit ou petite ?', 'un petit chat, une petite souris', feminin,
+    'On dit <b>un petit</b> chat, mais <b>une petite</b> souris. Avec <b>une</b>, on ajoute souvent un <b>e</b> à la fin du mot. Et on l\'entend !',
+    '<div class="cp-examples"><span>🐱<b>petit</b></span><span>🐭<b>petit<u>e</u></b></span></div>'),
+  L('verbe-pluriel', 'petits-mots', '🐄', 'Le verbe au pluriel', 'il mange, ils mangent', verbePluriel,
+    'Une seule vache <b>mange</b>. Plusieurs vaches <b>mangent</b>.<br>Quand il y en a plusieurs, le verbe finit par <b>ent</b>… mais on ne l\'entend pas !',
+    '<div class="cp-examples"><span>🐄<b>La vache mange.</b></span><span>🐄🐄<b>Les vaches mang<u>ent</u>.</b></span></div>'),
 
   L('phrase-image', 'phrases', '🖼️', 'La bonne image', 'lire une phrase', bonneImage,
     'Maintenant, tu lis des <b>phrases</b> ! Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>.<br>Lis-la jusqu\'au bout, puis touche la bonne image.',
@@ -603,4 +686,10 @@ export const LEVELS = [
   L('etre-avoir', 'sens', '💬', 'Être et avoir', 'je suis, tu as…', etreAvoir,
     'Le verbe change avec la personne. <b>Être</b> : je suis, tu es, il est… <b>Avoir</b> : j\'ai, tu as, il a…',
     `<div class="cp-verbes"><b>être</b><b>avoir</b>${PERSONNES.filter(([q]) => !q.startsWith('Elle')).map(([q, e, a]) => `<span>${q.toLowerCase()} <b>${e}</b></span><span>${q === 'Je' ? 'j\'' : `${q.toLowerCase()} `}<b>${a}</b></span>`).join('')}</div>`),
+  L('alphabet', 'sens', '🔤', 'L\'alphabet', 'juste avant, juste après', alphabet,
+    'Les lettres sont toujours rangées dans le même ordre : c\'est l\'<b>alphabet</b>. Tu connais la chanson ? Touche 🔊 pour entendre le nom d\'une lettre.',
+    ALPHABET_HTML),
+  L('ranger-mots', 'sens', '📚', 'Comme dans le dictionnaire', 'ranger les mots', rangerMots,
+    'Dans le dictionnaire, les mots sont rangés dans l\'ordre de l\'<b>alphabet</b>. Regarde leur <b>première lettre</b> : <b>a</b>nanas, <b>b</b>ateau, <b>c</b>hat.<br>Touche les mots dans l\'ordre !',
+    ex('ananas', 'bateau', 'chat')),
 ];

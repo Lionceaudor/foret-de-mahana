@@ -24,6 +24,19 @@ async def main():
             q.say = q.say.replaceAll('|', ''); // coupures des fichiers audio
             if (l.id === 'cp-fr-lettre' && q.answer === 'ch' && q.options.some(o => o.key === 'c')) bad(l, 'c est juste aussi', q);
             const keys = q.options.map(o => o.key);
+            const nombres = (t) => (t.match(/\\d+/g) || []).map(Number);
+            if (l.id === 'cp-ma-ranger' && (q.order.length !== 5 || q.order.some((x, i) => i && (/petit au plus grand/.test(q.say) ? +q.order[i - 1] >= +x : +q.order[i - 1] <= +x)))) bad(l, 'mal rangé', q);
+            if (l.id === 'cp-fr-ranger-mots' && (q.order.length !== 4 || q.order.some((x, i) => i && q.order[i - 1][0] >= x[0]))) bad(l, 'mal rangé', q);
+            if (l.id === 'cp-ma-compter-de') { const v = nombres(q.stage.replace('?', q.answer).replace(/<[^>]*>/g, ' ')), pas = nombres(q.say)[0]; if (v.length !== 4 || v.some((x, i) => i && x - v[i - 1] !== pas)) bad(l, 'suite fausse', q); }
+            if (l.id.startsWith('cp-ma-deux-chiffres')) { const [a, c] = nombres(q.say); if (a + c > 100 || (a % 10 + c % 10 > 9) !== l.id.endsWith('-2')) bad(l, 'dizaine de plus', q); }
+            if (l.id === 'cp-ma-deux-etapes') {
+              const [a, c, d] = nombres(q.say), [x, y] = /billes/.test(q.say) ? [1, -1] : /bus/.test(q.say) ? [-1, 1] : /fraises|euros/.test(q.say) ? [-1, -1] : [1, 1];
+              if (+q.answer !== a + x * c + y * d || Math.max(a, a + x * c, +q.answer) > 30 || +q.answer < 1) bad(l, 'problème faux', q);
+            }
+            if (l.id === 'cp-ma-partager') { const [a, c] = nombres(q.say); if (+q.answer * c !== a) bad(l, 'partage faux', q); }
+            if (l.id === 'cp-fr-alphabet') { const [, m, x] = q.say.match(/juste (après|avant) ([a-z]) /); if (q.answer.charCodeAt() - x.charCodeAt() !== (m === 'après' ? 1 : -1)) bad(l, 'lettre fausse', q); }
+            if (l.id === 'cp-fr-feminin' && q.say.includes('une ') !== q.answer.endsWith('e')) bad(l, 'accord faux', q);
+            if (l.id === 'cp-fr-verbe-pluriel' && q.stage.includes('Les ') !== q.answer.endsWith('ent')) bad(l, 'accord faux', q);
             if (q.order) { // étiquettes à poser dans l'ordre : toutes sont là, et les cases aussi
               const reste = [...keys]; q.order.forEach(x => { const i = reste.indexOf(x); if (i < 0) bad(l, 'étiquette absente', q); reste.splice(i, 1); });
               if (reste.some(x => q.order.includes(x))) bad(l, 'étiquette en trop déjà dans le mot', q);

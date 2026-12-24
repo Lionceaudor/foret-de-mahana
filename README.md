@@ -18,15 +18,15 @@ L'accueil n'affiche que les mondes de la classe du joueur.
 ### CP (consignes lues par la voix française du jeu : l'enfant ne sait pas encore lire)
 
 - **La Prairie des Nombres** (maths) : *Les nombres* (compter jusqu'à 20 · dizaines et unités, 23 ≠ 32 · nombres en lettres jusqu'à 20 puis 50 ·
-  comparer avec <, >, = · avant, après, entre) et *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute),
-  *Calculer malin* (soustraire jusqu'à 18 · aller à la dizaine suivante · ajouter ou enlever des dizaines), *Mesurer* (euros · heure pile · règle en centimètres),
+  comparer avec <, >, = · avant, après, entre · ranger 5 nombres · compter de 2 en 2 et de 10 en 10) et *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute · problèmes en deux étapes · partager),
+  *Calculer malin* (soustraire jusqu'à 18 · aller à la dizaine suivante · ajouter ou enlever des dizaines · ajouter 9 · additions à deux chiffres), *Mesurer* (euros · heure pile · règle en centimètres),
   *Formes et places* (formes · solides · rang dans une file · gauche, droite, au-dessus, en dessous)
   et *Le temps qui passe* (jours · hier et demain · mois · saisons · calendrier · agenda de Mahana, avec les amis déjà gagnés).
 - **La Cabane des Mots** (français) : *Les sons* (même premier son · première lettre · compter les syllabes · première syllabe),
-  *Je lis* (mots simples · mots avec ou, on, ch, eau · mots-outils), *Un, une, des*,
+  *Je lis* (mots simples · mots avec ou, on, ch, eau · mots-outils), *Un, une, des* (genre · nombre · féminin des adjectifs · pluriel du verbe),
   *Je lis des phrases* (image ↔ phrase · vrai ou faux · mot manquant · petites histoires ; la voix ne lit la phrase qu'après la réponse),
   *J'écris* (étiquettes à toucher dans l'ordre : lettres, puis ou/on/ch/eau, puis les mots d'une phrase)
-  et *Jouer avec les mots* (familles · contraires · être et avoir au présent).
+  et *Jouer avec les mots* (familles · contraires · être et avoir au présent · alphabet · ordre alphabétique).
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
 
 ### CE2

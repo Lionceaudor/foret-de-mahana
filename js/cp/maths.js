@@ -9,7 +9,7 @@ import { current } from '../store.js';
 
 export const CHAPTERS = [
   { id: 'nombres', emoji: '🔢', title: 'Les nombres', subtitle: 'Compter, lire et comparer' },
-  { id: 'calcul', emoji: '➕', title: 'Calculer', subtitle: 'Additions, doubles et problèmes' },
+  { id: 'calcul', emoji: '➕', title: 'Calculer', subtitle: 'Additions, doubles, problèmes' },
   { id: 'malin', emoji: '🧠', title: 'Calculer malin', subtitle: 'Soustraire, jouer avec les dizaines' },
   { id: 'mesures', emoji: '🪙', title: 'Mesurer', subtitle: 'Les euros, l\'heure et la règle' },
   { id: 'espace', emoji: '🔎', title: 'Formes et places', subtitle: 'Les formes, la file, gauche et droite' },
@@ -184,6 +184,37 @@ function avantApres() {
   };
 }
 
+function rangerNombres() {
+  const [d, u] = twoDigits(9), set = new Set([d * 10 + u, u * 10 + d, d * 10 + rand(0, 9)]); // 23, 32 et 27 : il faut regarder les deux chiffres
+  while (set.size < 5) set.add(rand(1, 99));
+  const melange = shuffle([...set]).map(String), [de, a] = shuffle(['petit', 'grand']);
+  const order = [...melange].sort((x, y) => (de === 'petit' ? x - y : y - x));
+  return {
+    say: `Range les nombres, du plus ${de} au plus ${a}.`,
+    goal: `Du plus <b>${de}</b> au plus <b>${a}</b>`,
+    stage: `<div class="cp-cases cp-cases--mots" role="group" aria-label="À ranger : ${melange.join(', ')}" aria-live="polite">${'<b></b>'.repeat(5)}</div>`,
+    layout: 'tiles', order,
+    options: melange.map((x) => ({ key: x, html: num(x) })),
+    answer: order.join(' '),
+    good: { html: `<b>${order.join(de === 'petit' ? ' &lt; ' : ' &gt; ')}</b>`, say: `${order.join(',| ')}.` },
+    hint: () => ({ html: `Cherche le plus <b>${de}</b> des nombres qui restent.<br>Regarde d'abord les dizaines !`, say: `Cherche le plus ${de} des nombres qui restent. Regarde d'abord les dizaines.` }),
+  };
+}
+
+function compterDe() {
+  const pas = pick([2, 2, 10]), debut = rand(0, 100 - 3 * pas), i = rand(1, 3);
+  const suite = [0, 1, 2, 3].map((k) => debut + k * pas), n = suite[i];
+  return {
+    say: `On compte de ${pas} en ${pas}. Quel nombre manque ?`,
+    goal: `On compte de <b>${pas} en ${pas}</b>`,
+    stage: `<div class="cp-band">${suite.map((x, k) => (k === i ? '<span class="blank">?</span>' : num(x))).join('')}</div>`,
+    options: numOptions(n, [n + 1, n - 1, n + pas]),
+    answer: String(n), fill: n,
+    good: { html: `<b>${suite.join(', ')}</b>`, say: `${suite.join(',| ')}.` },
+    hint: () => ({ html: `On ajoute <b>${pas}</b> à chaque fois : <b>${n - pas} + ${pas}</b> ?`, say: `On ajoute ${pas} à chaque fois. ${n - pas}| plus ${pas} ?` }),
+  };
+}
+
 // ---------- Calculer ----------
 
 // Égalités à trou : A + B = C (A et B de 0 à 10), on cache un des trois nombres
@@ -304,16 +335,50 @@ const PROBLEMS = [
     return { e: '🪙', text: `${k} a ${a} euros dans sa tirelire. On lui donne encore ${b} euros. Combien d'euros a ${k} maintenant ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a + b * 10, a - b, a + b + 10] }; },
 ];
 
-function probleme() {
-  const p = pick(PROBLEMS)();
+// a, puis deux changements (+ ou −) ; les pièges : s'arrêter après la première étape, ou se tromper de sens
+const deuxEtapes = (e, texte, a, b, c) => {
+  const signe = (x) => (x > 0 ? '+' : '−'), milieu = a + b, ans = milieu + c;
+  return { e, text: texte, ans, calc: `${a} ${signe(b)} ${Math.abs(b)} ${signe(c)} ${Math.abs(c)} = ${ans}`,
+    etapes: `${a} ${signe(b)} ${Math.abs(b)} = ${milieu}<br>${milieu} ${signe(c)} ${Math.abs(c)} = ${ans}`, traps: [milieu, milieu - c, a + c] };
+};
+const DEUX_ETAPES = [
+  () => { const a = rand(5, 12), b = rand(2, 8), c = rand(2, 6);
+    return deuxEtapes('🔵', `Mahana a ${a} billes. Il en gagne ${b}. Puis il en perd ${c}. Combien de billes a Mahana maintenant ?`, a, b, -c); },
+  () => { const a = rand(8, 15), b = rand(2, 7), c = rand(2, 7);
+    return deuxEtapes('🚌', `Il y a ${a} enfants dans le bus. ${b} enfants descendent. Puis ${c} enfants montent. Combien d'enfants y a-t-il dans le bus maintenant ?`, a, -b, c); },
+  () => { const a = rand(12, 20), b = rand(2, 5), c = rand(2, 5);
+    return deuxEtapes('🍓', `Lani a ${a} fraises. Elle en mange ${b}. Puis elle en donne ${c} à Bao. Combien de fraises lui reste-t-il ?`, a, -b, -c); },
+  () => { const a = rand(3, 9), b = rand(3, 9), c = rand(2, 9);
+    return deuxEtapes('🧺', `Dans le panier, il y a ${a} pommes. Il y a aussi ${b} oranges. Et il y a ${c} bananes. Combien de fruits y a-t-il en tout ?`, a, b, c); },
+  () => { const a = rand(15, 25), b = rand(3, 7), c = rand(2, 6);
+    return deuxEtapes('🪙', `Koa a ${a} euros. Il achète un livre à ${b} euros. Puis il achète un ballon à ${c} euros. Combien d'euros lui reste-t-il ?`, a, -b, -c); },
+];
+
+const probleme = (liste, aide) => () => {
+  const p = pick(liste)();
   return {
     say: p.text,
     goal: 'Écoute le problème 👂',
     stage: `<div class="cp-problem"><span class="cp-problem__e">${p.e}</span><p>${p.text.replaceAll('|', '')}</p></div>`,
     options: numOptions(p.ans, p.traps, 0, 100),
     answer: String(p.ans),
-    good: { html: `<b>${p.calc}</b>`, say: p.calc.replace(/ \+/g, '| plus').replace(/ −/g, '| moins').replace(/ =/g, '| égale') },
-    hint: () => ({ html: 'Écoute encore l\'histoire, et imagine-la dans ta tête.<br>On en <b>ajoute</b> ou on en <b>enlève</b> ?', say: `Écoute encore. ${p.text}` }),
+    good: { html: `<b>${p.etapes || p.calc}</b>`, say: p.calc.replace(/ \+/g, '| plus').replace(/ −/g, '| moins').replace(/ =/g, '| égale') },
+    hint: () => ({ html: `Écoute encore l'histoire, et imagine-la dans ta tête.<br>${aide}`, say: `Écoute encore. ${p.text}` }),
+  };
+};
+
+const PARTAGES = [['🍪', 'biscuits', 'une', 'assiette', 'd\'assiettes'], ['🌸', 'fleurs', 'un', 'vase', 'de vases'], ['🍓', 'fraises', 'un', 'panier', 'de paniers']];
+
+function partager() {
+  const [e, quoi, un, boite, deBoites] = pick(PARTAGES), each = rand(2, 5), parts = rand(2, Math.floor(20 / each)), n = each * parts;
+  return {
+    say: `Il y a ${n} ${quoi}. On en met ${each} par ${boite}. Combien ${deBoites} faut-il ?`,
+    goal: `<b>${each}</b> par ${boite}. Combien ${deBoites} ?`,
+    stage: collection(n, e),
+    options: numOptions(parts, [each, n - each, n], 1, 30),
+    answer: String(parts),
+    good: { html: `Il faut <b>${parts}</b> ${boite}s.<div class="cp-double">${`<span>${e.repeat(each)}</span>`.repeat(parts)}</div>`, say: `Il faut ${parts} ${boite}s.` },
+    hint: () => ({ html: `Montre <b>${each}</b> ${quoi} avec ton doigt : ça remplit ${un} ${boite}.<br>Et on recommence jusqu'au bout !`, say: `Montre ${each} ${quoi} avec ton doigt : ça remplit ${un} ${boite}. Et on recommence jusqu'au bout.` }),
   };
 }
 
@@ -347,6 +412,36 @@ function dizaineSuivante() {
     hint: () => ({ html: `Regarde les unités : <b>${u} + ? = 10</b>`, say: `Regarde les unités. ${u}| plus combien| égale 10 ?` }),
   };
 }
+
+function plus9() {
+  const n = rand(2, 90), ans = n + 9;
+  return {
+    say: `${n}| plus 9 ?`,
+    goal: 'J\'ajoute 9',
+    stage: `<div class="cp-calc">${num(n)}<span class="cp-op">+</span>${num(9)}<span class="cp-op">=</span><span class="blank">?</span></div>`,
+    options: numOptions(ans, [n + 10, n + 8, n + 11]),
+    answer: String(ans), fill: ans,
+    good: { html: `<b>${n} + 10 − 1 = ${ans}</b>`, say: `${n}| plus 10| moins 1| égale ${ans}.` },
+    hint: () => ({ html: `Ajoute <b>10</b> : ça fait ${n + 10}.<br>Puis enlève <b>1</b>, car 9, c'est 10 − 1.`, say: 'Ajoute 10, puis enlève 1.' }),
+  };
+}
+
+// retenue : les unités font une dizaine de plus (47 + 28)
+const deuxChiffres = (retenue) => () => {
+  let a, b, u, v;
+  do { a = rand(11, 79); b = rand(11, 79); u = a % 10; v = b % 10; } while (!u || !v || a + b > 99 || (u + v > 9) !== retenue);
+  const ans = a + b, d = a - u, e = b - v;
+  return {
+    say: `${a}| plus ${b} ?`,
+    goal: 'Les dizaines, puis les unités',
+    stage: `<div class="cp-calc">${num(a)}<span class="cp-op">+</span>${num(b)}<span class="cp-op">=</span><span class="blank">?</span></div><div class="cp-pair">${blocks(d / 10, u, 'blocks--small')}${blocks(e / 10, v, 'blocks--small')}</div>`,
+    options: numOptions(ans, [ans - 10, ans + 10, ans + 1]), // le piège : oublier la dizaine de plus
+    answer: String(ans), fill: ans,
+    good: { html: `${d} + ${e} = <b>${d + e}</b> et ${u} + ${v} = <b>${u + v}</b><br><b>${a} + ${b} = ${ans}</b>`, say: `${a}| plus ${b}| égale ${ans}.` },
+    hint: () => ({ html: `Les barres : <b>${d} + ${e}</b>. Les cubes : <b>${u} + ${v}</b>.${retenue ? '<br>Avec 10 cubes, on fait une barre de plus !' : ''}`,
+      say: `Compte les barres, puis les cubes.${retenue ? ' Avec 10 cubes, on fait une barre de plus.' : ''}` }),
+  };
+};
 
 // ---------- Mesurer ----------
 
@@ -741,6 +836,12 @@ export const LEVELS = [
   L('voisins', 'nombres', '👣', 'Avant, après', 'les nombres voisins', avantApres,
     'Juste <b>après</b> un nombre, il y a un de plus. Juste <b>avant</b>, il y a un de moins.<br>Attention : après <b>39</b>, il y a <b>40</b> !',
     `<div class="cp-band">${num(38)}${num(39)}${num(40)}${num(41)}</div>`),
+  L('ranger', 'nombres', '🪜', 'Ranger les nombres', 'du plus petit au plus grand', rangerNombres,
+    'Pour ranger des nombres, on regarde d\'abord les <b>dizaines</b>. Si elles sont pareilles, on regarde les <b>unités</b>.<br>Touche les nombres dans l\'ordre !',
+    `<div class="cp-calc cp-calc--ex">${num(23)}<span class="cp-sign">&lt;</span>${num(27)}<span class="cp-sign">&lt;</span>${num(32)}</div>`),
+  L('compter-de', 'nombres', '🐸', 'De 2 en 2, de 10 en 10', '14, 16, 18, 20', compterDe,
+    'La grenouille saute par-dessus un nombre à chaque fois : 14, 16, 18, 20. Elle compte <b>de 2 en 2</b> !<br>On peut aussi compter <b>de 10 en 10</b> : 23, 33, 43, 53.',
+    `<div class="cp-band">${num(14)}${num(16)}${num(18)}${num(20)}</div>`),
 
   L('tables-10', 'calcul', '➕', 'Additions jusqu\'à 10', '4 + ? = 7', tables(false),
     'Trouve le nombre qui manque. Tu peux compter sur tes doigts !',
@@ -757,8 +858,13 @@ export const LEVELS = [
   L('dix', 'calcul', '🧱', 'Plus 10, moins 10', '37 + 10 = 47', plusMoins(1),
     'Ajouter 10, c\'est ajouter <b>une dizaine</b> : 37 + 10 = <b>47</b>. Enlever 10, c\'est enlever une dizaine : 37 − 10 = <b>27</b>.<br>Seul le chiffre des dizaines change !',
     `<div class="cp-pair"><figure>${blocks(3, 7, 'blocks--small')}<figcaption>37</figcaption></figure><figure>${blocks(4, 7, 'blocks--small')}<figcaption>47</figcaption></figure></div>`),
-  L('problemes', 'calcul', '🧩', 'Petits problèmes', 'écouter et calculer', probleme,
+  L('problemes', 'calcul', '🧩', 'Petits problèmes', 'écouter et calculer', probleme(PROBLEMS, 'On en <b>ajoute</b> ou on en <b>enlève</b> ?'),
     'Mahana va te lire une petite histoire. Écoute bien : est-ce qu\'on <b>ajoute</b> ou est-ce qu\'on <b>enlève</b> ?<br>Tu peux réécouter avec le bouton 🔊.'),
+  L('deux-etapes', 'calcul', '🚌', 'Problèmes en deux étapes', 'd\'abord… et puis…', probleme(DEUX_ETAPES, 'Que se passe-t-il <b>d\'abord</b> ? Et <b>après</b> ?'),
+    'Dans ces histoires, il se passe <b>deux choses</b>. Calcule la première, puis la deuxième.<br>8 billes, 5 de plus, ça fait 13. Puis 3 de moins : il en reste <b>10</b>.'),
+  L('partager', 'calcul', '🍪', 'Partager', '12 biscuits, 3 par assiette', partager,
+    'On a 6 biscuits, et on en met <b>2 par assiette</b>. On remplit une assiette, puis une autre, jusqu\'au bout : il faut <b>3 assiettes</b> !',
+    `<div class="cp-examples">${'<span>🍪🍪<b>2</b></span>'.repeat(3)}</div>`),
 
   L('moins', 'malin', '🍪', 'Soustraire', '13 − 7 = 6', soustraire,
     'Soustraire, c\'est <b>enlever</b>. J\'ai 8 points, j\'en barre 3 : il en reste <b>5</b>.<br>Astuce : 8 − 3 = 5, car 3 + 5 = 8.',
@@ -771,6 +877,15 @@ export const LEVELS = [
     'Pour enlever <b>30</b>, on enlève <b>3 dizaines</b> : 7 dizaines moins 3 dizaines, il en reste 4. Donc 76 − 30 = <b>46</b>.<br>Les unités ne bougent pas !',
     `<div class="cp-calc cp-calc--ex">${num(76)}<span class="cp-op">−</span>${num(30)}<span class="cp-op">=</span>${num(46)}</div>`,
     'Pour enlever 30, on enlève 3 dizaines : 7 dizaines moins 3 dizaines, il en reste 4. Donc 76 moins 30 égale 46. Les unités ne bougent pas !'),
+  L('plus-9', 'malin', '🪄', 'Ajouter 9', '34 + 9 = 43', plus9,
+    '9, c\'est presque 10 ! Pour ajouter <b>9</b>, on ajoute <b>10</b>, puis on enlève <b>1</b>.',
+    `<div class="cp-calc cp-calc--ex">${num(34)}<span class="cp-op">+</span>${num(10)}<span class="cp-op">−</span>${num(1)}<span class="cp-op">=</span>${num(43)}</div>`),
+  L('deux-chiffres', 'malin', '🧮', 'Grandes additions (1)', '34 + 25 = 59', deuxChiffres(false),
+    'On ajoute les <b>dizaines</b> ensemble : 30 et 20, ça fait 50. Puis les <b>unités</b> : 4 et 5, ça fait 9. En tout : <b>59</b> !',
+    `<div class="cp-pair"><figure>${blocks(3, 4, 'blocks--small')}<figcaption>34</figcaption></figure><figure>${blocks(2, 5, 'blocks--small')}<figcaption>25</figcaption></figure></div>`),
+  L('deux-chiffres-2', 'malin', '💪', 'Grandes additions (2)', '47 + 28 = 75', deuxChiffres(true),
+    'Les dizaines : 40 et 20, ça fait 60. Les unités : 7 et 8, ça fait <b>15</b>. C\'est une dizaine de plus, et 5 unités !<br>60 et 15, ça fait <b>75</b>.',
+    `<div class="cp-pair"><figure>${blocks(4, 7, 'blocks--small')}<figcaption>47</figcaption></figure><figure>${blocks(2, 8, 'blocks--small')}<figcaption>28</figcaption></figure></div>`),
 
   L('monnaie', 'mesures', '🪙', 'La monnaie', 'compter des euros', monnaie,
     'Regarde bien le nombre écrit sur chaque pièce et chaque billet. Ici : 10, et 2, et 1, ça fait <b>13 euros</b>.',

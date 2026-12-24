@@ -64,7 +64,7 @@ COLLECT = """async () => {
 }"""
 
 # Ce que la voix lirait mal tel quel (mots entiers) : syllabes, noms, « é » lu « e accent aigu »…
-LIRE = {'to': 'tau', 'do': 'dau', 'dos': 'dau', 'fan': 'fant', 'lèye': 'leil', 'reuye': 'reuil', 'é': 'et', 'mmm': 'meu', 'ch': 'che', '3ᵉ': 'troisième',
+LIRE = {'e': 'eux', 'u': 'hue', 'to': 'tau', 'do': 'dau', 'dos': 'dau', 'fan': 'fant', 'lèye': 'leil', 'reuye': 'reuil', 'é': 'et', 'mmm': 'meu', 'ch': 'che', '3ᵉ': 'troisième',
         'jouent': 'joue', 'envolent': 'envole', 'Poe': 'Poé', 'Vai': 'Vaï', 'Aya': 'Aïa'}
 def prononcer(s):
     s = s.replace(' + ', ' plus ').replace(' − ', ' moins ').replace(' = ', ' égale ')
