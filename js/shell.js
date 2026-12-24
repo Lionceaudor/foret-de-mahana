@@ -85,7 +85,10 @@ export function gameShell(root, level, p, nav, replay, review) {
       p.stats.wrong++; save();
     },
     found(q, attempts) { // en révision, trouvée du premier coup : elle n'est plus à revoir
-      if (review && !attempts) p.errors = p.errors.filter((e) => e !== q.ref);
+      if (review && !attempts) {
+        p.errors = p.errors.filter((e) => e !== q.ref);
+        p.stats.fixed = (p.stats.fixed || 0) + 1; // absent des sauvegardes d'avant les badges de révision
+      }
       p.stats.correct++;
       if (attempts) p.stats.recovered++;
     },
