@@ -773,7 +773,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .option .cp-argent { zoom: 0.75; }
 .game .option:has(.cp-argent) { padding: 24px 4px 8px; } /* place pour ✔ et ✕ */
 .cp-unite { font-size: 1.4rem; }
-.options--say .cp-word--opt { font-size: min(1.45rem, 5.6vw); } /* « descendre » tient à côté du 🔊 */
+.options--say .cp-word--opt { font-size: min(1.45rem, 4.9vw); } /* « intelligente » tient à côté du 🔊 */
 .cp-verbes { display: grid; grid-template-columns: auto auto; gap: 4px 28px; font-size: 1.15rem; }
 .cp-big:has(.cp-regle) { width: 100%; padding: 14px 4px; }
 .cp-regle, .cp-crayon { display: block; width: 100%; height: auto; }
@@ -801,6 +801,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .game .options--tiles .option { min-width: 62px; min-height: 54px; padding: 4px 14px; }
 .options--tiles .option:disabled:not(.is-bad) { visibility: hidden; } /* posée : sa place reste vide, les autres ne bougent pas */
 .game .game__panel:is(.is-good, .is-reveal) :is(.options--tiles, .options--chiffres) { display: none; }
+.cp-alphabet { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px 4px; padding: 8px 12px; background: #fff; border-radius: 14px; font-weight: 800; font-size: 1.15rem; line-height: 1.25; text-align: center; }
 .cp-cases .is-ici { background: #ffd76a; } /* la case à remplir */
 .cp-pic { display: grid; place-items: center; width: min(46vw, 170px); aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
 .cp-pic .pic-emoji { font-size: 5.2rem; }

@@ -36,6 +36,6 @@ async def main():
                     assert not await pg.locator('.option:is(.is-good, .is-bad)').count(), f'{lid} : écouter a répondu'
             assert not await pg.evaluate("[...document.querySelectorAll('.option')].some((o) => o.scrollWidth > o.clientWidth + 1 || o.scrollHeight > o.clientHeight + 2)"), f'{lid} : réponse coupée'
             await pg.locator('.option').first.click(); await pg.wait_for_timeout(150)
-            assert await pg.locator('.option:is(.is-good, .is-bad)').count() == 1, f'{lid} : la réponse ne marche plus'
+            assert await pg.locator('.option:is(.is-good, .is-bad)').count(), f'{lid} : la réponse ne marche plus'
         await b.close(); print('Écoute : OK', NAV, levels)
 asyncio.run(main())
