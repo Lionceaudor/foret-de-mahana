@@ -70,12 +70,12 @@ export function plurielAl() {
   });
 }
 
-// Singulier et pluriel, mot à mot. Trois mots qui changent, pour trois oublis possibles
+// Singulier et pluriel, mot à mot. Trois mots qui changent, pour trois oublis possibles, et assez courts pour un petit écran
 export const GROUPES = [
   ['une', 'petite fleur jaune', 'petites fleurs jaunes'], ['un', 'grand cheval noir', 'grands chevaux noirs'], ['un', 'joli oiseau bleu', 'jolis oiseaux bleus'],
-  ['une', 'vieille maison grise', 'vieilles maisons grises'], ['un', 'petit bateau blanc', 'petits bateaux blancs'], ['une', 'longue robe verte', 'longues robes vertes'],
-  ['une', 'belle histoire drôle', 'belles histoires drôles'], ['une', 'grande porte ouverte', 'grandes portes ouvertes'], ['un', 'bon gâteau rond', 'bons gâteaux ronds'],
-  ['un', 'gentil chien noir', 'gentils chiens noirs'], ['une', 'jeune chatte blanche', 'jeunes chattes blanches'], ['un', 'énorme caillou pointu', 'énormes cailloux pointus'],
+  ['une', 'vieille table grise', 'vieilles tables grises'], ['un', 'petit bateau blanc', 'petits bateaux blancs'], ['une', 'longue rue vide', 'longues rues vides'],
+  ['une', 'belle robe bleue', 'belles robes bleues'], ['une', 'grande porte verte', 'grandes portes vertes'], ['un', 'bon gâteau rond', 'bons gâteaux ronds'],
+  ['un', 'gentil chien noir', 'gentils chiens noirs'], ['une', 'petite chatte noire', 'petites chattes noires'], ['un', 'petit caillou rond', 'petits cailloux ronds'],
 ];
 export function accorderGroupe() {
   const [un, sing, plur] = pick(GROUPES), s = sing.split(' '), p = plur.split(' ');
