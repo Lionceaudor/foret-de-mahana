@@ -14,13 +14,22 @@ import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
 import { classeOf, isTest } from './store.js';
 
+// Au CP, chaque chapitre dit dans quel monde il est (monde : …)
+function mondeCP(id, emoji, name, topic, color, L, CH) {
+  const chapters = CH.filter((c) => c.monde === id);
+  return { id, classe: 'CP', emoji, name, topic, color, open: true, fr: true,
+    levels: L.filter((l) => chapters.some((c) => c.id === l.chapter)), chapters, lesson: cp.renderLesson, game: cp.renderGame };
+}
+
 // color : la couleur du monde, assez foncée pour y écrire en blanc
 // classe : les mondes de chaque classe (l'accueil n'affiche que ceux de la classe du joueur)
 export const WORLDS = [
-  { id: 'maths-cp', classe: 'CP', emoji: '🐞', name: 'La Prairie des Nombres', topic: 'Mathématiques', short: 'Maths', color: '#a86200', open: true, fr: true,
-    levels: MATHS_CP, chapters: CH_MATHS_CP, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'francais-cp', classe: 'CP', emoji: '🏡', name: 'La Cabane des Mots', topic: 'Lire et écrire', short: 'Français', color: '#2b72ad', open: true, fr: true,
-    levels: FRANCAIS_CP, chapters: CH_FRANCAIS_CP, lesson: cp.renderLesson, game: cp.renderGame },
+  mondeCP('maths-cp', '🐞', 'La Prairie des Nombres', 'Les nombres', '#a86200', MATHS_CP, CH_MATHS_CP),
+  mondeCP('calcul-cp', '🍎', 'Le Verger des Calculs', 'Calculer', '#b5382f', MATHS_CP, CH_MATHS_CP),
+  mondeCP('mesures-cp', '🥕', 'Le Potager de Mahana', 'Formes, mesures, temps', '#3b7d36', MATHS_CP, CH_MATHS_CP),
+  mondeCP('francais-cp', '🏡', 'La Cabane des Mots', 'Sons et mots', '#2b72ad', FRANCAIS_CP, CH_FRANCAIS_CP),
+  mondeCP('histoires-cp', '🪺', 'Le Nid des Histoires', 'Lire et écrire', '#1c7582', FRANCAIS_CP, CH_FRANCAIS_CP),
+  mondeCP('malins-cp', '🦊', 'Le Terrier des Mots Malins', 'Jouer avec les mots', '#8a4b32', FRANCAIS_CP, CH_FRANCAIS_CP),
   { id: 'heure', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,

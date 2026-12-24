@@ -1,13 +1,13 @@
 // Service worker : l'appli fonctionne hors ligne (sauf les vidéos YouTube).
 // Penser à changer VERSION à chaque mise en ligne.
-const VERSION = 'v43';
+const VERSION = 'v44';
 const CACHE = `foret-bambou-${VERSION}`;
 const VOIX = 'foret-bambou-voix-1'; // gardé d'une version à l'autre ; changer le numéro si on change de voix
 importScripts('js/emojis-liste.js'); // EMOJIS, emojiFile
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   ...['foret', 'plage', 'neige', 'mer', 'ciel-nuit', 'arc'].map((d) => `img/decors/${d}.svg`),
-  ...['clairiere', 'clairiere-haut', 'prairie', 'prairie-haut', 'jardin', 'jardin-haut', 'cabane', 'cabane-haut', 'bois', 'bois-haut', 'marche', 'marche-haut', 'riviere', 'riviere-haut', 'montagne', 'montagne-haut', 'ruche', 'ruche-haut', 'carte'].map((f) => `img/fonds/${f}.svg`),
+  ...['clairiere', 'clairiere-haut', 'prairie', 'prairie-haut', 'jardin', 'jardin-haut', 'cabane', 'cabane-haut', 'bois', 'bois-haut', 'marche', 'marche-haut', 'riviere', 'riviere-haut', 'montagne', 'montagne-haut', 'verger', 'verger-haut', 'potager', 'potager-haut', 'nid', 'nid-haut', 'terrier', 'terrier-haut', 'ruche', 'ruche-haut', 'carte'].map((f) => `img/fonds/${f}.svg`),
   ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].map((v) => `img/argent/${v}.svg`),
   'fonts/baloo2.woff2', 'fonts/nunito.woff2',
   'js/app.js', 'js/amis.js', 'js/noel.js', 'js/store.js', 'js/sound.js', 'js/confetti.js', 'js/mahana.js', 'js/dessin.js', 'js/emojis.js', 'js/emojis-liste.js', 'js/ui.js', 'js/badges.js', 'js/argent.js',
