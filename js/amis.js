@@ -10,14 +10,15 @@ import { totalStars, classeOf } from './store.js';
 const playable = (L) => L.filter((l) => !l.soon);
 const done = (p, L) => playable(L).filter((l) => p.levels[l.id]?.stars).length;
 const chaptersDone = (p) => CHAPTERS.filter((c) => ANGLAIS.filter((l) => l.chapter === c.id && !l.soon).every((l) => p.levels[l.id]?.stars)).length;
+const mondeCP = (p, L, id) => { const l = L.filter((x) => x.world === id); return [done(p, l), l.length, 'niveaux']; }; // x.world : posé par worlds.js
 // progrès vers le déblocage : [valeur, objectif, unité]
 const PROGRESS = {
   bao: (p) => [totalStars(p), 10, '⭐'],
   lani: (p) => [totalStars(p), 25, '⭐'],
   // Hina et Momo : finir un monde de sa classe (au CP, la Prairie des Nombres et la Cabane des Mots)
-  hina: (p) => (classeOf(p) === 'CP' ? [done(p, MATHS_CP), MATHS_CP.length, 'niveaux'] : [done(p, HEURE), playable(HEURE).length, 'niveaux']),
+  hina: (p) => (classeOf(p) === 'CP' ? mondeCP(p, MATHS_CP, 'maths-cp') : [done(p, HEURE), playable(HEURE).length, 'niveaux']),
   nalu: (p) => [totalStars(p), 40, '⭐'],
-  momo: (p) => (classeOf(p) === 'CP' ? [done(p, FRANCAIS_CP), FRANCAIS_CP.length, 'niveaux'] : [chaptersDone(p), CHAPTERS.length, 'chapitres']),
+  momo: (p) => (classeOf(p) === 'CP' ? mondeCP(p, FRANCAIS_CP, 'francais-cp') : [chaptersDone(p), CHAPTERS.length, 'chapitres']),
   poe: (p) => [p.badges.length, 6, 'badges'],
   vai: (p) => [(p.days || []).length, 7, 'jours'],
   koa: (p) => [totalStars(p), 80, '⭐'],

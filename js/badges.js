@@ -34,9 +34,9 @@ export const BADGES = [
   { id: 'panier-champignons', classe: 'CE2', emoji: '🍄', name: 'Panier de champignons', desc: 'Finir un chapitre du Bois des Multiplications', test: (p) => chapterDone(p, TABLES, CH_TABLES) },
   { id: 'petit-marchand', classe: 'CE2', emoji: '🧺', name: 'Petit marchand', desc: 'Finir un chapitre du Marché des Écureuils', test: (p) => chapterDone(p, MONNAIE, CH_MONNAIE) },
   { id: 'gardien-riviere', classe: 'CE2', emoji: '💧', name: 'Gardien de la rivière', desc: 'Finir un chapitre de la Rivière des Mesures', test: (p) => chapterDone(p, MESURES, CH_MESURES) },
-  { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de la Prairie des Nombres', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
-  { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de la Cabane des Mots', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
-  { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir les deux mondes du CP', test: (p) => allDone(p, MATHS_CP) && allDone(p, FRANCAIS_CP) },
+  { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de maths', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
+  { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de français', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
+  { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir tous les mondes du CP', test: (p) => allDone(p, MATHS_CP) && allDone(p, FRANCAIS_CP) },
 ];
 
 // Les badges proposés au joueur : ceux de tout le monde et ceux de sa classe

@@ -1,15 +1,16 @@
-// La Cabane des Mots (français CP) : sons, syllabes, lecture de mots, mots-outils, un/une, un/des, phrases et petites histoires.
+// Le français du CP (Cabane des Mots, Nid des Histoires, Terrier des Mots Malins) : sons, syllabes, lecture de mots, mots-outils, un/une, un/des, phrases et petites histoires.
 // D'après le programme de français du cycle 2 (2024), attendus du CP. L'enfant ne sait pas encore bien lire :
 // toutes les consignes sont lues par la voix française du jeu.
 import { pick, shuffle, rand } from './pics.js';
 
 export const CHAPTERS = [
-  { id: 'sons', emoji: '👂', title: 'Les sons', subtitle: 'Premier son, syllabes' },
-  { id: 'lire', emoji: '📖', title: 'Je lis', subtitle: 'Des mots et des mots-outils' },
-  { id: 'petits-mots', emoji: '🔤', title: 'Un, une, des', subtitle: 'Les noms, et les mots qui vont avec' },
-  { id: 'phrases', emoji: '💬', title: 'Je lis des phrases', subtitle: 'Phrases et petites histoires' },
-  { id: 'ecrire', emoji: '✏️', title: 'J\'écris', subtitle: 'Poser les étiquettes dans l\'ordre' },
-  { id: 'sens', emoji: '🧺', title: 'Jouer avec les mots', subtitle: 'Familles, contraires, alphabet' },
+  { id: 'sons', monde: 'francais-cp', emoji: '👂', title: 'Les sons', subtitle: 'Premier son, syllabes' },
+  { id: 'lire', monde: 'francais-cp', emoji: '📖', title: 'Je lis', subtitle: 'Des mots et des mots-outils' },
+  { id: 'alphabet', monde: 'francais-cp', emoji: '🔤', title: 'L\'alphabet', subtitle: 'L\'ordre des lettres et des mots' },
+  { id: 'petits-mots', monde: 'malins-cp', emoji: '🔤', title: 'Un, une, des', subtitle: 'Les petits mots et les noms' },
+  { id: 'phrases', monde: 'histoires-cp', emoji: '💬', title: 'Je lis des phrases', subtitle: 'Phrases et petites histoires' },
+  { id: 'ecrire', monde: 'histoires-cp', emoji: '✏️', title: 'J\'écris', subtitle: 'Poser les étiquettes dans l\'ordre' },
+  { id: 'sens', monde: 'malins-cp', emoji: '🧺', title: 'Jouer avec les mots', subtitle: 'Familles, contraires, être et avoir' },
 ];
 
 // ---------- Les mots illustrés ----------
@@ -686,10 +687,10 @@ export const LEVELS = [
   L('etre-avoir', 'sens', '💬', 'Être et avoir', 'je suis, tu as…', etreAvoir,
     'Le verbe change avec la personne. <b>Être</b> : je suis, tu es, il est… <b>Avoir</b> : j\'ai, tu as, il a…',
     `<div class="cp-verbes"><b>être</b><b>avoir</b>${PERSONNES.filter(([q]) => !q.startsWith('Elle')).map(([q, e, a]) => `<span>${q.toLowerCase()} <b>${e}</b></span><span>${q === 'Je' ? 'j\'' : `${q.toLowerCase()} `}<b>${a}</b></span>`).join('')}</div>`),
-  L('alphabet', 'sens', '🔤', 'L\'alphabet', 'juste avant, juste après', alphabet,
+  L('alphabet', 'alphabet', '🔤', 'L\'alphabet', 'juste avant, juste après', alphabet,
     'Les lettres sont toujours rangées dans le même ordre : c\'est l\'<b>alphabet</b>. Tu connais la chanson ? Touche 🔊 pour entendre le nom d\'une lettre.',
     ALPHABET_HTML),
-  L('ranger-mots', 'sens', '📚', 'Comme dans le dictionnaire', 'ranger les mots', rangerMots,
+  L('ranger-mots', 'alphabet', '📚', 'Comme dans le dictionnaire', 'ranger les mots', rangerMots,
     'Dans le dictionnaire, les mots sont rangés dans l\'ordre de l\'<b>alphabet</b>. Regarde leur <b>première lettre</b> : <b>a</b>nanas, <b>b</b>ateau, <b>c</b>hat.<br>Touche les mots dans l\'ordre !',
     ex('ananas', 'bateau', 'chat')),
 ];

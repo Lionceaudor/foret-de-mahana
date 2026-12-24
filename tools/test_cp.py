@@ -18,6 +18,8 @@ window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
 Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => window.__said.push('téléphone : ' + u.text), cancel() {} } });
 """
 
+MONDES = ['maths-cp', 'calcul-cp', 'mesures-cp', 'francais-cp', 'histoires-cp', 'malins-cp']
+
 OLD = {"version": 4, "currentId": "t", "muted": True, "voiceOff": False, "profiles": [{
     "id": "t", "name": "Léa", "avatar": "🦊", "coins": 90, "badges": [], "owned": ["feuille", "noir", "foret"],
     "wear": {"hat": "feuille", "eyes": None, "neck": None}, "fur": "noir", "decor": "foret", "amis": [], "friend": None, "days": [],
@@ -45,7 +47,7 @@ async def main():
         await pg.click('button[type=submit]'); await pg.wait_for_timeout(1600)
         await shot('03-accueil-cp')
         ids = await pg.eval_on_selector_all('[data-world]', 'els => els.map(e => e.dataset.world)')
-        if ids != ['maths-cp', 'francais-cp']: problems.append(f'mondes affichés au CP : {ids}')
+        if ids != MONDES: problems.append(f'mondes affichés au CP : {ids}')
 
         # ---- Une manche de chaque niveau ----
         levels = await pg.evaluate("""async () => {
@@ -88,8 +90,7 @@ async def main():
             await pg.go_back(); await pg.wait_for_timeout(500)
             if await pg.evaluate('window.__on'): problems.append(f'la voix continue après un retour ({wait} ms)')
 
-        await pg.goto(URL + '#/monde/maths-cp'); await pg.wait_for_timeout(800); await shot('40-carte-maths')
-        await pg.goto(URL + '#/monde/francais-cp'); await pg.wait_for_timeout(800); await shot('41-carte-francais')
+        for w in MONDES: await pg.goto(f'{URL}#/monde/{w}'); await pg.wait_for_timeout(800); await shot(f'40-carte-{w}')
         await pg.goto(URL + '#/badges'); await pg.wait_for_timeout(400); await shot('42-badges')
         await pg.goto(URL + '#/amis'); await pg.wait_for_timeout(400); await shot('43-amis')
         await pg.goto(URL + '#/modifier'); await pg.wait_for_timeout(400); await shot('44-modifier')
@@ -108,7 +109,7 @@ async def main():
         await pg.click('[data-c="CP"]'); await pg.click('button[type=submit]'); await pg.wait_for_timeout(400)
         await pg.goto(URL + '#/accueil'); await pg.wait_for_timeout(1200)
         ids = await pg.eval_on_selector_all('[data-world]', 'els => els.map(e => e.dataset.world)')
-        if ids != ['maths-cp', 'francais-cp']: problems.append(f'après passage en CP : {ids}')
+        if ids != MONDES: problems.append(f'après passage en CP : {ids}')
         await pg.goto(URL + '#/profils'); await pg.wait_for_timeout(400); await shot('51-profils')
 
         print('PROBLÈMES:', problems or 'aucun')

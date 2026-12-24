@@ -1,4 +1,4 @@
-// La Prairie des Nombres (maths CP) : chapitres, niveaux et fabrication des questions.
+// Les maths du CP (Prairie des Nombres, Verger des Calculs, Potager de Mahana) : chapitres, niveaux et fabrication des questions.
 // D'après le programme de mathématiques du cycle 2 (2024), attendus du CP.
 import { enLettres, rand, pick, shuffle, blocks, collection, dots, crayon, regle, forme, solide, COULEURS } from './pics.js';
 import { ANIMAUX, picOpt } from './francais.js';
@@ -8,12 +8,12 @@ import { AMIS, amiSVG } from '../amis.js'; // amis.js lit aussi LEVELS : ne s'en
 import { current } from '../store.js';
 
 export const CHAPTERS = [
-  { id: 'nombres', emoji: '🔢', title: 'Les nombres', subtitle: 'Compter, lire et comparer' },
-  { id: 'calcul', emoji: '➕', title: 'Calculer', subtitle: 'Additions, doubles, problèmes' },
-  { id: 'malin', emoji: '🧠', title: 'Calculer malin', subtitle: 'Soustraire, jouer avec les dizaines' },
-  { id: 'mesures', emoji: '🪙', title: 'Mesurer', subtitle: 'Les euros, l\'heure et la règle' },
-  { id: 'espace', emoji: '🔎', title: 'Formes et places', subtitle: 'Les formes, la file, gauche et droite' },
-  { id: 'temps', emoji: '⏳', title: 'Le temps qui passe', subtitle: 'Les jours, les mois, les saisons' },
+  { id: 'nombres', monde: 'maths-cp', emoji: '🔢', title: 'Les nombres', subtitle: 'Compter, lire et comparer' },
+  { id: 'calcul', monde: 'calcul-cp', emoji: '➕', title: 'Calculer', subtitle: 'Additions, doubles, problèmes' },
+  { id: 'malin', monde: 'calcul-cp', emoji: '🧠', title: 'Calculer malin', subtitle: 'Soustraire, jouer avec les dizaines' },
+  { id: 'mesures', monde: 'mesures-cp', emoji: '🪙', title: 'Mesurer', subtitle: 'Les euros, l\'heure et la règle' },
+  { id: 'espace', monde: 'mesures-cp', emoji: '🔎', title: 'Formes et places', subtitle: 'Les formes, la file, gauche et droite' },
+  { id: 'temps', monde: 'mesures-cp', emoji: '⏳', title: 'Le temps qui passe', subtitle: 'Les jours, les mois, les saisons' },
 ];
 
 export const num = (n) => `<span class="cp-num">${n}</span>`;

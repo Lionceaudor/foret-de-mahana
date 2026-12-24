@@ -700,13 +700,6 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .classe.is-on { border-color: var(--forest); background: #e2f4d8; transform: scale(1.04); }
 .form__note { color: var(--muted); margin: -4px 0 8px; }
 .classe-tag { display: inline-block; background: #e8f1ff; color: #1d5fae; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; margin-right: 2px; }
-/* Accueil du CP : deux grands mondes, reconnus à leur image */
-.worlds--cp { grid-template-columns: 1fr; }
-.worlds--cp .world { grid-template-columns: 72px 1fr auto; align-items: center; gap: 12px; padding: 14px; }
-.worlds--cp .world__emoji { width: 72px; height: 72px; font-size: 2.8rem; border-radius: 20px; }
-.worlds--cp .world__name { grid-column: auto; margin: 0; font-size: 1.3rem; }
-.worlds--cp .world__topic { display: none; }
-.worlds--cp .world__go { grid-area: auto; }
 
 /* Leçon */
 .cp-example { display: flex; justify-content: center; }
@@ -998,6 +991,25 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 /* Leçons : le même bois, plus clair pour bien lire */
 .lesson--francais-cp { min-height: 100dvh; background: repeating-linear-gradient(180deg, #fbeed8 0 46px, #ecd6b2 46px 48px); }
 .lesson--francais-cp .sticky-cta { background: none; }
+/* Les autres mondes du CP : un décor et une couleur chacun */
+.map--calcul-cp, .game--calcul-cp { --haut: url(../img/fonds/verger-haut.svg); --fond: url(../img/fonds/verger.svg); }
+.map--calcul-cp .node { border-color: #e2695f; box-shadow: 0 5px 0 #b5382f; }
+.map--calcul-cp .node.is-done { background: #ffe3dc; }
+.map--calcul-cp .chapter { background: #fffaf0; border: 3px solid #e2695f; }
+.map--mesures-cp, .game--mesures-cp { --haut: url(../img/fonds/potager-haut.svg); --fond: url(../img/fonds/potager.svg); }
+.map--mesures-cp .node { border-color: #ef8f3f; box-shadow: 0 5px 0 #c26a20; }
+.map--mesures-cp .node.is-done { background: #ffeacf; }
+.map--mesures-cp .chapter { background: #fffaf0; border: 3px solid #ef8f3f; }
+.map--histoires-cp, .game--histoires-cp { --haut: url(../img/fonds/nid-haut.svg); --fond: url(../img/fonds/nid.svg); }
+.map--histoires-cp .trail__path path { stroke: #a9774b; stroke-width: 18; filter: drop-shadow(0 3px 0 #7c5433); }
+.map--histoires-cp .node { border-color: #5fae52; box-shadow: 0 5px 0 #3f8a3c; }
+.map--histoires-cp .node.is-done { background: #dff5e0; }
+.map--histoires-cp .chapter { background: #fffaf0; border: 3px solid #5fae52; }
+.map--malins-cp, .game--malins-cp { --haut: url(../img/fonds/terrier-haut.svg); --fond: url(../img/fonds/terrier.svg); }
+.map--malins-cp .trail__path path { stroke: #f0d3a6; stroke-width: 34; filter: drop-shadow(0 3px 0 #97694a); }
+.map--malins-cp .node { border-color: #d9773a; box-shadow: 0 5px 0 #8a4b32; }
+.map--malins-cp .node.is-done { background: #ffe6cc; }
+.map--malins-cp .chapter { background: #fffaf0; border: 3px solid #8a5a3c; }
 
 /* ---------- Émojis en images (js/emojis.js) ---------- */
 .emoji { width: 1.15em; height: 1.15em; vertical-align: -0.22em; pointer-events: none; }
