@@ -62,7 +62,7 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   et *Tout mélanger* (petits problèmes · grand mélange au pavé de chiffres). Sans voix, sans virgule ni tableau de conversion (programme 2024).
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 39 objets, un porté par onglet, essayés d'un toucher avant achat), 9 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 39 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 9 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -119,6 +119,7 @@ tools/check_monnaie.py                      idem pour la monnaie (et recalcule l
 tools/check_mesures.py                      idem pour les mesures (et recalcule les réponses)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas
+tools/test_coffres.py                       un coffre s'ouvre une seule fois, le dernier d'un monde donne son objet trésor
 tools/test_double_appui.py                  un double appui ne saute ni l'explication, ni une question, ni un badge (chromium ou firefox)
 tools/test_bilan.py                         vérifie le classement des niveaux et l'écran, avec une sauvegarde pleine, vide et ancienne
 tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie les fichiers de voix et la migration en CE2

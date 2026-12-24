@@ -1,16 +1,16 @@
 // La Forêt de Mahana — point d'entrée, navigation et écrans principaux.
 import * as store from './store.js';
 import { sfx } from './sound.js';
-import { mahanaSVG, itemSVG, look, TABS, CATALOG, findItem } from './mahana.js';
+import { mahanaSVG, itemSVG, coffreSVG, look, TABS, CATALOG, findItem } from './mahana.js';
 import { isNoel, dodos, garlandHTML, snowHTML } from './noel.js';
 import { AMIS, amiOf, amiSVG, amiProgress, checkAmis, unlockOf } from './amis.js';
 import { nb } from './shell.js';
-import { world, worldsFor, findLevel, isUnlocked, levelToPlay } from './worlds.js';
+import { world, worldsFor, findLevel, isUnlocked, levelToPlay, ouvrirCoffre } from './worlds.js';
 import { renderReview, toReview } from './revoir.js';
 import { renderBilan } from './bilan.js';
 import { badgesFor, checkBadges } from './badges.js';
 import { sayFr, soon, hush } from './anglais/voice.js';
-import { esc, modal, calm, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, parentGate } from './ui.js';
+import { esc, modal, calm, coinsHTML, starsHTML, confirmDialog, showBadges, showAmis, showCoffre, parentGate } from './ui.js';
 import { confetti } from './confetti.js';
 import './emojis.js';
 
@@ -257,6 +257,7 @@ function renderHome(p) {
             <b class="world__name">${w.name}</b>
             <small class="world__topic">${w.short || w.topic}</small>
             <span class="world__go">${worldProgress(p, w.id)}</span>
+            ${w.coffres.some((c) => store.coffrePret(p, c)) ? '<span class="world__coffre" role="img" aria-label="Un coffre à ouvrir">🎁</span>' : ''}
           </button>`).join('')}
       </div>
       ${soonW.length ? `<p class="soon">Bientôt : ${soonW.map((w) => w.name.replace(/^Le /, 'le ').replace(/^La /, 'la ')).join(' et ')}</p>` : ''}
@@ -302,18 +303,17 @@ function renderMap(p, w) {
   const L = w.levels;
   const play = levelToPlay(w, stars, p.last);
   const won = L.reduce((n, l) => n + stars(l.id), 0), max = L.length * 3;
-  const sections = w.chapters
-    ? w.chapters.map((c) => ({ c, idx: L.map((l, i) => (l.chapter === c.id ? i : -1)).filter((i) => i >= 0) }))
-    : [{ c: null, idx: L.map((_, i) => i) }];
+  const sections = w.coffres.map((coffre, i) => ({ c: w.chapters?.[i], coffre, idx: coffre.levels.map((l) => L.indexOf(l)) }));
   const ROW = 124;
   const explorer = w.id === 'anglais';
 
-  const trail = ({ c, idx }) => {
+  const trail = ({ c, coffre, idx }) => {
     const pts = idx.map((_, k) => ({ x: [50, 68, 50, 32][k % 4], y: 110 + k * ROW }));
-    // Carte d'explorateur : le sentier mène à un trésor en fin de chapitre
-    const chest = explorer && c ? { x: [50, 68, 50, 32][idx.length % 4], y: 110 + (idx.length - 1) * ROW + 118 } : null;
-    if (chest) pts.push(chest);
-    const height = 60 + idx.length * ROW + (chest ? 90 : 0);
+    // Le sentier mène au coffre du chapitre
+    const end = { x: [50, 68, 50, 32][idx.length % 4], y: 110 + (idx.length - 1) * ROW + 118 };
+    pts.push(end);
+    const height = 150 + idx.length * ROW;
+    const ready = store.coffrePret(p, coffre), opened = p.coffres.includes(coffre.id);
     const path = pts.map((pt, k) => (k === 0 ? `M ${pt.x} ${pt.y}` : `C ${pts[k - 1].x} ${pts[k - 1].y + ROW / 2}, ${pt.x} ${pt.y - ROW / 2}, ${pt.x} ${pt.y}`)).join(' ');
     return `
     ${c ? `<h2 class="chapter"><span class="chapter__emoji">${c.emoji}</span><span><b>${esc(c.title)}</b><small>${esc(c.subtitle)}</small></span></h2>` : ''}
@@ -335,7 +335,8 @@ function renderMap(p, w) {
           ${l === play ? `<div class="node__mahana">${mahanaSVG({ mood: 'happy', ...look(p), size: 58 })}</div>` : ''}
         </div>`;
       }).join('')}
-      ${chest ? `<div class="treasure ${idx.every((i) => stars(L[i].id)) ? 'is-open' : ''}" style="left:${chest.x}%;top:${chest.y}px"><span class="treasure__x">✕</span><span class="treasure__chest">${idx.every((i) => stars(L[i].id)) ? '💎' : '🎁'}</span></div>` : ''}
+      <button class="coffre ${opened ? 'is-open' : ready ? 'is-ready' : ''}" style="left:${end.x}%;top:${end.y}px" aria-label="Coffre du chapitre${opened ? ' (déjà ouvert)' : ready ? ' : ouvrir' : ' (fermé)'}"
+        ${opened ? 'disabled' : ready ? `data-coffre="${coffre.id}"` : `data-locked="${idx.find((n) => !stars(L[n].id))}"`}>${coffreSVG(opened)}</button>
     </div>`;
   };
 
@@ -365,8 +366,15 @@ function renderMap(p, w) {
     dock(l, note);
     if (w.fr) sayFr(`${note}| ${l.sayTitle || l.title}`);
   }));
-  // Fait défiler jusqu'au niveau à jouer
-  if (play) setTimeout(() => root.querySelector(`[data-level="${play.id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
+  root.querySelectorAll('[data-coffre]').forEach((b) => (b.onclick = () => {
+    const gain = ouvrirCoffre(p, w, w.coffres.find((c) => c.id === b.dataset.coffre));
+    if (!gain) return;
+    if (w.fr) sayFr(`Bravo, tu as ouvert le coffre !${gain.tresor ? ' Tu as gagné un objet trésor pour Mahana !' : ''}`);
+    showCoffre(p, gain).then(() => renderMap(p, w));
+  }));
+  // Fait défiler jusqu'au coffre à ouvrir, sinon jusqu'au niveau à jouer
+  const target = root.querySelector('[data-coffre]') || (play && root.querySelector(`[data-level="${play.id}"]`));
+  if (target) setTimeout(() => target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
 }
 
 // ---------- Garde-robe de Mahana (un onglet par type d'objet) ----------
@@ -387,13 +395,15 @@ function renderShop(p, tab = shopTab, preview = null) {
       ? `<span class="item__swatch" style="--dark:${a.dark};--face:${a.face}"></span>`
       : a.kind === 'decor' ? `<span class="item__decor decor decor--${a.id}"></span>`
       : itemSVG(a);
-    return `<button class="item ${on ? 'is-on' : ''} ${preview === a ? 'is-try' : ''} ${!owned && p.coins < a.price ? 'is-poor' : ''}" data-item="${a.id}">
+    return `<button class="item ${on ? 'is-on' : ''} ${preview === a ? 'is-try' : ''} ${owned ? '' : a.monde ? 'is-secret' : p.coins < a.price ? 'is-poor' : ''}" data-item="${a.id}">
       ${icon}
       <span class="item__name">${esc(a.name)}</span>
-      <span class="item__price">${on ? (T.removable ? 'Enlever ✖' : 'Porté ✔') : owned ? 'Mettre' : `🪙 ${a.price}`}</span>
+      <span class="item__price">${on ? (T.removable ? 'Enlever ✖' : 'Porté ✔') : owned ? 'Mettre' : a.monde ? `🎁 ${world(a.monde).emoji}` : `🪙 ${a.price}`}</span>
     </button>`;
   };
-  const items = CATALOG.filter((a) => a.kind === shopTab);
+  // Les objets trésors : ceux des mondes de sa classe, et ceux déjà gagnés
+  const mine = worldsFor(p).map((w) => w.id);
+  const items = CATALOG.filter((a) => a.kind === shopTab && (!a.monde || mine.includes(a.monde) || p.owned.includes(a.id)));
   const f = p.friend && amiOf(p.friend);
   mainFrame(p, '#/garde-robe', `
     <div class="shop__top">
@@ -403,8 +413,8 @@ function renderShop(p, tab = shopTab, preview = null) {
     </div>
     <div class="shop__buy">${!preview ? '<span>👆 Touche un objet pour l\'essayer</span>' : `
       <button class="shop__undo" data-undo aria-label="Ne plus essayer">✖</button>
-      <b>${esc(preview.name)}</b>
-      ${p.coins < preview.price ? `<span class="shop__miss">Encore ${preview.price - p.coins} 🪙</span>`
+      <b>${preview.monde ? `🎁 Pour le gagner, finis ${esc(world(preview.monde).name.replace(/^L/, 'l'))}` : esc(preview.name)}</b>
+      ${preview.monde ? '' : p.coins < preview.price ? `<span class="shop__miss">Encore ${preview.price - p.coins} 🪙</span>`
         : `<button class="btn shop__ok" data-buy>Acheter 🪙 ${preview.price}</button>`}`}
     </div>
     <div class="tabs" role="tablist">

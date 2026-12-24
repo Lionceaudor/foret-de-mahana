@@ -1,8 +1,8 @@
 // Cadre commun à tous les jeux : barre du haut, Mahana, question, image, panneau des réponses et des indices, fin de manche.
-import { mahanaSVG, look } from './mahana.js';
+import { mahanaSVG, look, coffreSVG } from './mahana.js';
 import { sfx } from './sound.js';
 import { confetti } from './confetti.js';
-import { save, markDay } from './store.js';
+import { save, markDay, coffrePret } from './store.js';
 import { checkBadges } from './badges.js';
 import { calm, coinsHTML, showBadges, showAmis, confirmDialog } from './ui.js';
 import { AMIS, amiSVG, amiProgress, checkAmis } from './amis.js';
@@ -163,6 +163,7 @@ function renderEnd(root, level, p, nav, replay, { stars, earned, bonus, fresh, a
       </div>
       ${mastered ? '<small class="end__note">Niveau déjà réussi à 3 ⭐ : moitié des pièces. Un nouveau niveau t\'en donnera plus !</small>' : ''}
       ${nextLevel ? '<button class="btn btn--big btn--block" data-next>Niveau suivant ➜</button>' : ''}
+      ${coffrePret(p, level.coffre) ? `<button class="btn btn--big btn--block end__coffre" data-map>${coffreSVG()} Ouvrir le coffre</button>` : ''}
       <div class="end__btns">
         <button class="btn btn--ghost" data-again>Rejouer 🔁</button>
         <button class="btn btn--ghost" data-map>Le sentier 🗺️</button>
@@ -178,5 +179,5 @@ function renderEnd(root, level, p, nav, replay, { stars, earned, bonus, fresh, a
   setTimeout(() => showBadges(fresh).then(() => showAmis(amis)), 600 + stars * 450);
   root.querySelector('[data-next]')?.addEventListener('click', () => { sfx.tap(); nav(`#/lecon/${nextLevel.id}`); });
   root.querySelector('[data-again]').onclick = () => { sfx.tap(); replay(); };
-  root.querySelector('[data-map]').onclick = () => { sfx.tap(); nav(`#/monde/${level.world}`); };
+  root.querySelectorAll('[data-map]').forEach((b) => (b.onclick = () => { sfx.tap(); nav(`#/monde/${level.world}`); }));
 }

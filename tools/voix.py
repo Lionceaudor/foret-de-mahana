@@ -48,7 +48,7 @@ COLLECT = """async () => {
   // Textes écrits dans shell.js, app.js, revoir.js, cp/game.js et anglais/game.js (jeux du CP)
   [...PRAISE, ...AGAIN, ...NEXT, "Ce n'est pas grave.", 'Niveau réussi !', 'Incroyable ! Tu maîtrises !',
     'Super travail ! Encore un petit effort pour la 3ᵉ étoile !', "Bravo d'avoir persévéré jusqu'au bout ! Chaque essai t'aide à progresser",
-    "Bravo d'avoir réessayé !", 'Tu as corrigé toutes tes erreurs ! Mahana est très fier de toi !', "C'est fermé ! Réussis d'abord :",
+    "Bravo d'avoir réessayé !", 'Bravo, tu as ouvert le coffre !', 'Tu as gagné un objet trésor pour Mahana !', 'Tu as corrigé toutes tes erreurs ! Mahana est très fier de toi !', "C'est fermé ! Réussis d'abord :",
     'Bonjour !', 'Coucou !', 'Bonsoir !', "Où allons-nous aujourd'hui ?", 'Joyeux Noël !', 'On te fait plein de bisous !',
     'Écoute, et touche la bonne partie du corps.', 'Touche une partie du corps !', "Ça, c'est|", 'Écoute encore !', "Regarde, c'est entouré en orange.",
     'Retourne 2 cartes ! Écoute bien les mots.', 'Encore une grille !', 'Ce sont 2 images ! Ce sont 2 sons ! Il faut un son et une image.',
