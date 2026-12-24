@@ -899,6 +899,54 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-cartes b { display: block; font-size: 1.25rem; }
 .ce2-fiche { display: grid; gap: 6px; font-size: 1.2rem; line-height: 1.7; }
 
+/* ---------- Le Chantier des Castors : un sentier de rondins ---------- */
+.map--geometrie, .game--geometrie { --haut: url(../img/fonds/castors-haut.svg); --fond: url(../img/fonds/castors.svg); }
+.map--geometrie .trail__path path { stroke: #b9824f; stroke-width: 34; stroke-linecap: butt; stroke-dasharray: 11 3; filter: drop-shadow(0 4px 0 rgba(90, 58, 34, 0.4)); }
+.map--geometrie .node { border-color: #b9824f; box-shadow: 0 5px 0 #7d5432; }
+.map--geometrie .node.is-done { background: #f3e0c4; }
+.map--geometrie .chapter { background: #fffaf0; border: 3px solid #b9824f; }
+/* Les dessins de géométrie */
+.geo, .geo-mini { display: block; max-width: 100%; height: auto; font: 800 17px 'Baloo 2', sans-serif; fill: var(--ink); text-anchor: middle; }
+.geo { border-radius: 20px; background: #fffdf5; box-shadow: 0 4px 0 var(--bois); }
+.geo-mini { width: 100%; }
+.options--pics:has(.geo-mini) { --h: clamp(96px, 19dvh, 150px); }
+.game .options--pics:has(.geo-mini) .option { height: var(--h); }
+.opt-pic .geo-mini { height: calc(var(--h) - 14px); }
+.cp-examples .geo-mini { width: 96px; height: 72px; }
+.geo-trait { fill: none; stroke: #4a3a2c; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.geo-plein, .geo-fond { fill: #ffd894; }
+.geo-point { fill: #4a3a2c; }
+.geo-secteur { fill: #ffb95c; }
+.geo-code { stroke: #c0392b; stroke-width: 3.5; }
+.geo-noir { stroke: #4a3a2c; }
+.geo-rouge { stroke: #c0392b; stroke-width: 7; }
+.geo-numero { fill: #fff8e8; stroke: #4a3a2c; stroke-width: 2; }
+/* Ce qui aide à comprendre n'apparaît qu'une fois la question finie */
+.geo-fin { visibility: hidden; }
+.game:has(.game__panel:is(.is-good, .is-reveal)) .geo-fin { visibility: visible; }
+/* Toucher le dessin : une zone invisible plus large que le trait */
+.geo-zone { fill: none; stroke: transparent; stroke-width: 30; stroke-linecap: round; }
+.geo-zone-point, .geo-case { fill: transparent; }
+.geo [data-part] { cursor: pointer; }
+.geo .is-good .geo-trait { stroke: #2f8a1e; stroke-width: 10; }
+.geo .is-good :is(.geo-point, .geo-secteur) { fill: #2f8a1e; }
+.geo .is-bad .geo-trait { stroke: #c2502f; stroke-width: 9; stroke-dasharray: 2 13; } /* en pointillés : la couleur ne suffit pas */
+.geo .is-bad :is(.geo-point, .geo-secteur) { fill: #c2502f; }
+.geo-essai { visibility: hidden; pointer-events: none; stroke-width: 5; stroke-linejoin: round; }
+.is-good > .geo-essai { visibility: visible; fill: #c9efb5; stroke: #2f8a1e; }
+.is-bad > .geo-essai { visibility: visible; fill: #f6d3c5; stroke: #c2502f; stroke-dasharray: 8 7; }
+/* L'équerre */
+.geo-equerre { transform: var(--attente); transition: transform 0.9s ease-in-out; }
+.is-vu .geo-equerre { transform: var(--pose); }
+:is(.geo-equerre, .geo-pose) path { fill: rgba(58, 142, 230, 0.55); stroke: #1d5fae; stroke-width: 3; stroke-linejoin: round; }
+.geo-pose { visibility: hidden; }
+.is-vu .geo-pose { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .geo-equerre { transition: none; } }
+.options--quatre { grid-template-columns: repeat(4, 1fr); }
+.options--one { grid-template-columns: 1fr; }
+.game .options--one .option { flex-basis: 100%; min-height: 50px; }
+.options--mots .cp-word--opt { font-size: min(1.4rem, 6vw); } /* « quadrilatère » tient dans son bouton */
+
 /* ---------- La Montagne des Nombres : un sentier de neige entre les sapins ---------- */
 .map--nombres, .game--nombres { --haut: url(../img/fonds/montagne-haut.svg); --fond: url(../img/fonds/montagne.svg); }
 .map--nombres .trail__path path { stroke: #fff; stroke-width: 26; filter: drop-shadow(0 3px 0 rgba(70, 100, 150, 0.35)); }

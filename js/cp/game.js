@@ -85,6 +85,23 @@ export function renderGame(root, level, p, nav, review) {
     soon(() => say(said));
 
     const answers = $('[data-answers]');
+    $('.game').classList.remove('is-vu');
+    if (q.touch) { // l'enfant touche une partie du dessin
+      answers.innerHTML = '';
+      S.say('Touche le dessin avec ton doigt.');
+      const parts = [...stage.querySelectorAll('[data-part]')];
+      const show = (el) => { parts.forEach((x) => x.classList.remove('is-bad')); el.classList.add(el.dataset.part === q.answer ? 'is-good' : 'is-bad'); };
+      parts.forEach((el) => {
+        el.onclick = () => {
+          if (over || el.classList.contains('is-bad')) return;
+          show(el);
+          if (el.dataset.part === q.answer) { over = true; return success(q, attempts, el); }
+          fail(q, ++attempts, { key: el.dataset.part }, 2, () => { over = true; show(parts.find((x) => x.dataset.part === q.answer)); });
+        };
+        el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.onclick(); } };
+      });
+      return;
+    }
     if (q.pad) { // l'enfant tape le résultat au lieu de le choisir
       answers.innerHTML = keypadHTML;
       bindKeypad(answers, (typed) => {
@@ -108,7 +125,7 @@ export function renderGame(root, level, p, nav, review) {
       };
       return;
     }
-    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles', chiffres: 'options--chiffres' }[q.layout] || '';
+    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles', quatre: 'options--quatre', one: 'options--one', mots: 'options--mots', chiffres: 'options--chiffres' }[q.layout] || '';
     // 🔊 : un vrai bouton à côté de la réponse, pour écouter sans répondre
     const ear = (o) => (q.optSay ? `<button class="say opt-say" data-say="${esc(o.say)}" data-lang="fr" aria-label="Écouter : ${esc(o.say)}">🔊</button>` : '');
     answers.innerHTML = `<div class="options options--cp ${cls} ${q.optSay ? 'options--say' : ''}">${q.options.map((o, i) => `${ear(o)}<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;
@@ -157,6 +174,7 @@ export function renderGame(root, level, p, nav, review) {
   }
 
   function success(q, attempts, fromEl) {
+    $('.game').classList.add('is-vu');
     done++; S.progress(done / total);
     S.found(q, attempts);
     sfx.good();
@@ -172,6 +190,7 @@ export function renderGame(root, level, p, nav, review) {
   }
 
   function fail(q, attempts, wrong, left, reveal) {
+    $('.game').classList.add('is-vu'); // l'équerre se pose dans l'angle
     if (!q.order || attempts === 1) errors++; // un mot raté ne compte qu'une erreur
     S.missed(q);
     sfx.oops();

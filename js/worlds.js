@@ -13,6 +13,7 @@ import { LEVELS as NOMBRES, CHAPTERS as CH_NOMBRES } from './ce2/nombres.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
+import { LEVELS as GEOMETRIE, CHAPTERS as CH_GEOMETRIE } from './ce2/geometrie.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
 import { CATALOG } from './mahana.js';
 
@@ -50,6 +51,8 @@ export const WORLDS = [
     levels: PHRASES, chapters: CH_PHRASES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'mesures', classe: 'CE2', emoji: '🌊', name: 'La Rivière des Mesures', topic: 'Longueurs, masses, contenances', short: 'Mesures', color: '#1c7582', open: true,
     levels: MESURES, chapters: CH_MESURES, lesson: cp.renderLesson, game: cp.renderGame },
+  { id: 'geometrie', classe: 'CE2', emoji: '🦫', name: 'Le Chantier des Castors', topic: 'Géométrie', color: '#76503a', open: true,
+    levels: GEOMETRIE, chapters: CH_GEOMETRIE, lesson: cp.renderLesson, game: cp.renderGame },
 ];
 
 // Chaque niveau connaît son monde, le niveau suivant et le coffre de son chapitre
