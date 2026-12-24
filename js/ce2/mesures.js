@@ -162,7 +162,7 @@ const separer = (paires) => () => {
   };
 };
 
-const parmi = (...jeux) => () => pick(jeux)();
+export const parmi = (...jeux) => () => pick(jeux)();
 
 // ---------- Comparer ----------
 

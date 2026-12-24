@@ -60,6 +60,9 @@ L'accueil n'affiche que les mondes de la classe du joueur.
 - **La Rivière des Mesures** : *Les longueurs* (choisir l'unité · mesurer à la règle, en cm puis au mm · changer d'unité · 2 m 15 cm = 215 cm · comparer · périmètre),
   *Les masses* (unité · balance · changer d'unité · comparer), *Les contenances* (unité · verre gradué · changer d'unité · comparer)
   et *Tout mélanger* (petits problèmes · grand mélange au pavé de chiffres). Sans voix, sans virgule ni tableau de conversion (programme 2024).
+- **Le Chantier des Castors** (géométrie) : *Points et polygones* (point, droite, segment, milieu · polygone ou pas · compter les côtés · côté, sommet, diagonale, angle),
+  *Les angles* (l'angle droit · aigu, droit ou obtus, avec l'équerre · compter les angles droits)
+  et *Les figures* (carré, rectangle, losange · triangle rectangle · les codes · le sommet qui manque · le cercle · du rayon au diamètre · devinettes). Sans voix.
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
 - Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 39 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
@@ -104,6 +107,7 @@ js/ce2/tables.js                            Bois des Multiplications : chapitres
 js/argent.js                                pièces et billets (images de img/argent, proportions réelles)
 js/ce2/monnaie.js                           Marché des Écureuils : pièces et billets, étal, questions
 js/ce2/mesures.js                           Rivière des Mesures : chapitres, niveaux, questions, dessins (règle, balance, verre, figures)
+js/ce2/geometrie.js                         Chantier des Castors : chapitres, niveaux, questions, dessins à toucher
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
 tools/voix.py                               à relancer après un changement de texte lu à voix haute : fabrique les MP3 manquants avec Piper
 tools/emojis.py                             à relancer après l'ajout d'un émoji : copie son image et refait la liste
@@ -117,6 +121,7 @@ tools/check_phrases.py                      idem pour la grammaire (et vérifie 
 tools/check_tables.py                       idem pour les multiplications (et recalcule les réponses)
 tools/check_monnaie.py                      idem pour la monnaie (et recalcule les réponses)
 tools/check_mesures.py                      idem pour les mesures (et recalcule les réponses)
+tools/check_geometrie.py                    idem pour la géométrie (et remesure les réponses sur le dessin)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas
 tools/test_coffres.py                       un coffre s'ouvre une seule fois, le dernier d'un monde donne son objet trésor

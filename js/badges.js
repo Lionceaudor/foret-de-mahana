@@ -10,13 +10,14 @@ import { LEVELS as NOMBRES, CHAPTERS as CH_NOMBRES } from './ce2/nombres.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
+import { LEVELS as GEOMETRIE, CHAPTERS as CH_GEOMETRIE } from './ce2/geometrie.js';
 import { findItem } from './mahana.js';
 import { classeOf } from './store.js';
 
 const allDone = (p, L) => L.every((l) => p.levels[l.id]?.stars);
 const chapterDone = (p, L, CH) => CH.some((c) => allDone(p, L.filter((l) => l.chapter === c.id)));
 // Un monde où tous les niveaux ont leurs 3 étoiles (l.world est posé par worlds.js)
-const TOUS = [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES];
+const TOUS = [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES, ...GEOMETRIE];
 const mondeEnOr = (p) => [...new Set(TOUS.map((l) => l.world))].some((w) => TOUS.filter((l) => l.world === w).every((l) => p.levels[l.id]?.stars >= 3));
 const bought = (p) => p.owned.filter((id) => (findItem(id)?.price || 0) > 0);
 
@@ -44,6 +45,7 @@ export const BADGES = [
   { id: 'panier-champignons', classe: 'CE2', emoji: '🍄', name: 'Panier de champignons', desc: 'Finir un chapitre du Bois des Multiplications', test: (p) => chapterDone(p, TABLES, CH_TABLES) },
   { id: 'petit-marchand', classe: 'CE2', emoji: '🧺', name: 'Petit marchand', desc: 'Finir un chapitre du Marché des Écureuils', test: (p) => chapterDone(p, MONNAIE, CH_MONNAIE) },
   { id: 'gardien-riviere', classe: 'CE2', emoji: '💧', name: 'Gardien de la rivière', desc: 'Finir un chapitre de la Rivière des Mesures', test: (p) => chapterDone(p, MESURES, CH_MESURES) },
+  { id: 'petit-castor', classe: 'CE2', emoji: '🦫', name: 'Petit castor', desc: 'Finir un chapitre du Chantier des Castors', test: (p) => chapterDone(p, GEOMETRIE, CH_GEOMETRIE) },
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de maths', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de français', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
   { id: 'petit-perroquet', classe: 'CP', emoji: '🦜', name: 'Petit perroquet', desc: "Finir un chapitre d'anglais", test: (p) => chapterDone(p, ANGLAIS_CP, CH_ANGLAIS_CP) },
