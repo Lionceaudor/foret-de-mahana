@@ -33,7 +33,7 @@ export const WORLDS = [
     levels: MONNAIE, chapters: CH_MONNAIE, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'conjugaison', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#8b429c', open: true,
     levels: VERBES, chapters: CH_VERBES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'phrases', classe: 'CE2', emoji: '🐝', name: 'La Ruche des Phrases', topic: 'Grammaire et orthographe', short: 'Grammaire', color: '#806000', open: true,
+  { id: 'phrases', classe: 'CE2', emoji: '🐝', name: 'La Ruche des Phrases', topic: 'Grammaire et orthographe', short: 'Orthographe', color: '#806000', open: true,
     levels: PHRASES, chapters: CH_PHRASES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'mesures', classe: 'CE2', emoji: '🌊', name: 'La Rivière des Mesures', topic: 'Longueurs, masses, contenances', short: 'Mesures', color: '#1c7582', open: true,
     levels: MESURES, chapters: CH_MESURES, lesson: cp.renderLesson, game: cp.renderGame },

@@ -45,8 +45,10 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   *Poser une opération* (additions et soustractions en colonnes, case par case ; soustraction « par cassage »),
   *Les problèmes* (ajouter ou enlever · de plus, de moins · deux étapes · fois plus, fois moins · partager · combien de façons ; un schéma en barres sert d'indice),
   *Les fractions* (lire · bande graduée · fractions égales · comparer · ajouter et enlever) et *Le sommet* (problèmes jusqu'à 3 étapes · grand mélange au pavé de chiffres). Sans voix ni signe ÷.
-- **La Ruche des Phrases** (grammaire) : *La phrase* (remettre en ordre · quel point · raconter, demander, ordonner · ne… pas),
-  *La nature des mots* (nom commun ou propre · déterminant · adjectif · adverbe · grand tri) et *Le sujet et le verbe* (sujet · sujet, verbe ou complément · accorder). Sans voix.
+- **La Ruche des Phrases** (grammaire et orthographe) : *La phrase* (remettre en ordre · quel point · raconter, demander, ordonner · ne… pas),
+  *La nature des mots* (nom commun ou propre · déterminant · adjectif · adverbe · grand tri), *Le sujet et le verbe* (sujet · sujet, verbe ou complément · accorder),
+  *Les accords* (féminin des noms · des adjectifs · pluriel en -s et -x · en -aux · tout le groupe), *Les mots qui se ressemblent* (a/à · et/est · son/sont · on/ont · ou/où · mélange)
+  et *Écrire sans faute* (sons « s », « o », « an » · mots invariables · grand mélange). Sans voix.
 - **Le Bois des Multiplications** : *Les doubles* (doubles · table de 2), *Comprendre* (groupes égaux · 3 × 5 = 5 × 3), *Tables faciles* (5, 10), *moyennes* (3, 4, 6),
   *Grandes tables* (7, 8, 9) et *Tout retrouver* (nombre caché · « fois plus » · grand mélange au pavé de chiffres). Sans voix, et pas encore de signe ÷.
 - **Le Marché des Écureuils** (la monnaie) : *Pièces et billets* (compter · 100 centimes = 1 € · prix à virgule, 2,05 € ≠ 2,50 €), *Comparer* (porte-monnaie · prix),
@@ -93,6 +95,7 @@ js/cp/pics.js                               barres de dizaines, collections, nom
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions
+js/ce2/orthographe.js                       les accords, les homophones et les sons de la Ruche des Phrases
 js/ce2/tables.js                            Bois des Multiplications : chapitres, niveaux, questions, astuces
 js/argent.js                                pièces et billets (images de img/argent, proportions réelles)
 js/ce2/monnaie.js                           Marché des Écureuils : pièces et billets, étal, questions

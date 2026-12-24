@@ -55,6 +55,11 @@ async def main():
               if (l.id === 'ce2-gr-point' && !PHRASES[q.answer].some((s) => stage.startsWith(s))) bad('point');
               if (l.id === 'ce2-gr-type' && (q.answer === 'interrogative') !== stage.endsWith('?')) bad('type');
               if (l.id === 'ce2-gr-negation' && !/(^| )(ne |n')\\S+ pas /i.test(q.answer)) bad('négation');
+              if (q.good.html.includes('_')) bad('trou resté');
+              // On remet la réponse à sa place : il ne reste ni trou ni lettre oubliée, et l'explication dit la même chose
+              if (/ecrire|homophones/.test(l.chapter) && l.id !== 'ce2-gr-melange' && !good.startsWith(stage.replace('?', q.answer))) bad('explication');
+              if (l.id === 'ce2-gr-son-an' && /[mb]$/.test(q.answer) !== /\\?[mbp]/.test(stage)) bad('m devant m, b, p');
+              if (l.id === 'ce2-gr-son-s' && ((q.answer === 'ss') !== /[aeiouy]\\?[aeiou]/.test(stage) && !'cç'.includes(q.answer) || (q.answer === 'ç') && !/\\?[aou]/.test(stage) || (q.answer === 'c') && !/\\?[eéi]/.test(stage))) bad('son s');
               if (l.id === 'ce2-gr-accord') {
                 const plusieurs = /^(Les|Mes|Ces|Tes) | et /.test(stage);
                 if (/nt$/.test(q.answer) !== plusieurs) bad('accord');
