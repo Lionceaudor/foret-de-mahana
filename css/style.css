@@ -717,7 +717,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-word { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--ink); }
 .cp-word--read { font-size: 2.8rem; letter-spacing: 0.04em; color: var(--forest-d); }
 .cp-word--opt { font-size: min(1.7rem, 8vw); }
-:is(.game--conjugaison, .game--mesures) .cp-word--opt { font-size: min(1.7rem, 6.2vw); } /* « regarderons » tient sur un petit écran */
+:is(.game--conjugaison, .game--mesures, .game--phrases) .cp-word--opt { font-size: min(1.7rem, 6.2vw); } /* « regarderons » tient sur un petit écran */
 .options--words { grid-template-columns: 1fr; }
 .options--words .cp-word--opt { font-size: 1.4rem; }
 .options--three { grid-template-columns: 1fr 1fr 1fr; }
@@ -978,6 +978,14 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
   75% { transform: translate(40px, 40px) rotate(12deg); }
 }
 @media (prefers-reduced-motion: reduce) { .papillon, .papillon__aile { animation: none; } }
+
+/* ---------- La Ruche des Phrases : un filet de miel entre les ruches et les tournesols ---------- */
+.map--phrases, .game--phrases { --haut: url(../img/fonds/ruche-haut.svg); --fond: url(../img/fonds/ruche.svg); }
+.map--phrases .trail__path path { stroke: #f2a62b; stroke-width: 24; filter: drop-shadow(0 0 0 #fff8e8) drop-shadow(0 3px 0 rgba(130, 80, 10, 0.4)); }
+.map--phrases .node { border-color: #c98a1b; box-shadow: 0 5px 0 #96620c; }
+.map--phrases .node.is-done { background: #ffeeb0; }
+.map--phrases .chapter { background: #fffaf0; border: 3px solid #c98a1b; }
+.ce2-type { display: block; color: var(--muted); font-size: 1rem; }
 
 /* ---------- La Cabane des Mots : une cabane en bois pleine de livres ---------- */
 .map--francais-cp, .game--francais-cp { --haut: url(../img/fonds/cabane-haut.svg); --fond: url(../img/fonds/cabane.svg); }
