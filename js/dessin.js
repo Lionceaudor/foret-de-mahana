@@ -50,15 +50,19 @@ export const nose = (y = 112, c = INK) => `<path d="M89 ${y - 3} Q89 ${y - 8} 10
 
 // Le corps assis ; les bras se lèvent pour « bravo »
 function body(k, a, mood) {
-  const arm = mood === 'cheer' ? 'M56 196 C34 190 18 172 14 156 C10 142 26 134 34 146 C42 160 54 170 70 176Z' : 'M62 184 C40 192 32 214 36 232 C40 246 58 244 60 230 C62 216 70 204 78 198Z';
+  // band (le panda) : épaules et bras d'un seul morceau ; sinon deux bras qui partent de sous la tête
+  const arms = !a.band ? two((t) => `<path ${t} d="M68 160 C46 172 30 208 35 232 C38 246 57 246 60 232 C63 214 74 204 82 188 C88 174 82 160 68 160Z" fill="${k(a.limb)}"/>`)
+    : `<path d="${mood === 'cheer'
+      ? 'M35 145 C27 133 10 141 13 156 C17 175 29 191 43 202 C47 205 52 205 56 203 C68 196 82 193 100 193 C118 193 132 196 144 203 C148 205 153 205 157 202 C171 191 183 175 187 156 C190 141 173 133 165 145 C162 150 150 150 136 150 H64 C50 150 38 150 35 145Z'
+      : 'M100 154 C78 154 62 163 53 179 C42 197 32 214 35 232 C38 246 57 246 60 232 C62 216 68 205 79 198 C85 194 92 192 100 192 C108 192 115 194 121 198 C132 205 138 216 140 232 C143 246 162 246 165 232 C168 214 158 197 147 179 C138 163 122 154 100 154Z'}" fill="${k(a.band)}"/>`;
   return `<ellipse cx="100" cy="270" rx="70" ry="8" fill="#3b5a2a" opacity=".18"/>
     ${a.tail ? `<g fill="none" stroke-width="${a.tip ? 26 : 20}" stroke-linecap="round"><path d="M140 238 C176 246 194 226 188 200" stroke="${a.tail}"/>${a.tip ? `<path d="M188 206 L188 200" stroke="${a.tip}"/>` : ''}</g>` : ''}
     ${a.shell ? `<ellipse cx="100" cy="206" rx="78" ry="58" fill="${k('#5f9440')}"/><ellipse cx="100" cy="206" rx="66" ry="47" fill="${k('#7db352')}"/>` : ''}
     ${a.wings ? two((t) => `<path ${t} d="M52 200 C22 190 4 166 0 148 C-6 176 -4 214 14 226 C20 218 28 218 32 228 C38 222 48 222 54 226Z" fill="${k(a.wings)}"/>`) : ''}
     <path d="M100 158 C140 158 158 194 156 222 C154 250 130 262 100 262 C70 262 46 250 44 222 C42 194 60 158 100 158Z" fill="${k(a.head)}"/>
     ${a.belly ? `<ellipse cx="100" cy="222" rx="36" ry="34" fill="${k(a.belly)}"/>` : ''}
-    ${a.band ? `<path d="M47 200 C60 182 140 182 153 200 C150 176 130 158 100 158 C70 158 50 176 47 200Z" fill="${k(a.band)}"/>` : ''}
-    ${two((t) => `<g ${t}><path d="${arm}" fill="${k(a.limb)}"/><ellipse cx="62" cy="250" rx="24" ry="22" fill="${k(a.limb)}"/>
+    ${arms}
+    ${two((t) => `<g ${t}><ellipse cx="62" cy="250" rx="24" ry="22" fill="${k(a.limb)}"/>
       <g fill="${a.pad}"><ellipse cx="61" cy="254" rx="11" ry="9.5"/><circle cx="50" cy="240" r="4"/><circle cx="61" cy="236.5" r="4"/><circle cx="72" cy="240" r="4"/></g></g>`)}`;
 }
 
