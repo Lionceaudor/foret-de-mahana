@@ -3,6 +3,7 @@ import { LEVELS as HEURE } from './heure/levels.js';
 import * as heure from './heure/game.js';
 import { LEVELS as ANGLAIS, CHAPTERS as CH_ANGLAIS } from './anglais/levels.js';
 import * as anglais from './anglais/game.js';
+import { LEVELS as ANGLAIS_CP, CHAPTERS as CH_ANGLAIS_CP } from './anglais/cp.js';
 import { LEVELS as MATHS_CP, CHAPTERS as CH_MATHS_CP } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP, CHAPTERS as CH_FRANCAIS_CP } from './cp/francais.js';
 import * as cp from './cp/game.js';
@@ -30,6 +31,8 @@ export const WORLDS = [
   mondeCP('francais-cp', '🏡', 'La Cabane des Mots', 'Sons et mots', '#2b72ad', FRANCAIS_CP, CH_FRANCAIS_CP),
   mondeCP('histoires-cp', '🪺', 'Le Nid des Histoires', 'Lire et écrire', '#1c7582', FRANCAIS_CP, CH_FRANCAIS_CP),
   mondeCP('malins-cp', '🦊', 'Le Terrier des Mots Malins', 'Jouer avec les mots', '#8a4b32', FRANCAIS_CP, CH_FRANCAIS_CP),
+  { id: 'anglais-cp', classe: 'CP', emoji: '🦜', name: "L'Île aux Perroquets", topic: 'Anglais', color: '#a83279', open: true, fr: true,
+    levels: ANGLAIS_CP, chapters: CH_ANGLAIS_CP, lesson: cp.renderLesson, game: (root, level, ...a) => (level.game ? anglais : cp).renderGame(root, level, ...a) },
   { id: 'heure', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,

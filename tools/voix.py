@@ -20,22 +20,24 @@ VOICES = {'fr': 'fr/fr_FR/siwis/medium/fr_FR-siwis-medium', 'en': 'en/en_GB/cori
 
 # Tous les textes lus. Les questions sont tirées au hasard : on en fabrique jusqu'à ne plus rien trouver de nouveau.
 COLLECT = """async () => {
-  const { pieces, voiceFile, plain } = await import('./js/anglais/voice.js');
+  const { parts, voiceFile, plain } = await import('./js/anglais/voice.js');
   const { LEVELS: MA } = await import('./js/cp/maths.js');
   const { LEVELS: FR } = await import('./js/cp/francais.js');
   const { NEXT } = await import('./js/cp/game.js');
   const { LEVELS: EN, article } = await import('./js/anglais/levels.js');
+  const { LEVELS: PE } = await import('./js/anglais/cp.js');
   const { PRAISE, AGAIN } = await import('./js/shell.js');
   const { AMIS } = await import('./js/amis.js');
   const out = {}; let news = 0;
-  const add = (text, lang = 'fr') => pieces(plain(text || '')).forEach((s) => {
-    const f = voiceFile(s, lang);
+  const add = (text, lang = 'fr') => parts(plain(text || ''), lang).forEach(([s, l]) => {
+    const f = voiceFile(s, l);
     if (out[f] === s) return;
     if (out[f]) throw new Error(`même empreinte : ${s} / ${out[f]}`);
     out[f] = s; news++;
   });
-  for (const l of [...MA, ...FR]) {
-    add(l.sayIntro || l.intro); add(l.title);
+  for (const l of [...MA, ...FR, ...PE]) {
+    add(l.sayIntro || l.intro); add(l.sayTitle || l.title);
+    if (!l.make) continue;
     for (let calm = 0; calm < 30000; calm++) {
       const q = l.make([]); news = 0;
       [q.say, q.short, q.audio, q.good.say].forEach((t) => add(t));
@@ -43,11 +45,14 @@ COLLECT = """async () => {
       if (news) calm = 0;
     }
   }
-  // Textes écrits dans shell.js, app.js, revoir.js et cp/game.js
+  // Textes écrits dans shell.js, app.js, revoir.js, cp/game.js et anglais/game.js (jeux du CP)
   [...PRAISE, ...AGAIN, ...NEXT, "Ce n'est pas grave.", 'Niveau réussi !', 'Incroyable ! Tu maîtrises !',
     'Super travail ! Encore un petit effort pour la 3ᵉ étoile !', "Bravo d'avoir persévéré jusqu'au bout ! Chaque essai t'aide à progresser",
     "Bravo d'avoir réessayé !", 'Tu as corrigé toutes tes erreurs ! Mahana est très fier de toi !', "C'est fermé ! Réussis d'abord :",
-    'Bonjour !', 'Coucou !', 'Bonsoir !', "Où allons-nous aujourd'hui ?", 'Joyeux Noël !', 'On te fait plein de bisous !'].forEach((t) => add(t));
+    'Bonjour !', 'Coucou !', 'Bonsoir !', "Où allons-nous aujourd'hui ?", 'Joyeux Noël !', 'On te fait plein de bisous !',
+    'Écoute, et touche la bonne partie du corps.', 'Touche une partie du corps !', "Ça, c'est|", 'Écoute encore !', "Regarde, c'est entouré en orange.",
+    'Retourne 2 cartes ! Écoute bien les mots.', 'Encore une grille !', 'Ce sont 2 images ! Ce sont 2 sons ! Il faut un son et une image.',
+    "Ce n'est pas pareil. Retiens bien où elles sont !"].forEach((t) => add(t));
   AMIS.forEach((a) => { add(`${a.name} et moi, on t'attendait !`); add(`${a.name} et moi, on te fait plein de bisous !`); });
   for (let n = 1; n <= 30; n++) { const s = n > 1 ? 's' : ''; add(`Il reste ${n} question${s} à revoir.`); if (n < 25) add(`Plus que ${n} dodo${s} avant Noël !`); }
   // Anglais

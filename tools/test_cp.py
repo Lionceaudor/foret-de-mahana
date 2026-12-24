@@ -18,7 +18,7 @@ window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
 Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => window.__said.push('téléphone : ' + u.text), cancel() {} } });
 """
 
-MONDES = ['maths-cp', 'calcul-cp', 'mesures-cp', 'francais-cp', 'histoires-cp', 'malins-cp']
+MONDES = ['maths-cp', 'calcul-cp', 'mesures-cp', 'francais-cp', 'histoires-cp', 'malins-cp', 'anglais-cp']
 
 OLD = {"version": 4, "currentId": "t", "muted": True, "voiceOff": False, "profiles": [{
     "id": "t", "name": "Léa", "avatar": "🦊", "coins": 90, "badges": [], "owned": ["feuille", "noir", "foret"],
@@ -52,7 +52,8 @@ async def main():
         # ---- Une manche de chaque niveau ----
         levels = await pg.evaluate("""async () => {
           const { LEVELS: MA } = await import('./js/cp/maths.js'); const { LEVELS: FR } = await import('./js/cp/francais.js');
-          return [...MA, ...FR].map(l => l.id); }""")
+          const { LEVELS: EN } = await import('./js/anglais/cp.js');
+          return [...MA, ...FR, ...EN.filter(l => l.make)].map(l => l.id); }""")
         for li, lid in enumerate(levels):
             await pg.goto(f'{URL}#/lecon/{lid}'); await pg.wait_for_timeout(450)
             if li in (0, 1, 4, 12, 14, 21) or li in range(22, 28): await shot(f'10-lecon-{lid}')
@@ -60,7 +61,7 @@ async def main():
             for qi in range(14):
                 if await pg.locator('.end').count(): break
                 said = await pg.evaluate('window.__said.slice(-1)[0]')
-                if not said or not said.startswith('voix/fr/'): problems.append(f'{lid} : consigne pas lue en français ({said})')
+                if not said or not said.startswith('voix/en/' if lid.startswith('cp-en-') else 'voix/fr/'): problems.append(f'{lid} : consigne pas lue ({said})')  # au CP, la consigne d'anglais finit par le mot anglais
                 if qi == 0: await shot(f'20-{lid}-question')
                 ans = await pg.get_attribute('[data-stage]', 'data-answer')
                 opts = pg.locator('.option')

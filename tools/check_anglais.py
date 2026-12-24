@@ -1,4 +1,4 @@
-"""Génère 300 manches par niveau d'anglais et vérifie les questions (réponses distinctes, une seule juste, et c'est la bonne).
+"""Génère 300 manches par niveau d'anglais (CE2 et CP) et vérifie les questions (réponses distinctes, une seule juste, et c'est la bonne).
 Usage : uv run --with playwright python tools/check_anglais.py  (serveur local lancé sur le port 8765)"""
 import asyncio
 from playwright.async_api import async_playwright
@@ -9,8 +9,10 @@ async def main():
         r = await pg.evaluate("""async () => {
           const { LEVELS } = await import('./js/anglais/levels.js');
           const { makeRound } = await import('./js/anglais/game.js');
+          const { LEVELS: CP } = await import('./js/anglais/cp.js');
+          const { makeRound: roundCP } = await import('./js/cp/game.js');
           const pb = []; let n = 0;
-          for (const l of LEVELS.filter(l => l.game === 'quiz')) for (let k = 0; k < 300; k++) for (const q of makeRound(l)) {
+          for (const l of [...LEVELS.filter(l => l.game === 'quiz'), ...CP.filter(l => l.make)]) for (let k = 0; k < 300; k++) for (const q of (l.make ? roundCP : makeRound)(l)) {
             n++;
             const keys = q.options.map(o => o.key);
             if (new Set(keys).size !== keys.length || q.options.filter(o => o.correct).length !== 1 || !q.options.find(o => o.correct && o.key === q.answer))

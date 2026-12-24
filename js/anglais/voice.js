@@ -17,6 +17,8 @@ export const plain = (html) => String(html).replace(/<br>/g, ' ').replace(/<[^>]
 // Un fichier par phrase. Un « | » dans le texte coupe aussi : « 42| plus 30| égale 72. » évite un fichier par calcul ;
 // la virgule ajoutée garde la voix en suspens.
 export const pieces = (text) => (text.replace(/([^,:])\|/g, '$1,|').match(/[^.!?…|]+[.!?…]*/g) || []).map((s) => s.replace(/\.$/, '').trim()).filter((s) => /[\p{L}\d]/u.test(s));
+// Les morceaux et leur langue : « ~ » devant un morceau le fait dire en anglais, même dans une phrase française (« Écoute.~seven »)
+export const parts = (text, lang) => pieces(text.replaceAll('~', '|~')).map((s) => (s[0] === '~' ? [s.slice(1).trim(), 'en'] : [s, lang]));
 // Nom du fichier : une empreinte du texte (FNV-1a) ; tools/voix.py vérifie que deux textes n'ont jamais la même
 export const voiceFile = (piece, lang) => `voix/${lang}/${[...piece].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261).toString(36)}.mp3`;
 
@@ -27,10 +29,10 @@ export const sayFr = (text, opts = {}) => speak(plain(text), { ...opts, lang: 'f
 export async function speak(text, { manual = false, lang = 'en' } = {}) {
   if (!manual && isVoiceOff()) return;
   hush();
-  const mine = turn;
+  const mine = turn, all = parts(text, lang);
   try {
-    const sounds = await Promise.all(pieces(text).map(async (s) => {
-      const res = await fetch(voiceFile(s, lang));
+    const sounds = await Promise.all(all.map(async ([s, l]) => {
+      const res = await fetch(voiceFile(s, l));
       if (!res.ok) throw new Error(s);
       return res.blob();
     }));
@@ -38,7 +40,7 @@ export async function speak(text, { manual = false, lang = 'en' } = {}) {
     URL.revokeObjectURL(player.src);
     player.src = URL.createObjectURL(new Blob(sounds, { type: 'audio/mpeg' })); // des MP3 mis bout à bout se lisent d'une traite
   } catch {
-    if (mine === turn) phone(text.replaceAll('|', ''), LANGS[lang]);
+    if (mine === turn) all.forEach(([s, l]) => phone(s, LANGS[l]));
     return;
   }
   player.play().catch(() => {}); // refusé avant le premier appui, ou coupé par la parole suivante

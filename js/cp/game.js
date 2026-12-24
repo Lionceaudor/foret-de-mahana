@@ -31,6 +31,7 @@ export function renderLesson(root, level, p, nav) {
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
       <div class="bubble">${nb(level.intro)} ${btn(level.sayIntro || level.intro, 'say--inline')}</div>
     </div>
+    ${level.vocab ? level.vocab() : ''}
     ${level.example ? `<div class="card cp-example">${level.example}</div>` : ''}
     <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
@@ -47,7 +48,7 @@ export function makeRound(level) {
   const round = new Map(), pioche = []; // pioche : ce qui reste à tirer (les histoires)
   while (round.size < ROUND_SIZE) {
     const q = level.make(pioche);
-    round.set(q.goal + q.stage + q.audio, q);
+    round.set(q.goal + q.stage + q.audio + q.variante, q);
   }
   return [...round.values()];
 }

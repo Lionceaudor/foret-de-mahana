@@ -28,6 +28,8 @@ L'accueil n'affiche que les mondes de la classe du joueur.
 - **Le Nid des Histoires** : *Je lis des phrases* (image ↔ phrase · vrai ou faux · mot manquant · petites histoires ; la voix ne lit la phrase qu'après la réponse)
   et *J'écris* (étiquettes à toucher dans l'ordre : lettres, puis ou/on/ch/eau, puis les mots d'une phrase).
 - **Le Terrier des Mots Malins** : *Un, une, des* (genre · nombre · féminin des adjectifs · pluriel du verbe) et *Jouer avec les mots* (familles · contraires · être et avoir au présent).
+- **L'Île aux Perroquets** (anglais) : *Numbers* (1 à 10), *Colours*, *My body* ; dans chaque chapitre : je découvre · j'écoute · le jeu du chapitre
+  (« How many? », « What colour? », « Show me! ») · memory des sons. Tout se joue à l'oreille, le mot anglais n'est écrit qu'une fois la réponse trouvée.
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
 
 ### CE2
@@ -87,6 +89,7 @@ js/heure/game.js                            leçon + jeu de questions (lire / pl
 js/heure/memory.js, order.js, durees.js     étapes 7, 8 et 9
 js/anglais/levels.js                        vocabulaire, chapitres et niveaux d'anglais
 js/anglais/game.js                          leçon + jeux d'anglais (quiz, « show me », memory)
+js/anglais/cp.js                            Île aux Perroquets (anglais CP) : chapitres, niveaux, questions ; reprend les mots et les dessins de levels.js
 js/anglais/body.js                          les enfants dessinés en SVG, style « peluche » (parties du corps à entourer / toucher)
 js/anglais/voice.js                         voix du jeu : lit les fichiers audio de voix/ (la voix du téléphone en secours)
 voix/fr, voix/en                            une phrase ou un mot par fichier MP3, gardé sur le téléphone dès qu'il a servi

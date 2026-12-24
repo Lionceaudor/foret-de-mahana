@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeux » du Sentier de la Découverte (anglais).
 import { article } from './levels.js';
 import { bodyBoard, nextCharacter } from './body.js';
-import { speak, soon, sayBtn, bindSay } from './voice.js';
+import { speak, sayFr, soon, sayBtn, bindSay } from './voice.js';
 import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
@@ -242,7 +242,8 @@ function renderPoint(root, level, p, nav, replay, review) {
   const { $ } = S;
   const queue = roundOf(level, pointRound, review);
   const total = queue.length;
-  let done = 0, errors = 0, requeued = 0;
+  const { fr } = level; // CP : consignes dites en français, et la question n'est pas écrite
+  let done = 0, errors = 0, requeued = 0, started = false;
 
   function next() {
     S.closeSheet();
@@ -255,8 +256,8 @@ function renderPoint(root, level, p, nav, replay, review) {
     let attempts = 0, over = false;
     const question = `Can you show me your ${part}?`;
     S.setMood('happy');
-    S.goal(`<b lang="en">${esc(question)}</b> ${sayBtn(question, 'say--inline')}`);
-    S.say('Touche la bonne partie du corps 👆');
+    S.goal(`${fr ? 'Écoute, et touche la bonne partie du corps 👆' : `<b lang="en">${esc(question)}</b>`} ${sayBtn(question, 'say--inline')}`);
+    if (!fr) S.say('Touche la bonne partie du corps 👆');
     const stage = $('[data-stage]');
     stage.dataset.answer = part;
     const kid = nextCharacter();
@@ -264,12 +265,14 @@ function renderPoint(root, level, p, nav, replay, review) {
     draw();
     $('[data-answers]').innerHTML = '';
     bindSay($('[data-goal]'));
-    soon(() => speak(question));
+    const said = fr && !started ? `Écoute, et touche la bonne partie du corps.~${question}` : `~${question}`;
+    started = true;
+    soon(() => sayFr(said));
 
     stage.onclick = (e) => {
       if (over) return;
       const el = e.target.closest('[data-part]');
-      if (!el) { S.say(`Touche une partie du corps ! 👆<br><b lang="en">${esc(question)}</b>`); speak(question); return; }
+      if (!el) { S.say(`Touche une partie du corps ! 👆${fr ? '' : `<br><b lang="en">${esc(question)}</b>`}`); sayFr(`${fr ? 'Touche une partie du corps !' : ''}~${question}`); return; }
       const got = el.dataset.part;
       if ((ACCEPT[part] || [part]).includes(got)) {
         over = true;
@@ -290,14 +293,15 @@ function renderPoint(root, level, p, nav, replay, review) {
       S.setMood('cheerup');
       draw([{ part: got, side: el.dataset.side || null }]);
       if (attempts < 2) {
-        speak(`${got}. ${question}`);
-        S.say(`<b>${pick(AGAIN)}</b><br>Ça, c'est <b lang="en">${esc(got)}</b>. Écoute encore : <b lang="en">${esc(question)}</b>`);
+        const again = pick(AGAIN);
+        sayFr(fr ? `${again} Ça, c'est| ~${got}. Écoute encore !~${question}` : `~${got}. ~${question}`);
+        S.say(`<b>${again}</b><br>Ça, c'est <b lang="en">${esc(got)}</b>. ${fr ? 'Écoute encore !' : `Écoute encore : <b lang="en">${esc(question)}</b>`}`);
         return;
       }
       over = true;
       draw(showHi(part));
       S.setMood('happy');
-      speak(`This is my ${part}.`);
+      sayFr(`${fr ? "Ce n'est pas grave. Regarde, c'est entouré en orange." : ''}~This is my ${part}.`);
       S.say(`Ce n'est pas grave ! 🌱 Regarde, entouré en orange : <b lang="en">${esc(part)}</b> ${sayBtn(part, 'say--inline')}`);
       bindSay($('[data-bubble]'));
       if (requeued < 2) { queue.push({ part }); requeued++; } else { done++; S.progress(done / total); }
@@ -317,6 +321,8 @@ const PAIRS = 4;
 function renderMemory(root, level, p, nav, replay) {
   const S = gameShell(root, level, p, nav, replay);
   const { $ } = S;
+  const { fr } = level; // CP : la carte « mot » se lit avec les oreilles, et l'image se tait
+  const deux = fr ? 'Il faut un <b>son</b> et une <b>image</b>.' : 'Il faut un <b>mot</b> et une <b>image</b>.';
   const all = sample(level.words, BOARDS * PAIRS);
   let board = 0, found = 0, errors = 0;
 
@@ -326,8 +332,10 @@ function renderMemory(root, level, p, nav, replay) {
     const cards = shuffle(words.flatMap((w, i) => [{ pair: i, kind: 'pic', w }, { pair: i, kind: 'word', w }]));
     let open = [], busy = false, pairsLeft = PAIRS;
     S.setMood('happy');
-    S.goal(`Trouve les paires <b>mot</b> + <b>image</b> ! <small>(${board + 1}/${BOARDS})</small>`);
-    S.say(board === 0 ? 'Retourne 2 cartes ! 🃏 Écoute bien les mots.' : 'Encore une grille !');
+    S.goal(`Trouve les paires <b>${fr ? 'son' : 'mot'}</b> + <b>image</b> ! <small>(${board + 1}/${BOARDS})</small>`);
+    const consigne = board === 0 ? 'Retourne 2 cartes ! 🃏 Écoute bien les mots.' : 'Encore une grille !';
+    S.say(consigne);
+    if (fr) soon(() => sayFr(consigne));
     $('[data-answers]').innerHTML = '';
     const stage = $('[data-stage]');
     stage.innerHTML = '<div class="memory memory--en"></div>';
@@ -338,7 +346,7 @@ function renderMemory(root, level, p, nav, replay) {
       btn.className = 'mcard';
       btn.dataset.pair = c.pair;
       btn.setAttribute('aria-label', 'Carte cachée');
-      btn.innerHTML = `<div class="mcard__inner"><div class="mcard__back">🎋</div><div class="mcard__front">${c.kind === 'pic' ? `<span class="opt-pic">${(nextCharacter(), c.w.pic())}</span>` : `<span class="mcard__word" lang="en">${esc(c.w.en)}</span>`}</div></div>`;
+      btn.innerHTML = `<div class="mcard__inner"><div class="mcard__back">🎋</div><div class="mcard__front">${c.kind === 'pic' ? `<span class="opt-pic">${(nextCharacter(), c.w.pic())}</span>` : fr ? '<span class="pic-emoji">🔊</span>' : `<span class="mcard__word" lang="en">${esc(c.w.en)}</span>`}</div></div>`;
       btn.onclick = () => flip(btn, c);
       grid.append(btn);
     });
@@ -346,7 +354,8 @@ function renderMemory(root, level, p, nav, replay) {
     function flip(btn, c) {
       if (busy || btn.classList.contains('is-open')) return;
       sfx.tap();
-      speak(c.w.en);
+      const heard = fr && c.kind === 'pic' ? '' : `~${c.w.en}. `;
+      if (heard) sayFr(heard);
       btn.classList.add('is-open');
       open.push({ btn, c });
       if (open.length < 2) return;
@@ -361,7 +370,9 @@ function renderMemory(root, level, p, nav, replay) {
           p.stats.correct++; save();
           found++; pairsLeft--;
           S.progress(found / (BOARDS * PAIRS));
-          S.say(`<b>${pick(PRAISE)}</b> <b lang="en">${esc(a.c.w.en)}</b>${a.c.w.fr ? `, c'est ${esc(a.c.w.fr)} !` : ' !'}`);
+          const praise = pick(PRAISE);
+          if (fr) sayFr(`${praise}~${a.c.w.en}`);
+          S.say(`<b>${praise}</b> <b lang="en">${esc(a.c.w.en)}</b>${a.c.w.fr ? `, c'est ${esc(a.c.w.fr)} !` : ' !'}`);
           busy = false;
           if (!pairsLeft) {
             board++;
@@ -373,9 +384,9 @@ function renderMemory(root, level, p, nav, replay) {
         errors++;
         p.stats.wrong++; save();
         S.setMood('cheerup');
-        S.say(a.c.kind === b.c.kind
-          ? (a.c.kind === 'pic' ? 'Ce sont 2 images ! Il faut un <b>mot</b> et une <b>image</b>.' : 'Ce sont 2 mots ! Il faut un <b>mot</b> et une <b>image</b>.')
-          : `<b lang="en">${esc(a.c.w.en)}</b> et <b lang="en">${esc(b.c.w.en)}</b>, ce n'est pas pareil. Retiens bien où elles sont ! 🧠`);
+        const same = a.c.kind === b.c.kind && `Ce sont 2 ${a.c.kind === 'pic' ? 'images' : fr ? 'sons' : 'mots'} ! ${deux}`;
+        if (fr) sayFr(`${heard}${same || "Ce n'est pas pareil. Retiens bien où elles sont !"}`);
+        S.say(same || `<b lang="en">${esc(a.c.w.en)}</b> et <b lang="en">${esc(b.c.w.en)}</b>, ce n'est pas pareil. Retiens bien où elles sont ! 🧠`);
         setTimeout(() => {
           sfx.oops();
           a.btn.classList.remove('is-open'); b.btn.classList.remove('is-open');
