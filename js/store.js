@@ -56,6 +56,7 @@ function migrate(st) {
     st.profiles.forEach((p) => { p.classe = p.classe || 'CE2'; });
   }
   st.profiles.forEach((p) => { p.errors = Array.isArray(p.errors) ? p.errors : []; }); // arrivé avec « Revoir mes erreurs »
+  st.profiles.forEach((p) => { p.coffres = Array.isArray(p.coffres) ? p.coffres : []; }); // arrivé avec les coffres
   st.version = VERSION;
   try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* ignore */ }
   return st;
@@ -106,6 +107,7 @@ const freshProgress = () => ({
   coins: 0,
   levels: {},          // { idNiveau: { stars, plays } }
   errors: [],          // questions à revoir : { l: niveau, s: graine, i: rang } (js/shell.js)
+  coffres: [],         // coffres ouverts (js/worlds.js)
   badges: [],          // ids des badges gagnés
   owned: ['feuille', 'noir', 'foret'],  // objets de la garde-robe achetés
   wear: { hat: 'feuille', eyes: null, neck: null }, // un objet porté par onglet
@@ -169,6 +171,9 @@ export function markDay(p) {
 }
 
 export function levelStars(p, levelId) { return p.levels[levelId]?.stars || 0; }
+
+// Un coffre s'ouvre une seule fois, quand tous les niveaux de son chapitre sont réussis
+export const coffrePret = (p, c) => !p.coffres.includes(c.id) && c.levels.every((l) => levelStars(p, l.id));
 
 export function totalStars(p) {
   return Object.values(p.levels).reduce((s, l) => s + (l.stars || 0), 0);

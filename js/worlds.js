@@ -12,7 +12,8 @@ import { LEVELS as NOMBRES, CHAPTERS as CH_NOMBRES } from './ce2/nombres.js';
 import { LEVELS as TABLES, CHAPTERS as CH_TABLES } from './ce2/tables.js';
 import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
-import { classeOf, isTest } from './store.js';
+import { classeOf, coffrePret, isTest, save } from './store.js';
+import { CATALOG } from './mahana.js';
 
 // Au CP, chaque chapitre dit dans quel monde il est (monde : …)
 function mondeCP(id, emoji, name, topic, color, L, CH) {
@@ -48,7 +49,7 @@ export const WORLDS = [
     levels: MESURES, chapters: CH_MESURES, lesson: cp.renderLesson, game: cp.renderGame },
 ];
 
-// Chaque niveau connaît son monde et le niveau suivant de son chapitre
+// Chaque niveau connaît son monde, le niveau suivant et le coffre de son chapitre
 for (const w of WORLDS.filter((x) => x.open)) {
   w.levels.forEach((l, i) => {
     l.world = w.id;
@@ -56,6 +57,9 @@ for (const w of WORLDS.filter((x) => x.open)) {
     const n = w.levels[i + 1];
     l.next = n && !n.soon && n.chapter === l.chapter ? n : null;
   });
+  // Un coffre par chapitre (un seul pour un monde sans chapitres), dans l'ordre des chapitres
+  w.coffres = (w.chapters || [{}]).map((c) => ({ id: c.id ? `${w.id}/${c.id}` : w.id, levels: w.levels.filter((l) => l.chapter === c.id) }));
+  w.coffres.forEach((c) => c.levels.forEach((l) => { l.coffre = c; }));
 }
 
 export const worldsFor = (p) => WORLDS.filter((w) => w.classe === classeOf(p));
@@ -68,6 +72,18 @@ export function findLevel(id) {
     if (level) return { w, level };
   }
   return null;
+}
+
+// Ouvre un coffre : des pièces (plus au CP, qui a moins de niveaux), et avec le dernier coffre du monde, son objet trésor
+export function ouvrirCoffre(p, w, c) {
+  if (!coffrePret(p, c)) return null;
+  const coins = w.classe === 'CP' ? 100 : 50;
+  p.coffres.push(c.id);
+  p.coins += coins;
+  const tresor = w.coffres.every((x) => p.coffres.includes(x.id)) && CATALOG.find((a) => a.monde === w.id && !p.owned.includes(a.id));
+  if (tresor) p.owned.push(tresor.id);
+  save();
+  return { coins, tresor };
 }
 
 // Un niveau est ouvert si c'est le premier de son chapitre, ou si le précédent a au moins une étoile
