@@ -13,6 +13,7 @@ export const TABS = [
 
 const item = (kind) => (a) => ({ kind, ...a });
 
+// monde : objet trésor, donné quand tous les coffres de ce monde sont ouverts (js/worlds.js) ; il ne s'achète pas
 // box : le cadre de l'objet dans le dessin de Mahana, pour sa case de la garde-robe
 export const HATS = [
   { id: 'feuille', name: 'Feuille de bambou', price: 0, box: '92 6 59 44' },
@@ -28,6 +29,15 @@ export const HATS = [
   { id: 'magicien', name: 'Chapeau de magicien', price: 750, box: '38 -20 124 85' },
   { id: 'couronne', name: 'Couronne dorée', price: 900, box: '58 -2 84 48' },
   { id: 'licorne', name: 'Corne de licorne', price: 1000, box: '57 -6 86 63' },
+  { id: 'coccinelle', name: 'Antennes de coccinelle', monde: 'maths-cp', box: '38 -24 124 74' },
+  { id: 'pomme', name: 'Chapeau pomme', monde: 'calcul-cp', box: '46 -28 108 86' },
+  { id: 'nid', name: 'Chapeau nid', monde: 'histoires-cp', box: '36 -24 128 84' },
+  { id: 'renard', name: 'Oreilles de renard', monde: 'malins-cp', box: '22 -20 156 82' },
+  { id: 'perroquet', name: 'Perroquet perché', monde: 'anglais-cp', box: '46 -30 112 88' },
+  { id: 'explorateur', name: "Chapeau d'explorateur", monde: 'anglais', box: '18 -6 164 66' },
+  { id: 'champignon', name: 'Chapeau champignon', monde: 'tables', box: '18 -22 164 82' },
+  { id: 'papillons', name: 'Couronne de papillons', monde: 'conjugaison', box: '20 -8 160 88' },
+  { id: 'abeille', name: "Antennes d'abeille", monde: 'phrases', box: '38 -26 124 84' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -37,6 +47,9 @@ export const GLASSES = [
   { id: 'etoiles', name: 'Lunettes étoiles', price: 350, box: '48 67 104 48' },
   { id: 'masque', name: 'Masque de super-héros', price: 450, box: '16 69 149 44' },
   { id: 'monocle', name: 'Monocle', price: 550, box: '106 70 44 92' },
+  { id: 'livres', name: 'Lunettes livres', monde: 'francais-cp', box: '40 66 120 52' },
+  { id: 'ski', name: 'Lunettes de ski', monde: 'nombres', box: '16 62 168 58' },
+  { id: 'plongee', name: 'Masque de plongée', monde: 'mesures', box: '30 10 164 110' },
 ].map(item('eyes'));
 
 export const NECK = [
@@ -45,6 +58,9 @@ export const NECK = [
   { id: 'lei', name: 'Collier de fleurs', price: 250, box: '21 144 159 56' },
   { id: 'perles', name: 'Collier de perles', price: 350, box: '31 155 138 41' },
   { id: 'medaille', name: "Médaille d'or", price: 600, box: '66 146 68 57' },
+  { id: 'carottes', name: 'Collier de carottes', monde: 'mesures-cp', box: '26 142 148 72' },
+  { id: 'gousset', name: 'Montre à gousset', monde: 'heure', box: '44 142 112 84' },
+  { id: 'noisettes', name: 'Collier de noisettes', monde: 'monnaie', box: '26 144 148 66' },
 ].map(item('neck'));
 
 // Couleurs du pelage : dark = taches/oreilles, inner = intérieur des oreilles, face = visage
@@ -223,6 +239,83 @@ function accessory(id) {
         <path d="M70 150 L96 184 L104 184 L130 150 L118 150 L100 176 L82 150 Z" fill="#1e88e5" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
         <circle cx="100" cy="186" r="13" fill="#ffd54f" stroke="#f9a825" stroke-width="3"/>
         <path d="M100 179 l2.2 4.6 5 .7 -3.6 3.4 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.4 5 -.7 Z" fill="#f9a825"/></g>`;
+    case 'coccinelle':
+      return `<path d="M82 40 Q74 14 56 2 M118 40 Q126 14 144 2" fill="none" stroke="#33231f" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="55" cy="-4" r="14" fill="#e53935" stroke="#a31515" stroke-width="3"/><circle cx="145" cy="-4" r="14" fill="#e53935" stroke="#a31515" stroke-width="3"/>
+        <g fill="#33231f"><circle cx="50" cy="-8" r="3"/><circle cx="60" cy="-6" r="3"/><circle cx="54" cy="3" r="3"/><circle cx="140" cy="-8" r="3"/><circle cx="150" cy="-6" r="3"/><circle cx="144" cy="3" r="3"/></g>
+        <path d="M58 44 Q100 22 142 44" fill="none" stroke="#e53935" stroke-width="9" stroke-linecap="round"/>`;
+    case 'pomme':
+      return `<path d="M100 2 Q98 -12 106 -20" fill="none" stroke="#6d3f17" stroke-width="6" stroke-linecap="round"/>
+        <path d="M106 -8 Q118 -28 140 -20 Q130 0 106 -8 Z" fill="#7cc576" stroke="#3f8f3a" stroke-width="2.5"/>
+        <path d="M100 4 C82 -10 50 0 50 32 Q50 46 56 54 Q100 40 144 54 Q150 46 150 32 C150 0 118 -10 100 4 Z" fill="#e53935" stroke="#a31515" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M62 30 Q62 14 76 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>`;
+    case 'nid':
+      return `<path d="M78 24 C76 -4 84 -18 100 -18 C116 -18 124 -4 122 24 Z" fill="#ffd54f" stroke="#e0a21b" stroke-width="3"/>
+        <path d="M94 -17 Q92 -24 98 -22 Q100 -28 104 -21 Q110 -22 106 -16" fill="#ffd54f" stroke="#e0a21b" stroke-width="2.5"/>
+        <circle cx="91" cy="0" r="3.6" fill="#33231f"/><circle cx="109" cy="0" r="3.6" fill="#33231f"/>
+        <path d="M93 7 L107 7 L100 16 Z" fill="#f4812a" stroke="#c55c10" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M42 22 Q100 36 158 22 Q158 56 100 56 Q42 56 42 22 Z" fill="#a0703f" stroke="#6d4520" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M48 34 L86 46 M60 48 L104 34 M92 50 L138 34 M116 48 L154 32 M74 32 L122 48" stroke="#d9ab6c" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M42 24 L38 16 M158 24 L163 15" stroke="#6d4520" stroke-width="4" stroke-linecap="round"/>`;
+    case 'renard':
+      return two((t) => `<g ${t}><path d="M28 56 C24 26 32 -4 44 -14 C64 -4 82 16 88 36 Q54 38 28 56 Z" fill="#f0782c" stroke="#b04a10" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M34 14 C36 0 40 -10 44 -14 C52 -10 60 -4 66 3 Q48 2 34 14 Z" fill="#4a2c25"/>
+        <path d="M42 40 C40 26 42 16 46 12 C56 16 66 24 72 32 Q56 32 42 40 Z" fill="#fff3e4"/></g>`);
+    case 'perroquet':
+      return `<path d="M88 30 C70 34 58 46 52 56 L72 52 L84 48 Z" fill="#1e88e5" stroke="#0d4f94" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M78 34 C72 0 90 -26 114 -24 C138 -22 142 4 130 24 C122 40 88 46 78 34 Z" fill="#e53935" stroke="#a31515" stroke-width="3"/>
+        <path d="M80 12 C96 4 110 14 106 34 C98 42 86 42 78 34 C76 26 77 18 80 12 Z" fill="#ffd54f" stroke="#d99a14" stroke-width="2.5"/><path d="M78 30 C88 28 98 30 104 36 C96 42 86 42 78 34 Z" fill="#1e88e5"/>
+        <ellipse cx="122" cy="-6" rx="11" ry="10" fill="#ffffff"/><circle cx="122" cy="-7" r="4.5" fill="#33231f"/><circle cx="120.5" cy="-9" r="1.5" fill="#ffffff"/>
+        <path d="M133 -10 C150 -12 152 6 142 14 C142 6 138 4 131 4 Z" fill="#4a4a55" stroke="#26262e" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M100 40 V47 M112 38 V46" stroke="#8a6a2a" stroke-width="5" stroke-linecap="round"/>`;
+    case 'explorateur':
+      return `<path d="M52 42 Q52 -2 100 -2 Q148 -2 148 42 Z" fill="#dcc08a" stroke="#93733a" stroke-width="3"/>
+        <path d="M100 -2 V34 M76 4 Q70 18 70 36 M124 4 Q130 18 130 36" fill="none" stroke="#b8995c" stroke-width="2.5"/>
+        <path d="M22 50 Q50 32 100 32 Q150 32 178 50 Q150 58 100 56 Q50 58 22 50 Z" fill="#dcc08a" stroke="#93733a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M53 33 Q100 22 147 33 L148 42 Q100 30 52 42 Z" fill="#8a4b32"/>
+        <circle cx="100" cy="30" r="8" fill="#ffd54f" stroke="#c98a12" stroke-width="2.5"/><path d="M100 25 L102 30 L100 35 L98 30 Z" fill="#c0392b"/>`;
+    case 'champignon':
+      return `<path d="M22 44 C22 4 58 -18 100 -18 C142 -18 178 4 178 44 Q178 54 166 54 Q100 40 34 54 Q22 54 22 44 Z" fill="#e53935" stroke="#a31515" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#ffffff"><ellipse cx="100" cy="6" rx="16" ry="13"/><ellipse cx="56" cy="18" rx="11" ry="10"/><ellipse cx="144" cy="18" rx="11" ry="10"/><ellipse cx="78" cy="36" rx="7" ry="5"/><ellipse cx="124" cy="36" rx="7" ry="5"/><ellipse cx="34" cy="42" rx="6" ry="6"/><ellipse cx="166" cy="42" rx="6" ry="6"/></g>`;
+    case 'papillons': {
+      const bug = (x, y, r, a, b) => `<g transform="translate(${x} ${y}) rotate(${r})"><g stroke="#5d4037" stroke-width="1.5"><path d="M-1 -1 C-9 -18 -23 -13 -18 -2 C-15 4 -6 3 -1 0Z M1 -1 C9 -18 23 -13 18 -2 C15 4 6 3 1 0Z" fill="${a}"/><path d="M-1 1 C-11 4 -14 15 -7 15 C-3 15 -1 8 -1 1Z M1 1 C11 4 14 15 7 15 C3 15 1 8 1 1Z" fill="${b}"/></g>
+        <path d="M0 -7 V11" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/></g>`;
+      return '<path d="M34 74 Q50 30 100 30 Q150 30 166 74" fill="none" stroke="#5aa845" stroke-width="7" stroke-linecap="round"/>'
+        + bug(42, 56, -48, '#4fc3f7', '#fff176') + bug(67, 33, -22, '#ffb74d', '#ef6f8e') + bug(133, 33, 22, '#ffb74d', '#ef6f8e') + bug(158, 56, 48, '#4fc3f7', '#fff176') + bug(100, 20, 0, '#ba68c8', '#f48fb1');
+    }
+    case 'abeille':
+      return `<path d="M82 38 Q78 14 58 4 M118 38 Q122 14 142 4" fill="none" stroke="#33231f" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="54" cy="-4" r="11" fill="#ffca28" stroke="#b97f00" stroke-width="3"/><circle cx="146" cy="-4" r="11" fill="#ffca28" stroke="#b97f00" stroke-width="3"/>
+        <path d="M56 50 Q100 24 144 50" fill="none" stroke="#ffca28" stroke-width="13" stroke-linecap="round"/>
+        <path d="M71 36 L76 49 M90 31 L92 44 M110 31 L108 44 M129 36 L124 49" stroke="#33231f" stroke-width="6"/>`;
+    case 'livres':
+      return two((t) => `<g ${t}><path d="M44 78 Q58 70 73 78 Q88 70 96 76 L96 108 Q86 104 73 111 Q58 104 44 110 Z" fill="none" stroke="#2b72ad" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M44 78 Q58 70 73 78 Q88 70 96 76 L96 108 Q86 104 73 111 Q58 104 44 110 Z" fill="rgba(255,250,225,.5)" stroke="#8cc4ee" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M73 78 V111" stroke="#2b72ad" stroke-width="2.5"/></g>`) + '<path d="M95 86 Q100 82 105 86" fill="none" stroke="#2b72ad" stroke-width="5"/>';
+    case 'ski':
+      return `<path d="M20 84 L42 88 M180 84 L158 88" stroke="#e53935" stroke-width="13" stroke-linecap="round"/>
+        <path d="M44 76 Q46 68 58 67 Q100 62 142 67 Q154 68 156 76 L158 98 Q156 114 140 114 L122 114 Q112 114 107 105 Q100 98 93 105 Q88 114 78 114 L60 114 Q44 114 42 98 Z" fill="rgba(255,160,60,.55)" stroke="#33415c" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M54 88 L68 75 M56 100 L82 76" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>`;
+    case 'plongee':
+      return `<path d="M158 102 Q184 104 184 78 L184 22" fill="none" stroke="#f4812a" stroke-width="10" stroke-linecap="round"/><path d="M184 32 V18" stroke="#ffd54f" stroke-width="10" stroke-linecap="round"/>
+        <path d="M44 76 Q46 68 58 67 Q100 64 142 67 Q154 68 156 76 L156 96 Q154 113 138 113 L122 113 Q112 113 107 103 Q100 95 93 103 Q88 113 78 113 L62 113 Q46 113 44 96 Z" fill="rgba(140,220,245,.5)" stroke="#1c8fa3" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M56 86 L66 76 M58 98 L78 78" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <path d="M34 88 L44 88" stroke="#1c8fa3" stroke-width="9"/>`;
+    case 'carottes':
+      return '<path d="M34 152 Q100 200 166 152" fill="none" stroke="#5aa845" stroke-width="4" stroke-linecap="round"/>'
+        + [[48, 162, 16], [74, 172, 8], [100, 176, 0], [126, 172, -8], [152, 162, -16]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">
+          <path d="M0 2 Q-9 -8 -6 -12 M0 2 V-13 M0 2 Q9 -8 6 -12" fill="none" stroke="#4c9a3a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-8 4 Q0 -3 8 4 Q7 20 0 32 Q-7 20 -8 4 Z" fill="#ff8a2b" stroke="#c55c10" stroke-width="2.5" stroke-linejoin="round"/><path d="M-6 11 L0 12 M6 18 L1 19" stroke="#c55c10" stroke-width="2" stroke-linecap="round"/></g>`).join('');
+    case 'gousset':
+      return `<path d="M50 150 Q60 182 94 178 M150 150 Q140 182 106 178" fill="none" stroke="#c98a12" stroke-width="5" stroke-dasharray="7 4" stroke-linecap="round"/>
+        <circle cx="100" cy="179" r="6" fill="none" stroke="#c98a12" stroke-width="4"/>
+        <circle cx="100" cy="202" r="20" fill="#ffd54f" stroke="#c98a12" stroke-width="3"/><circle cx="100" cy="202" r="14" fill="#fffdf3"/>
+        <path d="M100 191 V193 M100 211 V213 M89 202 H91 M109 202 H111" stroke="#8a6a2a" stroke-width="2.5" stroke-linecap="round"/><path d="M100 194 V202 L106 205" fill="none" stroke="#33231f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'noisettes':
+      return '<path d="M34 152 Q100 196 166 152" fill="none" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>'
+        + [[48, 164, 18], [74, 176, 9], [100, 180, 0], [126, 176, -9], [152, 164, -18]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">
+          <path d="M-12 2 Q-12 22 0 28 Q12 22 12 2 Z" fill="#b8733a" stroke="#7a4519" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5 8 Q-6 15 -2 20" fill="none" stroke="#e9b683" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-14 4 Q-13 -9 0 -10 Q13 -9 14 4 L8 1 L4 6 L0 1 L-4 6 L-8 1 Z" fill="#8bbf4d" stroke="#54802a" stroke-width="2.5" stroke-linejoin="round"/></g>`).join('');
     default:
       return '';
   }
@@ -241,3 +334,10 @@ export function mahanaSVG({ mood, hat, eyes: glasses, neck, fur = 'noir', size =
   if (hat === undefined && glasses === undefined && neck === undefined) hat = 'feuille';
   return peluche(panda(furOf(fur)), { mood, size, corps, cls: 'mahana', label: 'Mahana le panda', tenue: accessory(neck) + accessory(glasses) + accessory(hat) });
 }
+
+// Le coffre au bout de chaque chapitre
+export const coffreSVG = (open) => objetSVG(`${open ? '<path d="M14 44 Q14 8 60 8 Q106 8 106 44 Z" fill="#8a5a2c" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/><path d="M24 44 Q26 20 60 20 Q94 20 96 44 Z" fill="#4a2c14"/><g fill="#ffd54f" stroke="#d99a14" stroke-width="2.5"><circle cx="38" cy="42" r="10"/><circle cx="82" cy="42" r="10"/><circle cx="60" cy="36" r="12"/></g>'
+  : '<path d="M14 50 Q14 14 60 14 Q106 14 106 50 Z" fill="#a86b34" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/>'}
+  <path d="M14 48 H106 V84 Q106 92 98 92 H22 Q14 92 14 84 Z" fill="#a86b34" stroke="#5d3a1a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 50 V90 M88 50 V90${open ? '' : ' M32 23 V48 M88 23 V48'}" stroke="#ffca28" stroke-width="8"/><path d="M14 50 H106" stroke="#5d3a1a" stroke-width="4"/>
+  <rect x="50" y="44" width="20" height="22" rx="5" fill="#ffd54f" stroke="#b97f00" stroke-width="3"/><circle cx="60" cy="54" r="3.5" fill="#5d3a1a"/>`, '8 2 104 94');

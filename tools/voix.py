@@ -46,7 +46,7 @@ COLLECT = """async () => {
   // Textes écrits dans shell.js, app.js, revoir.js et cp/game.js
   [...PRAISE, ...AGAIN, ...NEXT, "Ce n'est pas grave.", 'Niveau réussi !', 'Incroyable ! Tu maîtrises !',
     'Super travail ! Encore un petit effort pour la 3ᵉ étoile !', "Bravo d'avoir persévéré jusqu'au bout ! Chaque essai t'aide à progresser",
-    "Bravo d'avoir réessayé !", 'Tu as corrigé toutes tes erreurs ! Mahana est très fier de toi !', "C'est fermé ! Réussis d'abord :",
+    "Bravo d'avoir réessayé !", 'Bravo, tu as ouvert le coffre !', 'Tu as gagné un objet trésor pour Mahana !', 'Tu as corrigé toutes tes erreurs ! Mahana est très fier de toi !', "C'est fermé ! Réussis d'abord :",
     'Bonjour !', 'Coucou !', 'Bonsoir !', "Où allons-nous aujourd'hui ?", 'Joyeux Noël !', 'On te fait plein de bisous !'].forEach((t) => add(t));
   AMIS.forEach((a) => { add(`${a.name} et moi, on t'attendait !`); add(`${a.name} et moi, on te fait plein de bisous !`); });
   for (let n = 1; n <= 30; n++) { const s = n > 1 ? 's' : ''; add(`Il reste ${n} question${s} à revoir.`); if (n < 25) add(`Plus que ${n} dodo${s} avant Noël !`); }

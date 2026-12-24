@@ -3,6 +3,7 @@ import { sfx } from './sound.js';
 import { save } from './store.js';
 import { confetti } from './confetti.js';
 import { amiSVG } from './amis.js';
+import { mahanaSVG, coffreSVG, look } from './mahana.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -87,6 +88,19 @@ export function showAmis(amis) {
         <button class="btn btn--block" data-close>Bienvenue ${esc(a.name)} ! 🐾</button>
       </div>`, { onClose: () => showAmis(amis.slice(1)).then(resolve) });
   });
+}
+
+// Le coffre d'un chapitre vient de s'ouvrir (gain : js/worlds.js) ; le dernier d'un monde donne aussi l'objet trésor
+export function showCoffre(p, { coins, tresor }) {
+  sfx.win();
+  confetti({ count: tresor ? 140 : 90 });
+  return new Promise((resolve) => modal(`<div class="badge-pop">
+      <div class="badge-pop__title">Bravo, tu as ouvert le coffre&nbsp;!</div>
+      <div class="badge-pop__coffre">${tresor ? mahanaSVG({ mood: 'cheer', ...look(p), [tresor.kind]: tresor.id, size: 130, corps: true }) : coffreSVG(true)}</div>
+      <div class="badge-pop__name">🪙 +${coins}</div>
+      ${tresor ? `<p>Et l'objet trésor de ce monde&nbsp;: <b>${esc(tresor.name)}</b>&nbsp;!<br><small>Il t'attend dans la garde-robe.</small></p>` : ''}
+      <button class="btn btn--block" data-close>Super !</button>
+    </div>`, { onClose: resolve }));
 }
 
 // Pavé de chiffres : onOk reçoit ce qui est tapé, puis l'écran s'efface
