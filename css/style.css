@@ -1121,6 +1121,95 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-height: 700px) { .cameleon { flex-basis: 74px; min-height: 40px; } .toile { padding: 18px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .cameleon *, .toile * { transition: none !important; } }
 
+/* ---------- Le Bus Rouge ---------- */
+.map--bus, .game--bus { --haut: url(../img/fonds/bus-haut.svg); --fond: url(../img/fonds/bus.svg); background-color: #d3e2e6; --rouge: #c8323a; --marine: #26365f; --bord: #a9bcc6; }
+.map--bus .trail__path path { stroke: #fffaf0; stroke-width: 12; stroke-dasharray: 22 20; } /* la ligne blanche de la route */
+.map--bus .node { border-color: var(--rouge); box-shadow: 0 5px 0 #8f1d25; }
+.map--bus .node.is-done { background: #ffe1dc; }
+.map--bus .chapter { background: #fffaf0; border: 3px solid var(--rouge); }
+.lesson--bus .vocab b { font-size: 1.02rem; }
+.lesson--bus .vocab__item:not(:has(.vocab__pic)) .vocab__say { position: static; } /* un mot sans image */
+/* Le bus à étage remplace la barre du haut : une fenêtre par question, un passager à chaque bonne réponse */
+.game--bus .progress { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px 4px; height: 52px; margin-bottom: 6px; padding: 4px 24px 5px 5px; border-radius: 12px 14px 6px 6px; background: linear-gradient(#e0484f, var(--rouge) 45%, #ad232c); box-shadow: 0 3px 0 #8f1d25; mask: none; -webkit-mask: none; }
+.game--bus .progress i { border-radius: 5px; background: linear-gradient(160deg, #e8f6fd 45%, #c5e2f0 46%); overflow: hidden; }
+.game--bus .progress i svg { display: block; width: 28px; height: 28px; margin: 0 auto; transform: translateY(24px); transition: transform 0.45s ease-out; }
+.game--bus .progress .est-monte svg { transform: none; }
+.game--bus .progress__bar { position: absolute; right: 4px; top: 4px; bottom: 5px; width: 16px !important; height: auto; border-radius: 5px 9px 4px 4px; background: linear-gradient(#e8f6fd 0 43%, var(--rouge) 43% 50%, #e8f6fd 50% 84%, #ffe9a8 84%); }
+.game--bus .progress__bar::after { display: none; }
+.game--bus .progress::before, .game--bus .progress::after { content: ''; position: absolute; bottom: -9px; left: 20px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(#d9dee6 0 26%, #2f3542 32%); }
+.game--bus .progress::after { left: auto; right: 28px; }
+/* Le passager et ce qu'il dit */
+.game--bus .game__view { container-type: size; }
+.game--bus .game__stage { gap: 10px; }
+.game--bus .game__stage > * { width: 100%; max-width: 340px; margin: 0 auto; }
+.passager { display: flex; align-items: center; gap: 12px; }
+.passager > svg { flex: none; width: 72px; height: 72px; }
+.parole { position: relative; flex: 1; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 12px 6px 8px; border-radius: 20px; background: #fff; box-shadow: 0 3px 0 var(--bord); font: 800 1.1rem/1.22 'Nunito', sans-serif; color: var(--ink); text-align: left; }
+.parole::before { content: ''; position: absolute; left: -7px; top: 50%; width: 18px; height: 18px; border-radius: 3px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+.parole i { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #dfe9fb; font-style: normal; font-size: 1.35rem; }
+.parole.is-talking i { background: #ffdf70; }
+.parole em { font-style: normal; }
+.parole__texte, .game:has(.is-good, .is-reveal):has(.sheet.is-open) .parole em { display: none; }
+.game:has(.sheet.is-open) .parole__texte { display: inline; }
+.bus-image { flex: none; font-size: 2.2rem; line-height: 1; }
+:is(.bus-image, .ou) :is(e-moji, .emoji) { display: block; margin: 0 auto; }
+.ticket, .carte { padding: 10px 16px 12px; border-radius: 16px; background: #fffdf5; box-shadow: 0 3px 0 var(--bord); font: 800 1.25rem/1.3 'Nunito', sans-serif; }
+.ticket.cp-cases { display: grid; justify-content: stretch; gap: 6px; border-left: 12px dotted #d3e2e6; background: #fff3c4; }
+.ticket h2 { margin: 0; color: #8f1d25; font: 800 1.15rem/1.2 'Baloo 2', sans-serif; }
+.ticket p { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; margin: 0; }
+.carte { display: grid; justify-items: center; gap: 8px; }
+.carte p { margin: 0; } .carte p b { display: inline-grid; vertical-align: middle; }
+.carte .bus-image { font-size: 3.2rem; }
+.carte--cote { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.gout { display: grid; justify-items: center; gap: 4px; font-size: 1.5rem; line-height: 1; }
+.game--bus .cp-cases b { min-width: 92px; height: 42px; padding: 0 8px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #8ea3b0; font: 800 1.2rem/1 'Nunito', sans-serif; }
+.game--bus .cp-cases b:not(:empty) { background: #d9f2cf; box-shadow: inset 0 0 0 2px #3f8f3a; }
+.game--bus .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
+.game--bus .cp-cases b.is-ici::before { content: '?'; }
+.cadre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 9px; border-radius: 16px; background: #48598a; box-shadow: 0 3px 0 var(--marine); }
+.cadre--photo { background: #8a5f3c; box-shadow: 0 3px 0 #5f3f25; }
+.cadre button { display: grid; place-items: center; align-content: center; gap: 3px; height: 76px; padding: 2px; border-radius: 12px; background: #fffaf0; box-shadow: inset 0 0 0 2px var(--bord); color: var(--ink); font-size: 2.6rem; line-height: 1; }
+.cadre small { display: none; font: 800 0.86rem/1.1 'Nunito', sans-serif; }
+.game:has(.sheet.is-open) .cadre small { display: block; }
+.game:has(.sheet.is-open) .cadre:not(.cadre--mois) button { font-size: 2.1rem; }
+.cadre--mois { gap: 6px; background: var(--marine); box-shadow: 0 3px 0 #131d38; }
+.cadre--mois button { height: 48px; font: 800 1rem/1 'Nunito', sans-serif; }
+.cadre .is-good { background: #d9f2cf; box-shadow: inset 0 0 0 3px #2e6e2a; }
+.cadre .is-bad { background: #ffd9c7; box-shadow: inset 0 0 0 3px #b4503b; }
+.panneau.cp-cases { display: grid; justify-content: stretch; gap: 6px; padding: 10px; list-style: none; border-radius: 16px; background: var(--marine); box-shadow: 0 3px 0 #131d38; }
+.panneau li { display: grid; place-items: center; min-height: 42px; border-radius: 10px; background: #fffdf5; font: 800 1.2rem/1 'Nunito', sans-serif; }
+.panneau li:has(> b:only-child) { background: none; }
+.game--bus .panneau b { width: 100%; min-width: 0; color: var(--ink); }
+.panneau--deux li { grid-template-columns: 1fr 1.3fr; background: none; color: #fff; gap: 8px; justify-items: start; }
+.panneau--trois.cp-cases { grid-template-columns: repeat(3, 1fr); }
+.panneau--trois li { gap: 6px; padding: 8px 4px; font-size: 1.02rem; }
+.game--bus .panneau--trois b { width: 64px; height: 52px; font-size: 2rem; }
+.plateau.cp-cases { display: grid; justify-content: stretch; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; list-style: none; border-radius: 16px; background: #fffdf5; box-shadow: 0 3px 0 var(--bord); }
+.plateau li { display: grid; justify-items: center; gap: 6px; } .plateau .bus-image { font-size: 2.7rem; }
+.game--bus .plateau b { min-width: 64px; font-size: 1.5rem; }
+/* Sur la table, sous la table, dans la boîte */
+.ou { position: relative; display: block; width: 100px; height: 82px; margin: 0 auto; }
+.ou i { position: absolute; left: 4px; right: 4px; top: 38px; height: 44px; border: solid #a9744a; border-width: 8px 7px 0; border-radius: 6px 6px 0 0; }
+.ou > span { position: absolute; left: 0; right: 0; top: 0; font-size: 2.3rem; line-height: 1; text-align: center; }
+.ou--under > span { top: 48px; font-size: 2.05rem; }
+.ou--in i { z-index: 1; left: 14px; right: 14px; top: 40px; height: 42px; border: 0; border-radius: 3px 3px 8px 8px; background: linear-gradient(#c79460 0 7px, #dcae7b 7px); }
+.ou--in > span { top: 14px; }
+.game--bus .options { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.game--bus .options .option { display: flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.15; }
+.game--bus .options .option:has(.bus-image) { padding: 4px 6px; font-size: 1rem; text-align: left; }
+.game--bus .options [lang='en'] { font-size: 1.3rem; }
+.game--bus .option:disabled:not(.is-bad, .is-good) { opacity: 0.35; } /* déjà posée */
+.game--bus:has(.cp-cases) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà dans les cases */
+@media (max-height: 700px) {
+  .passager > svg { width: 60px; height: 60px; } .parole { min-height: 52px; } .game--bus .game__stage { gap: 7px; }
+  .cadre:not(.cadre--mois) button { height: 62px; font-size: 2.2rem; } .game:has(.sheet.is-open) .cadre:not(.cadre--mois) button { font-size: 1.8rem; } .cadre--mois { gap: 4px; padding: 6px; } .cadre--mois button { height: 44px; }
+  .panneau.cp-cases { gap: 4px; padding: 7px; } .panneau li, .game--bus .panneau:not(.panneau--trois) b { min-height: 36px; height: 36px; } .panneau--trois li { height: auto; }
+  .carte .bus-image { font-size: 2.6rem; } .ou { zoom: 0.88; }
+}
+@media (max-height: 600px) { .carte { padding: 6px 12px 8px; } .carte > svg { width: 52px; height: 52px; } .carte .bus-image { font-size: 2.2rem; } .game--bus .cp-cases b { height: 36px; } }
+@media (max-width: 340px) { .parole { font-size: 1rem; } .cadre { gap: 5px; padding: 6px; } .cadre--mois button { font-size: 0.9rem; } .cadre small { font-size: 0.75rem; } .game--bus .options .option:has(.bus-image) { gap: 5px; font-size: 0.92rem; } .option .bus-image { font-size: 1.9rem; } .game--bus .options [lang='en'] { font-size: 1.15rem; } }
+@media (prefers-reduced-motion: reduce) { .game--bus .progress i svg { transition: none; } }
+
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }
 .map--donnees .trail__path path { stroke: #ffe08a; stroke-width: 12; }

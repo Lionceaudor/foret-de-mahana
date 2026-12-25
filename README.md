@@ -45,6 +45,8 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   - *My body* (7 étapes) : je découvre · j'écoute · je lis · memory · « Can you show me your… ? » (toucher le dessin) · hand/hands, foot/feet · « This is my… »
   - *Numbers* 1 à 20 (6 étapes, dont « How many? ») · *Colours* (5 étapes, dont « What colour is it? ») · *Animals* (5 étapes, dont « What's this? »)
   - Le premier niveau de chaque chapitre est ouvert : on peut suivre l'ordre de la classe.
+- **Le Bus Rouge** (anglais) : *Hello!* (les mots de politesse · se présenter · répondre à une question), *My family* (la photo de famille · « This is my… » · « He » ou « She »), *At school* (dans mon sac · les consignes · sur, sous, dans),
+  *Days and weather* (les jours · hier, aujourd'hui, demain · la météo · les mois) et *I like…* (j'aime, je n'aime pas · « Do you like…? » · écrire une phrase). Un passager parle en anglais ; ce qu'il dit s'écrit une fois la réponse trouvée. Un passager monte dans le bus à chaque bonne réponse.
 - **La Montagne des Nombres** : *Les grands nombres* jusqu'à 10 000 (blocs · en lettres · place des chiffres · décomposer · comparer · ranger · ligne graduée),
   *Calculer malin* (ajouter 9, 19, 38… · enlever 9, 19, 29… · fois 10, fois 100 · doubles et moitiés · somme et différence · produit et multiple),
   *Poser une opération* (additions et soustractions en colonnes, case par case ; soustraction « par cassage »),
@@ -79,7 +81,7 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   *Pour de vrai ou en image* (sens propre ou figuré · expressions · comparaisons) et *À qui je parle ?* (choisir sa phrase · du familier au courant · familier, courant, soutenu). Un caméléon prend la couleur du mot quand la réponse est donnée. Sans voix.
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 44 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 45 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -111,6 +113,7 @@ js/heure/game.js                            leçon + jeu de questions (lire / pl
 js/heure/memory.js, order.js, durees.js     étapes 7, 8 et 9
 js/anglais/levels.js                        vocabulaire, chapitres et niveaux d'anglais
 js/anglais/game.js                          leçon + jeux d'anglais (quiz, « show me », memory)
+js/anglais/bus.js                           Bus Rouge (anglais CE2) : chapitres, niveaux, questions, mots et phrases
 js/anglais/cp.js                            Île aux Perroquets (anglais CP) : chapitres, niveaux, questions ; reprend les mots et les dessins de levels.js
 js/anglais/body.js                          les enfants dessinés en SVG, style « peluche » (parties du corps à entourer / toucher)
 js/anglais/voice.js                         voix du jeu : lit les fichiers audio de voix/ (la voix du téléphone en secours)
@@ -152,6 +155,7 @@ tools/check_geometrie.py                    idem pour la géométrie (et remesur
 tools/check_lecture.py                      idem pour la lecture (et vérifie les phrases à éclairer et les mots à toucher)
 tools/check_operations.py                   idem pour la multiplication et la division
 tools/check_donnees.py                      idem pour les tableaux et les diagrammes (et remesure les barres sur le dessin)
+tools/check_bus.py                          idem pour le Bus Rouge (la réponse correspond à ce que dit la voix, et chaque phrase a son fichier audio)
 tools/check_vocabulaire.py                  idem pour le vocabulaire (une seule bonne réponse, aucun mot en double)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_robot.py, robot.js               un robot joue tous les niveaux, juste et faux (chromium ou firefox)
