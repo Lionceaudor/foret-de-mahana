@@ -77,7 +77,7 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
   (ou depuis l'écran d'accueil si le navigateur a tout effacé) ;
-  synchro NAS prévue via `setSyncAdapter()` dans `js/store.js`.
+  synchro prévue via `setSyncAdapter()` dans `js/store.js`.
 
 ## Organisation
 

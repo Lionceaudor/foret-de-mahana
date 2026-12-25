@@ -1,5 +1,5 @@
 // Stockage de la progression (localStorage).
-// Prévu pour brancher plus tard une synchro (NAS) via setSyncAdapter().
+// Prévu pour brancher plus tard une synchro via setSyncAdapter().
 
 const KEY = 'foret-bambou-v1';
 
