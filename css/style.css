@@ -1097,6 +1097,91 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-height: 700px) { .cameleon { flex-basis: 74px; min-height: 40px; } .toile { padding: 18px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .cameleon *, .toile * { transition: none !important; } }
 
+/* ---------- La Cascade des Opérations ---------- */
+.map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
+.map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }
+.map--operations .node { border-color: #3f8fb5; box-shadow: 0 5px 0 #246585; }
+.map--operations .node.is-done { background: #d9f3fd; }
+.map--operations .chapter { background: #fffaf0; border: 3px solid #3f8fb5; }
+.game--operations .game__stage { height: 100%; justify-content: center; }
+.game--operations .game__stage > * { width: 100%; max-width: 330px; max-height: 100%; margin: 0 auto; overflow-y: auto; }
+.game--operations .options--cp:not(.options--chiffres) .option { min-height: 56px; padding: 6px 12px; font-size: 1.35rem; line-height: 1.2; }
+.game--operations .option[hidden] { display: none; }
+.game--operations .option:disabled:not(.is-bad) { opacity: 0.35; } /* déjà posée */
+.game--operations .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà dans la case */
+.game--operations .cp-cases b { height: 38px; min-width: 58px; border-radius: 10px; background: #efe6d2; box-shadow: none; color: #12384a; font: 800 1.6rem/1 'Baloo 2', sans-serif; }
+.game--operations .cp-cases b:not(:empty) { background: #c9eefb; }
+.game--operations .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
+.game--operations .cp-cases b.is-ici::before { content: '?'; }
+/* Les bassins de pierre : à sec tant qu'on n'a pas trouvé, pleins d'eau ensuite */
+.eau, .remonte { position: relative; flex-direction: column; flex-wrap: nowrap; gap: 0; }
+.eau { justify-content: flex-start; }
+.bassin { flex: none; display: grid; place-items: center; width: min(136px, 42%); height: 52px; border: 6px solid #7d8c99; border-top-width: 3px; border-radius: 12px 12px 26px 26px; background: #efe6d2; box-shadow: 0 3px 0 #5f6d79; color: #12384a; font: 800 1.7rem/1 'Baloo 2', sans-serif; }
+.bassin:is(.is-plein, :has(b:not(:empty))) { background: linear-gradient(#c9eefb 0 22%, #8fd8f3); }
+.game--operations .bassin b, .game--operations .bassin b:not(:empty) { height: 36px; background: none; font-size: inherit; }
+.chute, .monte { position: relative; display: grid; place-items: center; }
+.chute { flex: 0 1 38px; min-height: 26px; width: min(136px, 42%); }
+.chute::before { content: ''; position: absolute; inset: -4px calc(50% - 30px); background: repeating-linear-gradient(90deg, #bfeafa 0 7px, #8fd8f3 7px 15px); }
+.bassin:not(.is-plein, :has(b:not(:empty))) + .chute::before, .bras:has(b:empty) + .chute::before { opacity: 0.25; } /* rien ne coule d'un bassin à sec */
+.chute span, .monte span { position: relative; padding: 1px 12px; border-radius: 99px; background: #0d4a63; color: #fff; font: 800 1.05rem/1.4 'Baloo 2', sans-serif; white-space: nowrap; }
+.eau--bras, .remonte { align-items: center; }
+.eau--bras > .bassin { width: 150px; }
+.bras { display: flex; justify-content: space-around; align-items: center; width: 100%; }
+.bras i { font: 800 1.7rem/1 'Baloo 2', sans-serif; }
+.bras .chute { min-height: 36px; }
+/* Nalu attend en haut, et arrive en bas avec la réponse */
+.eau > .ami { position: absolute; right: 4px; top: 0; width: 58px; height: 58px; transition: top 0.8s cubic-bezier(0.5, -0.4, 0.7, 1), right 0.8s; }
+.game:has(.game__panel:is(.is-good, .is-reveal)) .eau > .ami { top: calc(100% - 58px); right: 45%; }
+.game:has(.game__panel:is(.is-good, .is-reveal)) .eau--bras > .ami { right: calc(50% + 82px); }
+/* Diviser : l'eau descend à gauche, la division remonte à droite */
+.remonte .bras { width: 230px; }
+.remonte .bras > * { flex: none; width: 96px; height: 62px; }
+.remonte > .bassin { width: 170px; }
+.monte::before { content: ''; position: absolute; inset: 0 26px; background: #ff9f6b; clip-path: polygon(50% 0, 100% 34%, 74% 34%, 74% 100%, 26% 100%, 26% 34%, 0 34%); }
+.monte span { top: 8px; background: #8f3510; }
+.egalite { align-items: center; margin: 0; padding: 5px 12px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); font: 800 1.45rem/1.7 'Baloo 2', sans-serif; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
+.deux .egalite { flex-wrap: nowrap; gap: 3px; padding: 5px 2px; font-size: 1.15rem; white-space: nowrap; }
+.game--operations .deux b { min-width: 38px; padding: 0 3px; font-size: 1.3rem; }
+/* La cuve : l'eau monte aux étiquettes déjà trouvées */
+.cuve { flex-direction: column-reverse; flex-wrap: nowrap; gap: 0; padding: 0; list-style: none; border: 7px solid #7d8c99; border-top: 0; border-radius: 0 0 26px 26px; background: #f7f1e3; box-shadow: 0 3px 0 #5f6d79; }
+.cuve li { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 22px; border-top: 3px dashed #4b6473; }
+.cuve li:is(.is-plein, :has(~ .is-plein), :has(b:not(:empty))) { background: #a9e0f5; }
+.cuve small { color: #12384a; font: 800 1.35rem/1 'Baloo 2', sans-serif; }
+.cuve span, .game--operations .cuve b { display: grid; place-items: center; min-width: 84px; height: 38px; border-radius: 10px; background: #fff; color: #12384a; font: 800 1.6rem/1 'Baloo 2', sans-serif; }
+/* La multiplication posée */
+.game__stage > .posee.cp-cases { display: block; width: max-content; padding: 8px 20px 10px 12px; border: 6px solid #7d8c99; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 #5f6d79; font: 800 2rem/1 'Baloo 2', sans-serif; }
+.posee div { display: grid; grid-template-columns: 34px repeat(var(--n), min(54px, 15vw)); justify-items: center; align-items: center; min-height: 42px; }
+.posee .posee__trait { margin-bottom: 4px; padding-bottom: 3px; border-bottom: 3px solid var(--ink); }
+.game--operations .posee b { min-width: 44px; height: 40px; background: #f0f3f5; font-size: inherit; }
+.game--operations .posee b:not(:empty) { background: none; }
+.posee .posee__ret { min-height: 30px; }
+.game--operations .posee__ret b { min-width: 32px; height: 28px; color: #a03d29; font-size: 1.3rem; }
+.game--operations .posee__ret b:not(.is-ici) { background: none; }
+.game__stage > .posee--deux.cp-cases { font-size: 1.7rem; }
+.posee--deux div { min-height: 35px; }
+.game--operations .posee--deux b { height: 33px; }
+.posee--deux .posee__ret, .game--operations .posee--deux .posee__ret b { min-height: 26px; height: 26px; }
+/* Partager les poissons */
+.partage { display: grid; gap: 8px; }
+.partage__banc { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px 8px; margin: 0; padding: 8px 10px; border-radius: 16px; background: #e4f6fd; }
+.poisson { display: block; width: 100%; }
+.partage__parts { display: flex; gap: 8px; }
+.partage__parts .bassin { flex: 1; min-width: 0; height: 66px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 2px 5px; padding: 0 6px; }
+.partage__parts .bassin:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.partage__parts .poisson { max-width: 40px; visibility: hidden; }
+.partage:has(.egalite b:not(:empty)) .partage__banc { display: none; }
+.partage:has(.egalite b:not(:empty)) .bassin { background: linear-gradient(#c9eefb 0 22%, #8fd8f3); }
+.partage:has(.egalite b:not(:empty)) .bassin .poisson { visibility: visible; }
+/* Le grand plongeon : un petit problème et son schéma */
+.plongeon { padding: 10px 14px; border: 6px solid #7d8c99; border-radius: 18px; background: #fffdf5; box-shadow: 0 3px 0 #5f6d79; font-size: 1.12rem; font-weight: 600; line-height: 1.4; }
+.plongeon p { margin: 0; }
+.plongeon .ce2-barres { margin: 8px 0; }
+.plongeon .egalite { padding: 0; background: none; box-shadow: none; }
+.game--operations .plongeon b[data-i='0'] { min-width: 108px; }
+@media (max-height: 700px) { .bassin { height: 46px; font-size: 1.5rem; } .cuve li { min-height: 42px; } .plongeon { padding: 6px 12px; } .posee--deux div { min-height: 32px; } .game--operations .posee--deux b { height: 31px; } }
+@media (prefers-reduced-motion: reduce) { .eau > .ami { transition: none; } }
+
 /* ---------- La Montagne des Nombres : un sentier de neige entre les sapins ---------- */
 .map--nombres, .game--nombres { --haut: url(../img/fonds/montagne-haut.svg); --fond: url(../img/fonds/montagne.svg); }
 .map--nombres .trail__path path { stroke: #fff; stroke-width: 26; filter: drop-shadow(0 3px 0 rgba(70, 100, 150, 0.35)); }
