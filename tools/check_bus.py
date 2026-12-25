@@ -10,7 +10,7 @@ async def main():
         await pg.goto('http://127.0.0.1:8765/')
         r = await pg.evaluate("""async () => {
           const { LEVELS } = await import('./js/anglais/bus.js'), { makeRound } = await import('./js/cp/game.js'), { parts, voiceFile, plain } = await import('./js/anglais/voice.js');
-          const pb = new Set(), vues = {}, sons = new Set(); let n = 0;
+          const pb = new Set(), sons = new Set(); let n = 0;
           const el = (html) => Object.assign(document.createElement('div'), { innerHTML: html }), all = (e, s) => [...e.querySelectorAll(s)], texte = (e) => e.textContent.replace(/\\u00a0/g, ' ');
           const J = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], N = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
           const T = { '☀️': 'sunny', '🌧️': 'raining', '💨': 'windy', '❄️': 'snowing', '☁️': 'cloudy', '⛈️': 'stormy' };
@@ -52,16 +52,15 @@ async def main():
                 const aides = q.touch ? all(s, '[data-part]').map((x) => x.dataset.part).filter((x) => x !== q.answer).map((x) => q.hint(x).html) : (q.order || [0]).map((_, i) => q.hint(cles[0], i).html);
                 const tout = [q.goal, q.stage, q.good.html, ...aides].map((x) => texte(el(x))).join(' ');
                 if (aides.some((x) => !x) || /undefined|NaN|null|\\|/.test(tout)) bad('texte');
-                if (k < 20) vues[l.id + dit + q.answer] ??= [l.id, texte(el(q.goal)), dit, q.answer, aides.map((x) => texte(el(x))).join(' / '), texte(el(q.good.html))].join(' | ');
               }
             }
           }
           // Chaque phrase a son fichier audio
           const fichiers = new Set([...sons].flatMap((t) => parts(plain(t), 'en')).map(([t, x]) => voiceFile(t, x)));
           const manque = (await Promise.all([...fichiers].map(async (f) => ((await fetch(f, { method: 'HEAD' })).ok ? 0 : f)))).filter(Boolean);
-          return [n + ' questions jouées, ' + fichiers.size + ' voix', manque.length + ' voix manquantes', pb.size + ' problèmes', ...[...pb].slice(0, 12), ...Object.values(vues)];
+          return [n + ' questions jouées, ' + fichiers.size + ' voix', manque.length + ' voix manquantes', pb.size + ' problèmes', ...[...pb].slice(0, 12)];
         }""")
         for line in r: print(line)
         await b.close()
-        assert r[1][0] == r[2][0] == '0', r[:15]
+        assert r[1][0] == r[2][0] == '0', r
 asyncio.run(main())
