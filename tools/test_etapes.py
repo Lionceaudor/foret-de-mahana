@@ -53,6 +53,8 @@ async def main():
                 j = next(k for k in range(len(pairs)) if k != i and pairs[k] == pr)
                 done |= {i, j}
                 await cards.nth(i).click(force=True); await cards.nth(j).click(force=True); await pg.wait_for_timeout(450)
+                dit = re.search(r'(\d+):\d+, c.est bien .*(soir|après-midi)', await pg.inner_text('[data-bubble]'))  # 19:45 : « du soir »
+                assert not dit or (int(dit[1]) >= 18) == (dit[2] == 'soir'), dit[0]
                 if board == 0 and len(done) == 4: await shot('23-memory-paire')
             await pg.wait_for_timeout(300)
             await pg.locator('.sheet.is-open .btn').last.click(); await pg.wait_for_timeout(500)
