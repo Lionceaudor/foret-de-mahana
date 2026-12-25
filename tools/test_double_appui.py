@@ -1,4 +1,4 @@
-"""Double appui : il ne saute ni l'explication, ni la question suivante, ni un badge.
+"""Double appui : il ne saute ni l'explication, ni la question suivante, ni un badge. Et l'image ne bouge pas quand un indice arrive.
 Usage : uv run --with playwright python tools/test_double_appui.py [url] [chromium|firefox]   (serveur local lancé sur le port 8765)"""
 import sys, asyncio
 from playwright.async_api import async_playwright
@@ -25,6 +25,12 @@ async def main():
         assert await pg.locator('.sheet.is-open').count(), 'explication sautée'
         await pg.wait_for_timeout(500); await double('.sheet .btn')
         assert await pg.locator('.option').count() and not await pg.locator('.option:is(.is-good, .is-bad)').count(), 'question suivante répondue sans le vouloir'
+
+        image = lambda: pg.locator('[data-stage]').bounding_box()
+        avant = await image()
+        await pg.evaluate("[...document.querySelectorAll('.option')].find((o) => o.dataset.key !== document.querySelector('[data-stage]').dataset.answer).click()")
+        await pg.wait_for_timeout(300)
+        assert await pg.inner_text('[data-bubble]') and abs((await image())['y'] - avant['y']) <= 2, 'image déplacée par l\'indice'
 
         await pg.goto(URL + '#/badges'); await pg.wait_for_timeout(600)
         await pg.evaluate("async () => { (await import('./js/ui.js')).showBadges((await import('./js/badges.js')).BADGES.slice(0, 2)); }")

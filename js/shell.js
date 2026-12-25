@@ -66,8 +66,18 @@ export function gameShell(root, level, p, nav, replay, review) {
 
   const $ = (s) => root.querySelector(s);
   // L'image rétrécit s'il le faut : la question et les réponses restent toujours à l'écran
-  const view = $('.game__view'), stage = $('[data-stage]');
-  const fit = new ResizeObserver(() => { stage.style.scale = Math.min(1, view.clientHeight / stage.offsetHeight); });
+  const view = $('.game__view'), stage = $('[data-stage]'), indice = $('[data-bubble]');
+  // et la place d'un indice est gardée dessous, sauf si elle en a besoin : elle ne bouge pas quand il arrive
+  const INDICE = 140;
+  let place = 0; // hauteur donnée à l'image
+  const fit = new ResizeObserver(() => {
+    stage.style.height = 'auto';
+    const h = stage.offsetHeight, libre = view.offsetHeight;
+    stage.style.height = '';
+    place = Math.min(libre, Math.max(h, indice.textContent ? place : libre - INDICE));
+    view.style.gridTemplateRows = `${place}px`;
+    stage.style.scale = Math.min(1, place / stage.offsetHeight);
+  });
   fit.observe(view); fit.observe(stage);
   const shell = {
     $,

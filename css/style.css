@@ -896,6 +896,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .achat { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .porte-monnaies { display: flex; justify-content: center; gap: 12px; }
 .pm { flex: 1; max-width: 170px; padding: 8px 2px 14px; border: 4px solid var(--c); border-radius: 16px 16px 30px 30px; background: #fffaf0; text-align: center; }
+@media (max-height: 600px) { .tray { margin-bottom: 8px; } .poser { min-height: 44px; } }
 .pm .tas { gap: 8px 4px; }
 .pm b { display: block; margin: -8px -2px 10px; padding: 3px; border-radius: 10px 10px 0 0; background: var(--c); color: #fff; }
 .pm--rouge { --c: #b93345; }
