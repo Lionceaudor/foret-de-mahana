@@ -1146,7 +1146,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 /* La cuve : l'eau monte aux étiquettes déjà trouvées */
 .cuve { flex-direction: column-reverse; flex-wrap: nowrap; gap: 0; padding: 0; list-style: none; border: 7px solid #7d8c99; border-top: 0; border-radius: 0 0 26px 26px; background: #f7f1e3; box-shadow: 0 3px 0 #5f6d79; }
 .cuve li { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 22px; border-top: 3px dashed #4b6473; }
-.cuve li:is(.is-plein, :has(b:not(:empty))) { background: #a9e0f5; }
+.cuve li:is(.is-plein, :has(~ .is-plein), :has(b:not(:empty))) { background: #a9e0f5; }
 .cuve small { color: #12384a; font: 800 1.35rem/1 'Baloo 2', sans-serif; }
 .cuve span, .game--operations .cuve b { display: grid; place-items: center; min-width: 84px; height: 38px; border-radius: 10px; background: #fff; color: #12384a; font: 800 1.6rem/1 'Baloo 2', sans-serif; }
 /* La multiplication posée */
@@ -1168,7 +1168,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .poisson { display: block; width: 100%; }
 .partage__parts { display: flex; gap: 8px; }
 .partage__parts .bassin { flex: 1; min-width: 0; height: 66px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 2px 5px; padding: 0 6px; }
-.partage__parts .bassin:has(:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.partage__parts .bassin:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .partage__parts .poisson { max-width: 40px; visibility: hidden; }
 .partage:has(.egalite b:not(:empty)) .partage__banc { display: none; }
 .partage:has(.egalite b:not(:empty)) .bassin { background: linear-gradient(#c9eefb 0 22%, #8fd8f3); }
