@@ -168,8 +168,8 @@ function compterSyllabes() {
 const VOW = ['a', 'i', 'o', 'u', 'é', 'ou', 'on', 'an'];
 const CONS = ['b', 'ch', 'd', 'f', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v'];
 // Deux syllabes qui se prononcent pareil (ca/ka, dau/do, tam/tan…) ne peuvent pas être une bonne et une mauvaise réponse
-const sound = (s) => s.replace(/^c(?=[aou])/, 'k').replace(/^qu/, 'k').replace(/â/g, 'a').replace(/^rh/, 'r')
-  .replace(/eau|au/g, 'o').replace(/[ae][mn]$/, 'an').replace(/ai|ê/g, 'è');
+const sound = (s) => s.replace(/^c(?=[aou])/, 'k').replace(/^c(?=[ié])/, 's').replace(/^qu/, 'k').replace(/â/g, 'a').replace(/^rh/, 'r')
+  .replace(/eau|au/g, 'o').replace(/[ae][mn]$/, 'an').replace(/ai|ê|è/g, 'é');
 function premiereSyllabe() {
   const w = pick(WORDS.filter((x) => x.s1 && x.s1.length >= 2));
   const s = w.s1;
@@ -180,7 +180,7 @@ function premiereSyllabe() {
     CONS.forEach((c) => pool.add(c + m[2]));
   }
   WORDS.forEach((x) => x.s1 && pool.add(x.s1));
-  const wrong = shuffle([...pool].filter((x) => sound(x) !== sound(s) && x !== s));
+  const wrong = shuffle([...pool].filter((x) => sound(x) !== sound(s) && x !== s && !/^c(u|on)$/.test(x))); // « cu » et « con » : gros mots
   // de préférence des syllabes qui se ressemblent (même début ou même fin)
   wrong.sort((a, b) => (b[0] === s[0]) + (b.slice(-1) === s.slice(-1)) - ((a[0] === s[0]) + (a.slice(-1) === s.slice(-1))));
   const opts = shuffle([s, ...wrong.slice(0, 3)]);

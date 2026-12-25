@@ -24,6 +24,7 @@ async def main():
             q.say = q.say.replaceAll('|', ''); // coupures des fichiers audio
             if (l.id === 'cp-fr-lettre' && q.answer === 'ch' && q.options.some(o => o.key === 'c')) bad(l, 'c est juste aussi', q);
             const keys = q.options.map(o => o.key);
+            if (l.id === 'cp-fr-syllabe' && keys.some(k => k !== q.answer && (/^c(u|on)$/.test(k) || ['ci si', 'mai mé'].includes(q.answer + ' ' + k)))) bad(l, 'syllabe à éviter', q);
             const nombres = (t) => (t.match(/\\d+/g) || []).map(Number);
             if (l.id === 'cp-ma-ranger' && (q.order.length !== 5 || q.order.some((x, i) => i && (/petit au plus grand/.test(q.say) ? +q.order[i - 1] >= +x : +q.order[i - 1] <= +x)))) bad(l, 'mal rangé', q);
             if (l.id === 'cp-fr-ranger-mots' && (q.order.length !== 4 || q.order.some((x, i) => i && q.order[i - 1][0] >= x[0]))) bad(l, 'mal rangé', q);

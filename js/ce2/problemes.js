@@ -204,7 +204,7 @@ const facons = (avecTableau) => () => {
     e: xs[0], nom, r, texte: dire(a, b), pieges: [a + b, r + a, r - b, r + b], calculs: [`${a} × ${b}`],
     tableau: avecTableau && tableau(shuffle(xs).slice(0, a), shuffle(ys).slice(0, b)),
     indice: avecTableau ? `Il y a <b>${b}</b> ${nom} par ligne. Combien de lignes ?`
-      : `Avec un seul des ${a} ${nomX}, on peut prendre chacun des ${b} ${nomY}.${barres(['', ...fois(a, b)])}`,
+      : `Avec un seul des ${a} ${nomX}, on peut prendre chacun${nomY === 'boissons' ? 'e' : ''} des ${b} ${nomY}.${barres(['', ...fois(a, b)])}`,
   };
 };
 export const AVEC_TABLEAU = facons(true), SANS_TABLEAU = facons(false);
