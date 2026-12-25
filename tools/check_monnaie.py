@@ -26,6 +26,12 @@ async def main():
           // La réponse, recalculée depuis l'écran
           const juste = (q) => {
             const s = el(q.stage), a = q.answer, prix = [...s.querySelectorAll('figcaption')].map((x) => montants(x.textContent)[0]);
+            const P = s.querySelector('.ce2-posee');
+            if (P) { // l'opération posée : relue sur le papier, colonne par colonne, puis comparée aux prix de la consigne
+              const lire = (k) => [...P.children].slice(1).map((c) => (k === 3 ? c.querySelector('.is-res')?.dataset.i : undefined) !== undefined ? q.order[c.querySelector('.is-res').dataset.i] : c.children[k].textContent).join('').replace(',', '');
+              const [x, y] = montants(q.goal), moins = P.firstElementChild.textContent === '−';
+              return +lire(1) === x && +lire(2) === y && +lire(3) === (moins ? x - y : x + y) && montants(q.good.html)[2] === +lire(3) && moins === q.goal.includes('reste');
+            }
             const pb = s.querySelector('.cp-problem p');
             if (pb) {
               const t = pb.textContent, m = montants(t);
@@ -45,7 +51,7 @@ async def main():
             if (new Set(round.map((q) => q.goal + q.stage)).size !== 8) pb.push([l.id, 'question répétée']);
             for (const q of round) {
               n++;
-              const keys = q.tray ? [5, 99999] : q.options.map((o) => o.key), hints = keys.map((x) => q.hint(x).html);
+              const keys = q.tray ? [5, 99999] : q.options.map((o) => o.key), hints = q.order ? q.order.map((_, i) => q.hint('', i).html) : keys.map((x) => q.hint(x).html);
               const bad = (why) => pb.push([l.id, why, el(q.goal + q.stage).textContent, q.answer, keys, q.good.html, hints[0]]);
               if (!juste(q)) bad('calcul faux');
               if (q.tray) {
@@ -53,7 +59,7 @@ async def main():
                 if (sum(ok.map((x) => +x.dataset.v)) !== +q.answer) bad('la somme ne peut pas être faite');
                 if (t.children.length > 9) bad('trop de pièces');
                 if ([...t.children].some((x) => pieces(x)[0] !== +x.dataset.v)) bad('pièce mal dessinée');
-              } else {
+              } else if (!q.order) {
                 if (keys.length !== (q.layout === 'three' ? 3 : 4) || new Set(q.options.map((o) => el(o.html).textContent)).size !== keys.length) bad('réponses différentes');
                 if (q.options.filter((o) => o.correct).length !== 1 || !q.options.find((o) => o.correct && o.key === q.answer)) bad('bonne réponse');
                 if (q.options.some((o) => o.html.includes('prix') && /€|centime/.test(o.html) && montants(el(o.html).textContent)[0] !== +o.key)) bad('prix mal écrit');
