@@ -22,48 +22,51 @@ import { classeOf, coffrePret, isTest, save } from './store.js';
 import { CATALOG } from './mahana.js';
 
 // Au CP, chaque chapitre dit dans quel monde il est (monde : …)
-function mondeCP(id, emoji, name, topic, color, L, CH) {
+function mondeCP(id, matiere, emoji, name, topic, color, L, CH) {
   const chapters = CH.filter((c) => c.monde === id);
-  return { id, classe: 'CP', emoji, name, topic, color, open: true, fr: true,
+  return { id, matiere, classe: 'CP', emoji, name, topic, color, open: true, fr: true,
     levels: L.filter((l) => chapters.some((c) => c.id === l.chapter)), chapters, lesson: cp.renderLesson, game: cp.renderGame };
 }
+
+// Les onglets de l'accueil : un par matière (couleurs dans style.css, [data-matiere])
+export const MATIERES = [['maths', '🔢', 'Maths'], ['francais', '📚', 'Français'], ['anglais', '💂', 'Anglais']];
 
 // color : la couleur du monde, assez foncée pour y écrire en blanc
 // classe : les mondes de chaque classe (l'accueil n'affiche que ceux de la classe du joueur)
 export const WORLDS = [
-  mondeCP('maths-cp', '🐞', 'La Prairie des Nombres', 'Les nombres', '#a86200', MATHS_CP, CH_MATHS_CP),
-  mondeCP('calcul-cp', '🍎', 'Le Verger des Calculs', 'Calculer', '#b5382f', MATHS_CP, CH_MATHS_CP),
-  mondeCP('mesures-cp', '🥕', 'Le Potager de Mahana', 'Formes, mesures, temps', '#3b7d36', MATHS_CP, CH_MATHS_CP),
-  mondeCP('francais-cp', '🏡', 'La Cabane des Mots', 'Sons et mots', '#2b72ad', FRANCAIS_CP, CH_FRANCAIS_CP),
-  mondeCP('histoires-cp', '🪺', 'Le Nid des Histoires', 'Lire et écrire', '#1c7582', FRANCAIS_CP, CH_FRANCAIS_CP),
-  mondeCP('malins-cp', '🦊', 'Le Terrier des Mots Malins', 'Jouer avec les mots', '#8a4b32', FRANCAIS_CP, CH_FRANCAIS_CP),
-  { id: 'anglais-cp', classe: 'CP', emoji: '🦜', name: "L'Île aux Perroquets", topic: 'Anglais', color: '#a83279', open: true, fr: true,
+  mondeCP('maths-cp', 'maths', '🐞', 'La Prairie des Nombres', 'Les nombres', '#a86200', MATHS_CP, CH_MATHS_CP),
+  mondeCP('calcul-cp', 'maths', '🍎', 'Le Verger des Calculs', 'Calculer', '#b5382f', MATHS_CP, CH_MATHS_CP),
+  mondeCP('mesures-cp', 'maths', '🥕', 'Le Potager de Mahana', 'Formes, mesures, temps', '#3b7d36', MATHS_CP, CH_MATHS_CP),
+  mondeCP('francais-cp', 'francais', '🏡', 'La Cabane des Mots', 'Sons et mots', '#2b72ad', FRANCAIS_CP, CH_FRANCAIS_CP),
+  mondeCP('histoires-cp', 'francais', '🪺', 'Le Nid des Histoires', 'Lire et écrire', '#1c7582', FRANCAIS_CP, CH_FRANCAIS_CP),
+  mondeCP('malins-cp', 'francais', '🦊', 'Le Terrier des Mots Malins', 'Jouer avec les mots', '#8a4b32', FRANCAIS_CP, CH_FRANCAIS_CP),
+  { id: 'anglais-cp', matiere: 'anglais', classe: 'CP', emoji: '🦜', name: "L'Île aux Perroquets", topic: 'Anglais', color: '#a83279', open: true, fr: true,
     levels: ANGLAIS_CP, chapters: CH_ANGLAIS_CP, lesson: cp.renderLesson, game: (root, level, ...a) => (level.game ? anglais : cp).renderGame(root, level, ...a) },
-  { id: 'heure', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
+  { id: 'heure', matiere: 'maths', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
-  { id: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,
+  { id: 'anglais', matiere: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,
     levels: ANGLAIS, chapters: CH_ANGLAIS, lesson: anglais.renderLesson, game: anglais.renderGame },
-  { id: 'nombres', classe: 'CE2', emoji: '🏔️', name: 'La Montagne des Nombres', topic: 'Nombres et problèmes', short: 'Nombres', color: '#4a62a8', open: true,
+  { id: 'nombres', matiere: 'maths', classe: 'CE2', emoji: '🏔️', name: 'La Montagne des Nombres', topic: 'Nombres et problèmes', short: 'Nombres', color: '#4a62a8', open: true,
     levels: NOMBRES, chapters: CH_NOMBRES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'tables', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#a55a0b', open: true,
+  { id: 'tables', matiere: 'maths', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#a55a0b', open: true,
     levels: TABLES, chapters: CH_TABLES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'operations', classe: 'CE2', emoji: '💦', name: 'La Cascade des Opérations', topic: 'Multiplier et diviser', short: 'Opérations', color: '#0d5f86', open: true,
+  { id: 'operations', matiere: 'maths', classe: 'CE2', emoji: '💦', name: 'La Cascade des Opérations', topic: 'Multiplier et diviser', short: 'Opérations', color: '#0d5f86', open: true,
     levels: OPERATIONS, chapters: CH_OPERATIONS, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'donnees', classe: 'CE2', emoji: '🔭', name: 'L\'Observatoire des Chouettes', topic: 'Tableaux et diagrammes', short: 'Tableaux', color: '#5a4c9c', open: true,
+  { id: 'donnees', matiere: 'maths', classe: 'CE2', emoji: '🔭', name: 'L\'Observatoire des Chouettes', topic: 'Tableaux et diagrammes', short: 'Tableaux', color: '#5a4c9c', open: true,
     levels: DONNEES, chapters: CH_DONNEES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie', color: '#b5305f', open: true,
+  { id: 'monnaie', matiere: 'maths', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie', color: '#b5305f', open: true,
     levels: MONNAIE, chapters: CH_MONNAIE, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'conjugaison', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#8b429c', open: true,
+  { id: 'conjugaison', matiere: 'francais', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#8b429c', open: true,
     levels: VERBES, chapters: CH_VERBES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'phrases', classe: 'CE2', emoji: '🐝', name: 'La Ruche des Phrases', topic: 'Grammaire et orthographe', short: 'Orthographe', color: '#806000', open: true,
+  { id: 'phrases', matiere: 'francais', classe: 'CE2', emoji: '🐝', name: 'La Ruche des Phrases', topic: 'Grammaire et orthographe', short: 'Orthographe', color: '#806000', open: true,
     levels: PHRASES, chapters: CH_PHRASES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'mesures', classe: 'CE2', emoji: '🌊', name: 'La Rivière des Mesures', topic: 'Longueurs, masses, contenances', short: 'Mesures', color: '#1c7582', open: true,
+  { id: 'mesures', matiere: 'maths', classe: 'CE2', emoji: '🌊', name: 'La Rivière des Mesures', topic: 'Longueurs, masses, contenances', short: 'Mesures', color: '#1c7582', open: true,
     levels: MESURES, chapters: CH_MESURES, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'geometrie', classe: 'CE2', emoji: '🦫', name: 'Le Chantier des Castors', topic: 'Géométrie', color: '#76503a', open: true,
+  { id: 'geometrie', matiere: 'maths', classe: 'CE2', emoji: '🦫', name: 'Le Chantier des Castors', topic: 'Géométrie', color: '#76503a', open: true,
     levels: GEOMETRIE, chapters: CH_GEOMETRIE, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'lecture', classe: 'CE2', emoji: '🏮', name: 'La Veillée des Lucioles', topic: 'Lire et comprendre', short: 'Lecture', color: '#2f4289', open: true,
+  { id: 'lecture', matiere: 'francais', classe: 'CE2', emoji: '🏮', name: 'La Veillée des Lucioles', topic: 'Lire et comprendre', short: 'Lecture', color: '#2f4289', open: true,
     levels: LECTURE, chapters: CH_LECTURE, lesson: cp.renderLesson, game: cp.renderGame },
-  { id: 'vocabulaire', classe: 'CE2', emoji: '🦎', name: "L'Atelier du Caméléon", topic: 'Le sens des mots', short: 'Vocabulaire', color: '#0b7a5c', open: true,
+  { id: 'vocabulaire', matiere: 'francais', classe: 'CE2', emoji: '🦎', name: "L'Atelier du Caméléon", topic: 'Le sens des mots', short: 'Vocabulaire', color: '#0b7a5c', open: true,
     levels: VOCABULAIRE, chapters: CH_VOCABULAIRE, lesson: cp.renderLesson, game: cp.renderGame },
 ];
 

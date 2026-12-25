@@ -5,7 +5,7 @@ import { mahanaSVG, itemSVG, coffreSVG, look, TABS, CATALOG, findItem } from './
 import { isNoel, dodos, garlandHTML, snowHTML } from './noel.js';
 import { AMIS, amiOf, amiSVG, amiProgress, checkAmis, unlockOf } from './amis.js';
 import { nb } from './shell.js';
-import { world, worldsFor, findLevel, isUnlocked, levelToPlay, ouvrirCoffre } from './worlds.js';
+import { MATIERES, world, worldsFor, findLevel, isUnlocked, levelToPlay, ouvrirCoffre } from './worlds.js';
 import { renderReview, toReview } from './revoir.js';
 import { renderBilan } from './bilan.js';
 import { badgesFor, checkBadges } from './badges.js';
@@ -224,6 +224,8 @@ function duo(p, size, mood, hat) {
 
 const spokenHello = new Set();
 
+let matiere; // l'onglet ouvert à la main ; sinon, celui du niveau à jouer
+
 function renderHome(p) {
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Bonjour' : hour < 18 ? 'Coucou' : 'Bonsoir';
@@ -235,11 +237,14 @@ function renderHome(p) {
     : n === 0 ? `<b>Joyeux Noël ${esc(p.name)} !</b> 🎄🎁<br>${f ? `${esc(f.name)} et moi, on` : 'On'} te fait plein de bisous !`
     : `${hello} <b>${esc(p.name)}</b> ! 🎄<br>Plus que <span class="dodos">${n}</span> dodo${n > 1 ? 's' : ''} avant Noël !`;
   // « Jouer » reprend dans le dernier monde joué, sinon dans le premier où il reste des étoiles à gagner
-  const open = worldsFor(p).filter((w) => w.open), soonW = worldsFor(p).filter((w) => !w.open);
+  const open = worldsFor(p).filter((w) => w.open);
   const stars = (id) => store.levelStars(p, id);
   const play = [...open].sort((a, b) => (findLevel(p.last)?.w === b) - (findLevel(p.last)?.w === a))
     .map((w) => ({ w, l: levelToPlay(w, stars, p.last) })).find((x) => x.l);
   const errors = toReview(p);
+  const onglets = MATIERES.map(([id, emoji, nom]) => ({ id, emoji, nom, mondes: open.filter((w) => w.matiere === id) }));
+  const ouvert = matiere || play?.w.matiere || 'maths';
+  const cadeau = (w) => w.coffres.some((c) => store.coffrePret(p, c));
   mainFrame(p, '#/accueil', `
     <div class="home__scene decor decor--${p.decor}">
       ${noel ? garlandHTML() : ''}
@@ -250,20 +255,29 @@ function renderHome(p) {
       ${play ? `<div class="dock"><span class="dock__emoji">${play.l.emoji}</span>
         <span class="dock__txt"><small>${play.w.name}</small><b>${esc(play.l.title)}</b></span><button class="btn" data-play>Jouer</button></div>` : ''}
       ${errors ? `<button class="review" data-review><span class="dock__emoji">🔁</span><b>Revoir mes erreurs</b><span class="review__n">${errors}</span></button>` : ''}
-      <div class="worlds worlds--${store.classeOf(p).toLowerCase()}">
-        ${open.map((w) => `
+      <div class="matieres" role="tablist" aria-label="Matières">
+        ${onglets.map((o) => `<button class="matiere" role="tab" id="onglet-${o.id}" aria-controls="mondes-${o.id}" aria-selected="${o.id === ouvert}" data-matiere="${o.id}">
+          <span>${o.emoji}</span>${o.nom}${o.mondes.some(cadeau) ? '<i class="matiere__coffre" role="img" aria-label="Un coffre à ouvrir">🎁</i>' : ''}</button>`).join('')}
+      </div>
+      ${onglets.map((o) => `<div class="worlds" role="tabpanel" id="mondes-${o.id}" aria-labelledby="onglet-${o.id}" data-matiere="${o.id}" ${o.id === ouvert ? '' : 'hidden'}>
+        ${o.mondes.map((w) => `
           <button class="world" style="--c:${w.color}" data-world="${w.id}">
             <span class="world__emoji">${w.emoji}</span>
             <b class="world__name">${w.name}</b>
             <small class="world__topic">${w.short || w.topic}</small>
             <span class="world__go">${worldProgress(p, w.id)}</span>
-            ${w.coffres.some((c) => store.coffrePret(p, c)) ? '<span class="world__coffre" role="img" aria-label="Un coffre à ouvrir">🎁</span>' : ''}
+            ${cadeau(w) ? '<span class="world__coffre" role="img" aria-label="Un coffre à ouvrir">🎁</span>' : ''}
           </button>`).join('')}
-      </div>
-      ${soonW.length ? `<p class="soon">Bientôt : ${soonW.map((w) => w.name.replace(/^Le /, 'le ').replace(/^La /, 'la ')).join(' et ')}</p>` : ''}
+      </div>`).join('')}
     </div>`);
-  root.querySelector('[data-play]')?.addEventListener('click', () => { sfx.tap(); nav(`#/lecon/${play.l.id}`); });
+  root.querySelector('[data-play]')?.addEventListener('click', () => { sfx.tap(); matiere = null; nav(`#/lecon/${play.l.id}`); });
   root.querySelector('[data-review]')?.addEventListener('click', () => { sfx.tap(); nav('#/revoir'); });
+  root.querySelectorAll('.matiere').forEach((b) => (b.onclick = () => {
+    sfx.tap();
+    matiere = b.dataset.matiere;
+    root.querySelectorAll('.matiere').forEach((x) => x.setAttribute('aria-selected', x === b));
+    root.querySelectorAll('.worlds').forEach((x) => { x.hidden = x.dataset.matiere !== matiere; });
+  }));
   root.querySelectorAll('[data-world]').forEach((b) => (b.onclick = () => { sfx.tap(); nav(`#/monde/${b.dataset.world}`); }));
   if (noel) document.body.insertAdjacentHTML('beforeend', snowHTML());
   // Au CP, Mahana dit bonjour à voix haute (une fois par visite)

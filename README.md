@@ -13,7 +13,7 @@ python3 -m http.server 8765
 ## Contenu
 
 Chaque profil a une **classe** (CP ou CE2), choisie à la création et modifiable dans Options › Modifier.
-L'accueil n'affiche que les mondes de la classe du joueur.
+L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par matière, dans des onglets : maths, français, anglais.
 
 ### CP (consignes lues par la voix française du jeu : l'enfant ne sait pas encore lire)
 
@@ -150,6 +150,7 @@ tools/test_coffres.py                       un coffre s'ouvre une seule fois, le
 tools/test_recompenses.py                   amis et badges : chacun arrive pile à son palier, et tous sont atteignables
 tools/test_double_appui.py                  un double appui ne saute ni l'explication, ni une question, ni un badge (chromium ou firefox)
 tools/test_bilan.py                         vérifie le classement des niveaux et l'écran, avec une sauvegarde pleine, vide et ancienne
+tools/test_accueil.py                       vérifie les onglets de l'accueil : chaque monde une fois, le bon onglet ouvert, rien ne déborde
 tools/test_cp.py                            joue une manche de chaque niveau du CP, vérifie les fichiers de voix et la migration en CE2
 ```
 
