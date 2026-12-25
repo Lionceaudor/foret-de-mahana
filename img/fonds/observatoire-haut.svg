@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230">
+<defs>
+<linearGradient id="l7d86d6c9b2e6f8d9d6" x2="0" y2="1"><stop offset="0.00" stop-color="#7d86d6"/><stop offset="0.50" stop-color="#c9b2e6"/><stop offset="1.00" stop-color="#f8d9d6"/></linearGradient>
+<radialGradient id="hfff6d080"><stop offset="0" stop-color="#fff6d0" stop-opacity="0.8"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient>
+<linearGradient id="lffffffe3eefb" x2="0" y2="1"><stop offset="0.00" stop-color="#ffffff"/><stop offset="1.00" stop-color="#e3eefb"/></linearGradient>
+<radialGradient id="v3f8f5a" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#84b795"/><stop offset=".5" stop-color="#3f8f5a"/><stop offset="1" stop-color="#3e7456"/></radialGradient>
+<radialGradient id="v4b9e66" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#8cc19d"/><stop offset=".5" stop-color="#4b9e66"/><stop offset="1" stop-color="#47805f"/></radialGradient>
+<radialGradient id="v5bb077" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#96cca8"/><stop offset=".5" stop-color="#5bb077"/><stop offset="1" stop-color="#538d6c"/></radialGradient>
+<linearGradient id="lfffaf0d9cfe6h" x2="1" y2="0"><stop offset="0.00" stop-color="#fffaf0"/><stop offset="1.00" stop-color="#d9cfe6"/></linearGradient>
+<radialGradient id="v8f7fd0" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#b7ade1"/><stop offset=".5" stop-color="#8f7fd0"/><stop offset="1" stop-color="#7b68b0"/></radialGradient>
+<linearGradient id="lffe08ae0a63ch" x2="1" y2="0"><stop offset="0.00" stop-color="#ffe08a"/><stop offset="1.00" stop-color="#e0a63c"/></linearGradient>
+<radialGradient id="v6f5fb3" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#a399ce"/><stop offset=".5" stop-color="#6f5fb3"/><stop offset="1" stop-color="#62509a"/></radialGradient>
+<radialGradient id="vb9bdc4" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#d2d5d9"/><stop offset=".5" stop-color="#b9bdc4"/><stop offset="1" stop-color="#9b97a7"/></radialGradient>
+<radialGradient id="va6abb5" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#c6c9d0"/><stop offset=".5" stop-color="#a6abb5"/><stop offset="1" stop-color="#8c899b"/></radialGradient>
+<linearGradient id="fondu" x2="0" y2="1"><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="360" height="230" fill="url(#fondu)"/></mask>
+<g id="soleil"><circle r="46" fill="url(#hfff6d080)"/><path d="M6 -20a21 21 0 1 0 12 30a18 18 0 0 1 -12 -30Z" fill="#fff1b8"/></g>
+<g id="nuage"><g fill="url(#lffffffe3eefb)"><path d="M-34 8 a13 13 0 0 1 4 -25 a20 20 0 0 1 37 -7 a15 15 0 0 1 25 12 a10.500 10.500 0 0 1 2 20Z"/></g></g>
+<g id="sapin"><ellipse cy="0" rx="24" ry="5.76" fill="#2f4a2a" opacity=".16"/><rect x="-4" y="-14" width="8" height="14" fill="#8a5f3c"/><path d="M0 -54 Q10.4 -20 26 -10 Q0 -2 -26 -10 Q-10.4 -20 0 -54Z" fill="url(#v3f8f5a)"/><path d="M0 -68 Q8.4 -38 21 -28 Q0 -20 -21 -28 Q-8.4 -38 0 -68Z" fill="url(#v4b9e66)"/><path d="M0 -82 Q6 -56 15 -46 Q0 -38 -15 -46 Q-6 -56 0 -82Z" fill="url(#v5bb077)"/></g>
+<g id="coupole"><ellipse cy="0" rx="44" ry="8" fill="#2f4a2a" opacity=".16"/><path d="M-36 0 V-34 H36 V0Z" fill="url(#lfffaf0d9cfe6h)"/><path d="M-41 -34 A41 40 0 0 1 41 -34Z" fill="url(#v8f7fd0)"/><path d="M6 -73 A41 40 0 0 1 24 -67 L20 -34 H4Z" fill="#3d3470"/><g transform="translate(14 -56) rotate(38)"><rect x="-5" y="-32" width="10" height="34" rx="3" fill="url(#lffe08ae0a63ch)"/></g><rect x="-43" y="-37" width="86" height="7" rx="3.500" fill="#6f5fb3"/><path d="M-10 0 V-14 a10 10 0 0 1 20 0 V0Z" fill="#6f5fb3"/><circle cx="-23" cy="-17" r="5" fill="#ffe08a"/><circle cx="23" cy="-17" r="5" fill="#ffe08a"/></g>
+<g id="lunette"><ellipse cy="0" rx="20" ry="4" fill="#2f4a2a" opacity=".16"/><path d="M0 -30 L-15 2 M0 -30 L15 2 M0 -30 V2" stroke="#8a5f3c" stroke-width="4" stroke-linecap="round"/><g transform="translate(0 -33) rotate(-32)"><rect x="-24" y="-6" width="34" height="12" rx="3" fill="url(#v8f7fd0)"/><rect x="8" y="-8" width="20" height="16" rx="3" fill="url(#v6f5fb3)"/><rect x="26" y="-9.500" width="5" height="19" rx="2" fill="#ffd45c"/><rect x="-30" y="-4" width="7" height="8" rx="2" fill="#ffd45c"/></g></g>
+<g id="caillou"><ellipse cy="0" rx="16" ry="3" fill="#2f4a2a" opacity=".16"/><path d="M-16 0 Q-17 -12 -4 -14 Q12 -15 16 0Z" fill="url(#vb9bdc4)"/><path d="M4 0 Q5 -8 14 -8 Q21 -7 21 0Z" fill="url(#va6abb5)"/></g>
+</defs>
+<g mask="url(#m)">
+<rect width="360" height="230" fill="url(#l7d86d6c9b2e6f8d9d6)"/>
+<use href="#soleil" transform="translate(300 46)"/>
+<use href="#nuage" transform="translate(70 64) scale(0.7 0.7)"/>
+<use href="#nuage" transform="translate(200 40) scale(0.5 0.5)" opacity="0.85"/>
+<path d="M0 128 Q70 92 150 118 Q240 84 360 116 V230 H0Z" fill="#b3add9"/>
+<use href="#sapin" transform="translate(26 122) scale(0.45 0.45)"/>
+<use href="#sapin" transform="translate(54 118) scale(0.36 0.36)"/>
+<use href="#sapin" transform="translate(338 120) scale(0.42 0.42)"/>
+<path d="M0 152 Q110 124 210 146 Q290 160 360 138 V230 H0Z" fill="#a29dce"/>
+<use href="#coupole" transform="translate(310 170) scale(0.62 0.62)"/>
+<use href="#lunette" transform="translate(28 176) scale(0.62 0.62)"/>
+<use href="#caillou" transform="translate(70 176) scale(0.5 0.5)"/>
+<path d="M0 182 Q100 160 200 178 Q290 192 360 172 V230 H0Z" fill="#d8d3ef"/>
+</g>
+</svg>

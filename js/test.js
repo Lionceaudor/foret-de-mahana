@@ -27,6 +27,11 @@ function solve({ $, setClock }) {
     all('[data-v]').filter((b) => ('ok' in b.dataset) !== (b.getAttribute('aria-pressed') === 'true')).forEach((b) => b.click());
     return $('[data-pay]').click();
   }
+  if ($('[data-haut]')) { // une barre à faire monter
+    const reste = () => answer - $('.is-ici').dataset.h;
+    while (reste()) $(`[data-d="${Math.sign(reste())}"]`).click();
+    return $('[data-haut]').click();
+  }
   if ($('[data-check]')) { setClock(); return $('[data-check]').click(); }
   if ($('[data-k]')) return [...answer, 'OK'].forEach((k) => $(`[data-k="${k}"]`).click());
   if ($('[data-part]')) return all(`[data-part="${answer}"]`).forEach((e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true }))); // un dessin SVG n'a pas de click()

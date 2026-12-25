@@ -129,6 +129,32 @@ export function renderGame(root, level, p, nav, review) {
       });
       return;
     }
+    if (q.monter) { // l'enfant fait monter les barres d'un diagramme, l'une après l'autre : au doigt, ou avec ▲ et ▼
+      const { max, pas } = q.monter, plot = stage.querySelector('.plot'), barres = [...plot.querySelectorAll('[data-i]')];
+      let k = 0;
+      answers.innerHTML = '<div class="monter"><button class="option" data-d="-1" aria-label="Descendre la barre">▼</button><button class="option" data-d="1" aria-label="Monter la barre">▲</button><button class="btn" data-haut>C\'est bon ✔</button><output></output></div>';
+      const regler = (v) => {
+        const h = Math.max(0, Math.min(max, v));
+        barres[k].dataset.h = h; barres[k].style.setProperty('--v', h / max);
+        answers.querySelector('output').textContent = h; // pour un lecteur d'écran seulement : à l'œil, on lit l'échelle
+        $('[data-haut]').disabled = !h;
+      };
+      const poser = (j) => { barres[j].style.setProperty('--v', q.order[j] / max); barres[j].innerHTML = `<span>${q.order[j]}</span>`; barres[j].classList.remove('is-ici'); };
+      const ici = () => { barres[k].classList.add('is-ici'); stage.dataset.answer = q.order[k]; regler(0); };
+      answers.querySelectorAll('[data-d]').forEach((b) => (b.onclick = () => { if (over) return; sfx.tap(); regler(+barres[k].dataset.h + b.dataset.d * pas); }));
+      const suivre = (e) => { const r = plot.getBoundingClientRect(); if (!over) regler(Math.round(((r.bottom - e.clientY) / r.height) * max / pas) * pas); };
+      plot.classList.add('is-tirable');
+      plot.onpointerdown = (e) => { plot.setPointerCapture(e.pointerId); suivre(e); };
+      plot.onpointermove = (e) => { if (plot.hasPointerCapture(e.pointerId)) suivre(e); };
+      $('[data-haut]').onclick = () => {
+        if (over) return;
+        if (barres[k].dataset.h !== q.order[k]) return fail(q, ++attempts, { i: k }, 2, () => { over = true; barres.forEach((_, j) => poser(j)); });
+        poser(k);
+        if (++k === barres.length) { over = true; return success(q, attempts, plot); }
+        sfx.tap(); $('[data-bubble]').innerHTML = ''; ici();
+      };
+      return ici();
+    }
     if (q.tray || q.cases) { // l'enfant pose des pièces et des billets (toutes les façons de faire la somme sont bonnes), ou colorie des cases du dessin
       answers.innerHTML = `${q.tray ? `<div class="tray">${q.tray}</div>` : ''}<button class="btn btn--block" data-pay>C'est bon ✔</button>`;
       if (q.cases) S.say('Touche les cases à colorier.');
@@ -198,6 +224,7 @@ export function renderGame(root, level, p, nav, review) {
   }
 
   function fill(q) {
+    q.montre?.($('[data-stage]'), q.answer);
     if (q.fill === undefined) return;
     $('[data-stage] .blank')?.replaceWith(Object.assign(document.createElement('b'), { innerHTML: String(q.fill), className: 'filled' }));
   }
@@ -233,6 +260,7 @@ export function renderGame(root, level, p, nav, review) {
       bindSay($('[data-bubble]'));
       say(`${again} ${h.say || q.say}`);
       eclairer($('[data-stage]'), h.lum || []);
+      q.montre?.($('[data-stage]'), wrong.key); // montre : ce que la réponse change au dessin
       return;
     }
     reveal();

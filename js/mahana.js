@@ -42,6 +42,7 @@ export const HATS = [
   { id: 'veilleuse', name: 'Bonnet à lanterne', monde: 'lecture', box: '40 -26 146 112' },
   { id: 'beret', name: 'Béret au caméléon', monde: 'vocabulaire', box: '30 -34 146 94' },
   { id: 'bain', name: 'Bonnet de bain poisson', monde: 'operations', box: '30 -32 144 98' },
+  { id: 'chouette', name: 'Bonnet chouette', monde: 'donnees', box: '34 -36 132 98' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -310,6 +311,12 @@ function accessory(id) {
         <g fill="none" stroke="#ffd2b3" stroke-width="4" stroke-linecap="round"><path d="M72 6 q8 9 16 0 M96 2 q8 9 16 0 M120 8 q8 9 16 0 M84 20 q8 9 16 0 M108 20 q8 9 16 0"/></g>
         <circle cx="62" cy="20" r="9" fill="#ffffff"/><circle cx="60" cy="20" r="4.5" fill="#33231f"/>
         <path d="M40 46 Q100 24 160 46 Q164 56 156 58 Q100 38 44 58 Q36 56 40 46 Z" fill="#2f9fd0" stroke="#1c6f96" stroke-width="3" stroke-linejoin="round"/>`;
+    case 'chouette':
+      return `<path d="M50 -4 L42 -32 L74 -12 Z M150 -4 L158 -32 L126 -12 Z" fill="#80523f" stroke="#57362a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M42 50 Q38 -14 100 -14 Q162 -14 158 50 Q100 30 42 50 Z" fill="#a9745a" stroke="#57362a" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#f7e3c8"><circle cx="80" cy="12" r="17"/><circle cx="120" cy="12" r="17"/></g><g fill="#33231f"><circle cx="82" cy="13" r="8.5"/><circle cx="118" cy="13" r="8.5"/></g><g fill="#ffffff"><circle cx="85" cy="10" r="3"/><circle cx="121" cy="10" r="3"/></g>
+        <path d="M93 20 Q100 16 107 20 L100 32 Z" fill="#f3a22d" stroke="#a8650f" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M40 46 Q100 24 160 46 Q164 56 156 58 Q100 38 44 58 Q36 56 40 46 Z" fill="#6f5fb3" stroke="#463a80" stroke-width="3" stroke-linejoin="round"/>`;
     case 'chantier':
       return `<path d="M46 42 Q44 -14 100 -14 Q156 -14 154 42 Z" fill="#ffca28" stroke="#b97f00" stroke-width="3" stroke-linejoin="round"/>
         <path d="M66 36 Q62 6 74 -5 M134 36 Q138 6 126 -5" fill="none" stroke="#e0a21b" stroke-width="4" stroke-linecap="round"/>

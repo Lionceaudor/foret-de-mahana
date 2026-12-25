@@ -1097,6 +1097,90 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-height: 700px) { .cameleon { flex-basis: 74px; min-height: 40px; } .toile { padding: 18px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .cameleon *, .toile * { transition: none !important; } }
 
+/* ---------- L'Observatoire des Chouettes ---------- */
+.map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }
+.map--donnees .trail__path path { stroke: #ffe08a; stroke-width: 12; }
+.map--donnees .node { border-color: #6f5fb3; box-shadow: 0 5px 0 #463a80; }
+.map--donnees .node.is-done { background: #efeafc; }
+.map--donnees .chapter { background: #fffaf0; border: 3px solid #6f5fb3; }
+.game--donnees .game__view { container-type: size; overflow-y: auto; }
+.game--donnees .game__stage { height: 100%; justify-content: safe center; gap: 8px; }
+.game--donnees .game__stage > * { width: 100%; max-width: 340px; margin: 0 auto; }
+.game--donnees .options--cp:not(.options--chiffres) .option { min-height: 56px; padding: 6px 4px; font-size: 1.25rem; line-height: 1.2; white-space: nowrap; }
+.game--donnees .option:disabled:not(.is-bad, .is-good) { opacity: 0.35; } /* déjà posée */
+.game--donnees .game__panel:is(.is-good, .is-reveal) :is(.options, .monter) { display: none; } /* la réponse est déjà sur la feuille */
+/* La feuille de relevé, avec Hina perchée au coin */
+.feuille { padding: 0 10px 10px; border: 3px solid #5a4c9c; border-radius: 18px; background: #fffefb; }
+.feuille header { display: flex; align-items: center; gap: 6px; margin: 0 -10px 8px; padding: 2px 10px 2px 6px; border-radius: 14px 14px 0 0; background: #5a4c9c; color: #fff; }
+.feuille header .ami { flex: none; width: 44px; height: 44px; margin-top: -6px; }
+.feuille h2 { margin: 0; font: 800 1.02rem/1.15 'Baloo 2', sans-serif; }
+/* Le tableau */
+.releve.cp-cases { display: table; width: calc(100% + 8px); margin: 0 -4px; border-collapse: separate; border-spacing: 4px; font: 800 1.25rem/1 'Baloo 2', sans-serif; text-align: center; }
+.releve :is(td, th) { height: 44px; padding: 0 2px; border-radius: 8px; background: #f1eefa; }
+.releve tr:first-child :is(td, th) { height: 32px; }
+.releve th { background: #dcd5f3; color: #342c66; font-size: 1rem; }
+.releve th[scope='row'] { padding: 0 8px; text-align: left; white-space: nowrap; }
+.releve tr:first-child td { background: none; }
+.releve .is-guide.is-guide { background: #ffdf70; }
+.releve td:has(b, button) { padding: 0; }
+.game--donnees .cp-cases b { min-width: 0; width: 100%; height: 100%; min-height: 40px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 2px #8d80c0; font: 800 1.3rem/1 'Baloo 2', sans-serif; }
+.game--donnees .cp-cases b:not(:empty) { background: #fff3c4; box-shadow: none; }
+.game--donnees .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
+.game--donnees .cp-cases b.is-ici::before { content: '?'; }
+.releve button { width: 100%; height: 44px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 2px #8d80c0; font: inherit; }
+.releve button.is-good { background: #bfe8b0; box-shadow: inset 0 0 0 3px #2e6e2a; }
+.releve button.is-bad { background: #ffd9c7; box-shadow: inset 0 0 0 3px #b4503b; }
+.reponse { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 0; padding: 4px 12px; border-radius: 14px; background: #fff; font: 800 1.25rem/1.75 'Baloo 2', sans-serif; }
+.game--donnees .reponse b { display: inline-grid; width: auto; min-width: 58px; min-height: 0; height: 34px; vertical-align: middle; }
+.reponse u { text-decoration: none; }
+.reponse:has([data-i='0']:empty) u { font-size: 0; }
+.reponse:has([data-i='0']:empty) u::before { content: '…'; font-size: 1.25rem; }
+/* Le diagramme prend la hauteur qui reste : --pris, c'est tout le reste */
+.diag { --g: clamp(19px, calc((100cqh - var(--pris, 104px)) / var(--n)), 34px); display: grid; grid-template-columns: 34px 1fr; padding-top: 14px; }
+.lesson .diag { --g: 30px; width: 100%; padding-top: 10px; }
+.cp-example > div:has(> .diag) { width: 100%; }
+.feuille:has(+ .reponse) { --pris: 162px; }
+.feuille:has(+ .reponse > :nth-child(2)) { --pris: 200px; }
+.feuille:has(.releve) { --pris: 206px; }
+.feuille:has(.noms b) { --pris: 126px; }
+.diag ol { position: relative; height: calc(var(--n) * var(--g)); margin: 0; padding: 0; list-style: none; }
+.diag li { position: absolute; right: 6px; bottom: calc(var(--k) * var(--g)); font: 800 1rem/20px 'Baloo 2', sans-serif; transform: translateY(50%); }
+.plot { display: flex; height: calc(var(--n) * var(--g)); border-bottom: 3px solid #342c66; background: repeating-linear-gradient(to top, transparent 0 calc(var(--g) - 2px), #cbc4e4 calc(var(--g) - 2px) var(--g)); }
+.plot.is-tirable { touch-action: none; cursor: ns-resize; }
+.plot div { flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+.baton { position: relative; width: 40px; height: calc(var(--v, 0) * 100%); border-radius: 5px 5px 0 0; background: #6f5fb3; font-style: normal; transition: height 0.35s; }
+.is-tirable .baton { transition-duration: 0.08s; }
+.baton span { position: absolute; bottom: 100%; left: 50%; padding: 0 4px; border-radius: 6px; background: #fffefb; font: 800 1rem/1.25 'Baloo 2', sans-serif; transform: translateX(-50%); }
+.baton[data-i] { background: #3f8f3a; }
+.baton[data-i]:empty:not(.is-ici) { height: 5px; background: #b5abd9; }
+.baton.is-ici { background: #ffcf40; box-shadow: inset 0 0 0 3px #8a5f00; }
+.baton.is-ici::before { content: ''; position: absolute; left: 50%; top: -9px; width: 26px; height: 18px; border-radius: 9px; background: linear-gradient(#fff, #fff) center / 12px 3px no-repeat #8a5f00; transform: translateX(-50%); }
+.baton.is-trop { background: repeating-linear-gradient(135deg, #b4503b 0 7px, #d5806c 7px 14px); }
+.baton.is-cachee { background: #3f8f3a; }
+.game:has(.game__panel:not(.is-good, .is-reveal)) .is-cachee { height: 5px; background: #b5abd9; }
+.game:has(.game__panel:not(.is-good, .is-reveal)) .is-cachee span { font-size: 0; }
+.game:has(.game__panel:not(.is-good, .is-reveal)) .is-cachee span::before { content: '?'; font-size: 1.5rem; }
+.noms { grid-column: 2; display: flex; }
+.noms span { flex: 1; text-align: center; font: 700 0.92rem/1.6 'Nunito', sans-serif; }
+.noms b { display: block; font: 800 1.2rem/1.1 'Baloo 2', sans-serif; }
+.releve + .diag { padding-top: 18px; }
+.monter { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
+.monter :is(.option, .btn) { min-height: 56px; margin: 0; padding: 0 8px; }
+.monter .btn:disabled { opacity: 0.45; }
+.monter output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Les réponses de l'enquête : celles qui sont déjà comptées s'effacent */
+.reponses { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.reponses li { display: grid; place-items: center; height: 38px; border: 2px solid #d9b95c; border-radius: 8px; background: #fff8dc; font: 800 1.25rem/1 'Baloo 2', sans-serif; }
+.reponses:has(+ .releve [data-i='0']:not(:empty)) [data-n='0'], .reponses:has(+ .releve [data-i='1']:not(:empty)) [data-n='1'],
+.reponses:has(+ .releve [data-i='2']:not(:empty)) [data-n='2'], .reponses:has(+ .releve [data-i='3']:not(:empty)) [data-n='3'] { border-style: dashed; border-color: #a99fce; background: #eeeaf6; color: #6a6090; }
+@media (max-height: 640px) {
+  .releve :is(td, th) { height: 38px; } .releve tr:first-child :is(td, th) { height: 26px; } .game--donnees .releve b { min-height: 36px; }
+  .feuille { --pris: 88px; padding-bottom: 4px; } .feuille header { margin-bottom: 4px; } .feuille h2 { font-size: 0.95rem; } .diag { padding-top: 10px; } .releve + .diag { padding-top: 12px; } .reponses li { height: 32px; } .game--donnees .game__stage { gap: 5px; }
+  .feuille:has(+ .reponse) { --pris: 134px; } .feuille:has(+ .reponse > :nth-child(2)) { --pris: 184px; } .feuille:has(.releve) { --pris: 172px; } .feuille:has(.noms b) { --pris: 110px; }
+}
+@media (max-width: 340px) { .releve.cp-cases { font-size: 1.1rem; } .releve th { font-size: 0.88rem; } .releve th[scope='row'] { padding: 0 5px; } .game--donnees .options--cp:not(.options--chiffres) .option { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) { .baton { transition: none; } }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }

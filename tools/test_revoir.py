@@ -28,6 +28,13 @@ PAGE = """() => {
       all('[data-v]').filter((e, i) => (ok ? 'ok' in e.dataset : !i)).forEach((e) => e.click());
       return one('[data-pay]').click();
     }
+    if (one('[data-haut]')) { // des barres à monter : à la bonne hauteur, ou un cran à côté
+      const reste = () => a - one('.is-ici').dataset.h;
+      while (reste()) one(`[data-d="${Math.sign(reste())}"]`).click();
+      if (!ok) one(`[data-d="${a > 9 ? -1 : 1}"]`).click();
+      one('[data-haut]').click();
+      return ok && !one('.sheet.is-open') && window.answer(true);
+    }
     if (one('[data-check]')) return one('[data-check]').click();
     all('.option').find((o) => good(o) === ok).click();
     if (ok && one('.cp-cases, .options--etapes') && !one('.sheet.is-open')) window.answer(true); // étiquettes : jusqu'à la dernière

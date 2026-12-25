@@ -14,14 +14,15 @@ import { LEVELS as GEOMETRIE, CHAPTERS as CH_GEOMETRIE } from './ce2/geometrie.j
 import { LEVELS as LECTURE, CHAPTERS as CH_LECTURE } from './ce2/lecture.js';
 import { LEVELS as VOCABULAIRE, CHAPTERS as CH_VOCABULAIRE } from './ce2/vocabulaire.js';
 import { LEVELS as OPERATIONS, CHAPTERS as CH_OPERATIONS } from './ce2/operations.js';
+import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
 import { findItem } from './mahana.js';
 import { classeOf } from './store.js';
 
 const allDone = (p, L) => L.every((l) => p.levels[l.id]?.stars);
 const chapterDone = (p, L, CH) => CH.some((c) => allDone(p, L.filter((l) => l.chapter === c.id)));
 // Un monde où tous les niveaux ont leurs 3 étoiles (l.world est posé par worlds.js)
-// Une fonction : operations.js dessine une amie, et amis.js importe ce fichier-ci
-const tous = () => [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES, ...GEOMETRIE, ...LECTURE, ...VOCABULAIRE, ...OPERATIONS];
+// Une fonction : operations.js et donnees.js dessinent une amie, et amis.js importe ce fichier-ci
+const tous = () => [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES, ...GEOMETRIE, ...LECTURE, ...VOCABULAIRE, ...OPERATIONS, ...DONNEES];
 const mondeEnOr = (p) => [...new Set(tous().map((l) => l.world))].some((w) => tous().filter((l) => l.world === w).every((l) => p.levels[l.id]?.stars >= 3));
 const bought = (p) => p.owned.filter((id) => (findItem(id)?.price || 0) > 0);
 
@@ -53,6 +54,7 @@ export const BADGES = [
   { id: 'porte-lanterne', classe: 'CE2', emoji: '🏮', name: 'Porte-lanterne', desc: 'Finir un chapitre de la Veillée des Lucioles', test: (p) => chapterDone(p, LECTURE, CH_LECTURE) },
   { id: 'cameleon', classe: 'CE2', emoji: '🦎', name: 'Drôle de caméléon', desc: 'Finir un chapitre de l\'Atelier du Caméléon', test: (p) => chapterDone(p, VOCABULAIRE, CH_VOCABULAIRE) },
   { id: 'beau-plongeon', classe: 'CE2', emoji: '💦', name: 'Beau plongeon', desc: 'Finir un chapitre de la Cascade des Opérations', test: (p) => chapterDone(p, OPERATIONS, CH_OPERATIONS) },
+  { id: 'oeil-de-chouette', classe: 'CE2', emoji: '🔭', name: 'Œil de chouette', desc: 'Finir un chapitre de l\'Observatoire des Chouettes', test: (p) => chapterDone(p, DONNEES, CH_DONNEES) },
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de maths', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de français', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
   { id: 'petit-perroquet', classe: 'CP', emoji: '🦜', name: 'Petit perroquet', desc: "Finir un chapitre d'anglais", test: (p) => chapterDone(p, ANGLAIS_CP, CH_ANGLAIS_CP) },
