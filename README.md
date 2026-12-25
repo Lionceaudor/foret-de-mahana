@@ -25,11 +25,11 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   et *Calculer malin* (soustraire jusqu'à 18 · aller à la dizaine suivante · ajouter ou enlever des dizaines · ajouter 9 · additions à deux chiffres · passer par la dizaine · casser une dizaine · moitié de 46 · addition posée).
 - **Le Potager de Mahana** : *Mesurer* (euros · heure pile · règle en centimètres · mètre ou centimètre · plus cher, moins cher · préparer une somme · rendre la monnaie), *Formes et places* (formes · solides · rang dans une file · gauche, droite, au-dessus, en dessous · faces du cube et du pavé · points alignés et quadrillage · chemin fléché)
   et *Le temps qui passe* (jours · hier et demain · mois · saisons · calendrier · agenda de Mahana, avec les amis déjà gagnés).
-- **La Cabane des Mots** : *Les sons* (même premier son · première lettre · compter les syllabes · première syllabe),
+- **La Cabane des Mots** : *Les sons* (même premier son · première lettre · compter les syllabes · première syllabe · accents · les deux sons du c, du g et du s · n ou m),
   *Je lis* (mots simples · mots avec ou, on, ch, eau · mots-outils) et *L'alphabet* (ordre des lettres · ordre alphabétique).
 - **Le Nid des Histoires** : *Je lis des phrases* (image ↔ phrase · vrai ou faux · mot manquant · petites histoires ; la voix ne lit la phrase qu'après la réponse)
-  et *J'écris* (étiquettes à toucher dans l'ordre : lettres, puis ou/on/ch/eau, puis les mots d'une phrase).
-- **Le Terrier des Mots Malins** : *Un, une, des* (genre · nombre · féminin des adjectifs · pluriel du verbe) et *Jouer avec les mots* (familles · contraires · être et avoir au présent).
+  et *J'écris* (étiquettes à toucher dans l'ordre : lettres, puis ou/on/ch/eau, puis les mots d'une phrase · point, question ou exclamation · phrase avec « ne… pas »).
+- **Le Terrier des Mots Malins** : *Un, une, des* (genre · nombre · féminin des adjectifs · pluriel du verbe · fins avec tu, nous, vous · nom, verbe, adjectif) et *Jouer avec les mots* (familles · contraires · être et avoir au présent · synonymes · décoller et recoller · lettre muette).
 - **L'Île aux Perroquets** (anglais) : *Numbers* (1 à 10), *Colours*, *My body* ; dans chaque chapitre : je découvre · j'écoute · le jeu du chapitre
   (« How many? », « What colour? », « Show me! ») · memory des sons. Tout se joue à l'oreille, le mot anglais n'est écrit qu'une fois la réponse trouvée.
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
@@ -111,6 +111,7 @@ js/anglais/body.js                          les enfants dessinés en SVG, style 
 js/anglais/voice.js                         voix du jeu : lit les fichiers audio de voix/ (la voix du téléphone en secours)
 voix/fr, voix/en                            une phrase ou un mot par fichier MP3, gardé sur le téléphone dès qu'il a servi
 js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, fabrication des questions
+js/cp/francais2.js                          la suite des questions de français du CP (accents, points, fins des verbes, synonymes)
 js/cp/maths2.js                             la suite des questions de maths du CP (ligne des nombres, enquêtes, calcul par étapes, prix, chemins)
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
