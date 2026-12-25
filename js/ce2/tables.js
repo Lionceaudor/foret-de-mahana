@@ -1,8 +1,7 @@
 // Le Bois des Multiplications (CE2) : les doubles, le sens de la multiplication, puis les tables de 2 à 10 dans les deux sens.
 // D'après le programme de mathématiques du cycle 2 (2024). Pas encore de signe ÷, pas de chronomètre.
 // Les questions passent par le moteur du CP (cp/game.js).
-import { pick, rand, shuffle, dots } from '../cp/pics.js';
-import { num, numOptions } from '../cp/maths.js';
+import { pick, rand, shuffle, dots, num, numOptions } from '../cp/pics.js';
 
 export const CHAPTERS = [
   { id: 'doubles', emoji: '👯', title: 'Les doubles', subtitle: 'Deux fois le même nombre' },

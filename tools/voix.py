@@ -41,7 +41,10 @@ COLLECT = """async () => {
     for (let calm = 0; calm < 30000; calm++) {
       const q = l.make([]); news = 0;
       [q.say, q.short, q.audio, q.good.say].forEach((t) => add(t));
-      q.options.forEach((o) => { if (q.optSay) add(o.say); if (!o.correct) add(q.hint(o.key).say); });
+      q.options.forEach((o) => { if (q.optSay) add(o.say); if (!o.correct && !q.order) add(q.hint(o.key).say); });
+      (q.order || []).forEach((_, i) => add(q.hint(null, i).say)); // un indice par case
+      (q.stage.match(/data-part="[^"]+/g) || []).forEach((x) => add(q.hint(x.slice(11)).say)); // le dessin à toucher
+      if (q.tray) for (let n = 1; n < 70; n++) add(q.hint(n).say); // la somme posée
       if (news) calm = 0;
     }
   }

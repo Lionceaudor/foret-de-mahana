@@ -18,10 +18,12 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
 ### CP (consignes lues par la voix française du jeu : l'enfant ne sait pas encore lire)
 
 - **La Prairie des Nombres** : compter jusqu'à 20 · dizaines et unités, 23 ≠ 32 · nombres en lettres jusqu'à 20 puis 50 ·
-  comparer avec <, >, = · avant, après, entre · ranger 5 nombres · compter de 2 en 2 et de 10 en 10.
-- **Le Verger des Calculs** : *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute · problèmes en deux étapes · partager)
-  et *Calculer malin* (soustraire jusqu'à 18 · aller à la dizaine suivante · ajouter ou enlever des dizaines · ajouter 9 · additions à deux chiffres).
-- **Le Potager de Mahana** : *Mesurer* (euros · heure pile · règle en centimètres), *Formes et places* (formes · solides · rang dans une file · gauche, droite, au-dessus, en dessous)
+  comparer avec <, >, = · avant, après, entre · ranger 5 nombres · compter de 2 en 2 et de 10 en 10 ;
+  *La ligne des nombres* (placer un nombre · compter à l'envers · rangs jusqu'au vingtième · suites de formes)
+  et *J'enquête* (compter des réponses · remplir un tableau · lire des barres · les faire monter).
+- **Le Verger des Calculs** : *Calculer* (tables d'addition à trou jusqu'à 10 puis 20 · doubles · moitiés · ajouter ou enlever 10 · petits problèmes lus à voix haute · problèmes en deux étapes · partager · trouver une part)
+  et *Calculer malin* (soustraire jusqu'à 18 · aller à la dizaine suivante · ajouter ou enlever des dizaines · ajouter 9 · additions à deux chiffres · passer par la dizaine · casser une dizaine · moitié de 46 · addition posée).
+- **Le Potager de Mahana** : *Mesurer* (euros · heure pile · règle en centimètres · mètre ou centimètre · plus cher, moins cher · préparer une somme · rendre la monnaie), *Formes et places* (formes · solides · rang dans une file · gauche, droite, au-dessus, en dessous · faces du cube et du pavé · points alignés et quadrillage · chemin fléché)
   et *Le temps qui passe* (jours · hier et demain · mois · saisons · calendrier · agenda de Mahana, avec les amis déjà gagnés).
 - **La Cabane des Mots** : *Les sons* (même premier son · première lettre · compter les syllabes · première syllabe),
   *Je lis* (mots simples · mots avec ou, on, ch, eau · mots-outils) et *L'alphabet* (ordre des lettres · ordre alphabétique).
@@ -109,6 +111,7 @@ js/anglais/body.js                          les enfants dessinés en SVG, style 
 js/anglais/voice.js                         voix du jeu : lit les fichiers audio de voix/ (la voix du téléphone en secours)
 voix/fr, voix/en                            une phrase ou un mot par fichier MP3, gardé sur le téléphone dès qu'il a servi
 js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, fabrication des questions
+js/cp/maths2.js                             la suite des questions de maths du CP (ligne des nombres, enquêtes, calcul par étapes, prix, chemins)
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
