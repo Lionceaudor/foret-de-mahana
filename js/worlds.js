@@ -17,6 +17,7 @@ import { LEVELS as GEOMETRIE, CHAPTERS as CH_GEOMETRIE } from './ce2/geometrie.j
 import { LEVELS as LECTURE, CHAPTERS as CH_LECTURE } from './ce2/lecture.js';
 import { LEVELS as VOCABULAIRE, CHAPTERS as CH_VOCABULAIRE } from './ce2/vocabulaire.js';
 import { LEVELS as OPERATIONS, CHAPTERS as CH_OPERATIONS } from './ce2/operations.js';
+import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
 import { CATALOG } from './mahana.js';
 
@@ -48,6 +49,8 @@ export const WORLDS = [
     levels: TABLES, chapters: CH_TABLES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'operations', classe: 'CE2', emoji: '💦', name: 'La Cascade des Opérations', topic: 'Multiplier et diviser', short: 'Opérations', color: '#0d5f86', open: true,
     levels: OPERATIONS, chapters: CH_OPERATIONS, lesson: cp.renderLesson, game: cp.renderGame },
+  { id: 'donnees', classe: 'CE2', emoji: '🔭', name: 'L\'Observatoire des Chouettes', topic: 'Tableaux et diagrammes', short: 'Tableaux', color: '#5a4c9c', open: true,
+    levels: DONNEES, chapters: CH_DONNEES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'monnaie', classe: 'CE2', emoji: '🌰', name: 'Le Marché des Écureuils', topic: 'La monnaie', color: '#b5305f', open: true,
     levels: MONNAIE, chapters: CH_MONNAIE, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'conjugaison', classe: 'CE2', emoji: '🦋', name: 'Le Jardin des Verbes', topic: 'Conjugaison', color: '#8b429c', open: true,

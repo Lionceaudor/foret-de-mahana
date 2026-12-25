@@ -9,7 +9,7 @@ SRC, OUT, LISTE = pathlib.Path(sys.argv[1]), ROOT / 'img/emojis', ROOT / 'js/emo
 # drapeaux, ou un symbole suivi de ses variantes (couleur ️, symboles liés par un ZWJ)
 ONE = '[\u2194-\u2bff\U0001F000-\U0001FAFF]\ufe0f?'
 RX = re.compile(f'[\U0001F1E6-\U0001F1FF]{{2}}|{ONE}(?:\u200d{ONE})*')
-TEXTE = set('✔✖▶★✦✕➜⌫↔♪−')  # restent du texte, dans la couleur du bouton
+TEXTE = set('✔✖▶▲▼★✦✕➜⌫↔♪−')  # restent du texte, dans la couleur du bouton
 
 found = {e for f in ROOT.glob('js/**/*.js') if f != LISTE for e in RX.findall(re.sub(r'^\s*//.*', '', f.read_text(), flags=re.M))} - TEXTE
 code = lambda e: '-'.join(f'{ord(c):x}' for c in e)

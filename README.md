@@ -70,12 +70,14 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   et *La grande enquête* (trois niveaux avec une histoire plus longue). On lit le texte seul, puis il reste visible pendant les questions ; après une erreur, des lucioles éclairent la phrase à relire. Sans voix.
 - **La Cascade des Opérations** (multiplier et diviser) : *Multiplier de tête* (× 4 et × 8 par doubles · 9 × 40 · 23 × 7 · multiples de 25), *Multiplication posée* (sans retenue · avec retenue · par deux chiffres),
   *Diviser* (partager · l'inverse de la multiplication · avec les tables) et *Le grand plongeon* (choisir l'opération · fois plus, fois moins). Un bassin se remplit à chaque bonne réponse.
+- **L'Observatoire des Chouettes** (tableaux et diagrammes) : *Les tableaux* (lire une case · compléter une ligne · trouver un total), *Les diagrammes en barres* (lire une barre · la tirer au doigt jusqu'au bon nombre · choisir l'échelle)
+  et *Les enquêtes* (compter les réponses · passer du tableau au diagramme · problèmes sur un diagramme).
 - **L'Atelier du Caméléon** (vocabulaire) : *Devant le mot* (le contraire · refaire, défaire · deviner le sens), *La famille du mot* (trouver la famille · ajouter une fin · le mot caché)
   *Pareil ou contraire* (synonymes · contraires · ranger trois mots du plus faible au plus fort), *Le mot précis* (mot général · page du dictionnaire · plusieurs sens),
   *Pour de vrai ou en image* (sens propre ou figuré · expressions · comparaisons) et *À qui je parle ?* (choisir sa phrase · du familier au courant · familier, courant, soutenu). Un caméléon prend la couleur du mot quand la réponse est donnée. Sans voix.
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 43 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 44 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -121,6 +123,7 @@ js/ce2/geometrie.js                         Chantier des Castors : chapitres, ni
 js/ce2/dessins.js, symetrie.js, solides.js     ses outils de dessin, puis les questions sur la symétrie et les solides
 js/ce2/lecture.js, textes.js, enquetes.js, page.js  Veillée des Lucioles : chapitres et niveaux, textes et questions, page à lire (mots à toucher, phrases éclairées)
 js/ce2/operations.js                        Cascade des Opérations : chapitres, niveaux, questions, multiplication posée, dessins des bassins
+js/ce2/donnees.js                           Observatoire des Chouettes : chapitres, niveaux, questions, dessins des tableaux et des diagrammes
 js/ce2/vocabulaire.js, mots.js              Atelier du Caméléon : chapitres, niveaux et questions, puis la liste des mots
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
 tools/voix.py                               à relancer après un changement de texte lu à voix haute : fabrique les MP3 manquants avec Piper
@@ -138,6 +141,7 @@ tools/check_mesures.py                      idem pour les mesures (et recalcule 
 tools/check_geometrie.py                    idem pour la géométrie (et remesure les réponses sur le dessin)
 tools/check_lecture.py                      idem pour la lecture (et vérifie les phrases à éclairer et les mots à toucher)
 tools/check_operations.py                   idem pour la multiplication et la division
+tools/check_donnees.py                      idem pour les tableaux et les diagrammes (et remesure les barres sur le dessin)
 tools/check_vocabulaire.py                  idem pour le vocabulaire (une seule bonne réponse, aucun mot en double)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas

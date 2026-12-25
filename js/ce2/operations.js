@@ -14,19 +14,19 @@ export const CHAPTERS = [
 ];
 
 // Un calcul ne se coupe pas en fin de ligne
-const colle = (t) => t.replace(/ ([×÷+−=]) /g, '\u00a0$1\u00a0');
+export const colle = (t) => t.replace(/ ([×÷+−=]) /g, '\u00a0$1\u00a0');
 const ecrit = (x) => (typeof x === 'number' ? nombre(x) : x); // 2 400
-const b = (x) => `<b>${x}</b>`;
+export const b = (x) => `<b>${x}</b>`;
 
 // Toutes les questions se jouent pareil : des cases à remplir dans l'ordre. aides : un indice par case
-const question = (goal, stage, order, options, aides, good) => ({
+export const question = (goal, stage, order, options, aides, good) => ({
   say: '', goal: colle(goal), stage, order: order.map(ecrit), answer: order.map(ecrit).join(' '), options,
   good: { html: colle(good) }, hint: (_, i) => ({ html: colle(aides[i]) }),
 });
 // Les réponses : tout ce qu'il faut poser, et des pièges pour arriver à quatre
-const reponses = (order, faux, tour) => shuffle([...new Set([...order, ...faux.filter((x) => x > 0)])].slice(0, 4)).map(ecrit).map((x) => ({ key: x, html: x, tour }));
+export const reponses = (order, faux, tour) => shuffle([...new Set([...order, ...faux.filter((x) => x > 0)])].slice(0, 4)).map(ecrit).map((x) => ({ key: x, html: x, tour }));
 
-const kase = (i) => `<b data-i="${i}"></b>`;
+export const kase = (i) => `<b data-i="${i}"></b>`;
 const bassin = (x, style = '') => `<div class="bassin ${typeof x === 'number' || /×/.test(x) ? 'is-plein' : ''}" style="${style}">${x}</div>`;
 const chute = (t, style = '') => `<div class="chute" style="${style}"><span>${t}</span></div>`;
 const nalu = () => amiSVG(amiOf('nalu'), 58);
