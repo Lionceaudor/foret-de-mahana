@@ -173,7 +173,7 @@ function quelMoment() {
     layout: 'three',
     options: ['passé', 'présent', 'futur'].map((k) => ({ key: k, html: `<span class="cp-word cp-word--opt">${label[k]}</span>`, correct: k === ans })),
     answer: ans,
-    good: { html: `<b>${verb}</b> : c'est ${le(tense)}, ${ans === 'passé' ? 'dans le passé' : ans === 'futur' ? 'dans le futur' : 'maintenant'}.`, say: `${verb} : c'est ${le(tense)}.` },
+    good: { html: `<b>${verb}</b> : c'est ${le(tense)}, ${ans === 'passé' ? 'dans le passé' : ans === 'futur' ? 'plus tard' : 'maintenant'}.`, say: `${verb} : c'est ${le(tense)}.` },
     hint: () => ({ html: `Ajoute « hier », « maintenant » ou « demain » devant la phrase : lequel sonne juste ?` }),
   };
 }

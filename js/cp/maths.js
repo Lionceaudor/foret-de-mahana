@@ -328,7 +328,7 @@ const PROBLEMS = [
   () => { const t = rand(8, 16), f = rand(2, t - 3);
     return { e: '🧒', text: `Dans la classe, il y a ${t} enfants. ${f} enfants sont des filles. Combien y a-t-il de garçons ?`, ans: t - f, calc: `${t} − ${f} = ${t - f}`, traps: [t + f, f, t] }; },
   () => { const [k] = pick(KIDS); const [k2] = pick(KIDS.filter((x) => x[0] !== k)); const a = rand(4, 10), b = rand(2, 6);
-    return { e: '🃏', text: `${k} a ${a} cartes. ${k2} a ${b} cartes de plus| que ${k}. Combien de cartes a ${k2} ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a - b, b, a] }; },
+    return { e: '🃏', text: `${k} a ${a} cartes. ${k2} a ${b} cartes de plus| ${/^[AI]/.test(k) ? 'qu\'' : 'que '}${k}. Combien de cartes a ${k2} ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a - b, b, a] }; },
   () => { const n = rand(2, 4), each = rand(2, 5);
     return { e: '🍪', text: `Il y a ${n} assiettes. Sur chaque assiette, il y a ${each} biscuits. Combien de biscuits y a-t-il en tout ?`, ans: n * each, calc: `${Array(n).fill(each).join(' + ')} = ${n * each}`, traps: [n + each, n, each] }; },
   () => { const [k] = pick(KIDS); const a = rand(2, 5) * 10, b = rand(1, 9);
@@ -585,11 +585,11 @@ const OBJETS = [['⚽', 'le ballon', 'boule'], ['🌍', 'la Terre', 'boule'], ['
 
 function solides() {
   if (Math.random() < 0.6) return reconnaitre(NOMS_SOLIDES, solide, 'ce solide');
-  const [e, objet, n] = pick(OBJETS);
+  const [e, objet, n] = pick(OBJETS), a = objet.replace(/^(le )?/, (le) => (le ? 'au ' : 'à '));
   const set = shuffle([n, ...shuffle(Object.keys(NOMS_SOLIDES).filter((k) => k !== n)).slice(0, 3)]);
   return {
-    say: `Quel solide ressemble à : ${objet} ?`,
-    goal: `Quel solide ressemble à ${objet} ?`,
+    say: `Quel solide ressemble ${a} ?`,
+    goal: `Quel solide ressemble ${a} ?`,
     stage: `<div class="cp-pic"><span class="pic-emoji">${e}</span></div>`,
     layout: 'pics',
     options: set.map((k) => ({ key: k, html: `<span class="opt-pic">${solide(k)}</span>`, correct: k === n })),
