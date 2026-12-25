@@ -87,7 +87,7 @@ export function pointFinal() {
 }
 
 const QUI = ['Le chat:🐱', 'Le chien:🐶', 'Le lapin:🐰', 'La poule:🐔', 'Le loup:🐺', 'La souris:🐭'].map((x) => x.split(':'));
-const FAIT = [['dort', ''], ['chante', ''], ['danse', ''], ['saute', ''], ['mange', 'la salade'], ['regarde', 'la lune'], ['porte', 'un chapeau'], ['joue', 'au ballon']];
+const FAIT = [['dort', ''], ['chante', ''], ['danse', ''], ['saute', ''], ['mange', 'la salade'], ['regarde', 'la lune'], ['porte', 'le panier'], ['joue', 'au ballon']];
 export function nePas() {
   const [qui, e] = pick(QUI), [v, suite] = pick(FAIT), order = suite ? [qui, 'ne', v, 'pas', `${suite}.`] : [qui, 'ne', v, 'pas.'], oui = `${qui} ${v}${suite && ` ${suite}`}.`, non = order.join(' ');
   return {
