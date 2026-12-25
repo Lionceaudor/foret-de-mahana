@@ -32,7 +32,7 @@ async def play(b, classe, part):
         assert bas <= 640, f'{lid} : réponses hors de l\'écran ({bas} px)'
         coupees = await pg.evaluate("[...document.querySelectorAll('.option')].filter(o => o.scrollHeight > o.clientHeight + 2).length")
         assert not coupees, f'{lid} : {coupees} réponses débordent de leur bouton'
-        for i in range(80):
+        for i in range(160):  # une multiplication à deux chiffres a jusqu'à dix cases, huit fois
             if await pg.locator('.end').count(): break
             if lid in ('heure-1', 'ce2-mu-table-2') and i == 0: await shot(lid)
             await pg.locator('[data-solve]').evaluate('e => e.click()')
