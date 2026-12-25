@@ -25,4 +25,5 @@ async def main():
           return [n + ' questions testées', pb.length + ' problèmes', ...pb.slice(0, 5)];
         }""")
         print(r); await b.close()
+        assert '0 problèmes' in r
 asyncio.run(main())

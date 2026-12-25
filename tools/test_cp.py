@@ -2,7 +2,7 @@
 (avec une erreur volontaire), captures d'écran, voix française vérifiée, puis migration d'un ancien profil en CE2.
 Usage : uv run --with playwright python tools/test_cp.py [url] [dossier] [0/4]   (serveur local lancé sur le port 8765)"""
 import sys, asyncio, pathlib, json
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, TimeoutError
 
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8765/'
 OUT = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/fb-cp'); OUT.mkdir(parents=True, exist_ok=True)
@@ -65,8 +65,9 @@ async def main():
             await pg.click('[data-play]'); await pg.wait_for_timeout(400)
             for qi in range(14):
                 if await pg.locator('.end').count(): break
-                said = await pg.evaluate('window.__said.slice(-1)[0]')
-                if not said or not said.startswith('voix/en/' if lid.startswith('cp-en-') else 'voix/fr/'): problems.append(f'{lid} : consigne pas lue ({said})')  # au CP, la consigne d'anglais finit par le mot anglais
+                langue = 'en' if lid.startswith('cp-en-') else 'fr'  # au CP, la consigne d'anglais finit par le mot anglais
+                try: await pg.wait_for_function('(d) => window.__said.at(-1)?.startsWith(d)', arg=f'voix/{langue}/', timeout=3000)
+                except TimeoutError: problems.append(f"{lid} : consigne pas lue ({await pg.evaluate('window.__said.at(-1)')})")
                 if qi == 0: await shot(f'20-{lid}-question')
                 ans = await pg.get_attribute('[data-stage]', 'data-answer')
                 opts = pg.locator('.option[data-key], [data-part]')
@@ -122,5 +123,6 @@ async def main():
         print('PROBLÈMES:', problems or 'aucun')
         print('ERREURS:', errors or 'aucune')
         await b.close()
+        assert not problems and not errors
 
 asyncio.run(main())
