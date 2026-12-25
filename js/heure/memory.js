@@ -16,7 +16,7 @@ function makeBoard() {
     let h, m;
     do { h = 1 + Math.floor(Math.random() * 12); m = pick([0, 15, 30, 45, 15, 45, 10, 20, 40, 50]); } while (used.has(`${h}:${m}`) || used.has(`h${h}`));
     used.add(`${h}:${m}`); used.add(`h${h}`); // heures toutes différentes : on lit vraiment les deux aiguilles
-    const pm = h < 8 && Math.random() < 0.5; // certains réveils affichent l'heure de l'après-midi
+    const pm = h < 8 && Math.random() < 0.5; // certains réveils affichent l'heure de l'après-midi ou du soir
     cards.push({ pair: i, kind: 'clock', h, m });
     cards.push({ pair: i, kind: 'digital', h, m, d: pm ? h + 12 : h });
   }
@@ -73,7 +73,7 @@ export function renderMemory(root, level, p, nav, replay) {
           S.progress(found / (BOARDS * PAIRS));
           const dig = a.c.kind === 'digital' ? a.c : b.c;
           S.say(dig.d !== dig.h
-            ? `<b>${pick(PRAISE)}</b> ${pad(dig.d)}:${pad(dig.m)}, c'est bien ${written(dig.h, dig.m)} de l'après-midi !`
+            ? `<b>${pick(PRAISE)}</b> ${pad(dig.d)}:${pad(dig.m)}, c'est bien ${written(dig.h, dig.m)} ${dig.h < 6 ? 'de l\'après-midi' : 'du soir'} !`
             : `<b>${pick(PRAISE)}</b> Il est ${written(dig.h, dig.m)} !`);
           busy = false;
           if (!pairsLeft) {
