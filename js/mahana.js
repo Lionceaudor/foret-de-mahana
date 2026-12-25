@@ -345,7 +345,7 @@ const panda = (F) => (k, m) => ({ head: F.face, limb: F.dark, band: F.dark, pad:
 // hat / eyes / neck : un objet par onglet (look(p) les donne pour un joueur). Sans rien : la feuille de bambou.
 export function mahanaSVG({ mood, hat, eyes: glasses, neck, fur = 'noir', size = 120, corps } = {}) {
   if (hat === undefined && glasses === undefined && neck === undefined) hat = 'feuille';
-  return peluche(panda(furOf(fur)), { mood, size, corps, cls: 'mahana', label: 'Mahana le panda', tenue: accessory(neck) + accessory(glasses) + accessory(hat) });
+  return peluche(panda(furOf(fur)), { mood, size, corps, cls: 'mahana', label: 'Mahana la panda', tenue: accessory(neck) + accessory(glasses) + accessory(hat) });
 }
 
 // Le coffre au bout de chaque chapitre ; ouvert, le couvercle basculé en arrière montre son intérieur, derrière les pièces

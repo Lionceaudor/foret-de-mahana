@@ -44,7 +44,7 @@ export function renderReview(root, p, nav) {
     markDay(p);
     const fresh = checkBadges(p), amis = checkAmis(p);
     save();
-    const msg = left ? `Bravo d'avoir réessayé ! Il reste ${left} question${left > 1 ? 's' : ''} à revoir.` : 'Tu as corrigé toutes tes erreurs ! Mahana est très fier de toi !';
+    const msg = left ? `Bravo d'avoir réessayé ! Il reste ${left} question${left > 1 ? 's' : ''} à revoir.` : 'Tu as corrigé toutes tes erreurs ! Mahana est très fière de toi !';
     root.innerHTML = `
     <div class="screen end">
       <div class="end__mahana decor decor--${p.decor}">${mahanaSVG({ mood: 'cheer', ...look(p), size: 180, corps: true })}</div>

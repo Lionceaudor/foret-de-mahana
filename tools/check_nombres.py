@@ -35,6 +35,7 @@ async def main():
           const probleme = (q, s) => {
             const p = s.querySelector('p').textContent.replace(/\\u2060/g, ''), dits = (p + ' 2 3').match(/\\d+/g).map(Number);
             vues[p.replace(/\\d+/g, '#').replace(/Bao|Lani|Hina|Nalu|Momo|Koa/g, 'X').replace(/images|coquillages|étoiles|châtaignes|livres|fraises/g, 'O')] ??= p + ' → ' + el(q.good.html.replace(/<br>/g, ' ; ')).textContent;
+            if (/Mahana.*((?<!-)\\bil (?!lui)|(?<!reste-t)-il\\b)/i.test(p)) return false; // Mahana est une fille partout dans le jeu
             const connus = new Set(dits);
             const ok = q.good.html.split('<br>').every((l) => { // chaque calcul est juste et part de nombres connus
               const m = el(l).textContent.replace(/^\\S+ : /, '').match(/^([\\d\\s+−×]+)=\\s*(\\d+)/);
