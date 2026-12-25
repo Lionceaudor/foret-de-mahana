@@ -46,8 +46,26 @@ async def main():
             const t = s.querySelector('table');
             return ok && Number(el(q.good.html).querySelector('b').textContent.match(/\\d+/)[0]) === Number(q.order ? q.order[1] : q.answer) && (!t || t.querySelectorAll('tr + tr td').length === Number(q.answer));
           };
+          // Les mots du calcul : on refait le calcul dit en toutes lettres
+          const motsJustes = (q, s, goal) => {
+            const t = s.textContent, d = (t.match(/\\d+/g) || []).map(Number), op = /somme/i.test(t) ? '+' : /différence/i.test(t) ? '−' : '×', dit = d[0] + op + d[1];
+            if (/multiple de\\s\\d/.test(goal)) { const k = +goal.match(/\\d+/)[0]; return q.options.every((o) => (o.key % k === 0) === o.correct); }
+            if (/phrase/.test(goal)) return q.options.every((o) => (d[0] % o.key === 0) === o.correct);
+            if (/jaune/.test(goal)) {
+              const [g, r] = t.split('='), j = s.querySelector('mark'), bout = !j.nextSibling?.textContent.includes('=') && t.trim().endsWith(j.textContent) && j === j.parentElement.lastChild;
+              return total(g) === int(r) && q.answer === (g.includes('×') ? (bout ? 'le produit' : 'un facteur') : bout ? (g.includes('+') ? 'la somme' : 'la différence') : 'un terme');
+            }
+            const [g, r] = el(q.good.html).textContent.split(' : ')[1].split('=');
+            return total(g) === int(r) && total(dit) === int(r) && int(q.good.html.match(/est <b>([^<]+)/)[1]) === int(r) && (/Quel calcul/.test(goal) ? q.answer.replace(/\\s/g, '') === dit : int(q.answer) === int(r));
+          };
           const fraction = (q, s, goal) => {
             const parts = [...s.querySelectorAll('.ce2-part')].map(part), fs = fracs(s), mots = { demi: 2, tiers: 3, quart: 4, cinquième: 5, sixième: 6, huitième: 8, dixième: 10, douzième: 12 };
+            if (/Recoupe/.test(goal)) {
+              const [un, deux] = [...s.querySelectorAll('.cp-calc')], cases = [...s.querySelectorAll('b[data-i]')];
+              cases.forEach((c, i) => { c.textContent = q.order[i]; });
+              const v = [un.textContent, ...deux.textContent.split('=').slice(1)].map(total);
+              return cases.length === 2 && pres(v[0], v[1]) && pres(v[1], v[2]) && v[2] > 0 && v[2] <= 1 && q.options.filter((o) => q.order.includes(o.key)).length === 2;
+            }
             if (/Quelle part/.test(goal)) return parts[0] === q.answer;
             if (/Quel dessin/.test(goal)) return fs[0] === q.answer && q.options.every((o) => part(el(o.html)) === o.key);
             if (/Écris/.test(goal)) { const [, k, n] = s.textContent.match(/(\\d+)\\s(tiers|[a-zè]+?)s?$/); return q.answer === k + '/' + mots[n]; }
@@ -74,6 +92,7 @@ async def main():
             const s = el(q.stage), txt = s.textContent, goal = el(q.goal).textContent;
             if (s.querySelector('.ce2-posee')) return posee(q);
             if (s.querySelector('.cp-problem')) return probleme(q, s);
+            if (id.startsWith('ce2-nb-mots')) return motsJustes(q, s, goal);
             if (/bande bleue/.test(goal)) { const [u, k, d] = q.answer.split(' ').map(Number), large = Number(s.querySelector('rect').getAttribute('width')) / 140; return pres(large, u + k / d) && q.options.filter((o) => { const [a, x, y] = o.key.split(' ').map(Number); return pres(a + x / y, large); }).length === 1; }
             if (s.querySelector('.ce2-frac') && s.querySelector('.blank--sign')) { const [x, y] = fracs(s).map(quot); return (pres(x, y) ? 0 : Math.sign(x - y)) === Number(q.answer); }
             if (s.querySelector('.ce2-frac, .ce2-part') || id === 'ce2-nb-fraction') return fraction(q, s, goal);
@@ -111,7 +130,7 @@ async def main():
                 const txt = el([q.goal, q.stage, q.good.html, ...hints, ...q.options.map((o) => o.html)].join(' ').replace(/</g, ' <')).textContent;
                 if (hints.some((h) => !h) || /undefined|NaN|null|÷|\\d[.,]\\d|-\\d/.test(txt)) bad('texte');
                 const egal = el(q.good.html).textContent.split('=').map(val);
-                if (egal.length === 2 && !/ce2-frac|unité|ième|quart|tiers|demi|cp-/.test(q.good.html) && !q.stage.includes('cp-problem') && egal[0] !== egal[1]) bad('explication fausse');
+                if (egal.length === 2 && !l.id.startsWith('ce2-nb-mots') && !/ce2-frac|unité|ième|quart|tiers|demi|cp-/.test(q.good.html) && !q.stage.includes('cp-problem') && egal[0] !== egal[1]) bad('explication fausse');
                 if (q.fill !== undefined && (q.stage.match(/class="blank/g) || []).length !== 1) bad('un seul trou');
               }
             }

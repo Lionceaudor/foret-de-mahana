@@ -44,18 +44,18 @@ L'accueil n'affiche que les mondes de la classe du joueur.
   - *Numbers* 1 à 20 (6 étapes, dont « How many? ») · *Colours* (5 étapes, dont « What colour is it? ») · *Animals* (5 étapes, dont « What's this? »)
   - Le premier niveau de chaque chapitre est ouvert : on peut suivre l'ordre de la classe.
 - **La Montagne des Nombres** : *Les grands nombres* jusqu'à 10 000 (blocs · en lettres · place des chiffres · décomposer · comparer · ranger · ligne graduée),
-  *Calculer malin* (ajouter 9, 19, 38… · enlever 9, 19, 29… · fois 10, fois 100 · doubles et moitiés)
+  *Calculer malin* (ajouter 9, 19, 38… · enlever 9, 19, 29… · fois 10, fois 100 · doubles et moitiés · somme et différence · produit et multiple),
   *Poser une opération* (additions et soustractions en colonnes, case par case ; soustraction « par cassage »),
   *Les problèmes* (ajouter ou enlever · de plus, de moins · deux étapes · fois plus, fois moins · partager · combien de façons ; un schéma en barres sert d'indice),
-  *Les fractions* (lire · bande graduée · fractions égales · comparer · ajouter et enlever) et *Le sommet* (problèmes jusqu'à 3 étapes · grand mélange au pavé de chiffres). Sans voix ni signe ÷.
-- **La Ruche des Phrases** (grammaire et orthographe) : *La phrase* (remettre en ordre · quel point · raconter, demander, ordonner · ne… pas),
+  *Les fractions* (lire · bande graduée · fractions égales · comparer · ajouter et enlever · recouper pour ajouter 1/2 et 1/4) et *Le sommet* (problèmes jusqu'à 3 étapes · grand mélange au pavé de chiffres). Sans voix ni signe ÷.
+- **La Ruche des Phrases** (grammaire et orthographe) : *La phrase* (remettre en ordre · quel point · raconter, demander, ordonner · ne… pas · les paroles entre guillemets),
   *La nature des mots* (nom commun ou propre · déterminant · adjectif · adverbe · grand tri), *Le sujet et le verbe* (sujet · sujet, verbe ou complément · accorder),
   *Les accords* (féminin des noms · des adjectifs · pluriel en -s et -x · en -aux · tout le groupe), *Les mots qui se ressemblent* (a/à · et/est · son/sont · on/ont · ou/où · mélange)
   et *Écrire sans faute* (sons « s », « o », « an » · mots invariables · grand mélange). Sans voix.
 - **Le Bois des Multiplications** : *Les doubles* (doubles · table de 2), *Comprendre* (groupes égaux · 3 × 5 = 5 × 3), *Tables faciles* (5, 10), *moyennes* (3, 4, 6),
   *Grandes tables* (7, 8, 9) et *Tout retrouver* (nombre caché · « fois plus » · grand mélange au pavé de chiffres). Sans voix, et pas encore de signe ÷.
 - **Le Marché des Écureuils** (la monnaie) : *Pièces et billets* (compter · 100 centimes = 1 € · prix à virgule, 2,05 € ≠ 2,50 €), *Comparer* (porte-monnaie · prix),
-  *Faire ses courses* (payer en touchant les pièces et les billets · additionner deux prix), *Rendre la monnaie* (en euros · en centimes · « tu es le marchand »)
+  *Faire ses courses* (payer en touchant les pièces et les billets · additionner deux prix · poser l'addition, 4,56 € + 15,30 €), *Rendre la monnaie* (en euros · en centimes · « tu es le marchand » · poser la soustraction)
   et *Le grand marché* (problèmes · mélange). Sans voix.
 - **La Rivière des Mesures** : *Les longueurs* (choisir l'unité · mesurer à la règle, en cm puis au mm · changer d'unité · 2 m 15 cm = 215 cm · comparer · périmètre),
   *Les masses* (unité · balance · changer d'unité · comparer), *Les contenances* (unité · verre gradué · changer d'unité · comparer)
@@ -122,6 +122,7 @@ js/ce2/mesures.js                           Rivière des Mesures : chapitres, ni
 js/ce2/geometrie.js                         Chantier des Castors : chapitres, niveaux, questions, dessins à toucher
 js/ce2/dessins.js, symetrie.js, solides.js     ses outils de dessin, puis les questions sur la symétrie et les solides
 js/ce2/lecture.js, textes.js, enquetes.js, page.js  Veillée des Lucioles : chapitres et niveaux, textes et questions, page à lire (mots à toucher, phrases éclairées)
+js/ce2/cases.js                             les questions où l'on remplit des cases dans l'ordre (opérations, tableaux, fractions)
 js/ce2/operations.js                        Cascade des Opérations : chapitres, niveaux, questions, multiplication posée, dessins des bassins
 js/ce2/donnees.js                           Observatoire des Chouettes : chapitres, niveaux, questions, dessins des tableaux et des diagrammes
 js/ce2/vocabulaire.js, mots.js              Atelier du Caméléon : chapitres, niveaux et questions, puis la liste des mots

@@ -4,6 +4,7 @@
 import { enLettres, pick, rand, shuffle } from '../cp/pics.js';
 import { LECTURE, SIGNES, choix, nombre } from './mesures.js';
 import * as P from './problemes.js';
+import { colle } from './cases.js';
 import * as F from './fractions.js';
 
 export const CHAPTERS = [
@@ -23,6 +24,8 @@ const plural = (n, nom) => `${nombre(n)}\u00a0${nom}${n > 1 ? 's' : ''}`;
 const liste = (mots) => mots.join(', ').replace(/, ([^,]*)$/, ' et $1');
 
 const RANGS = ['unité', 'dizaine', 'centaine', 'millier'];
+const RANGS_EUROS = ['centime', 'dizaine de centimes', 'euro', 'dizaine d\'euros'];
+const pluriel = (rang) => rang.replace(/^\S+/, '$&s'); // dizaines de centimes
 // Les chiffres d'un nombre, en partant des unités
 const chiffres = (n) => [0, 1, 2, 3].map((i) => Math.floor(n / 10 ** i) % 10);
 
@@ -254,17 +257,17 @@ function doublesMoities() {
 
 // Les cases d'une opération, dans l'ordre où l'enfant les remplit : { col, ligne, v, aide }
 // ligne : 'res' (le résultat), 'haut' (la retenue, ou le chiffre qui reste après avoir cassé), 'dix' (le 1 devant le chiffre)
-function etapes(x, y, signe) {
+function etapes(x, y, signe, rangs = RANGS) {
   const h = chiffres(x), l = chiffres(y), cases = [];
   const add = (col, ligne, v, aide) => cases.push({ col, ligne, v, aide });
   let retenue = 0;
   for (let i = 0; i < 4; i++) {
-    const rang = `Colonne des <b>${RANGS[i]}s</b> :`;
+    const rang = `Colonne des <b>${pluriel(rangs[i])}</b> :`;
     if (signe === '+') {
       const s = h[i] + l[i] + retenue;
       add(i, 'res', s % 10, `${rang} calcule ${h[i]} + ${l[i]}${retenue ? ' + 1, la retenue' : ''}. S'il y a deux chiffres, écris celui de <b>droite</b>.`);
       retenue = s > 9 ? 1 : 0;
-      if (retenue) add(i + 1, 'haut', 1, `On a trouvé ${s}, c'est <b>10 ${RANGS[i]}s</b> et ${s - 10}. Écris la retenue <b>1</b> dans la colonne des ${RANGS[i + 1]}s.`);
+      if (retenue) add(i + 1, 'haut', 1, `On a trouvé ${s}, c'est <b>10 ${pluriel(rangs[i])}</b> et ${s - 10}. Écris la retenue <b>1</b> dans la colonne des ${pluriel(rangs[i + 1])}.`);
       continue;
     }
     if (h[i] < l[i]) {
@@ -272,9 +275,9 @@ function etapes(x, y, signe) {
       let j = i + 1;
       while (!h[j]) j++;
       const debut = `${h[i]} − ${l[i]}, on ne peut pas.`;
-      add(j, 'haut', --h[j], `${debut} On <b>casse</b> 1 ${RANGS[j]} : il en reste ${h[j] + 1} − 1.`);
-      while (--j > i) { h[j] = 9; add(j, 'haut', 9, `1 ${RANGS[j + 1]} cassée, ce sont 10 ${RANGS[j]}s. On en casse une aussi : il en reste 10 − 1.`.replace('millier cassée', 'millier cassé')); }
-      add(i, 'dix', 1, `1 ${RANGS[i + 1]}, ce sont 10 ${RANGS[i]}s de plus : écris <b>1</b> devant le ${h[i]}.`);
+      add(j, 'haut', --h[j], `${debut} On <b>casse</b> 1 ${rangs[j]} : il en reste ${h[j] + 1} − 1.`);
+      while (--j > i) { h[j] = 9; add(j, 'haut', 9, `1 ${rangs[j + 1]} cassée, ce sont 10 ${pluriel(rangs[j])}. On en casse ${rangs[j] === 'euro' ? 'un' : 'une'} aussi : il en reste 10 − 1.`.replace(/(millier|euro) cassée/, '$1 cassé')); }
+      add(i, 'dix', 1, `1 ${rangs[i + 1]}, ce sont 10 ${pluriel(rangs[i])} de plus : écris <b>1</b> devant le ${h[i]}.`);
       h[i] += 10;
     }
     add(i, 'res', h[i] - l[i], `${rang} calcule ${h[i]} − ${l[i]}.`);
@@ -282,13 +285,15 @@ function etapes(x, y, signe) {
   return cases;
 }
 
-function posee(x, y, signe) {
-  const cases = etapes(x, y, signe), h = chiffres(x), l = chiffres(y), r = signe === '+' ? x + y : x - y;
+// euros : x et y sont en centimes, et une virgule se glisse avant les deux derniers chiffres
+export function posee(x, y, signe, euros) {
+  const cases = etapes(x, y, signe, euros && RANGS_EUROS), h = chiffres(x), l = chiffres(y), r = signe === '+' ? x + y : x - y;
   // data-i : le tour de la case ; les cases sont écrites colonne par colonne
   const kase = (col, ligne) => { const i = cases.findIndex((c) => c.col === col && c.ligne === ligne); return i < 0 ? '' : `<b class="is-${ligne}" data-i="${i}"></b>`; };
+  const vide = (n, i) => i === 3 && n < 1000; // 4,56 € : pas de zéro devant
   const colonne = (i) => {
     const haut = kase(i, 'haut'), dix = kase(i, 'dix');
-    return `<span><span class="ce2-posee__aide">${haut && dix}${haut}</span><span>${haut ? '' : dix}<i>${h[i]}</i></span><span>${l[i]}</span>${kase(i, 'res')}</span>`;
+    return `<span><span class="ce2-posee__aide">${haut && dix}${haut}</span><span>${haut ? '' : dix}<i>${vide(x, i) ? '' : h[i]}</i></span><span>${vide(y, i) ? '' : l[i]}</span>${kase(i, 'res')}</span>${euros && i === 2 ? '<span class="ce2-posee__virgule"><span></span><span>,</span><span>,</span><span>,</span></span>' : ''}`;
   };
   return {
     say: '',
@@ -313,6 +318,43 @@ const poser = (signe, min, max) => () => {
 };
 const melange = () => poser(pick(['+', '−']), 0, 3)();
 
+// ---------- Les mots du calcul ----------
+
+const dire = (t) => grand(`<span class="cp-word cp-word--opt">${t}</span>`);
+const jaune = (n) => `<mark>${n}</mark>`;
+// Un calcul dit avec des mots : on le reconnaît, on le calcule, ou on nomme un de ses nombres
+function motsDuCalcul(signe, x, y) {
+  const fois = signe === '×', r = { '+': x + y, '−': x - y, '×': x * y }[signe];
+  const [nom, dit] = { '+': ['somme', `La somme de ${x} et de ${y}`], '−': ['différence', `La différence entre ${x} et ${y}`], '×': ['produit', `Le produit de ${x} et de ${y}`] }[signe];
+  const quoi = `${fois ? 'Le' : 'La'} <b>${nom}</b>, c'est le résultat d'une ${{ '+': 'addition', '−': 'soustraction', '×': 'multiplication' }[signe]}`;
+  const type = pick(['calcul', 'signe', 'nom']), bravo = `${dit.replace(nom, `<b>${nom}</b>`)} est ${b(r)} : ${colle(`${x} ${signe} ${y} = ${r}`)}`;
+  if (type === 'signe') {
+    const ok = `${x} ${signe} ${y}`;
+    return { say: '', goal: 'Quel calcul faut-il faire ?', stage: dire(dit), options: choix(ok, [`${x} + ${y}`, `${Math.max(x, y)} − ${Math.min(x, y)}`, `${x} × ${y}`, `${x + y} − ${y}`]), answer: ok, good: { html: bravo }, hint: () => ({ html: `${quoi}.` }) };
+  }
+  if (type === 'nom') {
+    const morceau = fois ? 'un facteur' : 'un terme', ok = Math.random() < 0.5 ? morceau : `${fois ? 'le' : 'la'} ${nom}`, premier = Math.random() < 0.5;
+    const montre = ok === morceau ? [premier ? jaune(x) : x, premier ? y : jaune(y), r] : [x, y, jaune(r)];
+    return {
+      say: '', goal: 'Comment s\'appelle le nombre en jaune ?', stage: dire(`${montre[0]} ${signe} ${montre[1]} = ${montre[2]}`),
+      options: choix(ok, [morceau, 'la somme', 'le produit', 'la différence', fois ? 'un terme' : 'un facteur'].filter((k) => k !== ok)), answer: ok,
+      good: { html: `${x} et ${y} sont les <b>${fois ? 'facteurs' : 'termes'}</b>, et ${r} est ${fois ? 'le' : 'la'} <b>${nom}</b>.` },
+      hint: () => ({ html: `${quoi}. Les nombres qu'on ${{ '+': 'ajoute', '−': 'soustrait', '×': 'multiplie' }[signe]} sont les <b>${fois ? 'facteurs' : 'termes'}</b>.` }),
+    };
+  }
+  return { say: '', goal: 'Calcule', stage: dire(dit), options: choix(r, [x + y, fois ? x * y + x : Math.abs(x - y), r + 10, r + 1, r - 1]), answer: String(r), good: { html: bravo }, hint: () => ({ html: `${quoi} : <b>${x} ${signe} ${y}</b>.` }) };
+}
+const motsPlus = () => { const y = rand(5, 35); return motsDuCalcul(pick(['+', '−']), y + rand(4, 40), y); };
+
+function multiple() {
+  const d = pick([2, 2, 3, 4, 5, 10, 25]), n = d * rand(3, d === 25 ? 4 : 10), pairs = d === 2 ? 'Les multiples de 2 sont les <b>nombres pairs</b> : ils finissent par 0, 2, 4, 6 ou 8.' : `Les multiples de ${d}, c'est la table de ${d} : ${d}, ${2 * d}, ${3 * d}…`;
+  const autres = (ok) => { const l = new Set(); while (l.size < 3) { const x = ok(); if (x) l.add(x); } return [...l]; };
+  const q = { say: '', good: { html: `${n} = ${n / d} × ${d}, donc ${n} est un <b>multiple</b> de ${d}` }, hint: () => ({ html: pairs }) };
+  if (Math.random() < 0.6) return { ...q, goal: `Trouve un multiple de\u00a0<b>${d}</b>`, stage: dire(`${d}, ${2 * d}, …`), options: choix(n, autres(() => { const x = n + rand(-9, 9); return x > 0 && x % d && x; })), answer: String(n) };
+  return { ...q, goal: 'Complète la phrase', stage: dire(`${n} est un multiple de ${BLANK}`), options: choix(d, autres(() => { const x = rand(2, 12); return n % x && x; })), answer: String(d), fill: d, hint: () => ({ html: `Cherche dans les tables : ${n}, c'est combien de fois combien ?` }) };
+}
+const motsFois = () => (Math.random() < 0.4 ? multiple() : motsDuCalcul('×', rand(2, 9), pick([rand(2, 10), rand(2, 10), 25])));
+
 // ---------- Le sommet ----------
 
 const PROBLEMES = [P.reunir, P.plusMoins, P.foisPlusMoins, P.partager, P.SANS_TABLEAU];
@@ -334,8 +376,8 @@ const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({
 });
 const fiche = (...lignes) => `<div class="ce2-fiche">${lignes.map((x) => `<span>${x}</span>`).join('')}</div>`;
 // Une opération déjà remplie, pour la leçon
-const modele = (x, y, signe) => {
-  const q = posee(x, y, signe);
+export const modele = (x, y, signe, euros) => {
+  const q = posee(x, y, signe, euros);
   return q.stage.replace(/data-i="(\d+)"><\/b>/g, (_, i) => `>${q.order[i]}</b>`);
 };
 
@@ -365,6 +407,10 @@ export const LEVELS = [
     'Quand on multiplie par <b>10</b>, une unité devient une dizaine, une dizaine devient une centaine… Tous les chiffres avancent d\'une place. Avec <b>100</b>, ils avancent de deux places.', fiche('724 × 10 = <b>7\u00a0240</b>', '35 × 100 = <b>3\u00a0500</b>')),
   L('moities', 'malin', '½', 'Doubles et moitiés', 'dans les deux sens', doublesMoities,
     'La <b>moitié</b>, c\'est le contraire du <b>double</b>.<br>Le double de 75, c\'est 75 + 75 = <b>150</b>. Alors la moitié de 150, c\'est <b>75</b> !'),
+  L('mots-plus', 'malin', '💬', 'Somme et différence', 'les mots du calcul', motsPlus,
+    'La <b>somme</b>, c\'est le résultat d\'une addition. La <b>différence</b>, c\'est le résultat d\'une soustraction. Les nombres qu\'on ajoute ou qu\'on soustrait sont les <b>termes</b>.', fiche('12 + 25 = <b>37</b>, la somme', '60 − 37 = <b>23</b>, la différence')),
+  L('mots-fois', 'malin', '🗣️', 'Produit et multiple', 'les mots de la multiplication', motsFois,
+    'Le <b>produit</b>, c\'est le résultat d\'une multiplication. Les nombres qu\'on multiplie sont les <b>facteurs</b>. 75, c\'est 3 × 25 : 75 est un <b>multiple</b> de 25.', fiche('3 × 25 = <b>75</b>, le produit', '2, 4, 6, 8… : les <b>multiples de 2</b>')),
 
   L('add', 'poser', '➕', 'L\'addition posée', 'sans retenue', poser('+', 0, 0),
     'On commence toujours par la colonne des <b>unités</b>, à droite. Puis les dizaines, les centaines et les milliers.', modele(2341, 1526, '+')),
@@ -400,6 +446,8 @@ export const LEVELS = [
     `Plus on coupe en parts, plus les parts sont <b>petites</b>. Alors ${F.frac(5, 12)} est plus petit que ${F.frac(5, 8)}.`, F.deuxBandes([5, 12], [5, 8])),
   L('calculer-fractions', 'fractions', '🧮', 'Ajouter et enlever', 'des parts de même taille', F.calculer,
     `1 dixième + 3 dixièmes = <b>4 dixièmes</b>. On ajoute les nombres du <b>haut</b>. Celui du <b>bas</b> ne change pas : les parts ont toujours la même taille !`, F.bande(4, 10)),
+  L('recouper', 'fractions', '✂️', 'Des parts différentes', 'un demi plus un quart', F.recouper,
+    `Un demi et un quart n'ont pas la même taille. On <b>recoupe</b> : ${F.frac(1, 2)}, c'est ${F.frac(2, 4)}. Alors, un demi plus un quart, cela fait ${F.frac(3, 4)} !`, F.deuxBandes([1, 2], [2, 4])),
 
   L('guide', 'sommet', '🧭', 'Les problèmes du guide', 'jusqu\'à 3 étapes', guide,
     'Le guide de la montagne prend son temps : il lit le problème <b>deux fois</b>, il cherche la question cachée, puis il calcule. Fais comme lui !'),

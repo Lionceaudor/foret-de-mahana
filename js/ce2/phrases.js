@@ -111,6 +111,43 @@ function negation() {
   });
 }
 
+// [qui parle, le verbe, ses paroles, l'ami dont il parle (un piège)]
+export const PAROLES = [
+  ['Poe', 'crie', 'Momo, descends de cet arbre\u00a0!', 'Momo'], ['Lani', 'demande', 'Koa, tu joues avec moi\u00a0?', 'Koa'], ['Bao', 'dit', 'Hina dort toute la journée.', 'Hina'],
+  ['Nalu', 'crie', 'Vai, l\'eau est très bonne\u00a0!', 'Vai'], ['Mahana', 'demande', 'Bao, as-tu vu mon chapeau\u00a0?', 'Bao'], ['Hina', 'murmure', 'Hoku s\'est endormi sous les feuilles.', 'Hoku'],
+  ['Koa', 'répond', 'Je viendrai demain avec Kai.', 'Kai'], ['Yuki', 'dit', 'Lulu mange encore des feuilles.', 'Lulu'], ['Vai', 'annonce', 'Ahi a appris à voler.', 'Ahi'],
+  ['Momo', 'demande', 'Poe, veux-tu une banane\u00a0?', 'Poe'], ['Kai', 'répond', 'J\'ai nagé avec Nalu ce matin.', 'Nalu'], ['Hoku', 'crie', 'Attends-moi, Lani\u00a0!', 'Lani'],
+  ['Lulu', 'chuchote', 'Yuki prépare une surprise.', 'Yuki'], ['Ahi', 'dit', 'J\'ai soufflé les bougies de Mahana.', 'Mahana'],
+];
+const DECORS = ['Le soleil se lève sur la forêt.', 'Les amis sont au bord de la rivière.', 'C\'est l\'heure du goûter.', 'Il commence à pleuvoir.', 'Tout le monde s\'assoit en rond.'];
+const cite = (s) => `«\u00a0${s}\u00a0»`;
+
+function paroles() {
+  const [qui, dit, mots, ami] = pick(PAROLES), type = pick(['toucher', 'guillemets', 'qui']);
+  const avant = Math.random() < 0.5, morceaux = avant ? [`${qui} ${dit}\u00a0:`, cite(mots)] : [cite(mots.replace(/\.$/, '')) + (/\.$/.test(mots) ? ',' : ''), `${dit} ${qui}.`];
+  const good = `<b>${qui}</b> parle. Ses paroles sont entre <b>guillemets</b> : ${cite(mots)}`;
+  if (type === 'toucher') {
+    return Q({
+      goal: `Touche les paroles de <b>${qui}</b>.`, touch: true, consigne: 'Touche une ligne du texte.', answer: 'paroles', good,
+      stage: `<div class="ce2-paroles">${[pick(DECORS), ...morceaux].map((s) => `<button data-part="${s.includes('«') ? 'paroles' : s}">${s}</button>`).join('')}</div>`,
+      hint: () => 'Les paroles commencent par <b>«</b> et finissent par <b>»</b>.',
+    });
+  }
+  if (type === 'qui') {
+    return Q({
+      goal: 'Qui parle ?', stage: html(morceaux.join(' ')), layout: '', good,
+      options: choix(qui, [ami, ...shuffle(PAROLES.map(([x]) => x).filter((x) => x !== qui && x !== ami)).slice(0, 2)]), answer: qui,
+      hint: (k) => (k === ami ? `<b>${ami}</b> est dans les paroles : on lui parle, ou on parle de lui ou d'elle.` : `Cherche le nom à côté du verbe <b>${dit}</b>, en dehors des guillemets.`),
+    });
+  }
+  const ok = `${qui} ${dit}\u00a0: ${cite(mots)}`, [m1, ...reste] = mots.split(' ');
+  return Q({
+    goal: 'Où vont les <b>guillemets</b> ?', stage: html(`${qui} ${dit}\u00a0: ${mots}`), layout: 'words', good,
+    options: choix(ok, [`${cite(`${qui} ${dit}`)}\u00a0: ${mots}`, `${qui} ${dit}\u00a0: ${m1} ${cite(reste.join(' '))}`]), answer: ok,
+    hint: () => `Que dit ${qui} ? On met <b>toutes</b> ses paroles entre guillemets, et rien d'autre.`,
+  });
+}
+
 // ---------- La nature des mots ----------
 
 export const NATURES = {
@@ -359,6 +396,9 @@ export const LEVELS = [
   L('negation', 'phrase', '✋', 'Ne… pas', 'dire le contraire', negation,
     'Pour dire le contraire, on entoure le verbe avec deux petits mots : <b>ne</b> avant, <b>pas</b> après. Devant une voyelle, <b>ne</b> devient <b>n\'</b>.',
     html('Léa <b>ne</b> chante <b>pas</b>.<br>Tom <b>n\'</b>écoute <b>pas</b>.')),
+  L('paroles', 'phrase', '🗨️', 'Les paroles', 'les guillemets « »', paroles,
+    'Quand quelqu\'un parle dans un texte, on écrit ses paroles entre <b>guillemets</b> : <b>«</b> pour ouvrir, <b>»</b> pour fermer.',
+    html(`Lani dit : <b>${cite('J\'ai faim.')}</b><br><b>${cite('Moi aussi\u00a0!')}</b> répond Koa.`)),
 
   L('nom', 'nature', '🏰', 'Le nom', 'commun ou propre ?', melange(trouver('n'), communOuPropre),
     `Un <b>nom</b> désigne une personne, un animal, une chose ou un lieu.<br>${NATURES.N[1]}`,

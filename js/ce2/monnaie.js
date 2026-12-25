@@ -3,6 +3,7 @@
 // Les questions passent par le moteur du CP (cp/game.js) ; q.tray : l'enfant pose lui-même les pièces et les billets.
 import { pick, rand, shuffle } from '../cp/pics.js';
 import { argent } from '../argent.js';
+import { modele, posee } from './nombres.js';
 
 export const CHAPTERS = [
   { id: 'pieces', emoji: '🪙', title: 'Pièces et billets', subtitle: 'Les euros et les centimes' },
@@ -189,6 +190,18 @@ function panier() {
   };
 }
 
+// L'opération posée, avec la virgule : le résultat a toujours 4 chiffres
+function poserPrix(signe) {
+  const a = rand(1005, 4999), b = rand(105, 4999), r = signe === '+' ? a + b : a - b;
+  if (r < 1000 || !(a % 10 && b % 10)) return poserPrix(signe);
+  const [[y], [x]] = vendre([b, a]);
+  return {
+    ...posee(a, b, signe, true),
+    goal: signe === '+' ? `<span class="colle">${x} ${eur(a)}</span> et <span class="colle">${y} ${eur(b)}</span> : combien en tout ?` : `Tu as ${eur(a)}. Tu achètes ${y} à ${eur(b)}. Combien te reste-t-il ?`,
+    good: { html: `<b>${eur(a)} ${signe} ${eur(b)} = ${eur(r)}</b>` },
+  };
+}
+
 // ---------- Rendre la monnaie ----------
 
 const billetPour = (prix) => pick([500, 1000, 2000, 5000].filter((v) => v > prix).slice(0, 2));
@@ -283,6 +296,8 @@ export const LEVELS = [
     'Maintenant, il y a des centimes dans le prix. Pour payer 3,70 €, fais d\'abord 3 €, puis 70 centimes : 50 + 20.', tas([200, 100, 50, 20])),
   L('panier', 'payer', '➕', 'Le panier', 'additionner deux prix', panier,
     'Pour 2,60 € et 1,70 €, ajoute les euros : <b>3 €</b>. Puis les centimes : 60 + 70 = 130 centimes, donc <b>1 € et 30 centimes</b>. En tout : <b>4,30 €</b>.'),
+  L('poser-plus', 'payer', '✍️', 'Poser l\'addition', '4,56 € + 15,30 €', () => poserPrix('+'),
+    'Pour poser des prix, on met <b>la virgule sous la virgule</b> : les euros sous les euros, les centimes sous les centimes. Puis on calcule en partant de la <b>droite</b>.', modele(1530, 456, '+', true)),
 
   L('rendre', 'rendre', '🐿️', 'La monnaie en euros', 'payer avec un billet', rendreEuros,
     'Tu donnes un billet de 20 € pour un livre à 13 €. C\'est trop, alors le marchand te <b>rend la monnaie</b>. Avance de 13 jusqu\'à 20 : il te rend <b>7 €</b>.'),
@@ -290,6 +305,8 @@ export const LEVELS = [
     'Un gâteau coûte 3,65 €, et tu donnes 5 €. Avance pas à pas :<br>de 3,65 € à 4 €, il y a <b>35 centimes</b> ;<br>de 4 € à 5 €, il y a <b>1 €</b>.<br>On te rend <b>1,35 €</b>.'),
   L('marchand', 'rendre', '🌰', 'Tu es le marchand', 'rends la monnaie', marchand,
     'C\'est toi qui tiens l\'étal ! Regarde le prix et le billet du client, puis touche les pièces à lui <b>rendre</b>.'),
+  L('poser-moins', 'rendre', '🧮', 'Poser la soustraction', '15,30 € − 4,56 €', () => poserPrix('−'),
+    'On range encore <b>la virgule sous la virgule</b>. Pas assez de centimes en haut ? On <b>casse 1 €</b> : ce sont 10 pièces de 10 centimes.', modele(1530, 456, '−', true)),
 
   L('problemes', 'marche', '🧩', 'Problèmes au marché', 'plusieurs étapes', probleme,
     'Lis bien chaque histoire. Parfois, il faut faire <b>deux calculs</b> : d\'abord ce qu\'on dépense, puis ce qui reste.'),

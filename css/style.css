@@ -1280,6 +1280,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-posee > span { display: grid; grid-template-rows: 30px 38px 42px 50px; justify-items: center; align-items: center; min-width: 54px; }
 .ce2-posee > span:first-child { grid-template-rows: 110px; align-items: end; min-width: 26px; padding-bottom: 4px; }
 .ce2-posee > span > span { position: relative; display: flex; align-items: center; }
+.ce2-posee:has(> .ce2-posee__virgule) { gap: 2px; padding-inline: 8px; }
+.ce2-posee > .ce2-posee__virgule { min-width: 10px; }
 .ce2-posee i { font-style: normal; }
 .ce2-posee--moins :has(> .ce2-posee__aide > .is-haut:not(:empty)) i { color: var(--muted); text-decoration: line-through 3px #b4503b; }
 .ce2-posee b { min-width: 24px; height: 28px; padding: 0; border-radius: 7px; font-size: 1.25rem; color: #a03d29; }
@@ -1322,6 +1324,9 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-carte .cp-calc { padding: 0; box-shadow: none; }
 .ce2-part { display: block; width: 100%; }
 .ce2-part--disque { width: 130px; }
+.game--nombres mark { padding: 0 6px; border-radius: 8px; background: #ffd76a; color: inherit; }
+.ce2-recouper.cp-cases { flex-direction: column; align-items: center; flex-wrap: nowrap; gap: 10px; }
+.ce2-recouper .ce2-frac b { min-width: 46px; height: 34px; margin-bottom: 3px; font-size: 1em; }
 .ce2-bandes { display: grid; gap: 6px; width: 100%; }
 .bubble .ce2-bandes, .bubble > .ce2-part { max-width: 260px; margin-top: 8px; }
 
@@ -1353,6 +1358,10 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--phrases .node { border-color: #c98a1b; box-shadow: 0 5px 0 #96620c; }
 .map--phrases .node.is-done { background: #ffeeb0; }
 .map--phrases .chapter { background: #fffaf0; border: 3px solid #c98a1b; }
+.ce2-paroles { display: grid; gap: 8px; width: 100%; max-width: 420px; }
+.ce2-paroles button { padding: 10px 14px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); font: 700 1.2rem/1.4 'Nunito', sans-serif; color: var(--ink); text-align: left; }
+.ce2-paroles .is-good { background: #d9f3c9; box-shadow: inset 0 0 0 3px #2e6e2a; }
+.ce2-paroles .is-bad { background: #ffe1d4; box-shadow: inset 0 0 0 3px #b4503b; }
 .ce2-type { display: block; color: var(--muted); font-size: 1rem; }
 
 /* ---------- La Cabane des Mots : une cabane en bois pleine de livres ---------- */

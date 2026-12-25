@@ -3,7 +3,7 @@
 // D'après le programme de mathématiques du cycle 2 (2024) : tableaux à double entrée avec totaux, diagrammes en barres à l'échelle adaptée.
 import { pick, rand, shuffle } from '../cp/pics.js';
 import { amiSVG, amiOf } from '../amis.js';
-import { b, colle, kase, question, reponses } from './operations.js';
+import { b, colle, kase, question, reponses } from './cases.js';
 
 export const CHAPTERS = [
   { id: 'tableaux', emoji: '📋', title: 'Les tableaux', subtitle: 'Lignes, colonnes et totaux' },

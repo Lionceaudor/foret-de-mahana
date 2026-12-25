@@ -9,7 +9,7 @@ async def main():
         b = await p.chromium.launch(); pg = await b.new_page()
         await pg.goto('http://127.0.0.1:8765/')
         r = await pg.evaluate("""async () => {
-          const { LEVELS, BANQUE, PHRASES, NATURES, ORDRE } = await import('./js/ce2/phrases.js');
+          const { LEVELS, BANQUE, PHRASES, PAROLES, NATURES, ORDRE } = await import('./js/ce2/phrases.js');
           const { makeRound } = await import('./js/cp/game.js');
           const pb = []; let n = 0;
           const txt = (h) => Object.assign(document.createElement('div'), { innerHTML: h }).textContent;
@@ -38,6 +38,11 @@ async def main():
             for (let i = 0; i < 300; i++) for (const q of makeRound(l)) {
               n++;
               const bad = (why) => pb.push([l.id, why, txt(q.stage), q.answer]);
+              if (l.id === 'ce2-gr-paroles') { // les paroles rapportées
+                const P = PAROLES.find(([a, d, m]) => txt(q.good.html).includes(m) && txt(q.good.html).startsWith(a)), cite = '«\\u00a0' + P[2] + '\\u00a0»';
+                if (q.touch) { const L = [...Object.assign(document.createElement('div'), { innerHTML: q.stage }).querySelectorAll('[data-part]')]; if (L.length !== 3 || L.filter((x) => x.dataset.part === 'paroles').length !== 1 || !L.find((x) => x.dataset.part === 'paroles').textContent.startsWith('«\\u00a0' + P[2].replace(/\\.$/, '')) || !txt(q.goal).includes(P[0])) bad('paroles'); vues[l.id].set(q.goal + ' ' + txt(q.stage), 1); continue; }
+                if (q.layout === 'words' ? !q.answer.endsWith(cite) || q.options.some((o) => (o.key.includes(cite)) !== o.correct) : q.answer !== P[0]) bad('paroles');
+              }
               const keys = q.options.map((o) => o.key), stage = txt(q.stage), good = txt(q.good.html);
               if (/undefined|null|NaN/.test(q.goal + q.stage + q.good.html + q.options.map((o) => o.html).join(''))) bad('texte');
               const hints = q.order ? q.order.map((k, j) => q.hint(k, j).html) : keys.filter((k) => k !== q.answer).map((k) => q.hint(k).html);

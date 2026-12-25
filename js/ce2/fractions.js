@@ -1,5 +1,6 @@
 // Les fractions de la Montagne des Nombres (CE2) : jusqu'à 1, dénominateurs du programme (2, 3, 4, 5, 6, 8, 10 et 12).
 import { pick, rand, shuffle } from '../cp/pics.js';
+import { kase, question, reponses as nombresAuChoix } from './cases.js';
 import { LECTURE, SIGNES, choix } from './mesures.js';
 
 const BLANK = '<span class="blank">?</span>';
@@ -117,5 +118,22 @@ export function calculer() {
     fill: frac(r, n),
     good: { html: `${dit(mots).join(' ')} = <b>${mots(fin, n)}</b>${fin === n ? ', c\'est 1 unité entière !' : ''}` },
     hint: () => ({ html: `Les parts ont toutes la même taille : des <b>${NOMS[n]}${n > 3 ? 's' : ''}</b>. ${type === 'trou' ? `Il en faut ${n} pour faire l'unité, et il y en a déjà ${a}.` : `${type === '−' ? 'Enlève' : 'Ajoute'} seulement les nombres du <b>haut</b>.`}${bande(a, n)}` }),
+  };
+}
+
+// 1/2 + 1/4 : on recoupe d'abord la première en parts plus petites
+export function recouper() {
+  const [n, m] = pick(EGALES), k = rand(1, n - 1), v = k * m / n, j = rand(1, m - 1), plus = Math.random() < 0.55;
+  const devant = plus ? Math.random() < 0.5 : v > j, r = plus ? v + j : Math.abs(v - j); // devant : la fraction à recouper est écrite en premier
+  if (r > m || r === 0 || r === v) return recouper();
+  const signe = plus ? '+' : '−', somme = (x) => (devant ? [x, signe, frac(j, m)] : [frac(j, m), signe, x]);
+  const calcul = devant ? `${v} ${signe} ${j}` : `${j} ${signe} ${v}`;
+  return {
+    ...question('Recoupe en parts pareilles, puis calcule.',
+      `<div class="ce2-carte ce2-recouper cp-cases">${deuxBandes([k, n], [0, m])}${calc(...somme(frac(k, n)))}${calc('=', ...somme(frac(kase(0), m)), '=', frac(kase(1), m))}</div>`,
+      [v, r], nombresAuChoix([v, r], shuffle([k, k + j, r + 1, v + 1, j + 2, v + 2])),
+      [`La bande du bas est coupée en <b>${m}</b>. Combien de parts faut-il pour faire ${frac(k, n)} ?`, `Les parts ont la même taille : calcule <b>${calcul}</b>.`],
+      `${frac(k, n)} = ${frac(v, m)}, et ${calcul} = <b>${r}</b> : cela fait ${frac(r, m)}${r === m ? ', 1 unité entière !' : '.'}`),
+    layout: 'quatre',
   };
 }

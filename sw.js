@@ -1,6 +1,6 @@
 // Service worker : l'appli fonctionne hors ligne (sauf les vidéos YouTube).
 // Penser à changer VERSION à chaque mise en ligne.
-const VERSION = 'v60';
+const VERSION = 'v61';
 const CACHE = `foret-bambou-${VERSION}`;
 const VOIX = 'foret-bambou-voix-1'; // gardé d'une version à l'autre ; changer le numéro si on change de voix
 importScripts('js/emojis-liste.js'); // EMOJIS, emojiFile
@@ -14,7 +14,7 @@ const FILES = [
   'js/heure/clock.js', 'js/heure/format.js', 'js/heure/levels.js', 'js/heure/game.js',
   'js/shell.js', 'js/revoir.js', 'js/bilan.js', 'js/test.js', 'js/worlds.js', 'js/heure/durees.js', 'js/heure/memory.js', 'js/heure/order.js',
   'js/anglais/levels.js', 'js/anglais/cp.js', 'js/anglais/game.js', 'js/anglais/body.js', 'js/anglais/voice.js',
-  'js/cp/pics.js', 'js/cp/maths.js', 'js/cp/francais.js', 'js/cp/game.js', 'js/ce2/verbes.js', 'js/ce2/phrases.js', 'js/ce2/orthographe.js', 'js/ce2/nombres.js', 'js/ce2/problemes.js', 'js/ce2/fractions.js', 'js/ce2/tables.js', 'js/ce2/monnaie.js', 'js/ce2/mesures.js', 'js/ce2/geometrie.js', 'js/ce2/dessins.js', 'js/ce2/symetrie.js', 'js/ce2/solides.js', 'js/ce2/lecture.js', 'js/ce2/textes.js', 'js/ce2/enquetes.js', 'js/ce2/page.js', 'js/ce2/vocabulaire.js', 'js/ce2/mots.js', 'js/ce2/operations.js', 'js/ce2/donnees.js',
+  'js/cp/pics.js', 'js/cp/maths.js', 'js/cp/francais.js', 'js/cp/game.js', 'js/ce2/verbes.js', 'js/ce2/phrases.js', 'js/ce2/orthographe.js', 'js/ce2/nombres.js', 'js/ce2/problemes.js', 'js/ce2/fractions.js', 'js/ce2/tables.js', 'js/ce2/monnaie.js', 'js/ce2/mesures.js', 'js/ce2/geometrie.js', 'js/ce2/dessins.js', 'js/ce2/symetrie.js', 'js/ce2/solides.js', 'js/ce2/lecture.js', 'js/ce2/textes.js', 'js/ce2/enquetes.js', 'js/ce2/page.js', 'js/ce2/vocabulaire.js', 'js/ce2/mots.js', 'js/ce2/cases.js', 'js/ce2/operations.js', 'js/ce2/donnees.js',
   ...new Set(EMOJIS.map(emojiFile)),
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
