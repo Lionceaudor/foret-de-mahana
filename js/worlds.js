@@ -18,6 +18,7 @@ import { LEVELS as LECTURE, CHAPTERS as CH_LECTURE } from './ce2/lecture.js';
 import { LEVELS as VOCABULAIRE, CHAPTERS as CH_VOCABULAIRE } from './ce2/vocabulaire.js';
 import { LEVELS as OPERATIONS, CHAPTERS as CH_OPERATIONS } from './ce2/operations.js';
 import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
+import { LEVELS as BUS, CHAPTERS as CH_BUS } from './anglais/bus.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
 import { CATALOG } from './mahana.js';
 
@@ -46,6 +47,8 @@ export const WORLDS = [
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', matiere: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,
     levels: ANGLAIS, chapters: CH_ANGLAIS, lesson: anglais.renderLesson, game: anglais.renderGame },
+  { id: 'bus', matiere: 'anglais', classe: 'CE2', emoji: '🎡', name: 'Le Bus Rouge', topic: 'Parler anglais', color: '#b0262f', open: true,
+    levels: BUS, chapters: CH_BUS, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'nombres', matiere: 'maths', classe: 'CE2', emoji: '🏔️', name: 'La Montagne des Nombres', topic: 'Nombres et problèmes', short: 'Nombres', color: '#4a62a8', open: true,
     levels: NOMBRES, chapters: CH_NOMBRES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'tables', matiere: 'maths', classe: 'CE2', emoji: '🍄', name: 'Le Bois des Multiplications', topic: 'Tables de multiplication', short: 'Tables', color: '#a55a0b', open: true,

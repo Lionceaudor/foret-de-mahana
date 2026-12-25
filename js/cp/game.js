@@ -1,7 +1,7 @@
 // Écrans « leçon » et « jeu » des mondes du CP (maths et français).
 // L'enfant ne sait pas encore bien lire : chaque consigne est lue à voix haute (voix française),
 // et un bouton 🔊 permet toujours de la réécouter.
-import { sayFr, soon, sayBtn, bindSay, plain } from '../anglais/voice.js';
+import { sayFr, speak, soon, sayBtn, bindSay, plain } from '../anglais/voice.js';
 import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
@@ -94,6 +94,7 @@ export function renderGame(root, level, p, nav, review) {
     const said = !prev || frame(q) !== frame(prev) ? q.say : q.short || q.audio || (q.say === prev.say ? pick(NEXT) : q.say);
     prev = q;
     soon(() => say(said));
+    if (q.dit) soon(() => speak(q.dit)); // CE2 : un passager du Bus Rouge parle en anglais
 
     const answers = $('[data-answers]');
     $('.game').classList.remove('is-vu');
@@ -198,7 +199,7 @@ export function renderGame(root, level, p, nav, review) {
           btn.dataset.rang = k + 1; // étapes d'une histoire : pas de case, un numéro sur le bouton
           if (cases[k]) cases[k].textContent = mot;
           eclairer(stage, []);
-          if (q.layout !== 'chiffres') { btn.disabled = true; delete btn.dataset.key; } // un chiffre peut resservir
+          if (q.layout !== 'chiffres' && !q.resservir) { btn.disabled = true; delete btn.dataset.key; } // un chiffre, un cœur peut resservir
           place();
           $('[data-bubble]').innerHTML = ''; // l'indice parlait de la case d'avant
           if (order.length) return;
@@ -237,6 +238,7 @@ export function renderGame(root, level, p, nav, review) {
     fill(q);
     const praise = pick(PRAISE);
     say(`${praise} ${q.good.say}`);
+    if (q.apres) speak(q.apres); // apres : la réponse, en anglais
     S.setMood('cheer');
     S.burst(fromEl);
     const won = S.addCoins(attempts === 0 ? 2 : 1);
@@ -251,6 +253,7 @@ export function renderGame(root, level, p, nav, review) {
     if (!q.order || attempts === 1) errors++; // un mot raté ne compte qu'une erreur
     S.missed(q);
     sfx.oops();
+    if (q.dit) speak(q.dit);
     S.setMood('cheerup');
     const h = q.hint(wrong.key, wrong.i); // i : la case à remplir
     // Un indice, puis un deuxième essai ; s'il ne reste qu'une réponse (un/une…), on la montre directement
@@ -267,6 +270,7 @@ export function renderGame(root, level, p, nav, review) {
     fill(q);
     S.setMood('happy');
     say(`Ce n'est pas grave. ${q.good.say}`);
+    if (q.apres) speak(q.apres);
     S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
     if (requeued < 2) { queue.push(q.encore?.() || level.make()); requeued++; } else { done++; S.progress(done / total); }

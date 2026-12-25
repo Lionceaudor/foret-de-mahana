@@ -26,6 +26,7 @@ COLLECT = """async () => {
   const { NEXT } = await import('./js/cp/game.js');
   const { LEVELS: EN, article } = await import('./js/anglais/levels.js');
   const { LEVELS: PE } = await import('./js/anglais/cp.js');
+  const { LEVELS: BUS } = await import('./js/anglais/bus.js');
   const { PRAISE, AGAIN } = await import('./js/shell.js');
   const { AMIS } = await import('./js/amis.js');
   const out = {}; let news = 0;
@@ -45,6 +46,14 @@ COLLECT = """async () => {
       (q.order || []).forEach((_, i) => add(q.hint(null, i).say)); // un indice par case
       (q.stage.match(/data-part="[^"]+/g) || []).forEach((x) => add(q.hint(x.slice(11)).say)); // le dessin à toucher
       if (q.tray) for (let n = 1; n < 70; n++) add(q.hint(n).say); // la somme posée
+      if (news) calm = 0;
+    }
+  }
+  for (const l of BUS) { // le Bus Rouge : ce que disent les passagers, et la leçon
+    Object.assign(document.createElement('div'), { innerHTML: l.vocab() }).querySelectorAll('[data-say]').forEach((x) => add(x.dataset.say, 'en'));
+    for (let calm = 0; calm < 3000; calm++) {
+      const q = l.make(); news = 0;
+      add(q.dit, 'en'); add(q.apres, 'en');
       if (news) calm = 0;
     }
   }
@@ -188,12 +197,13 @@ def record(lang, text):
     """Le MP3 de la meilleure prise, et sa note"""
     end = {',': ',', '…': ',', '?': '?', '!': '!', ':': ':'}.get(text[-1], '.')
     phones, heard = script(lang, text)
-    short = lang == 'en' or len(unicodedata.normalize('NFD', heard).replace('\u0303', '')) <= SHORT
+    # En anglais, une phrase (trois mots ou plus) se dit bien toute seule, mais on reste exigeant
+    short = len(text.split()) < 3 if lang == 'en' else len(unicodedata.normalize('NFD', heard).replace('\u0303', '')) <= SHORT
     best, note = None, -99
     for w in takes(lang, phones, end, short, short and text[-1] == '…'):  # « ca… do… » : syllabes étirées
         mp3 = encode(text, w); n = grade(lang, mp3, heard, note)
         if n > note: best, note = mp3, n
-        if n > (-.12 if short else -.4): break
+        if n > (-.12 if short or lang == 'en' else -.4): break
     return best, note
 
 if __name__ == '__main__':

@@ -49,7 +49,7 @@ export function gameShell(root, level, p, nav, replay, review) {
     ${testToolsHTML()}
     <header class="topbar">
       <button class="icon-btn" data-quit aria-label="Arrêter">✕</button>
-      <div class="progress"><div class="progress__bar"></div></div>
+      <div class="progress"><div class="progress__bar"></div>${level.world === 'bus' ? AMIS.slice(0, 8).map((a) => `<i>${amiSVG(a, 30)}</i>`).join('') : ''}</div>
       <span data-coins>${coinsHTML(p.coins)}</span>
     </header>
     <div class="talk talk--game">
@@ -89,6 +89,7 @@ export function gameShell(root, level, p, nav, replay, review) {
     progress(f) {
       if (review) f = (review.done + f * review.refs.length) / review.total;
       $('.progress__bar').style.width = `${Math.min(1, f) * 100}%`;
+      root.querySelectorAll('.progress i').forEach((x, i) => x.classList.toggle('est-monte', i < Math.round(f * 8))); // les passagers du Bus Rouge
     },
     missed(q) { // question ratée : à revoir
       if (q.ref && !p.errors.includes(q.ref)) p.errors = [...p.errors, q.ref].slice(-MAX_ERRORS);
