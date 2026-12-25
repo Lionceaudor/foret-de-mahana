@@ -93,6 +93,8 @@ export const diagramme = (grad, traits, barres) => `<div class="diag" style="--n
 
 // ---------- Les réponses ----------
 
+// Un mot à lire
+export const word = (s, cls = '') => `<span class="cp-word ${cls}">${s}</span>`;
 export const num = (n) => `<span class="cp-num">${n}</span>`;
 export const big = (html) => `<div class="cp-big">${html}</div>`;
 export const plural = (n, s, p) => (n > 1 ? p : s);

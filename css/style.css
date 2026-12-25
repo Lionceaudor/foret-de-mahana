@@ -1531,3 +1531,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-example :is(.cp-ligne, .cp-paniers, .cp-motifs, .cp-releve, .diag, .cp-sauts, .cp-moitie, .ce2-posee) { box-shadow: none; padding-inline: 0; }
 @media (max-width: 340px) { .cp-sauts { font-size: 1.45rem; } .cp-sauts b { min-width: 34px; font-size: 1.4rem; } .cp-terrain > * { height: 46px; } }
 @media (max-height: 640px) { :is(.game--maths-cp, .cp-example) .diag { --g: 18px; } .cp-paniers > *, .cp-terrain > * { height: 44px; } }
+/* Une image et son mot à lire, dans une réponse */
+.opt-pic:has(.cp-word) { display: grid; justify-items: center; gap: 2px; }
+.opt-pic:has(.cp-word) .pic-emoji { font-size: 2.1rem; line-height: 1.1; }
+.opt-pic .cp-word { font-size: min(1.3rem, 5.4vw); line-height: 1.1; }
