@@ -1,4 +1,5 @@
 // Dessins et outils partagés par les mondes du CP : barres de dizaines, cubes, nombres en lettres.
+import { argent } from '../argent.js';
 
 // Nombres en lettres, orthographe recommandée (traits d'union partout), comme dans le programme : « trente-et-un »
 const UNITS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix',
@@ -71,7 +72,8 @@ const FORMES = {
   rectangle: () => '<rect x="10" y="30" width="80" height="40"/>',
   triangle: () => `<polygon points="${pick(TRIANGLES)}"/>`,
 };
-export const forme = (nom) => `<svg class="cp-forme" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${pick([0, 0, 20, -20, 45])} 50 50)" fill="${pick(COULEURS)}" stroke="#4a3a2c" stroke-width="3" stroke-linejoin="round">${FORMES[nom]()}</g></svg>`;
+// c : la couleur, au hasard si on ne la donne pas
+export const forme = (nom, c) => `<svg class="cp-forme" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${pick([0, 0, 20, -20, 45])} 50 50)" fill="${c || pick(COULEURS)}" stroke="#4a3a2c" stroke-width="3" stroke-linejoin="round">${FORMES[nom]()}</g></svg>`;
 
 // Les faces : la couleur, puis une plus claire (au-dessus) et une plus foncée (sur le côté)
 const boite = (x, y, w, h, d) => `<path d="M${x} ${y}h${w}v${h}h${-w}z"/><path d="M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z"/><path class="clair" d="M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z"/><path d="M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z"/><path class="fonce" d="M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z"/>`;
@@ -83,3 +85,28 @@ const SOLIDES = {
   'cône': '<path d="M50 6L82 78A32 12 0 0 1 18 78Z"/><path class="fonce" d="M50 6L82 78A32 12 0 0 1 60 89Z"/>',
 };
 export const solide = (nom) => `<svg class="cp-forme cp-solide" viewBox="0 0 100 100" aria-hidden="true"><g fill="${pick(COULEURS)}">${SOLIDES[nom]}</g></svg>`;
+
+// Un diagramme en barres (CP et CE2)
+// barres : [nom, valeur, nombre écrit au-dessus, classe] ; une valeur [i] est à faire monter. grad : ce que vaut un trait (0 : on ne sait pas encore)
+export const diagramme = (grad, traits, barres) => `<div class="diag" style="--n:${traits}"><ol aria-label="Graduations">${Array.from({ length: traits + 1 }, (_, k) => `<li style="--k:${k}">${grad || !k ? grad * k : '?'}</li>`).join('')}</ol><div class="plot">${barres
+  .map(([, v, dit = '', cls = '']) => `<div><i class="baton ${cls}" ${Array.isArray(v) ? `data-i="${v[0]}"` : `style="--v:${v / (grad * traits || 1)}"`}>${dit && `<span>${dit}</span>`}</i></div>`).join('')}</div><div class="noms">${barres.map(([nom]) => `<span>${nom}</span>`).join('')}</div></div>`;
+
+// ---------- Les réponses ----------
+
+export const num = (n) => `<span class="cp-num">${n}</span>`;
+export const big = (html) => `<div class="cp-big">${html}</div>`;
+export const plural = (n, s, p) => (n > 1 ? p : s);
+
+// 4 réponses différentes (dont la bonne), entre min et max : d'abord les pièges choisis, puis les voisins
+export function numOptions(answer, traps = [], min = 0, max = 100) {
+  const set = [answer];
+  const add = (v) => { if (Number.isInteger(v) && v >= min && v <= max && !set.includes(v) && set.length < 4) set.push(v); };
+  shuffle(traps).forEach(add);
+  [1, -1, 2, -2, 10, -10, 3, -3].forEach((k) => add(answer + k));
+  return shuffle(set).map((v) => ({ key: String(v), html: num(v), correct: v === answer }));
+}
+export const cap = (s) => s[0].toUpperCase() + s.slice(1);
+export const avec = (unite, options) => options.map((o) => ({ ...o, html: `<span class="cp-unite">${o.html} ${unite}</span>` }));
+// Des pièces et des billets, en euros (js/argent.js compte en centimes)
+export const tas = (l) => `<span class="cp-argent">${l.map((v) => argent(v * 100)).join('')}</span>`;
+export const somme = (l) => l.reduce((a, b) => a + b, 0);

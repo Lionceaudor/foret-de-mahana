@@ -1,7 +1,7 @@
 // L'Observatoire des Chouettes (CE2) : lire et compléter un tableau, faire monter les barres d'un diagramme, mener une enquête.
 // Hina note tout sur sa feuille de relevé.
 // D'après le programme de mathématiques du cycle 2 (2024) : tableaux à double entrée avec totaux, diagrammes en barres à l'échelle adaptée.
-import { pick, rand, shuffle } from '../cp/pics.js';
+import { diagramme, pick, rand, shuffle } from '../cp/pics.js';
 import { amiSVG, amiOf } from '../amis.js';
 import { b, colle, kase, question, reponses } from './cases.js';
 
@@ -20,9 +20,6 @@ const tirer = (n, f) => { const l = Array.from({ length: n }, f); return differe
 const feuille = (titre, x) => `<section class="feuille"><header>${amiSVG(amiOf('hina'), 44)}<h2>${titre}</h2></header>${x}</section>`;
 // lignes : [nom, ...cases]
 const releve = (colonnes, lignes) => `<table class="releve cp-cases"><tr><td></td>${colonnes.map((c) => `<th scope="col">${c}</th>`).join('')}</tr>${lignes.map(([nom, ...l]) => `<tr><th scope="row">${nom}</th>${l.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
-// barres : [nom, valeur, nombre écrit au-dessus, classe] ; une valeur [i] est à faire monter. grad : ce que vaut un trait (0 : on ne sait pas encore)
-const diagramme = (grad, traits, barres) => `<div class="diag" style="--n:${traits}"><ol aria-label="Graduations">${Array.from({ length: traits + 1 }, (_, k) => `<li style="--k:${k}">${grad || !k ? grad * k : '?'}</li>`).join('')}</ol><div class="plot">${barres
-  .map(([, v, dit = '', cls = '']) => `<div><i class="baton ${cls}" ${Array.isArray(v) ? `data-i="${v[0]}"` : `style="--v:${v / (grad * traits || 1)}"`}>${dit && `<span>${dit}</span>`}</i></div>`).join('')}</div><div class="noms">${barres.map(([nom]) => `<span>${nom}</span>`).join('')}</div></div>`;
 const reponse = (...lignes) => `<p class="reponse cp-cases">${lignes.map((l) => `<span>${colle(l)}</span>`).join('')}</p>`;
 
 // ---------- Les tableaux ----------

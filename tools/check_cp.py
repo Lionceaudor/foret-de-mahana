@@ -18,7 +18,7 @@ async def main():
           const bad = (l, why, q) => pb.push([l.id, why, q.say, JSON.stringify(q.options.map(o => o.key))]);
           for (const l of [...MA, ...FR]) for (let k = 0; k < 300; k++) {
            const round = makeRound(l);
-           if (new Set(round.map(q => q.goal + q.stage + q.audio)).size !== 8) bad(l, 'question répétée dans la manche', round[0]);
+           if (new Set(round.map(q => q.goal + q.stage + q.audio + q.variante)).size !== 8) bad(l, 'question répétée dans la manche', round[0]);
            for (const q of round) {
             n++;
             q.say = q.say.replaceAll('|', ''); // coupures des fichiers audio
@@ -38,11 +38,47 @@ async def main():
             if (l.id === 'cp-fr-alphabet') { const [, m, x] = q.say.match(/juste (après|avant) ([a-z]) /); if (q.answer.charCodeAt() - x.charCodeAt() !== (m === 'après' ? 1 : -1)) bad(l, 'lettre fausse', q); }
             if (l.id === 'cp-fr-feminin' && q.say.includes('une ') !== q.answer.endsWith('e')) bad(l, 'accord faux', q);
             if (l.id === 'cp-fr-verbe-pluriel' && q.stage.includes('Les ') !== q.answer.endsWith('ent')) bad(l, 'accord faux', q);
+            // La suite des maths (maths2.js) : on refait la question à partir de ce qui est affiché
+            const dom = document.createElement('div'); dom.innerHTML = q.stage + (q.tray || ''); const $$ = (s) => [...dom.querySelectorAll(s)], texte = (e) => e.textContent;
+            const N = /-(ligne|rebours|rangs|suites|reponses|tableau|barres|monter|part|passer|casser|grande-moitie|posee|metre|prix|payer|rendre|faces|points|chemin)$/.test(l.id);
+            const dits = nombres(q.say), lit = $$('.cp-batons').map(e => nombres(e.getAttribute('aria-label'))[0]);
+            const ORD = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième', 'onzième', 'douzième', 'treizième', 'quatorzième', 'quinzième', 'seizième', 'dix-septième', 'dix-huitième', 'dix-neuvième', 'vingtième'];
+            let vrai = true;
+            if (l.id === 'cp-ma-ligne') { const T = $$('.cp-ligne > span'), a = nombres(texte(T[0]))[0], z = nombres(texte(T[10]))[0], k = T.findIndex(e => q.touch ? e.querySelector('button')?.dataset.part === q.answer : e.querySelector('i')); vrai = a + k * (z - a) / 10 === +q.answer && z <= 100 && (!q.touch || dits[0] === +q.answer && $$('button').length === 4); }
+            if (l.id === 'cp-ma-rebours') { const v = q.order ? [dits[0], ...q.order.map(Number)] : nombres(q.stage.replace('?', q.answer).replace(/<[^>]*>/g, ' ')); vrai = v.length === (q.order ? 5 : 4) && v.every((x, i) => !i || v[i - 1] - x === 1) && v.at(-1) >= 0; }
+            if (l.id === 'cp-ma-rangs') vrai = q.touch ? ORD.indexOf(q.say.split(' ')[2]) + 1 === +q.answer && $$('button').length === 20 : $$('i').findIndex(e => texte(e) === '🐰') + 1 === +q.answer;
+            if (l.id === 'cp-ma-suites') { const S = $$('.cp-motifs > span:has(small)').map(e => e.querySelector('g').innerHTML), noms = S.map(x => /circle/.test(x) ? 'disque' : /polygon/.test(x) ? 'triangle' : /width="58"/.test(x) ? 'carré' : 'rectangle'), L = [2, 3, 4].find(n => S.every((x, i) => i < n || x === S[i - n])), r = /après/.test(q.say) ? S.length + 1 : ORD.indexOf(q.say.split(' ')[3]) + 1;
+              vrai = S.length >= 2 * L && r > S.length && r <= 20 && q.options.find(o => o.correct).key === noms[(r - 1) % L]; }
+            if (l.id === 'cp-ma-reponses' || l.id === 'cp-ma-tableau' && q.order) vrai = q.order ? lit.join() === q.order.join() : lit.length ? lit[$$('tr').findIndex(e => q.goal.includes(texte(e.firstChild)))] === +q.answer : $$('i').filter(e => q.goal.includes(texte(e))).length === +q.answer;
+            if (l.id === 'cp-ma-tableau' && !q.order) { const td = dom.querySelector('.blank').parentNode, tr = td.parentNode; vrai = `${texte(tr.firstChild)} ${texte(dom.querySelector('tr').children[td.cellIndex])}` === q.answer; }
+            if (l.id === 'cp-ma-barres') { const noms = $$('.noms span').map(texte), h = $$('.baton').map(e => Math.round(e.style.getPropertyValue('--v') * 8)), H = h.filter((_, k) => q.goal.includes(noms[k]));
+              vrai = /de plus/.test(q.say) ? H.length === 2 && Math.abs(H[0] - H[1]) === +q.answer : /combien/i.test(q.say) ? H[0] === +q.answer : q.options.find(o => o.correct).html.includes(noms[h.indexOf(Math[/le plus/.test(q.say) ? 'max' : 'min'](...h))]); }
+            if (l.id === 'cp-ma-monter') vrai = $$('.noms b').map(texte).join() === q.order.join() && q.order.every(x => x > 0 && x <= q.monter.max);
+            if (l.id === 'cp-ma-part') vrai = +q.answer * dits[1] === dits[0];
+            if (l.id === 'cp-ma-passer') { const [a, c, r] = dits, [x, y, s] = q.order.map(Number); vrai = r % 10 === 0 && a + x === r && x + y === c && s === a + c; }
+            if (l.id === 'cp-ma-grande-moitie') { const [x, y, s] = q.order.map(Number); vrai = 2 * s === dits[0] && x + y === s && x % 10 === 0; }
+            if (l.id === 'cp-ma-posee') { const [a, c] = dits, u = a % 10 + c % 10; vrai = +q.answer === a + c && a + c < 100 && q.order.join('') === `${u % 10}${u > 9 ? 1 : ''}${Math.floor((a + c) / 10)}`; }
+            if (l.id === 'cp-ma-prix') { const p = (h) => +h.match(/(\\d+) €/)[1], P = q.options.map(o => p(o.html)), plus = /plus cher/.test(q.say), ok = p(q.options.find(o => o.correct).html);
+              vrai = q.stage ? P.filter(x => plus ? x > p(q.stage) : x < p(q.stage)).join() === String(ok) : ok === Math[plus ? 'max' : 'min'](...P) && new Set(P).size === 4; }
+            if (l.id === 'cp-ma-payer') vrai = $$('[data-ok]').reduce((s, e) => s + +e.dataset.v, 0) === dits[0] && dits[0] === +q.answer;
+            if (l.id === 'cp-ma-rendre') vrai = dits[1] - dits[0] === +q.answer;
+            if (l.id === 'cp-ma-faces' && /déjà/.test(q.say)) vrai = +q.answer + $$('.cp-forme').length === 6;
+            if (l.id === 'cp-ma-points' && q.touch) { const [p, a, c] = [...$$('.geo > path').at(-1).getAttribute('d').matchAll(/(\\d+) (\\d+)/g)].map(m => [(m[1] - 25) / 50, (m[2] - 25) / 50]); vrai = `${p[0] + c[0] - a[0]}-${p[1] + c[1] - a[1]}` === q.answer && $$('[data-part]').length > 2; }
+            if (l.id === 'cp-ma-points' && !q.touch) vrai = q.options.every(o => { const [a, c, d] = [...o.html.matchAll(/cx="(\\d+)" cy="(\\d+)"/g)].map(m => [+m[1], +m[2]]); return ((c[0] - a[0]) * (d[1] - a[1]) === (c[1] - a[1]) * (d[0] - a[0])) === o.correct; });
+            if (l.id === 'cp-ma-chemin') { const C = $$('.cp-terrain > *'), D = { '→': 1, '←': -1, '↓': 4, '↑': -4 }, va = (code) => [...code].reduce((k, f) => k + D[f], C.findIndex(e => texte(e) === '🐰'));
+              vrai = q.touch ? C[va($$('.cp-fleches i').map(texte).join(''))]?.dataset.part === q.answer : keys.every(k => (texte(C[va(k)]) === '🥕') === (k === q.answer)); }
+            if (!vrai) bad(l, 'question fausse', q);
+            if (N && (q.touch || q.tray || q.monter)) { // pas de réponses à choisir : l'enfant touche, pose ou tire
+              const h = [0, 1, 2].map(i => q.hint(q.touch ? $$('[data-part]')[i].dataset.part : '3', i)).map(x => x.html + x.say).join();
+              if (!q.say || !q.good.say || /undefined|NaN|null/.test(q.say + q.goal + q.stage + q.good.html + q.good.say + h)) bad(l, 'texte', q);
+              if (q.touch && $$(`[data-part="${q.answer}"]`).length !== 1) bad(l, 'partie à toucher', q);
+              continue;
+            }
             if (q.order) { // étiquettes à poser dans l'ordre : toutes sont là, et les cases aussi
-              const reste = [...keys]; q.order.forEach(x => { const i = reste.indexOf(x); if (i < 0) bad(l, 'étiquette absente', q); reste.splice(i, 1); });
-              if (reste.some(x => q.order.includes(x))) bad(l, 'étiquette en trop déjà dans le mot', q);
-              if (q.order.join(q.stage.includes('--mots') ? ' ' : '') !== q.answer || q.stage.split('<b></b>').length - 1 !== q.order.length) bad(l, 'ordre ou cases', q);
-              if (!q.good.say || !q.say || /undefined|NaN|null/.test(q.say + q.stage + q.hint().say)) bad(l, 'texte', q);
+              const reste = [...keys]; q.order.forEach(x => { const i = reste.indexOf(x); if (i < 0) bad(l, 'étiquette absente', q); if (q.layout !== 'chiffres') reste.splice(i, 1); }); // un chiffre peut resservir
+              if (q.layout !== 'chiffres' && reste.some(x => q.order.includes(x))) bad(l, 'étiquette en trop déjà dans le mot', q);
+              if (!N && q.order.join(q.stage.includes('--mots') ? ' ' : '') !== q.answer || $$('.cp-cases b').length !== q.order.length) bad(l, 'ordre ou cases', q);
+              if (!q.good.say || !q.say || /undefined|NaN|null/.test(q.say + q.stage + q.order.map((_, i) => q.hint(null, i).say))) bad(l, 'texte', q);
               continue;
             }
             if (keys.length < 2 || keys.length > 4) bad(l, 'nombre de réponses', q);
@@ -52,7 +88,7 @@ async def main():
             if (q.options.filter(o => o.correct).length !== 1 || !q.options.find(o => o.correct && o.key === q.answer)) bad(l, 'bonne réponse', q);
             if (!q.say || !q.goal || !q.good?.html || !q.good?.say) bad(l, 'texte manquant', q);
             if (/undefined|NaN|null/.test(q.say + q.goal + q.stage + q.good.html + q.good.say + q.options.map(o => o.html).join(''))) bad(l, 'undefined/NaN dans le texte', q);
-            if (l.id.startsWith('cp-ma-') && l.id !== 'cp-ma-comparer' && !keys.every(x => /^\\p{L}+$/u.test(x))) {
+            if (l.id.startsWith('cp-ma-') && !/-(comparer|metre|prix|tableau|faces|chemin)$/.test(l.id) && !keys.every(x => /^\\p{L}+$/u.test(x))) {
               if (keys.some(x => !/^\\d+$/.test(x) || +x > 100)) bad(l, 'nombre hors du champ du CP', q);
             }
             if (new Set(q.options.map(o => o.html)).size !== q.options.length) bad(l, 'réponses affichées en double', q);

@@ -785,7 +785,6 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .option .cp-argent { zoom: 0.75; }
 .game .option:has(.cp-argent) { padding: 24px 4px 8px; } /* place pour ✔ et ✕ */
 .cp-unite { font-size: 1.4rem; }
-.options--say .cp-word--opt { font-size: min(1.45rem, 4.9vw); } /* « intelligente » tient à côté du 🔊 */
 .cp-verbes { display: grid; grid-template-columns: auto auto; gap: 4px 28px; font-size: 1.15rem; }
 .cp-big:has(.cp-regle) { width: 100%; padding: 14px 4px; }
 .cp-regle, .cp-crayon { display: block; width: 100%; height: auto; }
@@ -1005,6 +1004,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .options--one { grid-template-columns: 1fr; }
 .game .options--one .option { flex-basis: 100%; min-height: 50px; font-size: 1.05rem; }
 .options--mots .cp-word--opt { font-size: min(1.4rem, 6vw); } /* « quadrilatère » tient dans son bouton */
+.options--say .cp-word--opt { font-size: min(1.4rem, 4.9vw); } /* « septembre » tient à côté du 🔊 */
 
 /* ---------- La Veillée des Lucioles : un sentier de lumières dans la nuit ---------- */
 .map--lecture, .game--lecture { --haut: url(../img/fonds/lucioles-haut.svg); --fond: url(../img/fonds/lucioles.svg); background-color: #2f4a63; }
@@ -1454,3 +1454,80 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .cp-agenda .pic-emoji { font-size: 2.3rem; line-height: 1; }
 .cp-agenda svg { width: 54px; height: 54px; }
 @media (max-height: 700px) { .cp-cal { max-width: 300px; padding: 4px 8px; } .cp-cal > b { font-size: 1.05rem; } .cp-cal i { font-size: 1rem; line-height: 1.3; } .cp-agenda > span { height: 74px; } .cp-agenda svg { width: 44px; height: 44px; } }
+
+/* ---------- CP : ligne des nombres, enquêtes, calcul par étapes, prix, points et chemins (js/cp/maths2.js) ---------- */
+.cp-ligne { display: flex; width: 100%; max-width: 360px; padding: 10px 12px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.cp-ligne > span { position: relative; flex: 1; min-width: 0; height: 104px; background: linear-gradient(var(--ink), var(--ink)) 50% 56px / 3px 18px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 63px / 100% 4px no-repeat; }
+.cp-ligne small { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); font: 800 1.35rem/1.2 'Baloo 2', sans-serif; }
+.cp-ligne > span:last-child small { left: auto; right: 0; transform: none; }
+.cp-ligne :is(i, button) { position: absolute; top: 0; left: 50%; width: min(48px, 15vw); height: 56px; margin: 0; padding: 0; transform: translateX(-50%); display: grid; place-items: center; border-radius: 14px; font-size: 2.1rem; line-height: 1; font-style: normal; }
+.cp-ligne button { height: 76px; padding-bottom: 20px; }
+.cp-fusee { align-items: center; padding: 12px 10px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: 2rem; }
+.cp-paniers { display: grid; grid-template-columns: repeat(5, minmax(0, 54px)); gap: 4px; width: 100%; max-width: 306px; padding: 8px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: 2rem; line-height: 1; }
+.cp-paniers > * { display: grid; place-items: center; height: 48px; margin: 0; padding: 0; border-radius: 12px; background: #f7e8c8; font: inherit; font-style: normal; }
+:is(.cp-ligne, .cp-paniers, .cp-terrain) button.is-good { background: #bfe8b0; box-shadow: inset 0 0 0 3px #2e6e2a; }
+:is(.cp-ligne, .cp-paniers, .cp-terrain) button.is-bad { background: #ffd9c7; box-shadow: inset 0 0 0 3px #b4503b; }
+.cp-motifs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.cp-motifs :is(span, .filled) { display: grid; place-items: center; width: 44px; min-height: 62px; font-weight: 800; font-size: 1.5rem; }
+.cp-motifs .blank { min-width: 0; }
+.cp-motifs .cp-forme { width: 40px; height: 40px; }
+.cp-motifs small { font-size: 0.95rem; line-height: 1; color: var(--muted); }
+/* Les enquêtes */
+.cp-nuage { display: grid; grid-template-columns: repeat(6, minmax(0, 44px)); gap: 4px; max-width: 100%; padding: 10px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: 1.9rem; line-height: 1.3; text-align: center; }
+.cp-nuage i { font-style: normal; }
+.cp-batons { display: inline-flex; gap: 12px; }
+.cp-batons i { width: calc(var(--n) * 9px - 5px); height: 28px; background: repeating-linear-gradient(90deg, #7a4a1c 0 4px, transparent 4px 9px); }
+.cp-releve, .cp-releve.cp-cases { display: table; border-collapse: separate; border-spacing: 4px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: 1.8rem; line-height: 1; }
+.cp-releve :is(td, th) { height: 48px; min-width: 48px; padding: 0 8px; border-radius: 10px; background: #fbf1da; }
+.cp-releve td:has(b) { padding: 0; }
+.cp-double-entree :is(td, th) { height: 60px; padding: 0 6px; font-size: 1.05rem; text-align: center; }
+.cp-double-entree tr:first-child td { background: none; }
+.cp-double-entree th i { display: block; width: 22px; height: 22px; margin: 0 auto 4px; border-radius: 50%; }
+.cp-double-entree .cp-forme { display: block; width: 44px; height: 44px; margin: auto; }
+.cp-double-entree .blank { min-width: 40px; font-size: 1.6rem; }
+:is(.game--maths-cp, .cp-example) .diag { --g: 22px; width: 100%; max-width: 330px; padding: 14px 12px 6px 0; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+:is(.game--maths-cp, .cp-example) .baton { background: repeating-linear-gradient(to top, #3a8ee6 0 calc(var(--g) - 2px), #1d5fae calc(var(--g) - 2px) var(--g)); }
+.game--maths-cp .baton.is-ici { background: repeating-linear-gradient(to top, #ffcf40 0 calc(var(--g) - 2px), #b98a00 calc(var(--g) - 2px) var(--g)); }
+.game--maths-cp .baton > span { display: none; }
+.game--maths-cp .game__panel:is(.is-good, .is-reveal) .monter { display: none; } /* la réponse est déjà sur les barres */
+:is(.game--maths-cp, .cp-example) .noms span { font-size: 1.8rem; line-height: 1.3; }
+/* Le calcul par étapes */
+.cp-sauts, .cp-moitie { align-items: center; padding: 14px 8px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font: 800 1.7rem/1 'Baloo 2', sans-serif; }
+.cp-sauts { flex-wrap: nowrap; gap: 4px; }
+.cp-sauts i { display: flex; align-items: center; gap: 2px; padding: 14px 4px; border-top: 4px solid #4fae3b; border-radius: 50% 50% 0 0; font-style: normal; font-size: 1.3rem; }
+.cp-sauts b { min-width: 38px; }
+.cp-moitie { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 6px 14px; padding: 12px 18px; }
+.cp-moitie > span { grid-column: 1 / 3; font-size: 2.2rem; }
+.cp-moitie p { display: grid; justify-items: center; gap: 4px; margin: 0; grid-row: 2; align-self: end; }
+.cp-moitie small { font: 800 1.05rem/1.2 'Nunito', sans-serif; color: var(--muted); }
+.cp-moitie b { min-width: 58px; }
+.cp-part { display: grid; justify-items: center; gap: 8px; }
+.cp-part > span { font-size: 2.3rem; line-height: 1; letter-spacing: 6px; }
+/* Les prix */
+.cp-achat { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 12px 20px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.cp-achat > span { display: grid; justify-items: center; gap: 6px; }
+.cp-achat small { font-size: 1.05rem; font-weight: 800; color: var(--muted); }
+.cp-prix b { font: 800 1.35rem/1.2 'Baloo 2', sans-serif; white-space: nowrap; }
+/* Les faces, les points et les chemins */
+.cp-faces { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 156px; }
+.cp-faces .cp-forme { width: 48px; height: 44px; }
+.option .cp-faces { max-width: 116px; gap: 2px; }
+.option .cp-faces .cp-forme { width: 34px; height: 32px; }
+.cp-faces .cp-forme:only-child, .option .cp-faces .cp-forme:only-child { width: 84px; height: 84px; }
+.game--mesures-cp .options--pics .geo { width: 96px; height: 96px; }
+.game--mesures-cp :is(.options--pics, .cp-quadrillage) .geo { background: none; box-shadow: none; }
+@media (max-height: 700px) { .game--mesures-cp .options--pics .geo { width: 72px; height: 72px; } .options--pics .cp-prix { font-size: 2.1rem; } }
+.geo-grille { stroke: #d9c7a3; stroke-width: 2; }
+.geo-vu { visibility: hidden; }
+.is-good .geo-vu { visibility: visible; }
+.cp-quadrillage { padding: 6px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.cp-quadrillage .geo { display: block; max-width: 100%; height: auto; }
+.cp-quadrillage [data-part] .geo-point { fill: #d9661f; stroke: #8a3a0a; stroke-width: 2; }
+.cp-fleches { display: inline-flex; gap: 6px; }
+.cp-fleches i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #fff1c2; box-shadow: inset 0 0 0 2px #b98a45; font: 800 1.6rem/1 'Nunito', sans-serif; }
+.cp-terrain { display: grid; grid-template-columns: repeat(4, 56px); gap: 4px; padding: 8px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.cp-terrain > * { display: grid; place-items: center; height: 50px; margin: 0; padding: 0; border-radius: 10px; background: #dff0cf; font-size: 2rem; font-style: normal; line-height: 1; }
+.cp-terrain button { box-shadow: inset 0 0 0 2px #a9cf8c; }
+.cp-example :is(.cp-ligne, .cp-paniers, .cp-motifs, .cp-releve, .diag, .cp-sauts, .cp-moitie, .ce2-posee) { box-shadow: none; padding-inline: 0; }
+@media (max-width: 340px) { .cp-sauts { font-size: 1.45rem; } .cp-sauts b { min-width: 34px; font-size: 1.4rem; } .cp-terrain > * { height: 46px; } }
+@media (max-height: 640px) { :is(.game--maths-cp, .cp-example) .diag { --g: 18px; } .cp-paniers > *, .cp-terrain > * { height: 44px; } }
