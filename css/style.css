@@ -1123,11 +1123,11 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 
 /* ---------- Le Bus Rouge ---------- */
 .map--bus, .game--bus { --haut: url(../img/fonds/bus-haut.svg); --fond: url(../img/fonds/bus.svg); background-color: #d3e2e6; --rouge: #c8323a; --marine: #26365f; --bord: #a9bcc6; }
-.map--bus .trail__path path { stroke: #fffaf0; stroke-width: 12; stroke-dasharray: 22 20; } /* la ligne blanche de la route */
+.map--bus .trail__path path { stroke: #7f92a3; stroke-width: 16; } /* la route */
 .map--bus .node { border-color: var(--rouge); box-shadow: 0 5px 0 #8f1d25; }
 .map--bus .node.is-done { background: #ffe1dc; }
 .map--bus .chapter { background: #fffaf0; border: 3px solid var(--rouge); }
-.lesson--bus .vocab b { font-size: 1.02rem; }
+.lesson--bus .vocab b { font-size: min(1.02rem, 4.4vw); }
 .lesson--bus .vocab__item:not(:has(.vocab__pic)) .vocab__say { position: static; } /* un mot sans image */
 /* Le bus à étage remplace la barre du haut : une fenêtre par question, un passager à chaque bonne réponse */
 .game--bus .progress { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px 4px; height: 52px; margin-bottom: 6px; padding: 4px 24px 5px 5px; border-radius: 12px 14px 6px 6px; background: linear-gradient(#e0484f, var(--rouge) 45%, #ad232c); box-shadow: 0 3px 0 #8f1d25; mask: none; -webkit-mask: none; }
