@@ -102,13 +102,19 @@ export function renderGame(root, level, p, nav, review) {
       S.say(q.consigne || 'Touche le dessin avec ton doigt.');
       eclairer(stage, []);
       const parts = [...stage.querySelectorAll('[data-part]')];
+      const bons = parts.filter((x) => x.dataset.part === q.answer);
       const show = (el) => { parts.forEach((x) => x.classList.remove('is-bad')); el.classList.add(el.dataset.part === q.answer ? 'is-good' : 'is-bad'); };
       parts.forEach((el) => {
         el.onclick = () => {
-          if (over || el.classList.contains('is-bad')) return;
+          if (over || el.matches('.is-bad, .is-good')) return;
           show(el);
-          if (el.dataset.part === q.answer) { over = true; return success(q, attempts, el); }
-          fail(q, ++attempts, { key: el.dataset.part }, 2, () => { over = true; show(parts.find((x) => x.dataset.part === q.answer)); });
+          const reste = q.tous ? bons.filter((x) => !x.classList.contains('is-good')).length : 0; // tous : plusieurs parties à trouver
+          if (bons.includes(el)) {
+            if (reste) { sfx.tap(); return S.say(`Oui ! Encore ${reste}.`); }
+            over = true;
+            return success(q, attempts, el);
+          }
+          fail(q, ++attempts, { key: el.dataset.part }, 2, () => { over = true; (q.tous ? bons : bons.slice(0, 1)).forEach(show); });
         };
         el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.onclick(); } };
       });

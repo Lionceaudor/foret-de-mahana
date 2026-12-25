@@ -15,6 +15,7 @@ import { LEVELS as MONNAIE, CHAPTERS as CH_MONNAIE } from './ce2/monnaie.js';
 import { LEVELS as MESURES, CHAPTERS as CH_MESURES } from './ce2/mesures.js';
 import { LEVELS as GEOMETRIE, CHAPTERS as CH_GEOMETRIE } from './ce2/geometrie.js';
 import { LEVELS as LECTURE, CHAPTERS as CH_LECTURE } from './ce2/lecture.js';
+import { LEVELS as VOCABULAIRE, CHAPTERS as CH_VOCABULAIRE } from './ce2/vocabulaire.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
 import { CATALOG } from './mahana.js';
 
@@ -56,6 +57,8 @@ export const WORLDS = [
     levels: GEOMETRIE, chapters: CH_GEOMETRIE, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'lecture', classe: 'CE2', emoji: '🏮', name: 'La Veillée des Lucioles', topic: 'Lire et comprendre', short: 'Lecture', color: '#2f4289', open: true,
     levels: LECTURE, chapters: CH_LECTURE, lesson: cp.renderLesson, game: cp.renderGame },
+  { id: 'vocabulaire', classe: 'CE2', emoji: '🦎', name: "L'Atelier du Caméléon", topic: 'Le sens des mots', short: 'Vocabulaire', color: '#0b7a5c', open: true,
+    levels: VOCABULAIRE, chapters: CH_VOCABULAIRE, lesson: cp.renderLesson, game: cp.renderGame },
 ];
 
 // Chaque niveau connaît son monde, le niveau suivant et le coffre de son chapitre
