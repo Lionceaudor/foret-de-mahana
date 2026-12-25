@@ -8,6 +8,9 @@ export const CHAPTERS = [
   { id: 'prefixes', emoji: '🎨', title: 'Devant le mot', subtitle: 'Malheureux, refaire, impossible' },
   { id: 'familles', emoji: '🌳', title: 'La famille du mot', subtitle: 'Dent, dentiste, dentifrice' },
   { id: 'pareil', emoji: '⚖️', title: 'Pareil ou contraire', subtitle: 'Et du plus faible au plus fort' },
+  { id: 'precis', emoji: '📖', title: 'Le mot précis', subtitle: 'Le bon mot et le dictionnaire' },
+  { id: 'image', emoji: '🎭', title: 'Pour de vrai ou en image', subtitle: 'Sens propre et sens figuré' },
+  { id: 'parler', emoji: '🗣️', title: 'À qui je parle\u00a0?', subtitle: 'Bouquin, livre ou ouvrage' },
 ];
 
 const COULEURS = ['#ffcf4a', '#86c5f4', '#f7a3bd', '#ffa866', '#c4a6ee'];
@@ -21,6 +24,8 @@ const toile = (html) => `<div class="atelier" style="--gagne:${pick(COULEURS)}">
 
 const question = (goal, html, reste) => ({ goal, say: goal, stage: toile(html), ...reste });
 const choix = (ok, faux, html = (x) => x) => ({ answer: ok, options: shuffle([ok, ...faux]).map((key) => ({ key, html: html(key), correct: key === ok })) });
+const ACCOLADES = /\{(.+)\}/; // dans une phrase : le mot en couleur
+const enonce = (phrase) => `<p class="enonce">${phrase.replace(ACCOLADES, '<mark>$1</mark>')}</p>`;
 const majuscule = (s) => s[0].toUpperCase() + s.slice(1);
 
 // ---------- Fabriquer un mot ----------
@@ -65,20 +70,56 @@ function famille({ tete, rac, mots, intrus }) {
     good: { html: `On retrouve <b>${rac}</b> dans chaque mot, et chaque mot a un lien avec <b>${tete}</b>.` } });
 }
 const enPhrase = (goal, indice, good) => ([phrase, ok, ...faux]) => {
-  const mot = phrase.match(/\{(.+)\}/)[1];
-  return question(goal, `<p class="enonce">${phrase.replace(`{${mot}}`, `<mark>${mot}</mark>`)}</p>`, { ...choix(ok, faux), hint: () => ({ html: indice(mot) }), good: { html: good(mot, ok) } });
+  const mot = phrase.match(ACCOLADES)[1];
+  return question(goal, enonce(phrase), { ...choix(ok, faux), hint: () => ({ html: indice(mot) }), good: { html: good(mot, ok) } });
 };
 
 // ---------- Du plus faible au plus fort ----------
 
-function echelle(mots) {
-  const taille = M.TAILLE.includes(mots);
-  const barreaux = taille ? ['petit', 'moyen', 'grand'] : ['un peu', 'beaucoup', 'énormément'];
-  return question(taille ? 'Range ces mots, du plus petit au plus grand.' : 'Range ces mots, du plus faible au plus fort.',
-    `<ol class="echelle cp-cases">${barreaux.map((x) => `<li><small>${x}</small><b></b></li>`).join('')}</ol>`, {
-      layout: 'three', variante: mots.join(), order: mots, answer: mots.join(' '), options: shuffle(mots).map((key) => ({ key, html: key })),
-      hint: (_, i) => ({ html: i === 0 ? `Commence par le plus ${taille ? 'petit' : 'faible'} des trois.` : `Lequel vient juste après « ${mots[i - 1]} » ?` }),
-      good: { html: `<b>${majuscule(mots.join(', '))}</b> : c'est de plus en plus ${taille ? 'grand' : 'fort'}.` } });
+const enEchelle = (goal, barreaux, premier, suivant, bravo) => (mots) => question(goal,
+  `<ol class="echelle cp-cases">${barreaux.map((x) => `<li><small>${x}</small><b></b></li>`).join('')}</ol>`, {
+    layout: 'three', variante: mots.join(), order: mots, answer: mots.join(' '), options: shuffle(mots).map((key) => ({ key, html: key })),
+    hint: (_, i) => ({ html: i === 0 ? premier : suivant(mots[i - 1]) }), good: { html: bravo(mots) } });
+const apres = (x) => `Lequel vient juste après « ${x} » ?`;
+const force = enEchelle('Range ces mots, du plus faible au plus fort.', ['un peu', 'beaucoup', 'énormément'], 'Commence par le plus faible des trois.', apres, (m) => `<b>${majuscule(m.join(', '))}</b> : c'est de plus en plus fort.`);
+const taille = enEchelle('Range ces mots, du plus petit au plus grand.', ['petit', 'moyen', 'grand'], 'Commence par le plus petit des trois.', apres, (m) => `<b>${majuscule(m.join(', '))}</b> : c'est de plus en plus grand.`);
+const niveaux = enEchelle('Trois mots pour la même chose. À qui les dirais-tu ?', ['à un copain', 'à tout le monde', 'dans un beau texte'], 'Lequel n\'écrirais-tu jamais dans un devoir ?', () => 'Lequel entends-tu partout, même en classe ?',
+  ([a, b, c]) => `<b>${majuscule(a)}</b> est familier, <b>${b}</b> est courant, <b>${c}</b> est soutenu.`);
+
+// ---------- Le mot précis ----------
+
+function etiquette([ok, faux, mots]) {
+  const [a, b, c] = shuffle(mots);
+  return question('Quelle étiquette va avec ces trois mots ?', `<span class="blank"></span><p class="fiches">${[a, b, c].map((x) => `<span>${x}</span>`).join('')}</p>`, { fill: ok, ...choix(ok, faux),
+    hint: () => ({ html: 'Cherche un mot qui les réunit <b>tous les trois</b>.' }), good: { html: `<b>${majuscule(ok)}</b> : c'est le mot général. ${majuscule(a)}, ${b} et ${c} sont plus précis.` } });
+}
+function dico([[mot, nature, sens], phrase, ok]) {
+  return question(`Que veut dire « ${mot} » dans cette phrase ?`, `${enonce(phrase)}<div class="dico"><p><b>${mot}</b> <i>${nature}</i></p>${sens.map((x, i) => `<button class="pose" data-part="${i}"><b>${i + 1}</b><span>${x}</span></button>`).join('')}</div>`, {
+    touch: true, answer: String(ok), consigne: 'Touche le bon sens : 1, 2 ou 3.',
+    hint: () => ({ html: `Remplace « ${mot} » par chaque sens. Avec lequel la phrase est-elle logique ?` }), good: { html: `C'est le sens <b>${ok + 1}</b>. Un même mot peut avoir plusieurs sens.` } });
+}
+function pageDico([debut, fin, ok, ...faux]) {
+  return question('Quel mot trouves-tu sur cette page ?', `<div class="dico dico--page"><p><b>${debut}</b><b>${fin}</b></p>${'<i></i>'.repeat(4)}</div>`, { ...choix(ok, faux),
+    hint: () => ({ html: `Il se range <b>entre</b> « ${debut} » et « ${fin} ». Regarde aussi la 2<sup>e</sup> et la 3<sup>e</sup> lettre.` }), good: { html: `${majuscule(debut)}, <b>${ok}</b>, ${fin} : c'est l'ordre de l'alphabet.` } });
+}
+
+// ---------- Pour de vrai ou en image ----------
+
+function image([phrase, dit, enImage]) {
+  const [ok, faux] = enImage ? ['en image', 'pour de vrai'] : ['pour de vrai', 'en image'];
+  return question('Le mot en couleur parle-t-il pour de vrai, ou en image ?', enonce(phrase), { layout: 'two', ...choix(ok, [faux]), hint: () => ({}), good: { html: `C'est <b>${ok}</b> : ${dit}.` } });
+}
+function comparaison([adj, ok, ...faux]) {
+  return question('Complète l\'expression.', `<p class="enonce">${majuscule(adj)} comme <span class="blank"></span></p>`, { fill: ok, ...choix(ok, faux),
+    hint: () => ({ html: `Qu'est-ce qui est vraiment très ${adj} ?` }), good: { html: `<b>${majuscule(adj)} comme ${ok}</b> : très ${adj}.` } });
+}
+
+// ---------- À qui je parle ? ----------
+
+function situation([qui, quoi, proche, ok, ...faux]) {
+  return question('Que dirais-tu ?', `<p class="enonce">${qui}</p><p>${quoi}</p>`, { layout: 'one', ...choix(ok, faux),
+    hint: () => ({ html: proche ? 'C\'est quelqu\'un que tu connais très bien !' : 'Est-ce que tu parlerais comme ça à un adulte que tu connais peu ?' }),
+    good: { html: proche ? 'À quelqu\'un de <b>proche</b>, on parle avec des mots simples.' : 'À quelqu\'un qu\'on connaît peu, on parle avec des mots <b>polis</b>.' } });
 }
 
 // ---------- Niveaux ----------
@@ -118,7 +159,36 @@ export const LEVELS = [
     () => 'On cherche le <b>contraire</b>, pas un mot qui veut dire pareil.', (x, ok) => `Le contraire de « ${x} », c'est <b>${ok}</b>.`),
     'Certains <b>contraires</b> ne se ressemblent pas du tout. Attention aux pièges !',
     'chaud ➜ <b>froid</b>', 'entrer ➜ <b>sortir</b>'),
-  L('echelle', 'pareil', '🌡️', 'De plus en plus fort', 'crainte, peur, épouvante', [...M.FORCE, ...M.TAILLE], echelle,
+  L('echelle', 'pareil', '🌡️', 'De plus en plus fort', 'crainte, peur, épouvante', [...M.FORCE, ...M.TAILLE], (mots) => (M.TAILLE.includes(mots) ? taille : force)(mots),
     'Certains mots parlent de la même chose, mais l\'un est <b>plus fort</b> que l\'autre. Range-les !',
     'tiède ➜ <b>chaud</b> ➜ <b>brûlant</b>'),
+  L('etiquette', 'precis', '🏷️', 'La bonne étiquette', 'du mot précis au mot général', M.ETIQUETTES, etiquette,
+    'Certains mots en réunissent beaucoup d\'autres : ce sont des mots <b>généraux</b>.',
+    'un chat, un lion, un ours', 'ce sont des <b>animaux</b>'),
+  L('page', 'precis', '📚', 'La bonne page', 'chercher dans le dictionnaire', M.PAGES, pageDico,
+    'En haut d\'une page de dictionnaire, on lit le <b>premier</b> et le <b>dernier</b> mot de la page. Les autres sont rangés entre les deux.',
+    '<b>arbre</b> … <b>avion</b>', 'Tu y trouves <b>atelier</b>, mais pas «\u00a0animal\u00a0».'),
+  L('dico', 'precis', '📖', 'Un mot, plusieurs sens', 'lire le dictionnaire', M.DICO.flatMap((d) => d[3].map((phrase, i) => [d, phrase, i])), dico,
+    'Un même mot peut avoir <b>plusieurs sens</b>. Le dictionnaire les donne tous, avec un numéro. La phrase t\'aide à choisir !',
+    '<b>1.</b> une <b>souris</b> grise', '<b>2.</b> la <b>souris</b> de l\'ordinateur'),
+  L('image', 'image', '🎈', 'Vrai ou en image ?', 'sens propre, sens figuré', M.PROPRE_FIGURE.flatMap(([f, dit, v, dit2]) => [[f, dit, true], [v, dit2, false]]), image,
+    'Parfois, un mot ne dit pas les choses pour de vrai : il fait une <b>image</b> dans ta tête.',
+    'dévorer un gâteau : <b>pour de vrai</b>', 'dévorer un livre : <b>en image</b>'),
+  L('expressions', 'image', '🐱', 'Drôles d\'expressions', 'donner sa langue au chat', M.EXPRESSIONS, enPhrase('Que veut dire cette phrase ?',
+    () => 'Ce n\'est pas pour de vrai : c\'est une <b>image</b> !', (x, ok) => `« ${majuscule(x)} » : c'est une image. <b>${ok}</b>`),
+    'On ne peut pas comprendre une <b>expression</b> mot à mot. Elle a un sens bien à elle !',
+    '« J\'ai un petit creux »', 'veut dire : <b>j\'ai un peu faim</b>'),
+  L('comme', 'image', '🦊', 'Rusé comme…', 'les comparaisons', M.COMPARAISONS, comparaison,
+    'Pour dire « très rusé », on peut <b>comparer</b> avec un animal ou un objet.',
+    'dormir comme <b>un loir</b>', 'frais comme <b>une rose</b>'),
+  L('qui', 'parler', '🙋', 'Que dirais-tu\u00a0?', 'à un copain, à la directrice…', M.SITUATIONS, situation,
+    'On ne parle pas à la directrice comme à son meilleur copain ! Choisis les mots selon la <b>personne</b>.',
+    'À un copain : <b>Salut !</b>', 'À la directrice : <b>Bonjour, Madame.</b>'),
+  L('courant', 'parler', '🏫', 'En classe', 'du mot familier au mot courant', M.FAMILIERS, enPhrase('Ce mot en couleur est familier. Quel mot dire en classe ?',
+    (x) => `Mets chaque réponse à la place de « ${x} ». Laquelle garde le même sens ?`, (x, ok) => `« ${majuscule(x)} » se dit entre copains. En classe, on dit <b>${ok}</b>.`),
+    'Un mot <b>familier</b> se dit entre copains. En classe ou dans un devoir, on choisit un mot <b>courant</b>.',
+    'rigoler ➜ <b>rire</b>', 'un gosse ➜ <b>un enfant</b>'),
+  L('niveaux', 'parler', '👑', 'Trois façons de dire', 'familier, courant, soutenu', M.NIVEAUX, niveaux,
+    'Dans un beau texte, on trouve aussi des mots <b>soutenus</b>, plus rares et très soignés.',
+    'un gosse : <b>familier</b>', 'un enfant : <b>courant</b>', 'un bambin : <b>soutenu</b>'),
 ];

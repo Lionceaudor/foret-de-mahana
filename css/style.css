@@ -1063,6 +1063,23 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .pose.is-good::before { content: '✔ '; color: #1f5c14; }
 .pose.is-bad { background: #f4e6dc; box-shadow: inset 0 0 0 3px #c98d6c; color: #80513a; }
 .pose.is-bad::before { content: '✕ '; }
+/* Les étiquettes, et le dictionnaire */
+.toile > .blank { display: inline-block; min-width: 8em; min-height: 1.7em; border: 3px dashed #6d7f72; border-radius: 12px; }
+.toile > .filled { display: inline-block; padding: 2px 14px; font: 800 1.35rem/1.4 'Baloo 2', sans-serif; }
+.fiches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.toile .fiches { margin-top: 10px; }
+.fiches span { padding: 5px 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #6d7f72; font: 800 1.15rem/1.3 'Baloo 2', sans-serif; }
+.enonce .blank { min-width: 4em; }
+.toile:has(.dico button) .enonce { font-size: 1.15rem; line-height: 1.35; }
+.dico { margin-top: 8px; text-align: left; }
+.dico > p > b { font: 800 1.3rem/1.2 'Baloo 2', sans-serif; }
+.dico .pose { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; margin-top: 7px; padding: 5px 10px; text-align: left; font: 600 1.03rem/1.25 'Nunito', sans-serif; }
+.dico .pose b { flex: none; width: 28px; line-height: 28px; border-radius: 50%; background: #0b7a5c; color: #fff; text-align: center; }
+.game:has(.game__panel:is(.is-good, .is-reveal)) .dico .pose:not(.is-good) { display: none; }
+.dico--page { display: grid; gap: 11px; margin: 0; padding: 0 4px 6px; }
+.dico--page p { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 3px solid #0b7a5c; }
+.dico--page i { height: 7px; border-radius: 4px; background: #e6dfca; }
+.dico--page i:nth-child(even) { width: 78%; }
 /* L'échelle : un barreau par mot */
 .echelle { display: grid; justify-content: stretch; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .echelle li { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 3px 12px; border-radius: 12px; border: 2px dashed #6d7f72; text-align: left; line-height: 1.2; }
@@ -1074,8 +1091,9 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .echelle li:nth-child(2):has(b:not(:empty)) { background: #ffd9a0; }
 .echelle li:nth-child(3):has(b:not(:empty)) { background: #ffb87a; }
 .game--vocabulaire .options .option { min-height: 56px; padding: 6px 10px; font-size: 1.1rem; line-height: 1.2; }
+.game--vocabulaire .options--one .option { min-height: 48px; font-size: 1.04rem; }
 .game--vocabulaire .options .option::after { top: -8px; left: -5px; width: 26px; line-height: 26px; border-radius: 50%; background: #fff; text-align: center; }
-.game--vocabulaire:has(.echelle, .fabrique .filled) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà sur la toile */
+.game--vocabulaire:has(.echelle, .filled) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà sur la toile */
 @media (max-height: 700px) { .cameleon { flex-basis: 74px; min-height: 40px; } .toile { padding: 18px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .cameleon *, .toile * { transition: none !important; } }
 
