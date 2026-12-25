@@ -34,7 +34,7 @@ export function renderLesson(root, level, p, nav) {
     </div>
     ${level.vocab ? level.vocab() : ''}
     ${level.example ? `<div class="card cp-example">${level.example}</div>` : ''}
-    <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
+    <div class="sticky-cta"><button class="btn btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
   bindSay(root);
   soon(() => say(level.sayIntro || level.intro));
@@ -171,7 +171,7 @@ export function renderGame(root, level, p, nav, review) {
       };
       return;
     }
-    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles', quatre: 'options--quatre', one: 'options--one', mots: 'options--mots', chiffres: 'options--chiffres', etapes: 'options--etapes' }[q.layout] || '';
+    const cls = { pics: 'options--pics', three: 'options--three', words: 'options--words', tiles: 'options--tiles', quatre: 'options--quatre', one: 'options--one', mots: 'options--mots', chiffres: 'options--chiffres', etapes: 'options--etapes' }[q.layout] || '';
     // 🔊 : un vrai bouton à côté de la réponse, pour écouter sans répondre
     const ear = (o) => (q.optSay ? `<button class="say opt-say" data-say="${esc(o.say)}" data-lang="fr" aria-label="Écouter : ${esc(o.say)}">🔊</button>` : '');
     answers.innerHTML = `<div class="options options--cp ${cls} ${q.optSay ? 'options--say' : ''}">${q.options.map((o, i) => `${ear(o)}<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;

@@ -22,10 +22,10 @@ Le dépôt est public. Dans le code, les commits, les PR et les commentaires :
 - Écouter soi-même les nouveaux mots : le robot sait qu'une voix existe, pas si elle est bien dite.
 
 ## Interface
-- Pas de taille de bouton propre à un monde : utiliser les variables communes de `css/style.css`.
+- Pas de taille de bouton propre à un monde : utiliser `--btn`, `--rep`, `--rep-ligne`, `--rep-image` et `--cols` (`css/style.css`).
 - Un bouton fait au moins 44 px de côté.
 - Une réponse tient dans son bouton et le jeu tient dans l'écran à 360 × 640. 🤖 Regarder aussi à 320 × 568.
-- Une réponse ne bouge pas quand l'indice ou l'explication s'affiche.
+- La bonne réponse garde sa taille une fois la question finie. 🤖
 - Contraste du texte : 4,5:1 au moins. Une couleur ne porte jamais seule une information.
 - Les animations s'arrêtent avec `prefers-reduced-motion`.
 - Un bouton sans texte a un `aria-label`.

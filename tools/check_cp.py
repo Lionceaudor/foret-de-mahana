@@ -38,6 +38,16 @@ async def main():
             if (l.id === 'cp-fr-alphabet') { const [, m, x] = q.say.match(/juste (après|avant) ([a-z]) /); if (q.answer.charCodeAt() - x.charCodeAt() !== (m === 'après' ? 1 : -1)) bad(l, 'lettre fausse', q); }
             if (l.id === 'cp-fr-feminin' && q.say.includes('une ') !== q.answer.endsWith('e')) bad(l, 'accord faux', q);
             if (l.id === 'cp-fr-verbe-pluriel' && q.stage.includes('Les ') !== q.answer.endsWith('ent')) bad(l, 'accord faux', q);
+            // La suite du français (francais2.js)
+            const strip = (h) => h.replace(/<[^>]*>/g, '').trim();
+            const mot = strip(q.stage).replace('?', q.answer).match(/\\p{L}+/u)?.[0], fr = (id, ok) => { if (l.id === 'cp-fr-' + id && !ok()) bad(l, 'question fausse', q); };
+            fr('n-ou-m', () => /[nm]/.test(q.answer) && !new RegExp('n[mbp]|' + (q.answer === 'm' ? 'm[^mbp]' : '\\0')).test(mot));
+            fr('accents', () => mot === q.audio);
+            fr('terminaisons', () => strip(q.stage).replace('?', q.answer).match(/^(Je|Il|Elle) \\S+e |^Tu \\S+es |^Nous \\S+ons |^Vous \\S+ez /));
+            fr('point-final', () => (q.answer === '?') === /^(Où|Qui|Est-ce|Pourquoi|Quel âge|Veux|Combien|Que ) ?/.test(strip(q.stage)));
+            fr('ne-pas', () => q.order?.filter(x => !/^(ne|pas\\.?)$/.test(x)).join(' ').replace(/([^.])$/, '$1.') === strip(q.stage).replace(/^[^L]+/, '') && q.order[1] === 'ne' && /^pas/.test(q.order[3]));
+            fr('lettre-muette', () => q.audio === mot && q.goal.includes(q.audio.slice(0, 2)));
+            fr('debut-du-mot', () => q.answer.startsWith(/encore/.test(q.say) ? 're' : 'dé'));
             // La suite des maths (maths2.js) : on refait la question à partir de ce qui est affiché
             const dom = document.createElement('div'); dom.innerHTML = q.stage + (q.tray || ''); const $$ = (s) => [...dom.querySelectorAll(s)], texte = (e) => e.textContent;
             const N = /-(ligne|rebours|rangs|suites|reponses|tableau|barres|monter|part|passer|casser|grande-moitie|posee|metre|prix|payer|rendre|faces|points|chemin)$/.test(l.id);

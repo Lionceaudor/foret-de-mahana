@@ -1,7 +1,8 @@
 // Le français du CP (Cabane des Mots, Nid des Histoires, Terrier des Mots Malins) : sons, syllabes, lecture de mots, mots-outils, un/une, un/des, phrases et petites histoires.
-// D'après le programme de français du cycle 2 (2024), attendus du CP. L'enfant ne sait pas encore bien lire :
+// La suite des questions est dans francais2.js. D'après le programme de français du cycle 2 (2024), attendus du CP. L'enfant ne sait pas encore bien lire :
 // toutes les consignes sont lues par la voix française du jeu.
-import { pick, shuffle, rand } from './pics.js';
+import { pick, shuffle, rand, word } from './pics.js';
+import * as S from './francais2.js';
 
 export const CHAPTERS = [
   { id: 'sons', monde: 'francais-cp', emoji: '👂', title: 'Les sons', subtitle: 'Premier son, syllabes' },
@@ -104,7 +105,6 @@ const art = (w) => (w.g === 'f' ? 'une' : 'un');
 const plur = (w) => w.pl || `${w.m}s`;
 const pic = (w, cls = '') => `<span class="pic-emoji ${cls}">${w.e}</span>`;
 export const picOpt = (w, correct) => ({ key: w.m, html: `<span class="opt-pic">${pic(w)}</span>`, correct, say: w.m });
-const word = (s, cls = '') => `<span class="cp-word ${cls}">${s}</span>`;
 const stageWord = (w) => `<div class="cp-pic">${pic(w)}</div>`;
 
 // ---------- Les sons ----------
@@ -616,7 +616,7 @@ function rangerMots() {
 
 // ---------- Niveaux ----------
 
-const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({ id: `cp-fr-${id}`, chapter, emoji, title, subtitle, make, intro, example });
+const L = (id, chapter, emoji, title, subtitle, make, intro, example = '', sayIntro) => ({ id: `cp-fr-${id}`, chapter, emoji, title, subtitle, make, intro, example, sayIntro });
 const ex = (...ws) => `<div class="cp-examples">${ws.map((m) => { const w = WORDS.find((x) => x.m === m); return `<span>${w.e}<b>${w.m}</b></span>`; }).join('')}</div>`;
 
 export const LEVELS = [
@@ -632,6 +632,16 @@ export const LEVELS = [
   L('syllabe', 'sons', '🧩', 'La première syllabe', 'le premier morceau du mot', premiereSyllabe,
     'La <b>première syllabe</b>, c\'est le premier morceau du mot : <b>la</b>pin, <b>mo</b>to, <b>ca</b>deau.',
     ex('lapin', 'moto', 'cadeau')),
+  L('accents', 'sons', '🎩', 'Les accents', 'é, è, ê', S.accents,
+    'Le <b>e</b> porte parfois un accent, et son bruit change ! <b>é</b> comme dans <b>vélo</b>, <b>è</b> ou <b>ê</b> comme dans <b>zèbre</b> et <b>fête</b>.<br>Sans accent, on l\'entend dans <b>renard</b>.',
+    '<div class="cp-examples"><span>🚲<b>v<u>é</u>lo</b></span><span>🦓<b>z<u>è</u>bre</b></span><span>🎉<b>f<u>ê</u>te</b></span></div>',
+    'Le e porte parfois un accent, et son bruit change ! Écoute : vélo, zèbre, fête. Sans accent, on l\'entend dans renard.'),
+  L('deux-sons', 'sons', '🎭', 'Le c, le g et le s', 'canard ou cerise ?', S.deuxSons,
+    'Certaines lettres ont <b>deux sons</b>. Écoute le <b>c</b> de <b>canard</b>, et celui de <b>cerise</b>. Pour choisir, regarde les lettres à côté !',
+    '<div class="cp-examples"><span>🦆<b><u>c</u>anard</b></span><span>🍒<b><u>c</u>erise</b></span></div>'),
+  L('n-ou-m', 'sons', '🥁', 'n ou m ?', 'un tambour, un pantalon', S.nouM,
+    'Dans <b>pantalon</b>, on écrit <b>an</b>. Mais devant les lettres <b>m</b>, <b>b</b> et <b>p</b>, le n devient un <b>m</b> : un <b>tambour</b>, une <b>lampe</b> !',
+    '<div class="cp-examples"><span>👖<b>pa<u>n</u>talon</b></span><span>🥁<b>ta<u>m</u>bour</b></span></div>'),
 
   L('lire-1', 'lire', '📖', 'Je lis des mots', 'des mots faciles', lireMot(1),
     'Lis le mot tout seul, comme un grand ! Prends ton temps : une syllabe après l\'autre.',
@@ -656,6 +666,13 @@ export const LEVELS = [
     'Une seule vache <b>mange</b>. Plusieurs vaches <b>mangent</b>.<br>Quand il y en a plusieurs, le verbe finit par <b>ent</b>… mais on ne l\'entend pas !',
     '<div class="cp-examples"><span>🐄<b>La vache mange.</b></span><span>🐄🐄<b>Les vaches mang<u>ent</u>.</b></span></div>'),
 
+  L('terminaisons', 'petits-mots', '🎤', 'La fin du verbe', 'tu chantes, nous chantons', S.terminaisons,
+    'La fin du verbe change avec la personne. Tu chant<b>es</b> : on ne l\'entend pas ! Nous chant<b>ons</b>, vous chant<b>ez</b>.',
+    '<div class="cp-verbes"><span>je chant<b>e</b></span><span>nous chant<b>ons</b></span><span>tu chant<b>es</b></span><span>vous chant<b>ez</b></span><span>il chant<b>e</b></span></div>'),
+  L('trier', 'petits-mots', '🗂️', 'Nom, verbe, adjectif', 'chat, courir, content', S.trier,
+    'Le <b>nom</b> dit une personne, un animal ou une chose : <b>chat</b>. Le <b>verbe</b> dit ce qu\'on fait : <b>courir</b>. L\'<b>adjectif</b> dit comment on est : <b>content</b>.',
+    '<div class="cp-examples"><span>🐱<b>chat</b></span><span>🏃<b>courir</b></span><span>😊<b>content</b></span></div>'),
+
   L('phrase-image', 'phrases', '🖼️', 'La bonne image', 'lire une phrase', bonneImage,
     'Maintenant, tu lis des <b>phrases</b> ! Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>.<br>Lis-la jusqu\'au bout, puis touche la bonne image.',
     `<div class="cp-examples"><span>${scene({ w: ANIMAUX[0], a: ACTIONS[0] })}<b>${phrase({ w: ANIMAUX[0], a: ACTIONS[0] })}</b></span></div>`),
@@ -678,6 +695,13 @@ export const LEVELS = [
     'Les mots se sont mélangés ! Touche-les <b>dans l\'ordre</b>.<br>Le premier mot a une <b>majuscule</b>, le dernier a un <b>point</b>.',
     `<div class="cp-cases cp-cases--mots">${['Le', 'chat', 'mange.'].map((x) => `<b>${x}</b>`).join('')}</div>`),
 
+  L('point-final', 'ecrire', '❓', 'Le bon point', 'point, question, surprise', S.pointFinal,
+    'Une phrase qui raconte finit par un <b>point</b>. Une question finit par un <b>point d\'interrogation</b>. Et quand on parle très fort, on met un <b>point d\'exclamation</b> !',
+    '<div class="cp-words"><span>Il dort<b>.</b></span><span>Tu viens<b> ?</b></span><span>Bravo<b> !</b></span></div>'),
+  L('ne-pas', 'ecrire', '🙅', 'Dire non', 'il ne dort pas', S.nePas,
+    'Le chat dort. Le chat <b>ne</b> dort <b>pas</b>. Pour dire le contraire, on entoure le verbe avec <b>ne</b> et <b>pas</b> !',
+    `<div class="cp-cases cp-cases--mots">${['Le chat', 'ne', 'dort', 'pas.'].map((x) => `<b>${x}</b>`).join('')}</div>`),
+
   L('familles', 'sens', '🧺', 'Les familles de mots', 'fruits, animaux, habits…', famille,
     'Une pomme, une banane, une fraise : ce sont des <b>fruits</b>. Trouve l\'image qui va dans la même famille !',
     ex('pomme', 'banane', 'fraise')),
@@ -687,6 +711,15 @@ export const LEVELS = [
   L('etre-avoir', 'sens', '💬', 'Être et avoir', 'je suis, tu as…', etreAvoir,
     'Le verbe change avec la personne. <b>Être</b> : je suis, tu es, il est… <b>Avoir</b> : j\'ai, tu as, il a…',
     `<div class="cp-verbes"><b>être</b><b>avoir</b>${PERSONNES.filter(([q]) => !q.startsWith('Elle')).map(([q, e, a]) => `<span>${q.toLowerCase()} <b>${e}</b></span><span>${q === 'Je' ? 'j\'' : `${q.toLowerCase()} `}<b>${a}</b></span>`).join('')}</div>`),
+  L('synonymes', 'sens', '👭', 'Presque pareil', 'content, joyeux', S.synonyme,
+    'Deux mots peuvent vouloir dire <b>presque la même chose</b> : <b>content</b> et <b>joyeux</b>, <b>finir</b> et <b>terminer</b>. Ce sont des <b>synonymes</b> !',
+    '<div class="cp-words"><span>content</span><span>joyeux</span></div>'),
+  L('debut-du-mot', 'sens', '🧩', 'Décoller, recoller', 'un petit morceau devant', S.debutDuMot,
+    'On ajoute un petit morceau devant le mot, et il change ! <b>Décoller</b>, c\'est le contraire de coller. <b>Recoller</b>, c\'est coller encore une fois.',
+    '<div class="cp-words"><span>coller</span><span><u>dé</u>coller</span><span><u>re</u>coller</span></div>'),
+  L('lettre-muette', 'sens', '🤫', 'La lettre muette', 'chat, chaton', S.muette,
+    'À la fin du mot <b>chat</b>, il y a une lettre qui se tait. Pour la trouver, pense à un mot de sa famille : <b>chaton</b>. On entend le <b>t</b> !',
+    '<div class="cp-examples"><span>🐱<b>cha<u>t</u></b></span><span>🐈<b>cha<u>t</u>on</b></span></div>'),
   L('alphabet', 'alphabet', '🔤', 'L\'alphabet', 'juste avant, juste après', alphabet,
     'Les lettres sont toujours rangées dans le même ordre : c\'est l\'<b>alphabet</b>. Tu connais la chanson ? Touche 🔊 pour entendre le nom d\'une lettre.',
     ALPHABET_HTML),

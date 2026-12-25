@@ -22,11 +22,11 @@ export function renderLesson(root, level, p, nav) {
     </header>
     <div class="talk">
       ${mahanaSVG({ mood: 'happy', ...look(p), size: 84 })}
-      <div class="bubble">Aujourd'hui, on apprend : <b>${nb(esc(level.subtitle))}</b>&nbsp;!</div>
+      <div class="bubble">${nb(`Aujourd'hui, on apprend : <b>${esc(level.subtitle)}</b> !`)}</div>
     </div>
     <div class="lesson__cards"></div>
     ${level.video ? `<h2 class="section-title">Revoir la leçon en vidéo</h2>${videoCard(level.video)}` : ''}
-    <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
+    <div class="sticky-cta"><button class="btn btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
 
   const cards = root.querySelector('.lesson__cards');
@@ -130,7 +130,7 @@ function renderQuiz(root, level, p, nav, replay, review) {
       S.goal(q.goal || (q.scene
         ? `Mahana fait ça à <b class="goal__time">${esc(q.prompt)}</b> : place les aiguilles !`
         : `Place les aiguilles sur <b class="goal__time">${esc(q.prompt)}</b>`));
-      answers.innerHTML = `<p class="hint-line">${level.real ? 'La petite aiguille suit la grande 👆' : 'Fais tourner les aiguilles avec ton doigt 👆'}</p><button class="btn btn--big btn--block" data-check>Valider ✔</button>`;
+      answers.innerHTML = `<p class="hint-line">${level.real ? 'La petite aiguille suit la grande 👆' : 'Fais tourner les aiguilles avec ton doigt 👆'}</p><button class="btn btn--block" data-check>C\'est bon ✔</button>`;
       const check = $('[data-check]');
       S.setClock = () => clock.set(q.h, q.m); // mode test
       check.onclick = () => {

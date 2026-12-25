@@ -35,7 +35,11 @@ async def play(b, classe, part):
         for i in range(160):  # une multiplication à deux chiffres a jusqu'à dix cases, huit fois
             if await pg.locator('.end').count(): break
             if lid in ('heure-1', 'ce2-mu-table-2') and i == 0: await shot(lid)
-            await pg.locator('[data-solve]').evaluate('e => e.click()')
+            change = await pg.locator('[data-solve]').evaluate('''e => {
+              const o = [...document.querySelectorAll('.option')], avant = o.map((x) => x.offsetWidth);
+              e.click();
+              return o.some((x, k) => x.matches('.is-good') && x.offsetWidth && Math.abs(x.offsetWidth - avant[k]) > 2); }''')
+            assert not change, f'{lid} : la réponse change de taille une fois trouvée'
             await pg.wait_for_timeout(400 if await pg.locator('.memory').count() else 20)
         assert await pg.locator('.end').count(), f'{lid} : pas terminé avec « Répondre »'
         wrong = await pg.evaluate("async () => (await import('./js/store.js')).current().stats.wrong")
