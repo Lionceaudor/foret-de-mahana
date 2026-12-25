@@ -43,4 +43,5 @@ async def main():
         }""", KNOWN)
         for line in r: print(line)
         await b.close()
+        assert '0 problèmes' in r
 asyncio.run(main())

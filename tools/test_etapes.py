@@ -178,5 +178,6 @@ async def main():
         print('VRAIE HORLOGE : bonne')
         print('ERREURS:', errors or 'aucune')
         await b.close()
+        assert not errors
 
 asyncio.run(main())

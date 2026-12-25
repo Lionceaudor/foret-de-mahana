@@ -1,0 +1,39 @@
+name: Contrôles du jeu
+on:
+  pull_request:
+  workflow_dispatch: # bouton « Run workflow », pour relancer à la main
+permissions:
+  contents: read
+concurrency: # un nouvel envoi remplace le contrôle en cours
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controles:
+    name: ${{ matrix.nom }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false # on veut voir toutes les erreurs d'un coup
+      matrix:
+        include:
+          - nom: Questions, écrans et sauvegarde
+            navigateurs: chromium
+            lance: ls tools/check_*.py tools/test_*.py | grep -v 'robot\|test_cp'
+          - nom: Parcours du CP
+            navigateurs: chromium
+            lance: printf 'tools/test_cp.py http://127.0.0.1:8765/ /tmp/cp%s %s/4\n' 0 0 1 1 2 2 3 3
+          - nom: Robot, Chrome
+            navigateurs: chromium
+            lance: echo tools/test_robot.py
+          - nom: Robot, Firefox
+            navigateurs: firefox
+            lance: printf 'tools/%s http://127.0.0.1:8765/ firefox\n' test_robot.py test_accueil.py test_ecoute.py test_double_appui.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install playwright==1.63.0 && playwright install --with-deps ${{ matrix.navigateurs }}
+      - run: |
+          python -m http.server 8765 >/dev/null 2>&1 & sleep 1
+          # chaque contrôle écrit son bilan d'un bloc ; xargs échoue si l'un d'eux échoue
+          ${{ matrix.lance }} | xargs -P 4 -I{} sh -c 'if r=$(python {} 2>&1); then echo "✅ {}"; else printf "❌ {}\n%s\n" "$r"; exit 1; fi'

@@ -22,7 +22,8 @@ PAGE = """() => {
   };
   window.answer = (ok) => {
     const a = one('[data-stage]').dataset.answer, good = (o) => 'ok' in o.dataset || (!!a && o.dataset.key === a);
-    if (one('[data-part]')) return all('[data-part]').filter((e) => (e.dataset.part === a) === ok).slice(0, ok ? 9 : 1).forEach((e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    // le jeu accepte un doigt pour la main, un orteil pour le pied : ce ne sont pas des erreurs
+    if (one('[data-part]')) return all('[data-part]').filter((e) => (ok ? e.dataset.part === a : ![a, { hand: 'finger', foot: 'toe' }[a]].includes(e.dataset.part))).slice(0, ok ? 9 : 1).forEach((e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     if (one('[data-k]')) return [...(ok ? a : '999'), 'OK'].forEach((k) => all('[data-k]').find((e) => e.dataset.k === k).click());
     if (one('[data-pay]')) { // des pièces à poser : la bonne somme, ou une seule pièce
       all('[data-v]').filter((e, i) => (ok ? 'ok' in e.dataset : !i)).forEach((e) => e.click());
