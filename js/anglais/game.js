@@ -48,7 +48,7 @@ export function renderLesson(root, level, p, nav) {
         </button>`).join('')}
     </div>
     ${level.tip ? `<div class="card card--tip"><span class="card__icon">💡</span><p>${esc(level.tip)}</p></div>` : ''}
-    <div class="sticky-cta"><button class="btn btn--big btn--block" data-play>C'est parti ! 🎮</button></div>
+    <div class="sticky-cta"><button class="btn btn--block" data-play>C'est parti ! 🎮</button></div>
   </div>`;
   bindSay(root);
   root.querySelector('[data-back]').onclick = () => { sfx.tap(); nav(`#/monde/${level.world}`); };
@@ -146,7 +146,7 @@ function renderQuiz(root, level, p, nav, replay, review) {
     if (q.audio) soon(() => speak(q.audio));
 
     const answers = $('[data-answers]');
-    answers.innerHTML = `<div class="options ${q.pics ? 'options--pics' : ''} ${q.options.length === 2 ? 'options--two' : ''}">${q.options.map((o, i) => `<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;
+    answers.innerHTML = `<div class="options ${q.pics ? 'options--pics' : ''}">${q.options.map((o, i) => `<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;
     const opts = [...answers.querySelectorAll('.option')];
     opts.forEach((btn, i) => {
       btn.onclick = () => {
