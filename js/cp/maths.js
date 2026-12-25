@@ -343,7 +343,7 @@ const deuxEtapes = (e, texte, a, b, c) => {
 };
 const DEUX_ETAPES = [
   () => { const a = rand(5, 12), b = rand(2, 8), c = rand(2, 6);
-    return deuxEtapes('🔵', `Mahana a ${a} billes. Il en gagne ${b}. Puis il en perd ${c}. Combien de billes a Mahana maintenant ?`, a, b, -c); },
+    return deuxEtapes('🔵', `Mahana a ${a} billes. Elle en gagne ${b}. Puis elle en perd ${c}. Combien de billes a Mahana maintenant ?`, a, b, -c); },
   () => { const a = rand(8, 15), b = rand(2, 7), c = rand(2, 7);
     return deuxEtapes('🚌', `Il y a ${a} enfants dans le bus. ${b} enfants descendent. Puis ${c} enfants montent. Combien d'enfants y a-t-il dans le bus maintenant ?`, a, -b, c); },
   () => { const a = rand(12, 20), b = rand(2, 5), c = rand(2, 5);

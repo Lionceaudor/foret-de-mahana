@@ -225,7 +225,7 @@ export const MOTS_OUTILS = [
   ['elle', 'Elle danse.'], ['dans', 'Le poisson est dans l\'eau.'], ['sur', 'Le livre est sur la table.'],
   ['sous', 'Le chat dort sous le lit.'], ['avec', 'Je joue avec Mahana.'], ['pour', 'Un cadeau pour toi.'],
   ['je', 'Je mange une pomme.'], ['tu', 'Tu chantes bien.'], ['on', 'On va au parc.'], ['nous', 'Nous allons à l\'école.'],
-  ['qui', 'Qui est là ?'], ['pas', 'Je ne dors pas.'], ['mais', 'Il pleut, mais je joue.'], ['très', 'Mahana est très gentil.'],
+  ['qui', 'Qui est là ?'], ['pas', 'Je ne dors pas.'], ['mais', 'Il pleut, mais je joue.'], ['très', 'Mahana est très gentille.'],
 ];
 
 function motsOutils() {
@@ -435,8 +435,8 @@ export const HISTOIRES = [
     [['Comment est le loup ?', 'gentil', 'méchant', 'petit'], ['Qu\'aime le loup ?', 'la soupe', 'la salade', 'les fraises']]],
   ['🎁 Le cadeau', ['C\'est la fête de Bao.', 'Mahana lui donne un cadeau.', 'Dans la boîte, il y a un robot.'],
     [['C\'est la fête de qui ?', 'de Bao', 'de Mahana', 'de Hina'], ['Que trouve Bao dans la boîte ?', 'un robot', 'un ballon', 'une robe']]],
-  ['🎋 Le matin', ['Mahana se lève tôt.', 'Il mange du bambou.', 'Puis il va à l\'école à pied.'],
-    [['Que mange Mahana ?', 'du bambou', 'du pain', 'une pomme'], ['Comment va-t-il à l\'école ?', 'à pied', 'en bus', 'à vélo']]],
+  ['🎋 Le matin', ['Mahana se lève tôt.', 'Elle mange du bambou.', 'Puis elle va à l\'école à pied.'],
+    [['Que mange Mahana ?', 'du bambou', 'du pain', 'une pomme'], ['Comment va-t-elle à l\'école ?', 'à pied', 'en bus', 'à vélo']]],
 ];
 
 // On distribue les histoires comme des cartes : pas deux fois la même dans une manche
@@ -531,7 +531,7 @@ function famille() {
 const CONTRAIRES = [
   ['grand', 'petit', 'L\'éléphant est grand, la souris est…', 'taille'], ['long', 'court', 'Le serpent est long, le ver est…', 'taille'], ['haut', 'bas', 'L\'oiseau vole haut, le chien reste en…', 'taille'],
   ['lourd', 'léger', 'La pierre est lourde. Un ballon plein d\'air est…'], ['chaud', 'froid', 'Le feu est chaud. Le bonhomme de neige est…'],
-  ['content', 'triste', 'Mahana rit : il est content. Mahana pleure : il est…', 'humeur'], ['gentil', 'méchant', 'Le chien gentil fait des bisous. Le loup de l\'histoire est…', 'humeur'],
+  ['content', 'triste', 'Koa rit : il est content. Koa pleure : il est…', 'humeur'], ['gentil', 'méchant', 'Le chien gentil fait des bisous. Le loup de l\'histoire est…', 'humeur'],
   ['rapide', 'lent', 'Le lapin est rapide. L\'escargot est…'], ['ouvert', 'fermé', 'J\'entre si c\'est ouvert. Je reste dehors si c\'est…'],
   ['plein', 'vide', 'Je bois tout mon verre plein. Maintenant, il est…'], ['propre', 'sale', 'Après le bain, je suis propre. Après la boue, je suis…'],
   ['vieux', 'jeune', 'Papi est vieux. Le bébé est…'],

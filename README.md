@@ -1,6 +1,6 @@
 # 🐼 La Forêt de Mahana
 
-Webapp de révisions pour le CP et le CE2, avec **Mahana le panda**.
+Webapp de révisions pour le CP et le CE2, avec **Mahana la panda**.
 Mobile d'abord, installable (PWA), sans compte, sans pub, sans traqueur.
 
 ## Lancer en local
