@@ -41,6 +41,7 @@ export const HATS = [
   { id: 'chantier', name: 'Casque de chantier', monde: 'geometrie', box: '24 -20 152 80' },
   { id: 'veilleuse', name: 'Bonnet à lanterne', monde: 'lecture', box: '40 -26 146 112' },
   { id: 'beret', name: 'Béret au caméléon', monde: 'vocabulaire', box: '30 -34 146 94' },
+  { id: 'bain', name: 'Bonnet de bain poisson', monde: 'operations', box: '30 -32 144 98' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -303,6 +304,12 @@ function accessory(id) {
         <g fill="none" stroke="#5aa845" stroke-width="6" stroke-linecap="round"><path d="M78 -10 Q58 -14 58 1 Q60 12 69 8 Q74 3 68 0"/><path d="M88 -8 L84 2 M112 -8 L117 2"/></g>
         <path d="M74 -9 Q78 -31 100 -30 Q113 -39 124 -29 Q140 -24 141 -15 Q134 -7 119 -8 Q98 0 74 -9 Z" fill="#8fd06f" stroke="#4f9438" stroke-width="2.5" stroke-linejoin="round"/>
         <g fill="#ffd54f"><circle cx="90" cy="-17" r="3"/><circle cx="101" cy="-21" r="2.5"/><circle cx="104" cy="-12" r="3"/></g><circle cx="122" cy="-20" r="6" fill="#ffffff"/><circle cx="123" cy="-20" r="3" fill="#33231f"/>`;
+    case 'bain':
+      return `<path d="M96 -12 Q104 -34 124 -26 Q118 -16 126 -4 Z" fill="#e97a4f" stroke="#b4522c" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M42 50 Q38 -14 100 -14 Q162 -14 158 50 Q100 30 42 50 Z" fill="#ff9f6b" stroke="#b4522c" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="none" stroke="#ffd2b3" stroke-width="4" stroke-linecap="round"><path d="M72 6 q8 9 16 0 M96 2 q8 9 16 0 M120 8 q8 9 16 0 M84 20 q8 9 16 0 M108 20 q8 9 16 0"/></g>
+        <circle cx="62" cy="20" r="9" fill="#ffffff"/><circle cx="60" cy="20" r="4.5" fill="#33231f"/>
+        <path d="M40 46 Q100 24 160 46 Q164 56 156 58 Q100 38 44 58 Q36 56 40 46 Z" fill="#2f9fd0" stroke="#1c6f96" stroke-width="3" stroke-linejoin="round"/>`;
     case 'chantier':
       return `<path d="M46 42 Q44 -14 100 -14 Q156 -14 154 42 Z" fill="#ffca28" stroke="#b97f00" stroke-width="3" stroke-linejoin="round"/>
         <path d="M66 36 Q62 6 74 -5 M134 36 Q138 6 126 -5" fill="none" stroke="#e0a21b" stroke-width="4" stroke-linecap="round"/>

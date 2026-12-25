@@ -155,7 +155,12 @@ export function renderGame(root, level, p, nav, review) {
     const order = [...(q.order || [])]; // étiquettes : ce qui reste à poser, dans l'ordre
     // Les cases, dans l'ordre où on les remplit : de gauche à droite, ou selon data-i (opération posée)
     const cases = [...stage.querySelectorAll('.cp-cases b')].sort((a, b) => a.dataset.i - b.dataset.i || 0);
-    const place = () => { stage.dataset.answer = order[0] || ''; cases.forEach((b, j) => b.classList.toggle('is-ici', j === q.order.length - order.length)); };
+    const place = () => {
+      stage.dataset.answer = order[0] || '';
+      const k = q.order.length - order.length;
+      cases.forEach((b, j) => b.classList.toggle('is-ici', j === k));
+      opts.forEach((b, j) => { const { tour } = q.options[j]; b.hidden = tour !== undefined && tour !== k; }); // tour : une réponse qui ne sert que pour cette case
+    };
     if (q.order) place();
     opts.forEach((btn, i) => {
       btn.onclick = () => {
