@@ -2,13 +2,17 @@
 // On lit d'abord le texte seul, puis les questions arrivent, le texte toujours visible. Après une erreur, les lucioles
 // éclairent les phrases à relire. Les textes sont dans textes.js, la page dans page.js, le moteur dans cp/game.js.
 import { pick, shuffle } from '../cp/pics.js';
-import { MARQUE, page } from './page.js';
+import { MARQUE, page, phrases } from './page.js';
 import * as T from './textes.js';
+import * as E from './enquetes.js';
 
 export const CHAPTERS = [
   { id: 'reperes', emoji: '🏮', title: 'Qui, où, quand ?', subtitle: 'Personnages, lieu, moment' },
   { id: 'ordre', emoji: '👣', title: 'Dans l\'ordre', subtitle: 'Le fil de l\'histoire et son titre' },
   { id: 'reprises', emoji: '🔎', title: 'Qui est « il » ?', subtitle: 'De qui parle-t-on ?' },
+  { id: 'devine', emoji: '💡', title: 'Entre les lignes', subtitle: 'Comprendre ce qui n\'est pas écrit' },
+  { id: 'documents', emoji: '📰', title: 'Lire pour apprendre', subtitle: 'Fiches, recettes, affiches' },
+  { id: 'enquete', emoji: '🕵️', title: 'La grande enquête', subtitle: 'De plus longues histoires' },
 ];
 
 const RELIS = (lum) => (lum.length > 1 ? 'Relis les phrases que les lucioles éclairent.' : 'Relis la phrase que les lucioles éclairent.');
@@ -25,21 +29,30 @@ function ranger(t, { etapes }) {
     good: { html: `Voici l'histoire dans l'ordre :<ol class="suite">${order.map((e) => `<li>${e}</li>`).join('')}</ol>`, lum: etapes.map(([, x]) => x) } };
 }
 // Toucher dans le texte ce que le mot marqué remplace
-function toucher(t, [indice, good], i) {
+function toucherMot(t, [indice, good], i) {
   const [, mot, answer] = [...t.p.join(' ').matchAll(MARQUE)][i];
-  return { goal: `« ${mot} », c'est qui ou quoi ?`, stage: page(t, i), touch: true, consigne: 'Touche la réponse : un des mots soulignés.', answer,
+  return { goal: `« ${mot} », c'est qui ou quoi ?`, stage: page(t, { marque: i }), touch: true, consigne: 'Touche la réponse : un des mots soulignés.', answer,
     hint: () => ({ html: indice }), good: { html: `« ${mot} », ${/^[ld]es /i.test(answer) ? 'ce sont' : 'c\'est'} <b>${answer.replace(/^(Le|La|Un|Son|Les) /, (x) => x.toLowerCase())}</b>. ${good}`, lum: [] } };
 }
+// Toucher une phrase du texte, ou l'intertitre de la partie où chercher
+function toucherBloc(t, { goal, phrase, partie, good, indice }) {
+  return { goal, stage: page(t, { toucher: phrase ? 'phrases' : 'parties' }), touch: true, consigne: phrase ? 'Touche la phrase dans le texte.' : 'Touche un titre dans le texte.',
+    answer: String(phrase ? phrases(t).findIndex((x) => x.includes(phrase)) : t.h.indexOf(partie)), hint: () => ({ html: indice }), good: { html: good, lum: [] } };
+}
 
-const poser = (t, q, i) => ({ lire: page(t), ...(q.etapes ? ranger : q.goal ? choix : toucher)(t, q, i) });
-// Toutes les questions d'un texte se suivent : on ne change de texte qu'une fois fini
+function poser(t, q, i) {
+  const genre = q.etapes ? ranger : q.phrase || q.partie ? toucherBloc : q.goal ? choix : toucherMot;
+  return { lire: page(t), ...genre(t, q, i) };
+}
+// Toutes les questions d'un texte se suivent : on ne change de texte qu'une fois fini.
+// encore : après une erreur, une autre question sur le même texte plutôt qu'un nouveau texte à lire
 const lecture = (textes) => (pioche = []) => {
   if (!pioche.length) {
     const t = pick(textes);
-    pioche.push(...shuffle(t.q.map((q, i) => poser(t, q, i))));
+    const Q = t.q.map((q, i) => poser(t, q, i)), pret = (q) => ({ ...q, say: q.goal, encore: () => pret(pick(Q)) });
+    pioche.push(...(t.suivre ? Q.reverse() : shuffle(Q)).map(pret));
   }
-  const q = pioche.pop();
-  return { ...q, say: q.goal };
+  return pioche.pop();
 };
 
 // ---------- Niveaux ----------
@@ -75,4 +88,31 @@ export const LEVELS = [
   L('lui', 'reprises', '🪄', 'Le, lui, leur, y', 'les tout petits mots', T.LUI,
     'De tout petits mots remplacent aussi un nom : <b>le</b>, <b>la</b>, <b>lui</b>, <b>leur</b>, <b>y</b>…',
     'Koa a une balle. Il <b>la</b> lance.', '<b>la</b> = la balle'),
+  L('deviner', 'devine', '🔦', 'Devine !', 'où, qui, quoi ?', E.DEVINER,
+    'Un texte ne dit pas tout ! Avec quelques <b>indices</b>, tu peux deviner le reste.',
+    'Lou ouvre son parapluie.', 'Tu devines : <b>il pleut</b> !'),
+  L('ressentir', 'devine', '💛', 'Ce qu\'il ressent', 'joie, peur, colère…', E.RESSENTIR,
+    'Regarde ce que font les personnages : tu sauras ce qu\'ils <b>ressentent</b>.',
+    'Il saute partout ➜ <b>il est content</b>', 'Elle tremble ➜ <b>elle a peur</b>'),
+  L('pourquoi', 'devine', '🤔', 'Pourquoi ?', 'trouver la raison', E.POURQUOI,
+    'Quand quelque chose arrive, il y a une <b>raison</b>. Le texte la cache parfois un peu plus haut !',
+    'Eva a froid. <b>Pourquoi ?</b> Elle a oublié son manteau.'),
+  L('fiches', 'documents', '🦔', 'La fiche', 'trouver où chercher', E.FICHES,
+    'Dans une fiche, chaque partie a un <b>titre</b>. Il te dit où chercher !',
+    'Tu cherches ce que mange le renard ?', 'Va voir la partie <b>« Que mange-t-il ? »</b>.'),
+  L('consignes', 'documents', '🥣', 'Recettes et règles', 'suivre les étapes', E.CONSIGNES,
+    'Une recette ou une règle du jeu se lit <b>dans l\'ordre</b>, sans rien oublier.',
+    'D\'abord : <b>de quoi ai-je besoin ?</b>', 'Ensuite : <b>que dois-je faire ?</b>'),
+  L('affiches', 'documents', '📌', 'Affiches et messages', 'trouver une information', E.AFFICHES,
+    'Pas besoin de tout relire ! Cherche seulement l\'<b>information</b> utile.',
+    '<b>Où ? Quand ? Qui ? Combien ?</b>'),
+  L('mysteres', 'enquete', '👻', 'Petits mystères', 'le gâteau, le fantôme', E.MYSTERES,
+    'Voici une histoire plus longue. Lis-la jusqu\'au bout, puis mène l\'<b>enquête</b> !',
+    'Observe les <b>indices</b> et ce que dit chacun.'),
+  L('aventures', 'enquete', '🗺️', 'Aventures', 'sur la mer, dans la montagne', E.AVENTURES,
+    'Pars à l\'aventure ! Les questions suivent l\'histoire, <b>du début à la fin</b>.',
+    'Tu as oublié un détail ? <b>Relis</b>, c\'est permis !'),
+  L('enquete', 'enquete', '🔍', 'La grande enquête', 'tous les indices comptent', E.ENQUETE,
+    'C\'est la dernière veillée ! Utilise <b>tout</b> ce que tu as appris.',
+    '<b>Qui, où, quand ? Pourquoi ?</b>', 'Et n\'oublie pas de lire <b>entre les lignes</b>.'),
 ];
