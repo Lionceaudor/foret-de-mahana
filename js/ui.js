@@ -27,11 +27,12 @@ export function modal(html, { onClose, cls = '' } = {}) {
   return { el, close };
 }
 
+// L'orange, « on avance », va au choix qui ne fait rien perdre
 export function confirmDialog(text, yes = 'Oui', no = 'Non') {
   return new Promise((resolve) => {
     let answered = false;
     const m = modal(`<p class="modal__text">${text}</p>
-      <div class="row"><button class="btn btn--ghost" data-no>${no}</button><button class="btn" data-yes>${yes}</button></div>`,
+      <div class="row"><button class="btn" data-no>${no}</button><button class="btn btn--ghost" data-yes>${yes}</button></div>`,
       { onClose: () => { if (!answered) resolve(false); } });
     m.el.querySelector('[data-yes]').onclick = () => { answered = true; resolve(true); m.close(); };
     m.el.querySelector('[data-no]').onclick = () => { answered = true; resolve(false); m.close(); };

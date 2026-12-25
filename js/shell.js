@@ -12,8 +12,8 @@ import { sayFr } from './anglais/voice.js';
 export const PRAISE = ['Bravo !', 'Génial !', 'Super !', 'Bien joué !', 'Excellent !', 'Parfait !', 'Waouh, bravo !', 'Mahana fait la fête !'];
 export const AGAIN = ['Presque !', 'Tu y es presque !', 'Pas de souci, on réessaie !', 'Courage, tu vas trouver !'];
 export const pick = (a) => a[Math.floor(Math.random() * a.length)];
-// Espace insécable avant ! ? : pour éviter qu'ils partent seuls à la ligne, et pas de coupure après le tiret de « -er » (\u2060)
-export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/(^|[\s>])-(?=\p{L})/gu, '$1-\u2060');
+// Espace insécable avant ! ? : pour éviter qu'ils partent seuls à la ligne, et pas de coupure après le tiret de « -er » ni dans « y a-t-il » (\u2060)
+export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/-t-/g, '-\u2060t-\u2060').replace(/(^|[\s>])-(?=\p{L})/gu, '$1-\u2060');
 
 // Hasard rejouable : avec la même graine, « make » refait exactement les mêmes questions
 function seeded(seed, make) {
@@ -165,8 +165,8 @@ function renderEnd(root, level, p, nav, replay, { stars, earned, bonus, fresh, a
         ${near ? `<div class="end__gain end__ami">${amiSVG(near.a, 48, { locked: true })}<span><small>Prochain ami</small><span class="ami-card__bar"><i style="width:${Math.round((near.n / near.goal) * 100)}%"></i></span><small>${near.n}/${near.goal} ${near.unit}</small></span></div>` : ''}
       </div>
       ${mastered ? '<small class="end__note">Niveau déjà réussi à 3 ⭐ : moitié des pièces. Un nouveau niveau t\'en donnera plus !</small>' : ''}
-      ${nextLevel ? '<button class="btn btn--big btn--block" data-next>Niveau suivant ➜</button>' : ''}
-      ${coffrePret(p, level.coffre) ? `<button class="btn btn--big btn--block end__coffre" data-map>${coffreSVG()} Ouvrir le coffre</button>` : ''}
+      ${nextLevel ? '<button class="btn btn--block" data-next>Niveau suivant ➜</button>' : ''}
+      ${coffrePret(p, level.coffre) ? `<button class="btn btn--block end__coffre" data-map>${coffreSVG()} Ouvrir le coffre</button>` : ''}
       <div class="end__btns">
         <button class="btn btn--ghost" data-again>Rejouer 🔁</button>
         <button class="btn btn--ghost" data-map>Le sentier 🗺️</button>

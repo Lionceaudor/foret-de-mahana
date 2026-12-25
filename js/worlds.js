@@ -31,7 +31,7 @@ function mondeCP(id, matiere, emoji, name, topic, color, L, CH) {
 // Les onglets de l'accueil : un par matière (couleurs dans style.css, [data-matiere])
 export const MATIERES = [['maths', '🔢', 'Maths'], ['francais', '📚', 'Français'], ['anglais', '💂', 'Anglais']];
 
-// color : la couleur du monde, assez foncée pour y écrire en blanc
+// color : la couleur du monde, assez foncée pour écrire avec ; style.css en tire les teintes pastel de sa carte
 // classe : les mondes de chaque classe (l'accueil n'affiche que ceux de la classe du joueur)
 export const WORLDS = [
   mondeCP('maths-cp', 'maths', '🐞', 'La Prairie des Nombres', 'Les nombres', '#a86200', MATHS_CP, CH_MATHS_CP),

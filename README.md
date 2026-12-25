@@ -149,7 +149,7 @@ tools/check_operations.py                   idem pour la multiplication et la di
 tools/check_donnees.py                      idem pour les tableaux et les diagrammes (et remesure les barres sur le dessin)
 tools/check_vocabulaire.py                  idem pour le vocabulaire (une seule bonne réponse, aucun mot en double)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
-tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas
+tools/test_mode_test.py                     joue tous les niveaux avec le bouton « Répondre » et vérifie que la progression ne bouge pas et que les réponses gardent leur taille
 tools/test_coffres.py                       un coffre s'ouvre une seule fois, le dernier d'un monde donne son objet trésor
 tools/test_recompenses.py                   amis et badges : chacun arrive pile à son palier, et tous sont atteignables
 tools/test_double_appui.py                  un double appui ne saute ni l'explication, ni une question, ni un badge (chromium ou firefox)

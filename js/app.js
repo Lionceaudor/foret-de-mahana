@@ -79,7 +79,7 @@ function renderProfiles() {
         <button class="profile" data-id="${p.id}">
           <span class="profile__avatar">${p.avatar}</span>
           <span class="profile__name">${esc(p.name)}</span>
-          <span class="profile__meta"><b class="classe-tag">${store.classeOf(p)}</b> ⭐ ${store.totalStars(p)} · 🪙 ${p.coins}</span>
+          <span class="profile__meta"><b class="classe-tag">${store.classeOf(p)}</b><span>⭐ ${store.totalStars(p)}</span><span>🪙 ${p.coins}</span></span>
         </button>`).join('')}
       <button class="profile profile--add" data-add><span class="profile__avatar">➕</span><span class="profile__name">Ajouter</span></button>
     </div>
@@ -121,11 +121,11 @@ function renderNewProfile(first = false, edit = null) {
       <label class="form__label" for="name">Ton prénom</label>
       <input id="name" class="input" maxlength="20" autocomplete="off" autocapitalize="words" required placeholder="Ton prénom" value="${edit ? esc(edit.name) : ''}">
       <span class="form__label">Choisis ton animal</span>
-      <div class="avatar-grid">${AVATARS.map((a) => `<button type="button" class="avatar ${a === avatar ? 'is-on' : ''}" data-a="${a}">${a}</button>`).join('')}</div>
+      <div class="avatar-grid">${AVATARS.map((a) => `<button type="button" class="avatar ${a === avatar ? 'is-on' : ''}" aria-pressed="${a === avatar}" data-a="${a}">${a}</button>`).join('')}</div>
       <span class="form__label">Ta classe</span>
       <div class="classe-pick" role="radiogroup">${store.CLASSES.map((c) => `<button type="button" class="classe ${c.id === classe ? 'is-on' : ''}" role="radio" aria-checked="${c.id === classe}" data-c="${c.id}"><b>${c.name}</b><small>${c.sub}</small></button>`).join('')}</div>
       ${edit ? '<small class="form__note">Changer de classe garde les étoiles, les pièces et la garde-robe.</small>' : ''}
-      <button class="btn btn--big btn--block" type="submit">${edit ? 'Enregistrer ✔' : 'C\'est moi ! ✨'}</button>
+      <button class="btn btn--block" type="submit">${edit ? 'Enregistrer ✔' : 'C\'est moi ! ✨'}</button>
     </form>
     ${first ? '<button class="link-btn" data-load>J\'ai déjà une sauvegarde</button>' : ''}
   </div>`;
@@ -134,7 +134,7 @@ function renderNewProfile(first = false, edit = null) {
   root.querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => {
     sfx.tap();
     avatar = b.dataset.a;
-    root.querySelectorAll('[data-a]').forEach((x) => x.classList.toggle('is-on', x === b));
+    root.querySelectorAll('[data-a]').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
   }));
   root.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => {
     sfx.tap();
@@ -207,7 +207,7 @@ function mainFrame(p, active, html) {
   document.querySelector('.mainnav')?.remove();
   const bar = document.createElement('nav');
   bar.className = 'mainnav';
-  bar.innerHTML = TABBAR.map(([h, e, t]) => `<button class="${h === active ? 'is-on' : ''}" data-go="${h}"><span>${e}</span>${t}</button>`).join('');
+  bar.innerHTML = TABBAR.map(([h, e, t]) => `<button class="${h === active ? 'is-on' : ''}" ${h === active ? 'aria-current="page"' : ''} data-go="${h}"><span>${e}</span>${t}</button>`).join('');
   document.body.append(bar);
   bar.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => { if (b.dataset.go !== active) { sfx.tap(); nav(b.dataset.go); } }));
   root.querySelector('[data-me]').onclick = () => { sfx.tap(); nav('#/profils'); };

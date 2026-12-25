@@ -52,8 +52,8 @@ export function renderReview(root, p, nav) {
         <h1 class="end__title">${left ? 'Bien joué !' : 'Plus aucune erreur !'}</h1>
         <p class="end__msg">${nb(msg)}</p>
         <div class="end__gains"><div class="end__gain"><b>🪙 +${review.coins}</b></div></div>
-        ${left ? '<button class="btn btn--big btn--block" data-again>Continuer à revoir 🔁</button>' : ''}
-        <button class="btn btn--block ${left ? 'btn--ghost' : 'btn--big'}" data-home>Retour à l'accueil 🏠</button>
+        ${left ? '<button class="btn btn--block" data-again>Continuer à revoir 🔁</button>' : ''}
+        <button class="btn btn--block ${left ? 'btn--ghost' : ''}" data-home>Retour à l'accueil 🏠</button>
       </div>
     </div>`;
     sfx.win();
