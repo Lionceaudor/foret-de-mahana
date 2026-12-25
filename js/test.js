@@ -17,6 +17,7 @@ function solve({ $, setClock }) {
   const all = (s) => [...$('.game').querySelectorAll(s)];
   const suite = all('.sheet.is-open .btn').pop();
   if (suite) return suite.click();
+  if ($('[data-lu]')) return $('[data-lu]').click();
   const answer = $('[data-stage]').dataset.answer;
   const cards = all('.mcard:not(.is-matched)'), first = cards.find((c) => c.classList.contains('is-open')) || cards[0];
   if (first) return cards.filter((c) => c.dataset.pair === first.dataset.pair && c !== first).concat(first).forEach((c) => c.click());

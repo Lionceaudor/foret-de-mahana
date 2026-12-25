@@ -16,6 +16,7 @@ PAGE = """() => {
   const one = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
   window.errors = () => JSON.parse(localStorage.getItem('foret-bambou-v1')).profiles[0].errors;
   window.question = () => {
+    one('[data-lu]')?.click(); // un texte à lire d'abord
     const stage = one('[data-stage]'), drawn = one('[data-part]') || one('[data-check]');
     return [one('[data-goal]').textContent, drawn ? stage.dataset.target || stage.dataset.answer : stage.textContent, ...all('.game .argent').map((o) => o.alt), ...all('.option').map((o) => o.textContent).sort()].join(' | ');
   };
@@ -29,7 +30,7 @@ PAGE = """() => {
     }
     if (one('[data-check]')) return one('[data-check]').click();
     all('.option').find((o) => good(o) === ok).click();
-    if (ok && one('.cp-cases') && !one('.sheet.is-open')) window.answer(true); // étiquettes : jusqu'à la dernière
+    if (ok && one('.cp-cases, .options--etapes') && !one('.sheet.is-open')) window.answer(true); // étiquettes : jusqu'à la dernière
   };
 }"""
 
