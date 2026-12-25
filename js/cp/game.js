@@ -230,7 +230,7 @@ export function renderGame(root, level, p, nav, review) {
     say(`Ce n'est pas grave. ${q.good.say}`);
     S.say(`Ce n'est pas grave, on apprend en se trompant ! 🌱<br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
-    if (requeued < 2) { queue.push(level.make()); requeued++; } else { done++; S.progress(done / total); }
+    if (requeued < 2) { queue.push(q.encore?.() || level.make()); requeued++; } else { done++; S.progress(done / total); }
     S.sheet('reveal', [{ label: 'Continuer ➜', fn: next }]);
     eclairer($('[data-stage]'), q.good.lum || []);
   }

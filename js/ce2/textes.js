@@ -1,9 +1,9 @@
 // Les textes de la Veillée des Lucioles (chapitres 1 à 3), écrits pour le jeu. Écriture des textes : voir page.js.
 // q(question, bonne réponse, [3 mauvaises], extrait(s) à relire, explication, indice si « relis la phrase » ne suffit pas)
-const texte = (titre, p, q) => ({ titre, p, q });
-const q = (goal, ok, faux, lum, good, indice) => ({ goal, ok, faux, lum: [lum].flat(), good, indice });
+export const texte = (titre, p, q) => ({ titre, p, q });
+export const q = (goal, ok, faux, lum, good, indice) => ({ goal, ok, faux, lum: [lum].flat(), good, indice });
 // ordre([[étape, extrait à relire]…]) : les étapes, de la première à la dernière
-const ordre = (etapes) => ({ etapes });
+export const ordre = (etapes) => ({ etapes });
 const TITRE = 'Le titre parle de <b>toute</b> l\'histoire, pas d\'un petit bout.';
 const titre = (ok, faux, lum) => q('Quel est le meilleur titre ?', ok, faux, lum, 'Presque <b>tout le texte</b> parle de ça.', TITRE);
 const resume = (ok, faux, lum) => q('Quelle phrase raconte tout le texte en peu de mots ?', ok, faux, lum, 'C\'est <b>l\'essentiel</b> du texte.', 'Cherche la phrase qui dit le plus <b>important</b>.');
@@ -54,9 +54,9 @@ export const OU = [
     q('Où le chat dormait-il ce matin ?', 'sur le canapé', ['dans le jardin', 'sur le lit de Jade', 'dans l\'entrée'], 'Ce matin', 'Ce matin, il dormait <b>sur le canapé</b>.'),
     q('Où le papa de Jade cherche-t-il ?', 'dans le jardin', ['dans le salon', 'sous le lit', 'dans le placard'], 'Son papa', 'Il cherche <b>dans le jardin</b>, derrière les rosiers.')]),
   texte('Une carte postale', [
-    'Chère Mamie, / nous sommes arrivés à la mer samedi. / De ma fenêtre, je vois le phare et les bateaux du port.',
+    'Chère Mamie,', 'Nous sommes arrivés à la mer samedi. / De ma fenêtre, je vois le phare et les bateaux du port.',
     'Le matin, je ramasse des coquillages sur la plage. / Hier, nous avons pris un bateau pour visiter une petite île.',
-    'À mardi, sur le quai de la gare ! / Gros bisous, Malo'], [
+    'À mardi, sur le quai de la gare !', 'Gros bisous, Malo'], [
     q('Où Malo passe-t-il ses vacances ?', 'à la mer', ['à la montagne', 'chez sa mamie', 'à la ferme'], 'arrivés à la mer', 'Malo est <b>à la mer</b>.'),
     q('Où Malo ramasse-t-il des coquillages ?', 'sur la plage', ['sur l\'île', 'dans le port', 'devant le phare'], 'des coquillages', 'Il les ramasse <b>sur la plage</b>, le matin.'),
     q('Où Malo retrouvera-t-il sa mamie ?', 'à la gare', ['au port', 'sur la plage', 'sur l\'île'], 'À mardi', 'Il écrit « À mardi, sur le quai <b>de la gare</b> ».')]),

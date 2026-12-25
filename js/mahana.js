@@ -39,6 +39,7 @@ export const HATS = [
   { id: 'papillons', name: 'Couronne de papillons', monde: 'conjugaison', box: '20 -8 160 88' },
   { id: 'abeille', name: "Antennes d'abeille", monde: 'phrases', box: '38 -26 124 84' },
   { id: 'chantier', name: 'Casque de chantier', monde: 'geometrie', box: '24 -20 152 80' },
+  { id: 'veilleuse', name: 'Bonnet à lanterne', monde: 'lecture', box: '40 -26 146 112' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -289,6 +290,12 @@ function accessory(id) {
         <circle cx="54" cy="-4" r="11" fill="#ffca28" stroke="#b97f00" stroke-width="3"/><circle cx="146" cy="-4" r="11" fill="#ffca28" stroke="#b97f00" stroke-width="3"/>
         <path d="M56 50 Q100 24 144 50" fill="none" stroke="#ffca28" stroke-width="13" stroke-linecap="round"/>
         <path d="M71 36 L76 49 M90 31 L92 44 M110 31 L108 44 M129 36 L124 49" stroke="#33231f" stroke-width="6"/>`;
+    case 'veilleuse':
+      return `<path d="M48 40 Q52 -16 104 -20 Q150 -18 166 26 Q146 12 132 14 Q150 26 152 40 Z" fill="#3b53a8" stroke="#1f2f6e" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#ffe27a"><circle cx="78" cy="14" r="4"/><circle cx="102" cy="-4" r="3"/><circle cx="112" cy="20" r="4"/><circle cx="138" cy="4" r="3"/></g>
+        <path d="M46 40 Q100 22 154 40 Q160 50 150 54 Q100 38 50 54 Q40 50 46 40 Z" fill="#fff8e8" stroke="#c9b98f" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="166" cy="50" r="19" fill="#ffd45c" opacity="0.4"/><path d="M166 26 V34" stroke="#8a5f1d" stroke-width="3"/>
+        <rect x="156" y="36" width="20" height="26" rx="7" fill="#ffd45c" stroke="#8a5f1d" stroke-width="3"/><path d="M154 36 H178 M154 62 H178" stroke="#8a5f1d" stroke-width="4" stroke-linecap="round"/><circle cx="166" cy="49" r="5" fill="#fffbe0"/>`;
     case 'chantier':
       return `<path d="M46 42 Q44 -14 100 -14 Q156 -14 154 42 Z" fill="#ffca28" stroke="#b97f00" stroke-width="3" stroke-linejoin="round"/>
         <path d="M66 36 Q62 6 74 -5 M134 36 Q138 6 126 -5" fill="none" stroke="#e0a21b" stroke-width="4" stroke-linecap="round"/>
