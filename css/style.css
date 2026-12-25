@@ -800,7 +800,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .game .options--tiles { display: flex; flex-wrap: wrap; justify-content: center; }
 .game .options--tiles .option { min-width: 62px; min-height: 54px; padding: 4px 14px; }
 .options--tiles .option:disabled:not(.is-bad) { visibility: hidden; } /* posée : sa place reste vide, les autres ne bougent pas */
-.game .game__panel:is(.is-good, .is-reveal) :is(.options--tiles, .options--chiffres) { display: none; }
+.game .game__panel:is(.is-good, .is-reveal) :is(.options--tiles, .options--chiffres, .options--etapes) { display: none; }
 .cp-alphabet { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px 4px; padding: 8px 12px; background: #fff; border-radius: 14px; font-weight: 800; font-size: 1.15rem; line-height: 1.25; text-align: center; }
 .cp-cases .is-ici { background: #ffd76a; } /* la case à remplir */
 .cp-pic { display: grid; place-items: center; width: min(46vw, 170px); aspect-ratio: 1; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -993,6 +993,44 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .options--one { grid-template-columns: 1fr; }
 .game .options--one .option { flex-basis: 100%; min-height: 50px; font-size: 1.05rem; }
 .options--mots .cp-word--opt { font-size: min(1.4rem, 6vw); } /* « quadrilatère » tient dans son bouton */
+
+/* ---------- La Veillée des Lucioles : un sentier de lumières dans la nuit ---------- */
+.map--lecture, .game--lecture { --haut: url(../img/fonds/lucioles-haut.svg); --fond: url(../img/fonds/lucioles.svg); background-color: #2f4a63; }
+.map--lecture .trail__path path { stroke: #ffd45c; stroke-width: 14; stroke-dasharray: 1 21; filter: drop-shadow(0 0 7px #ffb51f); }
+.map--lecture .node { border-color: #d9a02e; box-shadow: 0 5px 0 #8a5f1d, 0 0 18px 3px rgba(255, 212, 92, 0.55); }
+.map--lecture .node.is-done { background: #ffefb8; }
+.map--lecture .chapter { background: #fffaf0; border: 3px solid #d9a02e; }
+/* La page : du papier éclairé au milieu de la nuit. Elle défile si le texte est long ; l'ombre du bas dit qu'il en reste */
+.game__stage:has(> .page) { height: 100%; justify-content: center; }
+.page { position: relative; width: 100%; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 16px 36px; border-radius: 10px 22px 22px 10px;
+  background: linear-gradient(rgba(255, 251, 234, 0), #fffbea 65%) 0 100% / 100% 64px no-repeat local, linear-gradient(rgba(140, 96, 24, 0), rgba(140, 96, 24, 0.55)) 0 100% / 100% 30px no-repeat scroll, #fffbea;
+  box-shadow: inset 7px 0 0 #e9c877, 0 0 34px 4px rgba(255, 214, 110, 0.5); font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
+.page:focus-visible { outline: 3px solid #ffc93c; }
+.page h2 { margin: 0 0 6px; font-size: 1.3rem; line-height: 1.2; }
+.page p { margin: 0 0 8px; }
+.ph { border-radius: 6px; transition: background 0.5s; }
+.ph.est-clair { background: #ffe27a; box-shadow: 0 0 0 3px #ffe27a; }
+.luciole { position: absolute; left: 12px; width: 11px; height: 11px; border-radius: 50%; background: #fff7c9; border: 2px solid #b87400; box-shadow: 0 0 9px 4px #ffc21f; pointer-events: none; animation: arrive 1.1s ease-out backwards; }
+.luciole:nth-of-type(even) { left: 18px; animation-delay: 0.2s; }
+@keyframes arrive { from { transform: translate(180px, -150px); opacity: 0; } 55% { transform: translate(60px, -34px); opacity: 1; } }
+:is(.ph, .mot, .page mark) { scroll-margin: 14px 0 40px; } /* on voit aussi la ligne d'après */
+:is(.colle, .page mark) { white-space: nowrap; }
+.mot { min-height: 44px; margin: 2px 0; padding: 4px 8px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #a98b4f; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.mot.is-good { background: #c9efb5; box-shadow: inset 0 0 0 3px #3b8a2a; }
+.mot.is-good::before { content: '✔ '; color: #1f5c14; }
+.mot.is-bad { background: #f4e6dc; box-shadow: inset 0 0 0 3px #c98d6c; color: #80513a; }
+.mot.is-bad::before { content: '✕ '; }
+.page mark { padding: 2px 7px; border-radius: 8px; background: #2f4289; color: #fff; font-weight: 800; }
+.game--lecture .options .option { min-height: 58px; padding: 6px 12px; font-size: 1.05rem; line-height: 1.2; }
+.game--lecture .options .option::after { top: -8px; left: -5px; width: 26px; line-height: 26px; border-radius: 50%; background: #fff; text-align: center; } /* sur le coin, jamais sur le texte */
+/* Les étapes à toucher dans l'ordre : leur numéro s'affiche */
+.options--etapes { grid-template-columns: 1fr; }
+.game .options--etapes .option { display: flex; align-items: center; gap: 10px; min-height: 48px; text-align: left; }
+.options--etapes .option::before { content: attr(data-rang); flex: none; width: 32px; height: 32px; line-height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #a98b4f; text-align: center; }
+.options--etapes .option[data-rang] { background: #c9efb5; }
+.options--etapes .option[data-rang]::before { background: #2f7a1f; color: #fff; box-shadow: none; }
+.suite { margin: 4px 0 0; padding-left: 1.4em; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .luciole { animation: none; } .ph { transition: none; } }
 
 /* ---------- La Montagne des Nombres : un sentier de neige entre les sapins ---------- */
 .map--nombres, .game--nombres { --haut: url(../img/fonds/montagne-haut.svg); --fond: url(../img/fonds/montagne.svg); }

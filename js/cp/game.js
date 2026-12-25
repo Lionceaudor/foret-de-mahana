@@ -6,6 +6,7 @@ import { gameShell, roundOf, PRAISE, AGAIN, pick, nb } from '../shell.js';
 import { mahanaSVG, look } from '../mahana.js';
 import { sfx } from '../sound.js';
 import { save } from '../store.js';
+import { eclairer } from '../ce2/page.js';
 import { esc, coinsHTML, keypadHTML, bindKeypad } from '../ui.js';
 
 export const ROUND_SIZE = 8;
@@ -60,7 +61,7 @@ export function renderGame(root, level, p, nav, review) {
   const { $ } = S;
   const queue = roundOf(level, makeRound, review);
   const total = queue.length;
-  let done = 0, errors = 0, requeued = 0, prev = null;
+  let done = 0, errors = 0, requeued = 0, prev = null, lu = '';
 
   function next() {
     S.closeSheet();
@@ -68,7 +69,17 @@ export function renderGame(root, level, p, nav, review) {
     ask(queue.shift());
   }
 
+  // Un nouveau texte (CE2) : on le lit d'abord seul, sur toute la hauteur de l'écran
+  function lire(q) {
+    S.setMood('happy');
+    S.goal('Lis tranquillement. Tu pourras relire quand tu veux.');
+    $('[data-stage]').innerHTML = nb(q.lire);
+    $('[data-answers]').innerHTML = '<button class="btn btn--block" data-lu>J\'ai lu !</button>';
+    $('[data-lu]').onclick = () => { sfx.tap(); lu = q.lire; S.closeSheet(); ask(q); };
+  }
+
   function ask(q) {
+    if (q.lire && q.lire !== lu) return lire(q);
     let attempts = 0, over = false;
     S.setMood('happy');
     S.goal(`<span>${q.goal}</span> ${btn(q.say, 'say--inline')}`);
@@ -88,7 +99,8 @@ export function renderGame(root, level, p, nav, review) {
     $('.game').classList.remove('is-vu');
     if (q.touch) { // l'enfant touche une partie du dessin
       answers.innerHTML = '';
-      S.say('Touche le dessin avec ton doigt.');
+      S.say(q.consigne || 'Touche le dessin avec ton doigt.');
+      eclairer(stage, []);
       const parts = [...stage.querySelectorAll('[data-part]')];
       const show = (el) => { parts.forEach((x) => x.classList.remove('is-bad')); el.classList.add(el.dataset.part === q.answer ? 'is-good' : 'is-bad'); };
       parts.forEach((el) => {
@@ -127,11 +139,12 @@ export function renderGame(root, level, p, nav, review) {
       };
       return;
     }
-    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles', quatre: 'options--quatre', one: 'options--one', mots: 'options--mots', chiffres: 'options--chiffres' }[q.layout] || '';
+    const cls = { pics: 'options--pics', two: 'options--two', three: 'options--three', words: 'options--words', tiles: 'options--tiles', quatre: 'options--quatre', one: 'options--one', mots: 'options--mots', chiffres: 'options--chiffres', etapes: 'options--etapes' }[q.layout] || '';
     // 🔊 : un vrai bouton à côté de la réponse, pour écouter sans répondre
     const ear = (o) => (q.optSay ? `<button class="say opt-say" data-say="${esc(o.say)}" data-lang="fr" aria-label="Écouter : ${esc(o.say)}">🔊</button>` : '');
     answers.innerHTML = `<div class="options options--cp ${cls} ${q.optSay ? 'options--say' : ''}">${q.options.map((o, i) => `${ear(o)}<button class="option" data-i="${i}" data-key="${esc(o.key)}">${o.html}</button>`).join('')}</div>`;
     bindSay(answers);
+    if (q.layout === 'etapes') S.say(q.consigne);
     const opts = [...answers.querySelectorAll('.option')];
     const order = [...(q.order || [])]; // étiquettes : ce qui reste à poser, dans l'ordre
     // Les cases, dans l'ordre où on les remplit : de gauche à droite, ou selon data-i (opération posée)
@@ -144,7 +157,10 @@ export function renderGame(root, level, p, nav, review) {
         const o = q.options[i];
         if (o.key === order[0]) {
           sfx.tap();
-          cases[q.order.length - order.length].textContent = order.shift();
+          const k = q.order.length - order.length, mot = order.shift();
+          btn.dataset.rang = k + 1; // étapes d'une histoire : pas de case, un numéro sur le bouton
+          if (cases[k]) cases[k].textContent = mot;
+          eclairer(stage, []);
           if (q.layout !== 'chiffres') { btn.disabled = true; delete btn.dataset.key; } // un chiffre peut resservir
           place();
           $('[data-bubble]').innerHTML = ''; // l'indice parlait de la case d'avant
@@ -189,6 +205,7 @@ export function renderGame(root, level, p, nav, review) {
     S.say(`<b>${praise}</b><br>${q.good.html} ${btn(q.good.say, 'say--inline')}`);
     bindSay($('[data-bubble]'));
     S.sheet('good', [S.nextBtn(!queue.length, next)], won);
+    eclairer($('[data-stage]'), q.good.lum || []);
   }
 
   function fail(q, attempts, wrong, left, reveal) {
@@ -204,6 +221,7 @@ export function renderGame(root, level, p, nav, review) {
       S.say(`<b>${again}</b><br>${h.html} ${btn(h.say || q.say, 'say--inline')}`);
       bindSay($('[data-bubble]'));
       say(`${again} ${h.say || q.say}`);
+      eclairer($('[data-stage]'), h.lum || []);
       return;
     }
     reveal();
@@ -214,6 +232,7 @@ export function renderGame(root, level, p, nav, review) {
     bindSay($('[data-bubble]'));
     if (requeued < 2) { queue.push(level.make()); requeued++; } else { done++; S.progress(done / total); }
     S.sheet('reveal', [{ label: 'Continuer ➜', fn: next }]);
+    eclairer($('[data-stage]'), q.good.lum || []);
   }
 
   S.progress(0);
