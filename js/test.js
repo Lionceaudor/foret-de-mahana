@@ -29,6 +29,6 @@ function solve({ $, setClock }) {
   }
   if ($('[data-check]')) { setClock(); return $('[data-check]').click(); }
   if ($('[data-k]')) return [...answer, 'OK'].forEach((k) => $(`[data-k="${k}"]`).click());
-  if ($('[data-part]')) return $(`[data-part="${answer}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })); // un dessin SVG n'a pas de click()
+  if ($('[data-part]')) return all(`[data-part="${answer}"]`).forEach((e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true }))); // un dessin SVG n'a pas de click()
   all('.option').find((o) => 'ok' in o.dataset || (answer && o.dataset.key === answer))?.click();
 }

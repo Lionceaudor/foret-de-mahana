@@ -1036,6 +1036,49 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .suite { margin: 4px 0 0; padding-left: 1.4em; line-height: 1.35; }
 @media (prefers-reduced-motion: reduce) { .luciole { animation: none; } .ph { transition: none; } }
 
+/* ---------- L'Atelier du Caméléon : pots de peinture et toiles ---------- */
+.map--vocabulaire, .game--vocabulaire { --haut: url(../img/fonds/cameleon-haut.svg); --fond: url(../img/fonds/cameleon.svg); background-color: #d3ecc4; }
+.map--vocabulaire .trail__path path { stroke: #ef8f6a; stroke-width: 16; stroke-dasharray: 2 24; } /* des gouttes de peinture */
+.map--vocabulaire .node { border-color: #4f9c84; box-shadow: 0 5px 0 #2f7560; }
+.map--vocabulaire .node.is-done { background: #d5f3e6; }
+.map--vocabulaire .chapter { background: #fffaf0; border: 3px solid #4f9c84; }
+/* La toile, et le caméléon sur sa branche : il rapetisse quand la place manque, et prend la couleur du mot à la fin */
+.game__stage:has(> .atelier) { height: 100%; justify-content: center; }
+.atelier { --c: #8fd06f; display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow-y: auto; }
+.game:has(.game__panel:is(.is-good, .is-reveal)) .atelier { --c: var(--gagne); }
+.cameleon { flex: 0 1 112px; min-height: 58px; width: 100%; margin-bottom: -13px; position: relative; z-index: 1; }
+.cameleon__peau { fill: var(--c); transition: fill 0.7s; }
+.cameleon__trait { stroke: var(--c); transition: stroke 0.7s; }
+.toile { flex: none; margin: 0 9px 14px; padding: 20px 14px 14px; border-radius: 8px; background: #fffdf5; box-shadow: 0 0 0 7px #b98150, 0 0 0 9px #8f5f35, 0 9px 14px 4px rgba(60, 40, 15, 0.25); text-align: center; }
+.toile p { margin: 0; }
+.fabrique { font: 800 clamp(1.55rem, 8vw, 2.2rem)/1.35 'Baloo 2', sans-serif; }
+.fabrique .blank { min-width: 2em; height: 1.2em; margin: 0 5px; border: 3px dashed #6d7f72; border-radius: 12px; vertical-align: middle; }
+.toile :is(.filled, .bout, mark) { padding: 0 5px; border-radius: 10px; background: var(--c); color: #1d2b22; transition: background 0.7s; }
+.enonce { font: 800 1.35rem/1.45 'Baloo 2', sans-serif; }
+.poses { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.pose { min-height: 50px; padding: 4px 6px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px #6d7f72; font: 800 1.18rem/1.2 'Baloo 2', sans-serif; }
+.pose u { text-decoration: none; }
+.game:has(.game__panel:is(.is-good, .is-reveal)) .pose u { text-decoration: underline 3px; text-underline-offset: 4px; }
+.pose.is-good { background: #c9efb5; box-shadow: inset 0 0 0 3px #3b8a2a; }
+.pose.is-good::before { content: '✔ '; color: #1f5c14; }
+.pose.is-bad { background: #f4e6dc; box-shadow: inset 0 0 0 3px #c98d6c; color: #80513a; }
+.pose.is-bad::before { content: '✕ '; }
+/* L'échelle : un barreau par mot */
+.echelle { display: grid; justify-content: stretch; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.echelle li { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 3px 12px; border-radius: 12px; border: 2px dashed #6d7f72; text-align: left; line-height: 1.2; }
+.echelle small { flex: 1; font-size: 0.95rem; font-weight: 700; }
+.echelle b, .echelle b.is-ici { min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; font: 800 1.25rem/1.2 'Baloo 2', sans-serif; }
+.echelle li:has(.is-ici) { border: 3px solid #0b7a5c; background: #fff; }
+.echelle li:has(.is-ici) small::before { content: '➜ '; }
+.echelle li:has(b:not(:empty)) { border: 2px solid #1f6b4f; background: #fff1c9; }
+.echelle li:nth-child(2):has(b:not(:empty)) { background: #ffd9a0; }
+.echelle li:nth-child(3):has(b:not(:empty)) { background: #ffb87a; }
+.game--vocabulaire .options .option { min-height: 56px; padding: 6px 10px; font-size: 1.1rem; line-height: 1.2; }
+.game--vocabulaire .options .option::after { top: -8px; left: -5px; width: 26px; line-height: 26px; border-radius: 50%; background: #fff; text-align: center; }
+.game--vocabulaire:has(.echelle, .fabrique .filled) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà sur la toile */
+@media (max-height: 700px) { .cameleon { flex-basis: 74px; min-height: 40px; } .toile { padding: 18px 12px 12px; } }
+@media (prefers-reduced-motion: reduce) { .cameleon *, .toile * { transition: none !important; } }
+
 /* ---------- La Montagne des Nombres : un sentier de neige entre les sapins ---------- */
 .map--nombres, .game--nombres { --haut: url(../img/fonds/montagne-haut.svg); --fond: url(../img/fonds/montagne.svg); }
 .map--nombres .trail__path path { stroke: #fff; stroke-width: 26; filter: drop-shadow(0 3px 0 rgba(70, 100, 150, 0.35)); }
