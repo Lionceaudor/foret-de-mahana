@@ -1,33 +1,22 @@
 // Les maths du CP (Prairie des Nombres, Verger des Calculs, Potager de Mahana) : chapitres, niveaux et fabrication des questions.
-// D'après le programme de mathématiques du cycle 2 (2024), attendus du CP.
-import { enLettres, rand, pick, shuffle, blocks, collection, dots, crayon, regle, forme, solide, COULEURS } from './pics.js';
+// La suite des questions est dans maths2.js. D'après le programme de mathématiques du cycle 2 (2024), attendus du CP.
+import { enLettres, rand, pick, shuffle, blocks, collection, dots, crayon, regle, forme, solide, COULEURS, num, big, plural, numOptions, cap, avec, tas, somme } from './pics.js';
+import * as S from './maths2.js';
 import { ANIMAUX, picOpt } from './francais.js';
-import { argent } from '../argent.js';
 import { createClock } from '../heure/clock.js';
 import { AMIS, amiSVG } from '../amis.js'; // amis.js lit aussi LEVELS : ne s'en servir qu'au moment de fabriquer une question
 import { current } from '../store.js';
 
 export const CHAPTERS = [
   { id: 'nombres', monde: 'maths-cp', emoji: '🔢', title: 'Les nombres', subtitle: 'Compter, lire et comparer' },
+  { id: 'ligne', monde: 'maths-cp', emoji: '📏', title: 'La ligne des nombres', subtitle: 'Placer, compter à l\'envers, les suites' },
+  { id: 'enquete', monde: 'maths-cp', emoji: '📊', title: 'J\'enquête', subtitle: 'Compter des réponses, lire des barres' },
   { id: 'calcul', monde: 'calcul-cp', emoji: '➕', title: 'Calculer', subtitle: 'Additions, doubles, problèmes' },
   { id: 'malin', monde: 'calcul-cp', emoji: '🧠', title: 'Calculer malin', subtitle: 'Soustraire, jouer avec les dizaines' },
   { id: 'mesures', monde: 'mesures-cp', emoji: '🪙', title: 'Mesurer', subtitle: 'Les euros, l\'heure et la règle' },
   { id: 'espace', monde: 'mesures-cp', emoji: '🔎', title: 'Formes et places', subtitle: 'Les formes, la file, gauche et droite' },
   { id: 'temps', monde: 'mesures-cp', emoji: '⏳', title: 'Le temps qui passe', subtitle: 'Les jours, les mois, les saisons' },
 ];
-
-export const num = (n) => `<span class="cp-num">${n}</span>`;
-const big = (html) => `<div class="cp-big">${html}</div>`;
-const plural = (n, s, p) => (n > 1 ? p : s);
-
-// 4 réponses différentes (dont la bonne), entre min et max : d'abord les pièges choisis, puis les voisins
-export function numOptions(answer, traps = [], min = 0, max = 100) {
-  const set = [answer];
-  const add = (v) => { if (Number.isInteger(v) && v >= min && v <= max && !set.includes(v) && set.length < 4) set.push(v); };
-  shuffle(traps).forEach(add);
-  [1, -1, 2, -2, 10, -10, 3, -3].forEach((k) => add(answer + k));
-  return shuffle(set).map((v) => ({ key: String(v), html: num(v), correct: v === answer }));
-}
 
 // Une dizaine = une barre de dix cubes
 const dizaines = (n) => {
@@ -317,7 +306,6 @@ const plusMoins = (max) => () => { // max : nombre de dizaines à ajouter ou à 
 
 // Petits problèmes lus à voix haute (ajout, retrait, parties-tout, comparaison, groupes)
 const KIDS = [['Léo', 'il'], ['Nina', 'elle'], ['Malik', 'il'], ['Jade', 'elle'], ['Hugo', 'il'], ['Aya', 'elle'], ['Sacha', 'il'], ['Lina', 'elle'], ['Noé', 'il'], ['Inès', 'elle']];
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const PROBLEMS = [
   () => { const [k, il] = pick(KIDS); const a = rand(3, 9), b = rand(2, 8);
     return { e: '🔵', text: `${k} a ${a} billes. ${cap(il)} en gagne ${b}. Combien de billes a ${k} maintenant ?`, ans: a + b, calc: `${a} + ${b} = ${a + b}`, traps: [a, b, Math.abs(a - b)] }; },
@@ -445,10 +433,6 @@ const deuxChiffres = (retenue) => () => {
 
 // ---------- Mesurer ----------
 
-const avec = (unite, options) => options.map((o) => ({ ...o, html: `<span class="cp-unite">${o.html} ${unite}</span>` }));
-// Des pièces et des billets, en euros (js/argent.js compte en centimes)
-const tas = (l) => `<span class="cp-argent">${l.map((v) => argent(v * 100)).join('')}</span>`;
-const somme = (l) => l.reduce((a, b) => a + b, 0);
 const pieces = (n) => Array.from({ length: n }, () => rand(1, 2)).sort((a, b) => b - a);
 
 function monnaie() {
@@ -843,6 +827,25 @@ export const LEVELS = [
     'La grenouille saute par-dessus un nombre à chaque fois : 14, 16, 18, 20. Elle compte <b>de 2 en 2</b> !<br>On peut aussi compter <b>de 10 en 10</b> : 23, 33, 43, 53.',
     `<div class="cp-band">${num(14)}${num(16)}${num(18)}${num(20)}</div>`),
 
+  L('ligne', 'ligne', '📏', 'Sur la ligne', 'trouver la place d\'un nombre', S.surLaLigne,
+    'Sur cette ligne, les nombres sont rangés. À chaque trait, on avance de <b>1</b>.<br>La coccinelle est à 3 traits de 40 : elle est sur <b>43</b> !', S.ligne(40, 1, (k) => (k === 3 ? '<i>🐞</i>' : ''))),
+  L('rebours', 'ligne', '🚀', 'Compter à l\'envers', '43, 42, 41, 40…', S.rebours,
+    'Avant de partir, la fusée compte <b>à l\'envers</b> : 5, 4, 3, 2, 1… Décollage !<br>À chaque fois, il y a <b>un de moins</b>. Attention : juste avant <b>40</b>, c\'est <b>39</b> !', `<div class="cp-band">${num(42)}${num(41)}${num(40)}${num(39)}</div>`),
+  L('rangs', 'ligne', '🧺', 'Jusqu\'au vingtième', 'le 7e, le 14e, le 20e', S.rangs,
+    'Voici <b>20</b> paniers. On compte comme on lit : de gauche à droite, puis la ligne d\'en dessous.<br>Le lapin est dans le <b>septième</b> panier : 5 sur la première ligne, et encore 2.', S.paniers((k) => `<i>${k === 7 ? '🐰' : '🧺'}</i>`)),
+  L('suites', 'ligne', '🔁', 'Les suites', 'carré, disque, carré, disque…', S.suites,
+    'Ici, les formes se répètent toujours <b>dans le même ordre</b> : disque, carré, disque, carré… Trouve celle qui vient après !',
+    `<div class="cp-motifs">${[0, 1, 2, 3, 4, 5].map((k) => `<span>${forme(k % 2 ? 'carré' : 'disque', COULEURS[k % 2])}<small>${k + 1}</small></span>`).join('')}</div>`),
+
+  L('reponses', 'enquete', '🙋', 'Compter les réponses', 'combien ont choisi la fraise ?', S.compterReponses,
+    'On demande aux enfants : quel est ton fruit préféré ? On dessine <b>un bâton</b> pour chaque réponse.<br>On les range par paquets de <b>5</b> : c\'est plus facile à compter !', S.batons(12)),
+  L('tableau', 'enquete', '📋', 'Le tableau', 'ranger les réponses', S.tableau,
+    'Dans un tableau, chaque chose a sa case. Sur la ligne de la fraise, il y a 12 bâtons : on écrit <b>12</b> au bout de la ligne.', S.exempleReleve()),
+  L('barres', 'enquete', '📊', 'Lire les barres', 'le plus, le moins', S.lireBarres,
+    'Un cube, c\'est la réponse d\'<b>un enfant</b>. La barre de la fraise est la plus haute : c\'est le fruit que les enfants ont choisi <b>le plus</b> !', S.exempleCubes()),
+  L('monter', 'enquete', '🧱', 'Monter les barres', 'un cube par enfant', S.monterBarres,
+    'À toi de construire les barres ! Glisse ton doigt, ou touche les flèches, pour faire <b>monter</b> et <b>descendre</b> la barre.<br>Le nombre écrit en dessous dit combien il faut de cubes.', S.exempleCubes()),
+
   L('tables-10', 'calcul', '➕', 'Additions jusqu\'à 10', '4 + ? = 7', tables(false),
     'Trouve le nombre qui manque. Tu peux compter sur tes doigts !',
     `<div class="cp-calc cp-calc--ex">${num(4)}<span class="cp-op">+</span>${num(3)}<span class="cp-op">=</span>${num(7)}</div>`),
@@ -866,6 +869,10 @@ export const LEVELS = [
     'On a 6 biscuits, et on en met <b>2 par assiette</b>. On remplit une assiette, puis une autre, jusqu\'au bout : il faut <b>3 assiettes</b> !',
     `<div class="cp-examples">${'<span>🍪🍪<b>2</b></span>'.repeat(3)}</div>`),
 
+  L('part', 'calcul', '🧒', 'Trouver une part', '12 fraises pour 3 enfants', S.part,
+    'On partage 6 biscuits entre <b>2 enfants</b>. On en donne un à chacun, puis encore un, jusqu\'au bout : chacun en a <b>3</b> !',
+    `<div class="cp-examples">${'<span>🧒<b>🍪🍪🍪</b></span>'.repeat(2)}</div>`),
+
   L('moins', 'malin', '🍪', 'Soustraire', '13 − 7 = 6', soustraire,
     'Soustraire, c\'est <b>enlever</b>. J\'ai 8 points, j\'en barre 3 : il en reste <b>5</b>.<br>Astuce : 8 − 3 = 5, car 3 + 5 = 8.',
     `<div class="cp-calc cp-calc--ex">${num(8)}<span class="cp-op">−</span>${num(3)}<span class="cp-op">=</span>${num(5)}${dots(8, undefined, 3)}</div>`,
@@ -887,6 +894,20 @@ export const LEVELS = [
     'Les dizaines : 40 et 20, ça fait 60. Les unités : 7 et 8, ça fait <b>15</b>. C\'est une dizaine de plus, et 5 unités !<br>60 et 15, ça fait <b>75</b>.',
     `<div class="cp-pair"><figure>${blocks(4, 7, 'blocks--small')}<figcaption>47</figcaption></figure><figure>${blocks(2, 8, 'blocks--small')}<figcaption>28</figcaption></figure></div>`),
 
+  L('passer', 'malin', '🐸', 'Passer par la dizaine', '47 + 8 = 47 + 3 + 5', S.passer,
+    'Pour faire <b>47 + 8</b>, on saute d\'abord jusqu\'à la dizaine : 47 et 3, ça fait <b>50</b>. Il reste 5 à ajouter : 50 et 5, ça fait <b>55</b> !',
+    '<div class="cp-cases cp-sauts"><span>47</span><i>+<b>3</b></i><span>50</span><i>+<b>5</b></i><b>55</b></div>'),
+  L('casser', 'malin', '🔨', 'Casser une dizaine', '50 − 6 = 44', S.casser,
+    'Pour faire <b>50 − 6</b>, on casse une barre : elle devient <b>10 cubes</b>. On en enlève 6, il en reste 4. Et il reste 4 barres : ça fait <b>44</b> !',
+    blocks(4, 10, 'blocks--small'),
+    'Pour faire 50 moins 6, on casse une barre : elle devient 10 cubes. On en enlève 6, il en reste 4. Et il reste 4 barres : ça fait 44 !'),
+  L('grande-moitie', 'malin', '🍐', 'La moitié des grands nombres', 'moitié de 46 = 23', S.grandeMoitie,
+    'Pour trouver la moitié de <b>46</b>, on coupe le nombre : 40 et 6. La moitié de 40, c\'est 20. La moitié de 6, c\'est 3. Ça fait <b>23</b> !',
+    '<div class="cp-cases cp-moitie"><span>46</span><p><span>40</span>↓<b>20</b></p><p><span>6</span>↓<b>3</b></p><p><small>en tout</small><b>23</b></p></div>'),
+  L('posee', 'malin', '✍️', 'L\'addition posée', 'les unités sous les unités', S.posee,
+    'On écrit les <b>unités</b> sous les unités, et les <b>dizaines</b> sous les dizaines. On commence à droite : 7 et 8, ça fait <b>15</b>.<br>On écrit 5 en bas, et la dizaine en haut : c\'est la <b>retenue</b>. Puis on compte les dizaines : 1, 4 et 2, ça fait 7 !',
+    S.addition(47, 28, true)),
+
   L('monnaie', 'mesures', '🪙', 'La monnaie', 'compter des euros', monnaie,
     'Regarde bien le nombre écrit sur chaque pièce et chaque billet. Ici : 10, et 2, et 1, ça fait <b>13 euros</b>.',
     tas([10, 2, 1])),
@@ -896,6 +917,16 @@ export const LEVELS = [
   L('longueurs', 'mesures', '✏️', 'La règle', 'mesurer en centimètres', longueurs,
     'Pour mesurer, on place le début du crayon sur le <b>0</b>. Puis on lit le nombre sous la pointe : ce crayon mesure <b>7 centimètres</b>.',
     regle(7, COULEURS[1])),
+
+  L('metre', 'mesures', '🦒', 'Mètre ou centimètre ?', 'petit ou grand ?', S.metre,
+    'Pour les petites choses, on compte en <b>centimètres</b> : c\'est la largeur de ton doigt. Pour les grandes, on compte en <b>mètres</b> : c\'est un très grand pas.<br>Dans 1 mètre, il y a <b>100 centimètres</b> !',
+    '<div class="cp-examples"><span>🐞<b>1 cm</b></span><span>🦒<b>5 m</b></span></div>'),
+  L('prix', 'mesures', '🏷️', 'Plus cher, moins cher', 'comparer des prix', S.prix,
+    'Le robot coûte 34 euros, et le livre 9 euros. 34, c\'est plus que 9 : le robot est <b>plus cher</b>, et le livre est <b>moins cher</b>.', S.exemplePrix()),
+  L('payer', 'mesures', '👛', 'Préparer une somme', 'donner 17 euros', S.payer,
+    'Pour donner <b>17 euros</b>, on prend un billet de 10, un billet de 5 et une pièce de 2.<br>Touche les pièces et les billets, puis touche « C\'est bon ».', tas([10, 5, 2])),
+  L('rendre', 'mesures', '🛒', 'Rendre la monnaie', 'je donne 10 euros', S.rendre,
+    'Les carottes coûtent <b>7 euros</b>. Tu donnes un billet de <b>10 euros</b> : c\'est trop ! De 7 à 10, il y a 3 : on te rend <b>3 euros</b>.', tas([10])),
 
   L('formes', 'espace', '🎨', 'Les formes', 'carré, triangle, disque…', formes,
     'Le <b>triangle</b> a 3 côtés. Le <b>carré</b> a 4 côtés pareils. Le <b>rectangle</b> a 2 côtés longs et 2 côtés courts. Le <b>disque</b> est tout rond.<br>Même penché, un carré reste un carré !',
@@ -909,6 +940,13 @@ export const LEVELS = [
   L('places', 'espace', '✋', 'Gauche ou droite ?', 'à côté, au-dessus…', places,
     'Pour trouver ta <b>gauche</b>, écarte tes pouces, le dos de tes mains vers toi : la main gauche dessine un <b>L</b> !',
     `<div class="cp-calc cp-calc--ex"><span class="cp-txt">gauche</span><span class="cp-op">← →</span><span class="cp-txt">droite</span></div>`),
+
+  L('faces', 'espace', '📦', 'Les faces du cube', 'fabriquer un cube, un pavé', S.faces,
+    'Un cube et un pavé ont <b>6 faces</b> : dessus, dessous, devant, derrière, et les deux côtés.<br>Les faces du <b>cube</b> sont des carrés. Celles du <b>pavé</b> sont des rectangles.', `<div class="cp-examples">${['cube', 'pavé'].map((n) => `<span>${solide(n)}<b>${n}</b></span>`).join('')}</div>`),
+  L('points', 'espace', '📐', 'Des points bien placés', 'alignés, ou dans les coins', S.points,
+    'Des points sont <b>alignés</b> quand une règle passe par tous les points.<br>Et avec 4 points bien placés, on dessine un carré ou un rectangle !', `<span class="is-good">${S.troisPoints([[0, 2], [2, 0], [1, 1]])}</span>`),
+  L('chemin', 'espace', '🧭', 'Le chemin du lapin', 'suivre les flèches', S.deplacement,
+    'Une flèche, c\'est <b>une case</b>. Ici, le lapin avance de deux cases à droite, puis d\'une case en bas.', S.fleches(['→', '→', '↓'])),
 
   L('jours', 'temps', '🌞', 'Les jours', 'lundi, mardi, mercredi…', suite(JOURS, 'jour', 'les jours'),
     'Dans une semaine, il y a <b>7 jours</b> : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.<br>Après <b>dimanche</b>, ça recommence : c\'est <b>lundi</b> !',

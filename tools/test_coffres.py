@@ -68,17 +68,20 @@ async def main():
         await pg.locator('[data-item=noisettes]').scroll_into_view_if_needed(); await shot('garde-robe')
         await pg.click('[data-tab=hat]'); await pg.locator('[data-item=abeille]').scroll_into_view_if_needed(); await shot('garde-robe-chapeaux')
 
-        # Fin du dernier niveau d'un chapitre (mode test) : le bouton mène au coffre ; au CP, 100 pièces
-        await start('CP', "(w, l) => w.id === 'maths-cp' && l.next")
+        # Fin du dernier niveau d'un chapitre (mode test) : le bouton mène aux coffres, et le dernier donne l'objet trésor
+        await start('CP', "(w, l) => w.id === 'maths-cp' && l !== w.levels.at(-1)")
         last = await pg.evaluate("async () => { (await import('./js/store.js')).startTest(); return (await import('./js/worlds.js')).world('maths-cp').levels.at(-1).id; }")
         await pg.goto(URL + f'#/jeu/{last}'); await pg.wait_for_timeout(600)
         await pg.click('[data-finish]'); await pg.wait_for_timeout(2500)
         while await pg.locator('.modal').count(): await pg.locator('.modal [data-close]').last.click(); await pg.wait_for_timeout(700)
         await shot('fin')
         await pg.click('.end__coffre'); await pg.wait_for_timeout(900)
-        await open_chest(); await shot('tresor-cp')
+        for i in range(3):
+            await open_chest()
+            if i < 2: await pg.locator('.modal [data-close]').last.click(); await pg.wait_for_timeout(1000)
+        await shot('tresor-cp')
         got = await pg.evaluate("async () => { const p = (await import('./js/store.js')).current(); return [p.coffres, p.owned.includes('coccinelle')]; }")
-        assert got == [['maths-cp/' + got[0][0].split('/')[1]], True], got
+        assert len(got[0]) == 3 and got[1], got
         assert '+100' in await pg.inner_text('.modal')
         assert not errors, errors
         print('Coffres : OK')

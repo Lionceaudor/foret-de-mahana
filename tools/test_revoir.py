@@ -31,7 +31,7 @@ PAGE = """() => {
     if (one('[data-haut]')) { // des barres à monter : à la bonne hauteur, ou un cran à côté
       const reste = () => a - one('.is-ici').dataset.h;
       while (reste()) one(`[data-d="${Math.sign(reste())}"]`).click();
-      if (!ok) one(`[data-d="${a > 9 ? -1 : 1}"]`).click();
+      if (!ok) one(`[data-d="${a > 1 ? -1 : 1}"]`).click();
       one('[data-haut]').click();
       return ok && !one('.sheet.is-open') && window.answer(true);
     }
