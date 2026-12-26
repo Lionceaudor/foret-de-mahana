@@ -9,7 +9,7 @@ CHECK = """async () => {
   const { newProfile } = await import('./js/store.js'), { worldsFor } = await import('./js/worlds.js');
   const { AMIS, amiProgress, unlockOf } = await import('./js/amis.js'), { badgesFor } = await import('./js/badges.js');
   const bad = [], ok = (c, t) => c || bad.push(t);
-  for (const classe of ['CP', 'CE2']) {
+  for (const classe of ['CP', 'CE1', 'CE2']) {
     const p = newProfile('x', '🦊', classe), ami = (id) => AMIS.find((a) => a.id === id), badge = (id) => badgesFor(p).find((b) => b.id === id).test(p);
     const levels = worldsFor(p).flatMap((w) => w.levels), max = levels.length * 3;
     for (const a of AMIS) {

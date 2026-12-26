@@ -12,7 +12,7 @@ export const CHAPTERS = [
 ];
 
 // Trois dessins à toucher parmi six : oui [dessin, nom], non [dessin, nom, pourquoi pas]
-const trois = (goal, oui, non, good) => {
+export const trois = (goal, oui, non, good) => {
   const o = shuffle(oui).slice(0, 3), n = shuffle(non).slice(0, 3);
   return toucher(goal, 'Touche les dessins.', animaux(shuffle([...o.map((x) => ['oui', ...x]), ...n.map((x) => [x[1], ...x])])), 'oui', (k) => ({ html: non.find((x) => x[1] === k)[2] }), good, true);
 };
@@ -63,7 +63,7 @@ const VALEURS = [
   ['La loi est la même pour tous.', '⚖️', 1], ['Les filles et les garçons ont les mêmes droits.', '👫', 1], ['Riche ou pauvre, chaque enfant peut aller à l\'école.', '🏫', 1],
   ['On donne des jouets pour ceux qui n\'en ont pas.', '🎁', 2], ['La classe aide un élève qui s\'est cassé la jambe.', '🩼', 2], ['Des voisins aident une famille après une inondation.', '🤝', 2],
 ];
-function devise(pioche = []) {
+export function devise(pioche = []) {
   const x = tire(pioche, [...VALEURS, 0, 1, 2]);
   if (Array.isArray(x)) {
     const [phrase, e, i] = x;
@@ -176,7 +176,7 @@ const RUE = [
   ['En voiture, où s\'assoit un enfant de 8 ans ?', '🚗', 'à l\'arrière, attaché', ['à l\'avant', 'sur les genoux d\'un adulte'], 'Même pour un petit trajet, on s\'attache.', 'À l\'<b>arrière</b>, sur un rehausseur si on est petit, avec la <b>ceinture</b>.'],
   ['Il fait nuit. Comment te faire voir ?', '🌙', 'avec un gilet qui brille', ['avec un manteau noir', 'en criant'], 'Les phares doivent pouvoir t\'éclairer.', 'Des habits <b>clairs</b> et des bandes qui <b>brillent</b> : on te voit de loin.'],
 ];
-function traverser(pioche = []) {
+export function traverser(pioche = []) {
   if (Math.random() > 0.15) return cours(tire(pioche, RUE));
   return {
     ...question('Range les gestes pour bien <b>traverser</b>.', suite(GESTES_RUE.map((_, i) => kase(i))), GESTES_RUE.map(([, nom]) => nom), shuffle(GESTES_RUE).map(([e, nom]) => ({ key: nom, html: image(e, nom) })),

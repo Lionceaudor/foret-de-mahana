@@ -1698,6 +1698,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-height: 600px) { .calendrier { font-size: 1rem; } .calendrier td { height: 21px; } }
 .frise li b { font: 800 1rem/1 "Nunito", sans-serif; } .game--temps-espace-ce1 .frise li { min-height: 96px; }
 
+.map--civique-ce1, .game--civique-ce1 { --haut: url(../img/fonds/village-haut.svg); --fond: url(../img/fonds/village.svg); --trait: #4a6db3; --clair: #e6edfb; background-color: #cfe6f7; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }
