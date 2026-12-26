@@ -60,6 +60,7 @@ Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec s
 - **La Ruche des Sons** (22 niveaux) : ce que disent les lettres c, g et s, les sons longs (oin, euil, gn…), choisir l'écriture d'un son, m devant m, b et p, les accents, les lettres muettes, les petits mots, les mots en -eur et -euse, les syllabes.
 - **La Cascade des Phrases** (20 niveaux) : la phrase et ses points, raconter, demander, ordonner ou s'exclamer, la négation, le sujet, le verbe et les compléments, les pronoms, les classes de mots, les accords au pluriel et au féminin, le verbe en -nt.
 - **Le Verger des Verbes** (17 niveaux) : trouver le verbe, l'infinitif, le radical et la terminaison, puis être, avoir et les verbes en -er au présent, à l'imparfait, au futur et au passé composé, choisir et changer de temps.
+- **Les Lanternes du Soir** (14 niveaux) : lire des textes courts et les comprendre : les personnages, le lieu, le moment, l'ordre et le titre, qui se cache derrière « il » et « elle », ce que le texte ne dit pas, les mots inconnus, les fiches, les recettes, les affiches et de plus longues histoires.
 
 ### CE2
 
@@ -177,6 +178,7 @@ js/ce1/geometrie.js                         Atelier des Castors : chapitres, niv
 js/ce1/sons.js                              Ruche des Sons : chapitres, niveaux, questions
 js/ce1/grammaire.js                         Cascade des Phrases : chapitres, niveaux, questions
 js/ce1/verbes.js                            Verger des Verbes : chapitres, niveaux, questions
+js/ce1/lecture.js                           Lanternes du Soir : chapitres, niveaux (textes dans js/ce1/textes.js)
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions

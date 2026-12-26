@@ -63,6 +63,7 @@ export const HATS = [
   { id: 'ruche', name: 'Chapeau ruche', monde: 'sons-ce1', box: '30 -60 140 120' },
   { id: 'plume', name: 'Encrier et plume', monde: 'grammaire-ce1', box: '30 -60 140 120' },
   { id: 'pommier', name: 'Branche de pommier', monde: 'verbes-ce1', box: '30 -60 140 120' },
+  { id: 'lanterne', name: 'Lanterne en papier', monde: 'lecture-ce1', box: '30 -60 140 120' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -463,6 +464,11 @@ function accessory(id) {
       return `<path d="M36 34 Q70 0 164 -6" fill="none" stroke="#7a4a1c" stroke-width="8" stroke-linecap="round"/><path d="M92 6 Q100 -20 120 -30" fill="none" stroke="#7a4a1c" stroke-width="5" stroke-linecap="round"/>
         <g fill="#6cb84f" stroke="#2f6b3a" stroke-width="2.5" stroke-linejoin="round"><path d="M60 12 Q50 -14 74 -16 Q82 4 60 12Z"/><path d="M118 -28 Q126 -52 146 -42 Q142 -22 118 -28Z"/><path d="M136 -4 Q142 -26 162 -20 Q160 -2 136 -4Z"/><path d="M46 26 Q28 20 30 4 Q48 4 46 26Z"/></g>
         <g stroke="#8f1d25" stroke-width="3"><circle cx="86" cy="22" r="15" fill="#e5484d"/><circle cx="126" cy="14" r="14" fill="#f0626a"/></g><path d="M80 16q3-5 8-5M121 9q3-4 7-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g fill="#fff" stroke="#d58aa6" stroke-width="2"><circle cx="104" cy="-14" r="8"/><circle cx="104" cy="-14" r="2.5" fill="#ffd84d" stroke="none"/></g>`;
+    case 'lanterne':
+      return `<path d="M100 -46 V-36" stroke="#5d3a1a" stroke-width="4" stroke-linecap="round"/><path d="M44 24 Q100 2 156 24" fill="none" stroke="#5d3a1a" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="100" cy="-12" r="34" fill="#ffd45c" opacity="0.45"/><path d="M84 -34 H116 Q134 -12 116 12 H84 Q66 -12 84 -34Z" fill="#e5484d" stroke="#8f1d25" stroke-width="3" stroke-linejoin="round"/><path d="M92 -34 Q82 -12 92 12 M108 -34 Q118 -12 108 12 M100 -34 V12" fill="none" stroke="#ffb3a0" stroke-width="2.5"/>
+        <path d="M82 -37 H118 V-31 H82Z M82 9 H118 V15 H82Z" fill="#ffd45c" stroke="#8a5f1d" stroke-width="2.5" stroke-linejoin="round"/>
+        <g fill="#fff7c9" stroke="#b87400" stroke-width="2"><circle cx="52" cy="6" r="5"/><circle cx="148" cy="4" r="5"/><circle cx="134" cy="-34" r="4"/><circle cx="64" cy="-36" r="4"/></g>`;
     default:
       return '';
   }

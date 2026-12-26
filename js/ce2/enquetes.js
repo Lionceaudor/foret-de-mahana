@@ -3,11 +3,11 @@
 import { ordre, q, texte } from './textes.js';
 
 // phrase : extrait de la phrase à toucher ; partie : l'intertitre à toucher
-const phrase = (goal, extrait, good, indice) => ({ goal, phrase: extrait, good, indice });
-const partie = (goal, titre, good, indice) => ({ goal, partie: titre, good, indice });
-const fiche = (titre, parties, q) => ({ ...texte(titre, parties.map((x) => x[1]), q), h: parties.map((x) => x[0]) });
+export const phrase = (goal, extrait, good, indice) => ({ goal, phrase: extrait, good, indice });
+export const partie = (goal, titre, good, indice) => ({ goal, partie: titre, good, indice });
+export const fiche = (titre, parties, q) => ({ ...texte(titre, parties.map((x) => x[1]), q), h: parties.map((x) => x[0]) });
 // Une enquête : un long texte, et ses questions dans l'ordre de l'histoire
-const enquete = (...x) => ({ ...texte(...x), suivre: true });
+export const enquete = (...x) => ({ ...texte(...x), suivre: true });
 
 // ---------- 4. Lire entre les lignes ----------
 export const DEVINER = [

@@ -46,7 +46,7 @@ function poser(t, q, i) {
 }
 // Toutes les questions d'un texte se suivent : on ne change de texte qu'une fois fini.
 // encore : après une erreur, une autre question sur le même texte plutôt qu'un nouveau texte à lire
-const lecture = (textes) => (pioche = []) => {
+export const lecture = (textes) => (pioche = []) => {
   if (!pioche.length) {
     const t = pick(textes);
     const Q = t.q.map((q, i) => poser(t, q, i)), pret = (q) => ({ ...q, say: q.goal, encore: () => pret(pick(Q)) });
