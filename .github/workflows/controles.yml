@@ -22,12 +22,18 @@ jobs:
           - nom: Parcours du CP
             navigateurs: chromium
             lance: printf 'tools/test_cp.py http://127.0.0.1:8765/ /tmp/cp%s %s/4\n' 0 0 1 1 2 2 3 3
-          - nom: Robot, Chrome
+          - nom: Robot, Chrome (CP et CE2)
             navigateurs: chromium
-            lance: echo tools/test_robot.py
-          - nom: Robot, Firefox
+            lance: echo tools/test_robot.py CP CE2
+          - nom: Robot, Chrome (CE1)
+            navigateurs: chromium
+            lance: echo tools/test_robot.py CE1
+          - nom: Robot, Firefox (CP et CE2)
             navigateurs: firefox
-            lance: printf 'tools/%s http://127.0.0.1:8765/ firefox\n' test_robot.py test_accueil.py test_ecoute.py test_double_appui.py
+            lance: echo tools/test_robot.py firefox CP CE2
+          - nom: Robot, Firefox (CE1)
+            navigateurs: firefox
+            lance: printf 'tools/%s\n' 'test_robot.py firefox CE1' 'test_accueil.py http://127.0.0.1:8765/ firefox' 'test_ecoute.py http://127.0.0.1:8765/ firefox' 'test_double_appui.py http://127.0.0.1:8765/ firefox'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

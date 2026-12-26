@@ -1637,6 +1637,9 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce1-pizzas { display: flex; align-items: center; justify-content: center; gap: 16px; } .ce1-pizzas .ce1-pizza { width: 130px; } .bubble .ce1-pizzas { margin-top: 6px; } .bubble .ce1-pizzas .ce1-pizza { width: 92px; }
 .ce1-fraction .ce2-frac { font-size: 1.8rem; gap: 5px; } .ce1-fraction.cp-cases b { min-width: 58px; height: 48px; }
 
+.map--mesures-ce1, .game--mesures-ce1 { --haut: url(../img/fonds/riviere-haut.svg); --fond: url(../img/fonds/riviere.svg); --trait: #1c6572; --clair: #d5f1f4; background-color: #c8ebe0; }
+.game--mesures-ce1 .options .cp-word--opt { font-size: 1.2rem; } .ce1-emoji { font-size: 2rem; line-height: 1; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }

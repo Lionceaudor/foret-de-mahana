@@ -12,8 +12,8 @@ export const CHAPTERS = [
 
 const BLANK = '<span class="blank">?</span>';
 export const nombre = (n) => n.toLocaleString('fr').replace('\u202f', '\u00a0'); // l'espace fine se voit à peine
-const mes = (n, u) => `${nombre(n)}\u00a0${u}`; // une mesure ne se coupe pas en fin de ligne
-const calc = (gauche, signe, droite) => `<div class="cp-calc">${[gauche, signe, droite].map((x) => `<span class="ce2-mesure">${x}</span>`).join('')}</div>`;
+export const mes = (n, u) => `${nombre(n)}\u00a0${u}`; // une mesure ne se coupe pas en fin de ligne
+export const calc = (gauche, signe, droite) => `<div class="cp-calc">${[gauche, signe, droite].map((x) => `<span class="ce2-mesure">${x}</span>`).join('')}</div>`;
 
 // Quatre réponses : la bonne, puis les premiers pièges qui en sont différents
 export const choix = (bonne, pieges) => shuffle([...new Set([bonne, ...pieges])].slice(0, 4)).map((v) => ({
@@ -21,8 +21,8 @@ export const choix = (bonne, pieges) => shuffle([...new Set([bonne, ...pieges])]
 }));
 
 // Deux unités qui se suivent : [grande, petite, combien de petites dans une grande]
-const CM_MM = ['cm', 'mm', 10], DM_CM = ['dm', 'cm', 10], M_DM = ['m', 'dm', 10], M_CM = ['m', 'cm', 100], KM_M = ['km', 'm', 1000];
-const KG_G = ['kg', 'g', 1000], T_KG = ['t', 'kg', 1000];
+export const CM_MM = ['cm', 'mm', 10], DM_CM = ['dm', 'cm', 10], M_DM = ['m', 'dm', 10], M_CM = ['m', 'cm', 100], KM_M = ['km', 'm', 1000];
+export const KG_G = ['kg', 'g', 1000], T_KG = ['t', 'kg', 1000];
 const L_DL = ['L', 'dL', 10], DL_CL = ['dL', 'cL', 10], L_CL = ['L', 'cL', 100];
 
 const egalite = ([U, u, f]) => `<b>1\u00a0${U} = ${mes(f, u)}</b>`;
@@ -38,13 +38,13 @@ const REPERES = {
 };
 const reperes = (unites) => unites.map((u) => `<b>1\u00a0${u}</b> : ${REPERES[u]}`).join('<br>');
 
-const OBJETS_L = [
+export const OBJETS_L = [
   ['🐜', 'Une fourmi mesure', 5, 'mm'], ['🐞', 'Une coccinelle mesure', 7, 'mm'], ['🐝', 'Une abeille mesure', 12, 'mm'],
   ['✏️', 'Un crayon neuf mesure', 17, 'cm'], ['🥕', 'Une carotte mesure', 18, 'cm'], ['📖', 'Un livre mesure', 25, 'cm'], ['🦶', "Le pied d'un enfant mesure", 21, 'cm'],
   ['🚌', 'Un bus mesure', 12, 'm'], ['🦒', 'Une girafe mesure', 5, 'm'], ['🏊', 'Une grande piscine mesure', 25, 'm'],
   ['🚲', 'En une heure de vélo, on parcourt', 15, 'km'], ['🚂', 'En une heure, un train rapide parcourt', 300, 'km'], ['🗺️', 'Par la route, de Paris à Marseille, il y a', 775, 'km'],
 ];
-const OBJETS_M = [
+export const OBJETS_M = [
   ['🍎', 'Une pomme pèse', 150, 'g'], ['🍓', 'Une fraise pèse', 15, 'g'], ['✏️', 'Un crayon pèse', 5, 'g'], ['🥐', 'Un croissant pèse', 60, 'g'], ['🍫', 'Une tablette de chocolat pèse', 100, 'g'],
   ['🐱', 'Un chat pèse', 4, 'kg'], ['🧒', 'Un enfant de 8 ans pèse', 25, 'kg'], ['🚲', 'Un vélo pèse', 12, 'kg'], ['🐼', 'Un panda géant pèse', 100, 'kg'],
   ['🐘', 'Un éléphant pèse', 5, 't'], ['🚌', 'Un bus pèse', 12, 't'], ['🐳', 'Une baleine bleue pèse', 150, 't'],
@@ -55,7 +55,7 @@ const OBJETS_C = [
   ['🛁', 'Une baignoire contient', 150, 'L'], ['🪣', 'Un seau contient', 10, 'L'], ['🚗', "Le réservoir d'une voiture contient", 50, 'L'], ['🐟', 'Un grand aquarium contient', 100, 'L'], ['🍲', 'Une grosse marmite contient', 8, 'L'],
 ];
 
-const unite = (objets, unites) => () => {
+export const unite = (objets, unites) => () => {
   const [e, texte, n, u] = pick(objets);
   return {
     say: '',
@@ -72,7 +72,7 @@ const unite = (objets, unites) => () => {
 // ---------- Mesurer avec une règle ----------
 
 // Un crayon posé au-dessus d'une règle de 10 cm ; from et len en millimètres
-function regle(from, len, couleur) {
+export function regle(from, len, couleur) {
   const X = (mm) => 14 + mm * 3.2, a = X(from), b = X(from + len);
   const traits = Array.from({ length: 101 }, (_, i) => `<path d="M${X(i)} 62v${i % 10 ? (i % 5 ? 9 : 14) : 20}"/>`).join('');
   return `<svg class="ce2-dessin" viewBox="0 0 348 112" role="img" aria-label="Un crayon au-dessus d'une règle graduée, de ${compose(from, CM_MM) || 0} à ${compose(from + len, CM_MM)}">
@@ -85,9 +85,9 @@ function regle(from, len, couleur) {
     <path d="M${b - 20} 16L${b} 30L${b - 20} 44Z" fill="#f1d3ad"/><path d="M${b - 7} 25L${b} 30L${b - 7} 35Z" fill="#3b2f2a"/>
   </svg>`;
 }
-const CRAYONS = ['#3a8ee6', '#43a047', '#ef6f6c', '#9a78d8'];
+export const CRAYONS = ['#3a8ee6', '#43a047', '#ef6f6c', '#9a78d8'];
 
-function mesurer() {
+export function mesurer() {
   const from = pick([0, 0, 0, 1, 2, 3]), len = rand(3, 10 - from), fin = from + len;
   return {
     say: '',
@@ -117,7 +117,7 @@ function millimetres() {
 // ---------- Changer d'unité ----------
 
 // 3 m = ? cm, ou 300 cm = ? m
-const convertir = (paires) => () => {
+export const convertir = (paires) => () => {
   const paire = pick(paires), [U, u, f] = paire, n = rand(2, 9);
   const versPetite = Math.random() < 0.6, r = versPetite ? n * f : n;
   return {
@@ -132,7 +132,7 @@ const convertir = (paires) => () => {
 };
 
 // 2 m 15 cm = ? cm
-const assembler = (paires) => () => {
+export const assembler = (paires) => () => {
   const paire = pick(paires), [U, u, f] = paire;
   const x = rand(1, 9), y = f === 1000 ? pick([5, 20, 50, 100, 250, 400, 750]) : rand(1, f - 1), r = x * f + y;
   return {
@@ -147,7 +147,7 @@ const assembler = (paires) => () => {
 };
 
 // 215 cm = 2 m 15 cm
-const separer = (paires) => () => {
+export const separer = (paires) => () => {
   const paire = pick(paires), [U, u, f] = paire;
   const x = rand(1, 9), y = f === 1000 ? pick([20, 50, 100, 250, 400, 750]) : pick([...Array(f).keys()].filter((k) => k && k !== x)), r = x * f + y;
   const dit = (a, b) => `${mes(a, U)}\u00a0${mes(b, u)}`;
@@ -171,7 +171,7 @@ export const SIGNES = { '-1': '&lt;', 0: '=', 1: '&gt;' };
 export const LECTURE = { '-1': 'plus petit que', 0: 'égal à', 1: 'plus grand que' };
 
 // 1 m 20 cm ? 95 cm ; saut : le pas entre deux mesures
-const signe = (paire, saut) => () => {
+export const signe = (paire, saut) => () => {
   const [, u, f] = paire;
   const n = f + saut * rand(1, 2 * f / saut), n2 = n + pick([0, saut, -saut, f, -f]);
   const [a, b] = shuffle([[n, compose(n, paire)], [n2, mes(n2, u)]]);
@@ -188,7 +188,7 @@ const signe = (paire, saut) => () => {
   };
 };
 
-const classer = (paire, saut, plus, moins) => () => {
+export const classer = (paire, saut, plus, moins) => () => {
   const [, u, f] = paire;
   const valeurs = Array.from({ length: 2 * f / saut }, (_, i) => f * 0.6 + i * saut);
   const grande = pick(valeurs.filter((x) => x > f));
@@ -247,8 +247,8 @@ function perimetre() {
 const LEGERS = [['🍇', 'le raisin'], ['📖', 'le livre'], ['🥦', 'le brocoli'], ['🍰', 'le gâteau']];
 const LOURDS = [['🎃', 'la citrouille'], ['🎒', 'le sac'], ['🍍', "l'ananas"]];
 
-function balance() {
-  const lourd = Math.random() < 0.5, [e, nom] = pick(lourd ? LOURDS : LEGERS);
+export function balance(gros = true) {
+  const lourd = Math.random() < 0.5 && gros, [e, nom] = pick(lourd ? LOURDS : LEGERS);
   const poids = [...(lourd ? [pick([1000, 2000])] : []), ...shuffle([500, 200, 100, 50]).slice(0, rand(2, 3)).sort((a, b) => b - a)];
   const n = poids.reduce((s, x) => s + x), dit = (x) => compose(x, KG_G);
   const masse = (x, i) => {
@@ -262,7 +262,7 @@ function balance() {
       <path d="M88 96V112H246V96M167 112V138" fill="none" stroke="#8a5f45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       <rect x="112" y="134" width="110" height="13" rx="6" fill="#8a5f45"/><path d="M8 88H168L154 98H22ZM166 88H326L312 98H180Z" fill="#5fb9c4"/>
       <image href="${self.emojiFile(e)}" x="50" y="10" width="78" height="78"/>${poids.map(masse).join('')}</svg></div>`,
-    options: choix(dit(n), [n + 100, n - 100, n + 50, n + 1000].map(dit)),
+    options: choix(dit(n), [n + 100, n - 100, n + 50, gros ? n + 1000 : n + 10].map(dit)),
     answer: dit(n),
     good: { html: `${poids.map(dit).join(' + ')} = <b>${dit(n)}</b>` },
     hint: () => ({ html: `La balance est droite : c'est aussi lourd des deux côtés. <b>Additionne</b> toutes les masses.` }),
@@ -347,7 +347,7 @@ export const LEVELS = [
 
   L('unite-m', 'masses', '🐘', 'Quelle unité ?', 'g, kg ou t', unite(OBJETS_M, ['g', 'kg', 't']),
     'La <b>masse</b> dit si un objet est lourd ou léger. On la mesure en grammes, en kilogrammes ou en tonnes.', fiche(reperes(['g', 'kg', 't']))),
-  L('balance', 'masses', '⚖️', 'La balance', 'lire une masse', balance,
+  L('balance', 'masses', '⚖️', 'La balance', 'lire une masse', () => balance(),
     'Quand la balance est droite, c\'est <b>aussi lourd</b> des deux côtés. On additionne les masses pour connaître la masse de l\'objet.<br>500\u00a0g + 200\u00a0g + 50\u00a0g = <b>750\u00a0g</b>.'),
   L('convertir-m', 'masses', '🔁', "Changer d'unité", '3 kg = 3 000 g', parmi(convertir([KG_G, T_KG]), assembler([KG_G, T_KG]), separer([KG_G, T_KG])),
     'Un kilogramme, c\'est mille grammes. Une tonne, c\'est mille kilogrammes !', fiche(egalite(KG_G), egalite(T_KG), '2\u00a0kg 350\u00a0g = <b>2\u00a0350\u00a0g</b>')),
