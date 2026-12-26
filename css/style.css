@@ -1066,10 +1066,10 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 
 /* ---------- L'Atelier du Caméléon : pots de peinture et toiles ---------- */
 .map--vocabulaire, .game--vocabulaire { --haut: url(../img/fonds/cameleon-haut.svg); --fond: url(../img/fonds/cameleon.svg); background-color: #d3ecc4; }
-.map--vocabulaire .trail__path path { stroke: #ef8f6a; stroke-width: 16; stroke-dasharray: 2 24; } /* des gouttes de peinture */
-.map--vocabulaire .node { border-color: #4f9c84; box-shadow: 0 5px 0 #2f7560; }
-.map--vocabulaire .node.is-done { background: #d5f3e6; }
-.map--vocabulaire .chapter { background: #fffaf0; border: 3px solid #4f9c84; }
+:is(.map--vocabulaire, .map--mots-ce1) .trail__path path { stroke: #ef8f6a; stroke-width: 16; stroke-dasharray: 2 24; } /* des gouttes de peinture */
+:is(.map--vocabulaire, .map--mots-ce1) .node { border-color: #4f9c84; box-shadow: 0 5px 0 #2f7560; }
+:is(.map--vocabulaire, .map--mots-ce1) .node.is-done { background: #d5f3e6; }
+:is(.map--vocabulaire, .map--mots-ce1) .chapter { background: #fffaf0; border: 3px solid #4f9c84; }
 /* La toile, et le caméléon sur sa branche : il rapetisse quand la place manque, et prend la couleur du mot à la fin */
 .game__stage:has(> .atelier) { height: 100%; justify-content: center; }
 .atelier { --c: #8fd06f; display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow-y: auto; }
@@ -1118,9 +1118,9 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .echelle li:has(b:not(:empty)) { border: 2px solid #1f6b4f; background: #fff1c9; }
 .echelle li:nth-child(2):has(b:not(:empty)) { background: #ffd9a0; }
 .echelle li:nth-child(3):has(b:not(:empty)) { background: #ffb87a; }
-.game--vocabulaire .options .option { padding: 6px 10px; font-size: 1.1rem; line-height: 1.2; }
-.game--vocabulaire .options--one .option { font-size: 1.05rem; }
-.game--vocabulaire:has(.echelle, .filled) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà sur la toile */
+:is(.game--vocabulaire, .game--mots-ce1) .options .option { padding: 6px 10px; font-size: 1.1rem; line-height: 1.2; }
+:is(.game--vocabulaire, .game--mots-ce1) .options--one .option { font-size: 1.05rem; }
+:is(.game--vocabulaire, .game--mots-ce1):has(.echelle, .filled) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà sur la toile */
 @media (max-height: 700px) { .cameleon { flex-basis: 74px; min-height: 40px; } .toile { padding: 18px 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .cameleon *, .toile * { transition: none !important; } }
 
@@ -1668,6 +1668,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--verbes-ce1, .game--verbes-ce1 { --haut: url(../img/fonds/verger-haut.svg); --fond: url(../img/fonds/verger.svg); --trait: #2f6b3a; --clair: #e5f5d8; background-color: #d3ecbd; }
 
 .map--lecture-ce1, .game--lecture-ce1 { --haut: url(../img/fonds/lucioles-haut.svg); --fond: url(../img/fonds/lucioles.svg); --trait: #ffd45c; --clair: #fff1c9; background-color: #2f4a63; }
+
+.map--mots-ce1, .game--mots-ce1 { --haut: url(../img/fonds/cameleon-haut.svg); --fond: url(../img/fonds/cameleon.svg); --trait: #ef8f6a; --clair: #d5f3e6; background-color: #d3ecc4; }
 
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
