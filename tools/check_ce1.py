@@ -36,7 +36,7 @@ JOUER = """async (seul) => {
         if (new Set(keys).size !== keys.length) bad('réponse en double');
         if (new Set(options.map((o) => o.html)).size !== options.length) bad('réponses pareilles');
         const dit = O.texte(O.el([q.goal, q.stage, q.good.html, ...(q.order ? q.order.map((_, i) => q.hint('', i).html) : keys.filter((k) => k !== q.answer).map((k) => q.hint(k).html)), ...options.map((o) => o.html)].join(' | ')));
-        const m = dit.match(/.{0,25}(undefined|(?<!\\p{L})(?:NaN|null)(?!\\p{L})|Infinity|\\d\\.\\d|(?<!\\p{L})(?:(?:de|à) les? |(?:de|que|le|la|du|au|je|ne|se) [aeiouéèêœ](?!nze|st un déterminant)|une? s )).{0,25}/iu);
+        const m = dit.match(/.{0,25}(undefined|(?<!\\p{L})(?:NaN|null)(?!\\p{L})|Infinity|\\d\\.\\d|(?<!\\p{L})(?:(?:de|à) les? |(?:de|que|le|la|du|au|je|ne|se) [aeiouéèêœ](?!nze|st un déterminant|u (?:tu|il|elle))|une? s )).{0,25}/iu);
         if (m) bad('texte abîmé « ' + m[0] + ' »');
         try { const ok = regle({ q, s, t: O.texte(s), but: O.texte(O.el(q.goal)), rep: q.answer, bon: O.texte(O.el(q.good.html)) }); if (ok !== true) bad('règle' + (ok ? ' ' + ok : '')); } catch (e) { bad(e.message); }
       }
