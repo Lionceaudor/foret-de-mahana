@@ -11,6 +11,7 @@ import * as monnaie from './monnaie.js';
 import * as geometrie from './geometrie.js';
 import * as sons from './sons.js';
 import * as grammaire from './grammaire.js';
+import * as verbes from './verbes.js';
 
 const monde = (id, matiere, emoji, name, topic, short, color, { LEVELS, CHAPTERS }) => ({ id, matiere, emoji, name, topic, short, color, levels: LEVELS, chapters: CHAPTERS });
 
@@ -26,4 +27,5 @@ export const CE1 = [
   monde('geometrie-ce1', 'maths', '📐', 'L\'Atelier des Castors', 'Figures, solides et déplacements', 'Géométrie', '#7a4a1c', geometrie),
   monde('sons-ce1', 'francais', '🐝', 'La Ruche des Sons', 'Les sons, les lettres et les mots', 'Orthographe', '#8a5200', sons),
   monde('grammaire-ce1', 'francais', '💬', 'La Cascade des Phrases', 'Phrases, noms, verbes et accords', 'Grammaire', '#1f5f86', grammaire),
+  monde('verbes-ce1', 'francais', '🌱', 'Le Verger des Verbes', 'Présent, futur, imparfait, passé composé', 'Conjugaison', '#2f6b3a', verbes),
 ];

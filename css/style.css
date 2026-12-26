@@ -1665,6 +1665,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--grammaire-ce1, .game--grammaire-ce1 { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); --trait: #1f5f86; --clair: #dff1fb; background-color: #cdeccb; }
 :is(.game--grammaire-ce1, .game--verbes-ce1) .options:not(.options--tiles) .cp-word--opt { font-size: 1.2rem; }
 
+.map--verbes-ce1, .game--verbes-ce1 { --haut: url(../img/fonds/verger-haut.svg); --fond: url(../img/fonds/verger.svg); --trait: #2f6b3a; --clair: #e5f5d8; background-color: #d3ecbd; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }

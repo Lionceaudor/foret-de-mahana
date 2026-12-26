@@ -62,6 +62,7 @@ export const HATS = [
   { id: 'robot', name: 'Casque de robot', monde: 'geometrie-ce1', box: '30 -56 140 110' },
   { id: 'ruche', name: 'Chapeau ruche', monde: 'sons-ce1', box: '30 -60 140 120' },
   { id: 'plume', name: 'Encrier et plume', monde: 'grammaire-ce1', box: '30 -60 140 120' },
+  { id: 'pommier', name: 'Branche de pommier', monde: 'verbes-ce1', box: '30 -60 140 120' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -458,6 +459,10 @@ function accessory(id) {
     case 'plume':
       return `<path d="M118 18 Q112 -34 158 -54 Q166 -20 128 20 Z" fill="#8fd0f2" stroke="#1f5f86" stroke-width="3" stroke-linejoin="round"/><path d="M121 20 Q130 -18 152 -44" fill="none" stroke="#1f5f86" stroke-width="3" stroke-linecap="round"/><path d="M128 -8l14-4M133 -20l13-5" stroke="#1f5f86" stroke-width="2.5" stroke-linecap="round"/>
         <rect x="82" y="-6" width="36" height="14" rx="5" fill="#e8b04a" stroke="#6b4312" stroke-width="3"/><path d="M70 40 Q62 8 86 8 H114 Q138 8 130 40 Q100 28 70 40 Z" fill="#2f4f86" stroke="#162a4c" stroke-width="3" stroke-linejoin="round"/><path d="M78 30 Q74 16 86 15" fill="none" stroke="#a9c6f0" stroke-width="5" stroke-linecap="round"/>`;
+    case 'pommier':
+      return `<path d="M36 34 Q70 0 164 -6" fill="none" stroke="#7a4a1c" stroke-width="8" stroke-linecap="round"/><path d="M92 6 Q100 -20 120 -30" fill="none" stroke="#7a4a1c" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#6cb84f" stroke="#2f6b3a" stroke-width="2.5" stroke-linejoin="round"><path d="M60 12 Q50 -14 74 -16 Q82 4 60 12Z"/><path d="M118 -28 Q126 -52 146 -42 Q142 -22 118 -28Z"/><path d="M136 -4 Q142 -26 162 -20 Q160 -2 136 -4Z"/><path d="M46 26 Q28 20 30 4 Q48 4 46 26Z"/></g>
+        <g stroke="#8f1d25" stroke-width="3"><circle cx="86" cy="22" r="15" fill="#e5484d"/><circle cx="126" cy="14" r="14" fill="#f0626a"/></g><path d="M80 16q3-5 8-5M121 9q3-4 7-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g fill="#fff" stroke="#d58aa6" stroke-width="2"><circle cx="104" cy="-14" r="8"/><circle cx="104" cy="-14" r="2.5" fill="#ffd84d" stroke="none"/></g>`;
     default:
       return '';
   }
