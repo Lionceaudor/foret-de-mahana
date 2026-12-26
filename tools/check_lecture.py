@@ -1,4 +1,4 @@
-"""Vérifie les textes de la Veillée des Lucioles : les extraits à éclairer, les mots à toucher et les réponses, puis des manches entières.
+"""Vérifie les textes de la Veillée des Lucioles (CE2) et des Lanternes du Soir (CE1) : les extraits à éclairer, les mots à toucher et les réponses, puis des manches entières.
 Servir le dossier d'abord : python3 -m http.server 8765
 Puis : uv run --with playwright==1.63.0 python tools/check_lecture.py"""
 import asyncio
@@ -9,8 +9,9 @@ async def main():
         b = await p.chromium.launch(); pg = await b.new_page()
         await pg.goto('http://127.0.0.1:8765/')
         r = await pg.evaluate("""async () => {
-          const T = { ...await import('./js/ce2/textes.js'), ...await import('./js/ce2/enquetes.js') }, { MARQUE, page } = await import('./js/ce2/page.js');
-          const { LEVELS } = await import('./js/ce2/lecture.js'), { makeRound } = await import('./js/cp/game.js');
+          const T = {}, { MARQUE, page } = await import('./js/ce2/page.js');
+          for (const f of ['ce2/textes', 'ce2/enquetes', 'ce1/textes']) for (const [k, x] of Object.entries(await import(`./js/${f}.js`))) T[f + ' ' + k] = x;
+          const LEVELS = [...(await import('./js/ce2/lecture.js')).LEVELS, ...(await import('./js/ce1/lecture.js')).LEVELS], { makeRound } = await import('./js/cp/game.js');
           const pb = [], mots = []; let n = 0;
           const el = (html) => Object.assign(document.createElement('div'), { innerHTML: html });
           for (const [nom, textes] of Object.entries(T).filter(([, x]) => Array.isArray(x))) for (const t of textes) {
