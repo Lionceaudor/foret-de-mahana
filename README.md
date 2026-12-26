@@ -53,6 +53,7 @@ Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec s
 - **La Ferme des Fois** (18 niveaux) : le sens de la multiplication (groupes pareils, écrire le calcul, tourner, zéro fois et une fois), les tables de 2 à 10 une par une, puis multiplier par 10, couper 13 × 7, le nombre caché, combien de paquets, et un mélange au pavé.
 - **L'Agence des Enquêtes** (15 niveaux) : ajouter ou enlever (le tout et ses parties, avant et après, choisir le signe, remplir un schéma), de plus et de moins, plusieurs fois et partages, trouver la bonne question, problèmes en deux calculs, puis tableaux à double entrée et diagrammes en barres (lire, faire monter, comparer).
 - **La Pizzeria de Momo** (14 niveaux) : couper en parts égales, un demi, un tiers, un quart, lire, dessiner et écrire une fraction, numérateur et dénominateur, comparer et ranger (même nombre en bas, ou une seule part), ajouter et enlever des parts, compléter jusqu'à la pizza entière.
+- **Le Gué des Mesures** (14 niveaux) : longueurs (choisir cm, m ou km, estimer, mesurer avec une règle, encadrer), mètres et centimètres (1 m = 100 cm, comparer des sauts, 1 km = 1 000 m), masses (g ou kg, balance, 1 kg = 1 000 g, ranger), problèmes et mélange au pavé.
 
 ### CE2
 
@@ -163,6 +164,7 @@ js/ce1/calcul.js                            Moulin des Calculs : chapitres, nive
 js/ce1/tables.js                            Ferme des Fois : chapitres, niveaux, questions
 js/ce1/problemes.js                         Agence des Enquêtes : chapitres, niveaux, problèmes
 js/ce1/fractions.js                         Pizzeria de Momo : chapitres, niveaux, dessins des pizzas
+js/ce1/mesures.js                           Gué des Mesures : chapitres, niveaux, questions
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions

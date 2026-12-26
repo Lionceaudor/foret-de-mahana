@@ -56,6 +56,7 @@ export const HATS = [
   { id: 'poussin', name: 'Poussin sur la tête', monde: 'tables-ce1', box: '46 -44 108 98' },
   { id: 'loupe', name: 'Casquette de détective', monde: 'problemes-ce1', box: '30 -40 140 104' },
   { id: 'pizza', name: 'Chapeau pizza', monde: 'fractions-ce1', box: '34 -46 132 106' },
+  { id: 'rainette', name: 'Grenouille sur la tête', monde: 'mesures-ce1', box: '44 -44 112 104' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -430,6 +431,10 @@ function accessory(id) {
         <path d="M46 36 L98 -34 Q101 -38 104 -34 L154 36 Q100 6 46 36 Z" fill="#ffd45e" stroke="#b9822a" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="100" cy="-6" r="9" fill="#d8432f" stroke="#8f1d15" stroke-width="2.5"/><circle cx="78" cy="14" r="8" fill="#d8432f" stroke="#8f1d15" stroke-width="2.5"/><circle cx="122" cy="13" r="8" fill="#d8432f" stroke="#8f1d15" stroke-width="2.5"/>
         <path d="M97 9 Q104 4 108 10 Q102 15 97 9 M88 -4 Q82 -8 82 -1 Q87 2 88 -4" fill="#5cae5a" stroke="#2f6e33" stroke-width="2" stroke-linejoin="round"/>`;
+    case 'rainette':
+      return `<path d="M50 42 Q34 40 36 26 Q48 18 62 28 M150 42 Q166 40 164 26 Q152 18 138 28" fill="#6cb84f" stroke="#2f6e33" stroke-width="3" stroke-linejoin="round"/><path d="M52 38 Q48 -6 100 -8 Q152 -6 148 38 Q100 24 52 38 Z" fill="#7cc95c" stroke="#2f6e33" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="76" cy="-12" r="14" fill="#7cc95c" stroke="#2f6e33" stroke-width="3"/><circle cx="124" cy="-12" r="14" fill="#7cc95c" stroke="#2f6e33" stroke-width="3"/><circle cx="76" cy="-12" r="7" fill="#fff"/><circle cx="124" cy="-12" r="7" fill="#fff"/><circle cx="77" cy="-11" r="4" fill="#33231f"/><circle cx="123" cy="-11" r="4" fill="#33231f"/>
+        <path d="M78 14 Q100 28 122 14" fill="none" stroke="#2f6e33" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="12" r="5" fill="#f7a1a1"/><circle cx="132" cy="12" r="5" fill="#f7a1a1"/>`;
     default:
       return '';
   }
