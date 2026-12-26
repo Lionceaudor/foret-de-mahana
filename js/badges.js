@@ -18,6 +18,7 @@ import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
 import { LEVELS as SCIENCES, CHAPTERS as CH_SCIENCES } from './ce2/sciences.js';
 import { LEVELS as SERRE, CHAPTERS as CH_SERRE } from './cp/serre.js';
 import { LEVELS as HISTOIRE, CHAPTERS as CH_HISTOIRE } from './ce2/histoire.js';
+import { LEVELS as GEOGRAPHIE, CHAPTERS as CH_GEOGRAPHIE } from './ce2/geographie.js';
 import { LEVELS as CROISIERE, CHAPTERS as CH_CROISIERE } from './anglais/croisiere.js';
 import { LEVELS as BUS, CHAPTERS as CH_BUS } from './anglais/bus.js';
 import { findItem } from './mahana.js';
@@ -26,8 +27,8 @@ import { classeOf } from './store.js';
 const allDone = (p, L) => L.every((l) => p.levels[l.id]?.stars);
 const chapterDone = (p, L, CH) => CH.some((c) => allDone(p, L.filter((l) => l.chapter === c.id)));
 // Un monde où tous les niveaux ont leurs 3 étoiles (l.world est posé par worlds.js)
-// Une fonction : operations.js, donnees.js, bus.js, croisiere.js, serre.js, sciences.js et histoire.js utilisent les amis, et amis.js importe ce fichier-ci
-const tous = () => [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES, ...GEOMETRIE, ...LECTURE, ...VOCABULAIRE, ...OPERATIONS, ...DONNEES, ...BUS, ...CROISIERE, ...SCIENCES, ...SERRE, ...HISTOIRE];
+// Une fonction : operations.js, donnees.js, bus.js, croisiere.js, serre.js, sciences.js, histoire.js et geographie.js utilisent les amis, et amis.js importe ce fichier-ci
+const tous = () => [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES, ...GEOMETRIE, ...LECTURE, ...VOCABULAIRE, ...OPERATIONS, ...DONNEES, ...BUS, ...CROISIERE, ...SCIENCES, ...SERRE, ...HISTOIRE, ...GEOGRAPHIE];
 const mondeEnOr = (p) => [...new Set(tous().map((l) => l.world))].some((w) => tous().filter((l) => l.world === w).every((l) => p.levels[l.id]?.stars >= 3));
 const bought = (p) => p.owned.filter((id) => (findItem(id)?.price || 0) > 0);
 
@@ -63,6 +64,7 @@ export const BADGES = [
   { id: 'en-voiture', classe: 'CE2', emoji: '🎡', name: 'En voiture !', desc: 'Finir un chapitre du Bus Rouge', test: (p) => chapterDone(p, BUS, CH_BUS) },
   { id: 'petit-savant', classe: 'CE2', emoji: '🐸', name: 'Petit savant', desc: 'Finir un chapitre de la Mare aux Découvertes', test: (p) => chapterDone(p, SCIENCES, CH_SCIENCES) },
   { id: 'voyageur-du-temps', classe: 'CE2', emoji: '🦣', name: 'Voyageur du temps', desc: 'Finir un chapitre de la Caverne aux Souvenirs', test: (p) => chapterDone(p, HISTOIRE, CH_HISTOIRE) },
+  { id: 'grand-voyageur', classe: 'CE2', emoji: '🗺️', name: 'Grand voyageur', desc: 'Finir un chapitre du Voyage des Cigognes', test: (p) => chapterDone(p, GEOGRAPHIE, CH_GEOGRAPHIE) },
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de maths', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de français', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
   { id: 'petit-perroquet', classe: 'CP', emoji: '🦜', name: 'Petit perroquet', desc: "Finir un chapitre d'anglais", test: (p) => chapterDone(p, ANGLAIS_CP, CH_ANGLAIS_CP) },
