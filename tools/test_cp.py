@@ -79,7 +79,7 @@ async def main():
                 while not await pg.locator('.sheet.is-open').count():  # une seule réponse, ou une étiquette après l'autre
                     ans = await pg.get_attribute('[data-stage]', 'data-answer')
                     if not keys: await pg.evaluate(POSER, ans); continue
-                    await pg.locator(f'.option[data-key="{ans}"], [data-part="{ans}"]').first.dispatch_event('click'); await pg.wait_for_timeout(300 if len(keys) <= 4 else 50)
+                    await pg.locator(f'.option[data-key="{ans}"], [data-part="{ans}"]:not(.is-good)').first.dispatch_event('click'); await pg.wait_for_timeout(300 if len(keys) <= 4 else 50)
                 if qi == 0 and li in (0, 1, 2, 4, 8, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25): await shot(f'22-{lid}-bravo')
                 await pg.locator('.sheet.is-open .btn').last.click(); await pg.wait_for_timeout(450)
             await pg.wait_for_timeout(2200)
