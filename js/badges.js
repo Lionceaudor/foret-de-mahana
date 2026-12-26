@@ -18,6 +18,7 @@ import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
 import { LEVELS as SCIENCES, CHAPTERS as CH_SCIENCES } from './ce2/sciences.js';
 import { LEVELS as SERRE, CHAPTERS as CH_SERRE } from './cp/serre.js';
 import { LEVELS as BALLON, CHAPTERS as CH_BALLON } from './cp/ballon.js';
+import { LEVELS as COPAINS, CHAPTERS as CH_COPAINS } from './cp/copains.js';
 import { LEVELS as HISTOIRE, CHAPTERS as CH_HISTOIRE } from './ce2/histoire.js';
 import { LEVELS as GEOGRAPHIE, CHAPTERS as CH_GEOGRAPHIE } from './ce2/geographie.js';
 import { LEVELS as CIVIQUE, CHAPTERS as CH_CIVIQUE } from './ce2/civique.js';
@@ -29,8 +30,8 @@ import { classeOf } from './store.js';
 const allDone = (p, L) => L.every((l) => p.levels[l.id]?.stars);
 const chapterDone = (p, L, CH) => CH.some((c) => allDone(p, L.filter((l) => l.chapter === c.id)));
 // Un monde où tous les niveaux ont leurs 3 étoiles (l.world est posé par worlds.js)
-// Une fonction : operations.js, donnees.js, bus.js, croisiere.js, serre.js, sciences.js, histoire.js, geographie.js, civique.js et ballon.js utilisent les amis, et amis.js importe ce fichier-ci
-const tous = () => [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES, ...GEOMETRIE, ...LECTURE, ...VOCABULAIRE, ...OPERATIONS, ...DONNEES, ...BUS, ...CROISIERE, ...SCIENCES, ...SERRE, ...HISTOIRE, ...GEOGRAPHIE, ...CIVIQUE, ...BALLON];
+// Une fonction : operations.js, donnees.js, bus.js, croisiere.js, serre.js, sciences.js, histoire.js, geographie.js, civique.js, ballon.js et copains.js utilisent les amis, et amis.js importe ce fichier-ci
+const tous = () => [...LEVELS, ...ANGLAIS, ...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...VERBES, ...PHRASES, ...NOMBRES, ...TABLES, ...MONNAIE, ...MESURES, ...GEOMETRIE, ...LECTURE, ...VOCABULAIRE, ...OPERATIONS, ...DONNEES, ...BUS, ...CROISIERE, ...SCIENCES, ...SERRE, ...HISTOIRE, ...GEOGRAPHIE, ...CIVIQUE, ...BALLON, ...COPAINS];
 const mondeEnOr = (p) => [...new Set(tous().map((l) => l.world))].some((w) => tous().filter((l) => l.world === w).every((l) => p.levels[l.id]?.stars >= 3));
 const bought = (p) => p.owned.filter((id) => (findItem(id)?.price || 0) > 0);
 
@@ -74,7 +75,8 @@ export const BADGES = [
   { id: 'beau-voyage', classe: 'CP', emoji: '🐬', name: 'Beau voyage', desc: 'Finir un chapitre de la Croisière des Dauphins', test: (p) => chapterDone(p, CROISIERE, CH_CROISIERE) },
   { id: 'petit-curieux', classe: 'CP', emoji: '🐛', name: 'Petit curieux', desc: 'Finir un chapitre de la Serre des Curieux', test: (p) => chapterDone(p, SERRE, CH_SERRE) },
   { id: 'tete-en-l-air', classe: 'CP', emoji: '🎈', name: 'Tête en l\'air', desc: 'Finir un chapitre du Grand Ballon', test: (p) => chapterDone(p, BALLON, CH_BALLON) },
-  { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir tous les mondes du CP', test: (p) => allDone(p, [...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...CROISIERE, ...SERRE, ...BALLON]) },
+  { id: 'coeur-d-or', classe: 'CP', emoji: '💛', name: 'Cœur d\'or', desc: 'Finir un chapitre de La Cour des Copains', test: (p) => chapterDone(p, COPAINS, CH_COPAINS) },
+  { id: 'grand-du-cp', classe: 'CP', emoji: '🎒', name: 'Grand du CP', desc: 'Finir tous les mondes du CP', test: (p) => allDone(p, [...MATHS_CP, ...FRANCAIS_CP, ...ANGLAIS_CP, ...CROISIERE, ...SERRE, ...BALLON, ...COPAINS]) },
 ];
 
 // Les badges proposés au joueur : ceux de tout le monde et ceux de sa classe

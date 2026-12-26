@@ -1489,6 +1489,28 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-height: 700px) { .arbre { gap: 12px 0; } .arbre > :not(svg) { height: 72px; } .arbre .grand { font-size: 2.1rem; } .classe > * { height: 66px; } .quartier > * { height: 56px; } .grand .croquis.dessus { width: 100px; height: 100px; } }
 @media (max-height: 600px) { .arbre { gap: 8px 0; } .arbre > :not(svg) { height: 60px; } .arbre .grand { font-size: 1.7rem; } .classe > * { height: 54px; } .quartier > * { height: 48px; } .quartier .grand { font-size: 1.7rem; } .carte:has(> .atlas) { padding: 0; } .grand .croquis.dessus { width: 80px; height: 80px; } }
 
+/* ---------- La Cour des Copains (enseignement moral et civique CP) : reprend les réponses et les dessins de la Mare ---------- */
+.map--copains-cp, .game--copains-cp { --haut: url(../img/fonds/cour-haut.svg); --fond: url(../img/fonds/cour.svg); background-color: #e5dcef; --bord: #b9a3d3; --vert: #6b4397; }
+.map--copains-cp .trail__path path { stroke: #fff; stroke-width: 20; stroke-dasharray: 20 5; } /* une marelle */
+.map--copains-cp .node { border-color: #9a74c6; box-shadow: 0 5px 0 #6b4397; }
+.map--copains-cp .node.is-done { background: #f1e6ff; }
+.map--copains-cp .chapter { background: #fffaf0; border: 3px solid var(--vert); }
+/* Une ronde de copains à la place de la barre du haut : un copain arrive à chaque bonne réponse */
+.game--copains-cp .progress { display: grid; grid-template-columns: repeat(8, 1fr); height: 40px; padding: 1px 4px; border-radius: 12px; background: #fffaf0; mask: none; -webkit-mask: none; }
+.game--copains-cp .progress__bar { display: none; }
+.game--copains-cp .progress i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cpath d='M0 21l11-2M34 21l-11-2' stroke='%23ece6f2' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M12 17h10l3 13h-4v8h-3v-8h-2v8h-3v-8H9z' fill='%23ece6f2' stroke='%23b9a9cc' stroke-width='1.2' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='9.5' r='6.5' fill='%23ece6f2' stroke='%23b9a9cc' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.game--copains-cp .progress .est-monte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cpath d='M0 21l11-2M34 21l-11-2' stroke='%238c5fc7' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M12 17h10l3 13h-4v8h-3v-8h-2v8h-3v-8H9z' fill='%238c5fc7' stroke='%234d2a80' stroke-width='1.2' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='9.5' r='6.5' fill='%238c5fc7' stroke='%234d2a80' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.game--copains-cp .progress .est-monte:nth-of-type(3n + 2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cpath d='M0 21l11-2M34 21l-11-2' stroke='%23ef8a3c' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M12 17h10l3 13h-4v8h-3v-8h-2v8h-3v-8H9z' fill='%23ef8a3c' stroke='%2396480f' stroke-width='1.2' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='9.5' r='6.5' fill='%23ef8a3c' stroke='%2396480f' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.game--copains-cp .progress .est-monte:nth-of-type(3n) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cpath d='M0 21l11-2M34 21l-11-2' stroke='%233f9fc9' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M12 17h10l3 13h-4v8h-3v-8h-2v8h-3v-8H9z' fill='%233f9fc9' stroke='%231d5c7d' stroke-width='1.2' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='9.5' r='6.5' fill='%233f9fc9' stroke='%231d5c7d' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.game:has(.visages) .option small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .game:has(.visages) .dessin { font-size: 3.4rem; }
+.listen-big[data-air] { justify-self: center; width: 150px; margin: 0 auto; }
+.drapeaux .grand { font-size: 4rem; }
+/* Le drapeau à compléter, et les couleurs */
+.tricolore { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 270px); height: 160px; margin: 0 auto; overflow: hidden; border-radius: 10px; border: 4px solid #fffef6; box-shadow: 0 0 0 2px var(--bord), 0 5px 0 2px var(--bord); }
+.tricolore b { display: grid; place-items: center; background: #fff1c4; font: 800 2.6rem/1 'Baloo 2', sans-serif; }
+.pan { display: block; width: 1.5em; height: 1em; border-radius: 0.15em; border: 2px solid #8a7a9c; }
+@media (max-height: 700px) { .tricolore { height: 124px; } .drapeaux .grand { font-size: 3.4rem; } }
+
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }
 .map--donnees .trail__path path { stroke: #ffe08a; stroke-width: 12; }

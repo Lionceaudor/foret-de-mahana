@@ -37,6 +37,7 @@ export const HATS = [
   { id: 'capitaine', name: 'Casquette de capitaine', monde: 'dauphins-cp', box: '24 -30 152 92' },
   { id: 'pousse', name: 'Pot de fleurs', monde: 'serre-cp', box: '40 -44 120 104' },
   { id: 'montgolfiere', name: 'Petite montgolfière', monde: 'ballon-cp', box: '40 -62 120 116' },
+  { id: 'amitie', name: 'Couronne de l\'amitié', monde: 'copains-cp', box: '36 -34 128 92' },
   { id: 'explorateur', name: "Chapeau d'explorateur", monde: 'anglais', box: '18 -6 164 66' },
   { id: 'champignon', name: 'Chapeau champignon', monde: 'tables', box: '18 -22 164 82' },
   { id: 'papillons', name: 'Couronne de papillons', monde: 'conjugaison', box: '20 -8 160 88' },
@@ -327,6 +328,10 @@ function accessory(id) {
         <g fill="#f58fb0" stroke="#b8486f" stroke-width="2"><circle cx="100" cy="-36" r="6"/><circle cx="108" cy="-29" r="6"/><circle cx="105" cy="-20" r="6"/><circle cx="95" cy="-20" r="6"/><circle cx="92" cy="-29" r="6"/></g><circle cx="100" cy="-27" r="6" fill="#ffd45c"/>
         <path d="M58 6 H142 L152 50 Q100 30 48 50 Z" fill="#d9804f" stroke="#8a4a28" stroke-width="3" stroke-linejoin="round"/>
         <path d="M52 -8 H148 Q152 -8 152 -4 V6 Q152 10 148 10 H52 Q48 10 48 6 V-4 Q48 -8 52 -8 Z" fill="#ea9a68" stroke="#8a4a28" stroke-width="3"/><path d="M66 22 Q100 12 134 22" fill="none" stroke="#ffe0c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>`;
+    case 'amitie':
+      return `<path d="M46 46 L42 -6 L66 14 L82 -20 L100 8 L118 -20 L134 14 L158 -6 L154 46 Q100 26 46 46 Z" fill="#ffd45c" stroke="#a8740a" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#8c5fc7" stroke="#4d2a80" stroke-width="2"><circle cx="42" cy="-10" r="6"/><circle cx="82" cy="-24" r="6"/><circle cx="118" cy="-24" r="6"/><circle cx="158" cy="-10" r="6"/></g>
+        <g fill="#ef5f7e" stroke="#9c2743" stroke-width="2" stroke-linejoin="round"><path d="M100 32 q-16 -10 -10 -18 q6 -5 10 2 q4 -7 10 -2 q6 8 -10 18z"/><path d="M66 36 q-12 -7 -8 -13 q5 -4 8 2 q3 -6 8 -2 q4 6 -8 13z"/><path d="M134 36 q-12 -7 -8 -13 q5 -4 8 2 q3 -6 8 -2 q4 6 -8 13z"/></g>`;
     case 'montgolfiere':
       return `<path d="M84 10 L92 26 M116 10 L108 26" stroke="#7c5433" stroke-width="3"/><path d="M100 -58 C140 -58 148 -26 134 -8 Q126 4 116 12 H84 Q74 4 66 -8 C52 -26 60 -58 100 -58 Z" fill="#ef6a55" stroke="#8f2a1f" stroke-width="3" stroke-linejoin="round"/>
         <path d="M100 -58 C120 -50 120 -8 108 12 H92 C80 -8 80 -50 100 -58 Z" fill="#ffe08a"/><path d="M62 -26 Q100 -12 138 -26" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
