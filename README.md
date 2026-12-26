@@ -90,9 +90,11 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   *Gaulois et Romains* (Vercingétorix · les monuments romains · la vie en Gaule romaine), *Le temps des rois* (le château fort · le sacre et les chevaliers · rois et reines du Moyen Âge)
 - **Le Voyage des Cigognes** (géographie ; programme « Questionner le monde », 2020) : *Plans et cartes* (la légende · la rose des vents · suivre un trajet), *Le tour du monde* (les six continents · les cinq océans · la France en Europe),
   *La France* (les fleuves · les montagnes · les grandes villes, à toucher sur la carte), *Les paysages* (ville, village, campagne, littoral, montagne · ce qu'on y trouve · y vivre). Cartes simplifiées d'après Natural Earth (domaine public)
+- **La Place du Village** (enseignement moral et civique ; programme de 2024) : *À tout le monde* (le bien commun · services publics, secours et associations), *La République* (la devise · le maire · le président · le vote),
+  *Dans la rue* (les panneaux · traverser, marcher et rouler sans danger, pour préparer l'attestation de première éducation à la route)
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 50 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 51 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -153,6 +155,7 @@ js/ce2/donnees.js                           Observatoire des Chouettes : chapitr
 js/ce2/sciences.js, croquis.js              Mare aux Découvertes : chapitres, niveaux et questions, puis les dessins (plantes, têtard, bras, verres, circuit)
 js/ce2/histoire.js                          Caverne aux Souvenirs : chapitres, niveaux, questions, dessins (monuments, château, frise) ; reprend les outils de sciences.js
 js/ce2/geographie.js, cartes.js             Voyage des Cigognes : chapitres, niveaux et questions, puis les tracés des cartes (monde, Europe, France)
+js/ce2/civique.js                          Place du Village : chapitres, niveaux, questions et panneaux de la route
 js/ce2/vocabulaire.js, mots.js              Atelier du Caméléon : chapitres, niveaux et questions, puis la liste des mots
 js/emojis.js, emojis-liste.js               émojis remplacés par les images Fluent de img/emojis
 tools/voix.py                               à relancer après un changement de texte lu à voix haute : fabrique les MP3 manquants avec Piper
@@ -176,6 +179,7 @@ tools/check_croisiere.py                    idem pour la Croisière des Dauphins
 tools/check_vocabulaire.py                  idem pour le vocabulaire (une seule bonne réponse, aucun mot en double)
 tools/check_serre.py                        idem pour la Serre des Curieux
 tools/check_geographie.py                   idem pour la géographie (et replace fleuves et villes sur la carte)
+tools/check_civique.py                      idem pour l'enseignement moral et civique (et relit les panneaux dans leur dessin)
 tools/check_histoire.py                     idem pour l'histoire
 tools/check_sciences.py                     idem pour les sciences (et relit chaque chaîne alimentaire et chaque circuit)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
