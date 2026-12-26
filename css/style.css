@@ -351,7 +351,7 @@ small { font-weight: 600; }
 /* Question terminée : seules les réponses touchées et la bonne restent, à la même taille qu'avant */
 .game__panel:is(.is-good, .is-reveal) .option:not(.is-good, .is-bad),
 .game__panel:is(.is-good, .is-reveal) :is(.hint-line, .opt-say:not(:has(+ :is(.is-good, .is-bad))), [data-check], .gate__screen, .gate__pad, [data-pay], .poser[aria-pressed="false"]) { display: none; }
-.game__panel.is-reveal .options:has(.is-bad ~ .is-bad) .is-bad { display: none; } /* après deux erreurs, on ne garde que la bonne */
+.game__panel.is-reveal .options:has(.is-bad ~ .is-bad) :is(.is-bad, .opt-say:has(+ .is-bad)) { display: none; } /* après deux erreurs, on ne garde que la bonne */
 .game__panel:is(.is-good, .is-reveal) .options { display: flex; flex-wrap: wrap; justify-content: center; }
 .game__panel:is(.is-good, .is-reveal) .option { flex: 0 0 calc((100% - (var(--cols) - 1) * 10px) / var(--cols)); }
 .game__panel:is(.is-good, .is-reveal) .options--say .opt-say { flex: 0 0 46px; }
@@ -1249,7 +1249,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .game--dauphins-cp .options [lang='en'] { font-size: min(1.2rem, 4.7vw); line-height: 1.1; }
 /* Des réponses en liste, chacune avec son 🔊 */
 .options--one.options--say { grid-template-columns: 46px 1fr; }
-.game .game__panel:is(.is-good, .is-reveal) .options--one.options--say .option { flex-basis: calc(100% - 56px); }
+.game .game__panel:is(.is-good, .is-reveal) .options--one.options--say { display: grid; }
 @media (max-height: 700px) {
   .inconnu { width: 60px; height: 60px; } .brume { font-size: 4.4rem; } .game--dauphins-cp .game__stage > .portrait { font-size: 3.4rem; } .game--dauphins-cp .game__stage { gap: 8px; }
   .game .option .pic-emoji.est-big { font-size: 3.3rem; } .option .ami { width: 62px; height: 62px; }
