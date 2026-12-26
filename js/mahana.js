@@ -58,6 +58,7 @@ export const HATS = [
   { id: 'pizza', name: 'Chapeau pizza', monde: 'fractions-ce1', box: '34 -46 132 106' },
   { id: 'rainette', name: 'Grenouille sur la tête', monde: 'mesures-ce1', box: '44 -44 112 104' },
   { id: 'coucou', name: 'Réveil sur la tête', monde: 'temps-ce1', box: '44 -48 112 108' },
+  { id: 'panier', name: 'Panier de fruits', monde: 'monnaie-ce1', box: '40 -50 120 110' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -440,6 +441,10 @@ function accessory(id) {
       return `<path d="M66 40 L58 52 M134 40 L142 52" stroke="#7a2f1c" stroke-width="7" stroke-linecap="round"/><path d="M58 -18 Q50 -34 68 -38 Q82 -36 82 -24 Z M142 -18 Q150 -34 132 -38 Q118 -36 118 -24 Z" fill="#ffc94d" stroke="#8a5f1c" stroke-width="3" stroke-linejoin="round"/><path d="M100 -30 V-40 M92 -41 H108" stroke="#8a5f1c" stroke-width="4" stroke-linecap="round"/>
         <circle cx="100" cy="10" r="40" fill="#e5533d" stroke="#7a2f1c" stroke-width="3"/><circle cx="100" cy="10" r="30" fill="#fffaf0" stroke="#7a2f1c" stroke-width="2.5"/>
         <path d="M100 -14 V-9 M100 29 V34 M76 10 H81 M119 10 H124" stroke="#33231f" stroke-width="3" stroke-linecap="round"/><path d="M100 10 V-4" stroke="#2f72c4" stroke-width="4" stroke-linecap="round"/><path d="M100 10 L111 16" stroke="#e8792b" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="10" r="3.5" fill="#33231f"/>`;
+    case 'panier':
+      return `<circle cx="78" cy="0" r="17" fill="#e5484d" stroke="#8f1d25" stroke-width="3"/><circle cx="108" cy="-10" r="18" fill="#f7a62b" stroke="#a5610e" stroke-width="3"/><path d="M122 6 Q150 -4 146 -30 Q154 -28 155 -18 Q156 12 126 18 Z" fill="#ffd84d" stroke="#a5800e" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M78 -16 Q80 -26 88 -28 M108 -28 Q106 -36 100 -38" fill="none" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/><path d="M88 -28 Q98 -32 100 -24 Q92 -20 88 -28 Z" fill="#6cb84f" stroke="#2f6e33" stroke-width="2"/>
+        <path d="M48 10 Q100 -4 152 10 L144 44 Q100 26 56 44 Z" fill="#c98a4b" stroke="#6b3f1a" stroke-width="3" stroke-linejoin="round"/><path d="M50 21 Q100 7 150 21 M53 32 Q100 17 147 32 M68 8 L72 38 M88 4 L89 33 M112 4 L111 33 M132 8 L128 38" fill="none" stroke="#8a5a2b" stroke-width="2.5"/>`;
     default:
       return '';
   }

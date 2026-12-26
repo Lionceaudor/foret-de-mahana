@@ -17,18 +17,18 @@ export const CHAPTERS = [
 
 const NB = '\u00a0';
 const deux = (n) => String(n).padStart(2, '0');
-const eur = (c) => `${Math.floor(c / 100)}${c % 100 ? `,${deux(c % 100)}` : ''}${NB}€`; // 205 → 2,05 €
-const cts = (c) => `${c}${NB}centime${c > 1 ? 's' : ''}`;
+export const eur = (c) => `${Math.floor(c / 100)}${c % 100 ? `,${deux(c % 100)}` : ''}${NB}€`; // 205 → 2,05 €
+export const cts = (c) => `${c}${NB}centime${c > 1 ? 's' : ''}`;
 const enMots = (c) => [c >= 100 && eur(c - c % 100), c % 100 && cts(c % 100)].filter(Boolean).join(' et '); // 205 → 2 € et 5 centimes
 
-const tas = (l) => `<div class="tas">${l.map(argent).join('')}</div>`;
+export const tas = (l) => `<div class="tas">${l.map(argent).join('')}</div>`;
 const somme = (l) => l.reduce((a, b) => a + b, 0);
 const trier = (l) => [...l].sort((a, b) => b - a);
 
 // ---------- Fabriquer les réponses ----------
 
 // 4 prix différents : la bonne réponse, les pièges, et des prix voisins s'il en manque
-function choix(bon, pieges, forme = eur) {
+export function choix(bon, pieges, forme = eur) {
   const pas = bon % 100 ? [10, -10, 100, -100, 200] : [100, -100, 200, -200, 1000];
   const l = [...new Set([bon, ...pieges, ...shuffle(pas).map((d) => bon + d)])].filter((v) => v > 0).slice(0, 4);
   return {
@@ -58,8 +58,8 @@ function aPayer(tirer, valeurs, absentes) {
   return q;
 }
 const EUROS = [2000, 1000, 500, 200, 100, 50], PETITS = [500, 200, 100, 50, 20, 10, 5];
-const payerEuros = () => aPayer(() => rand(6, 48) * 100, EUROS, [1000, 500, 200, 100]);
-const payerPetit = () => aPayer(() => rand(13, 199) * 5, PETITS, [200, 100, 50, 20, 10]);
+export const payerEuros = () => aPayer(() => rand(6, 48) * 100, EUROS, [1000, 500, 200, 100]);
+export const payerPetit = () => aPayer(() => rand(13, 199) * 5, PETITS, [200, 100, 50, 20, 10]);
 
 // ---------- L'étal du marché ----------
 
@@ -71,15 +71,15 @@ const ARTICLES = [
   ['🎒', 'le sac', 1200, 5000], ['🤖', 'le robot', 1200, 5000], ['🚂', 'le train', 1200, 5000],
 ];
 // Un article différent pour chaque prix
-const vendre = (prix) => prix.reduce((l, c) => [...l, pick(ARTICLES.filter((x) => x[2] <= c && c <= x[3] && !l.includes(x)))], []);
+export const vendre = (prix) => prix.reduce((l, c) => [...l, pick(ARTICLES.filter((x) => x[2] <= c && c <= x[3] && !l.includes(x)))], []);
 // articles : [émoji, prix écrit]
-const etal = (articles) => `<div class="etal">${articles.map(([e, prix]) => `<figure>${e}<figcaption>${prix}</figcaption></figure>`).join('')}</div>`;
+export const etal = (articles) => `<div class="etal">${articles.map(([e, prix]) => `<figure>${e}<figcaption>${prix}</figcaption></figure>`).join('')}</div>`;
 const article = (prix) => etal([[vendre([prix])[0][0], eur(prix)]]);
 const achat = (prix, donne) => `<div class="achat">${article(prix)}${tas([donne])}</div>`;
 
 // ---------- Pièces et billets ----------
 
-function compter() {
+export function compter() {
   const billets = Array.from({ length: rand(1, 2) }, () => pick([500, 1000, 2000, 5000])), pieces = Array.from({ length: rand(2, 4) }, () => pick([100, 200]));
   const l = trier([...billets, ...pieces]), t = somme(l), b = somme(billets);
   if (t > 10000) return compter();
@@ -91,7 +91,7 @@ function compter() {
   };
 }
 
-function centimes() {
+export function centimes() {
   const type = rand(1, 3);
   if (type === 1) { // combien de pièces pour faire 1 € ou 2 €
     const v = pick([10, 20, 50]), e = rand(1, 2) * 100, n = e / v;
@@ -121,7 +121,7 @@ function centimes() {
   };
 }
 
-function virgule() {
+export function virgule() {
   const e = rand(0, 9), c = pick([rand(1, 9), rand(1, 9) * 10, rand(11, 99)]), t = e * 100 + c;
   // Le piège du programme : 2 € et 5 centimes, ce n'est pas 2,50 €
   const pieges = [c < 10 ? e * 100 + c * 10 : c % 10 ? e * 100 + (c % 10) * 10 + Math.floor(c / 10) : e * 100 + c / 10, c * 100 + e, e * 1000 + c];
@@ -137,9 +137,9 @@ function virgule() {
 
 // ---------- Comparer ----------
 
-const pm = (couleur, l) => `<section class="pm pm--${couleur}"><b>Le ${couleur}</b>${tas(l)}</section>`;
+export const pm = (couleur, l) => `<section class="pm pm--${couleur}"><b>Le ${couleur}</b>${tas(l)}</section>`;
 // Celui qui a le plus de pièces n'est pas toujours le plus riche
-function porteMonnaie() {
+export function porteMonnaie() {
   const a = trier(Array.from({ length: rand(2, 3) }, () => pick([100, 200, 200, 500, 1000])));
   const ECHANGE = { 100: [50, 50], 200: [100, 50, 50], 500: [200, 200, 100], 1000: [500, 200, 200, 100] };
   const pareil = Math.random() < 0.25;
@@ -157,7 +157,7 @@ function porteMonnaie() {
   };
 }
 
-function comparerPrix() {
+export function comparerPrix() {
   const e = rand(1, 8), d = rand(2, 9), plus = Math.random() < 0.5;
   // 3,05 €, 3,50 €, 4 €, et 90 centimes : un grand nombre, mais un petit prix
   const l = shuffle([[e * 100 + d], [e * 100 + d * 10], [(e + 1) * 100], [rand(6, 9) * 10 + pick([0, 5]), cts]]);
@@ -175,9 +175,9 @@ function comparerPrix() {
 
 // ---------- Faire ses courses ----------
 
-const payer = (q) => ({ ...q, say: '', goal: 'Touche l\'argent pour payer <b>juste le prix</b>.', stage: article(Number(q.answer)) });
+export const payer = (q) => ({ ...q, say: '', goal: 'Touche l\'argent pour payer <b>juste le prix</b>.', stage: article(Number(q.answer)) });
 
-function panier() {
+export function panier() {
   const a = rand(4, 90) * 10, b = rand(4, 90) * 10, t = a + b, [x, y] = vendre([a, b]);
   const e = t - (a % 100) - (b % 100), c = (a % 100) + (b % 100);
   if (!(a % 100 && b % 100)) return panier();
@@ -212,7 +212,7 @@ function chemin(prix, donne) {
   return [rond > prix && `De ${eur(prix)} à ${eur(rond)} : <b>${cts(rond - prix)}</b>.`, donne > rond && `De ${eur(rond)} à ${eur(donne)} : <b>${eur(donne - rond)}</b>.`].filter(Boolean).join('<br>');
 }
 
-function rendre(prix) {
+export function rendre(prix) {
   const donne = billetPour(prix), r = donne - prix;
   return {
     say: '', goal: `Tu donnes <b>${eur(donne)}</b>. Combien le marchand te rend-il ?`, stage: achat(prix, donne),
@@ -222,9 +222,9 @@ function rendre(prix) {
   };
 }
 const rendreEuros = () => rendre(rand(2, 45) * 100);
-const rendreCentimes = () => rendre(rand(1, 18) * 100 + rand(1, 19) * 5);
+export const rendreCentimes = () => rendre(rand(1, 18) * 100 + rand(1, 19) * 5);
 
-function marchand() {
+export function marchand() {
   const q = payerPetit(), r = Number(q.answer), donne = pick([1000, 2000]), prix = donne - r;
   return {
     ...q, say: '', goal: `L'écureuil te donne <b>${eur(donne)}</b>. Rends-lui la monnaie.`, stage: achat(prix, donne),
