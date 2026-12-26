@@ -21,6 +21,7 @@ import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
 import { LEVELS as SCIENCES, CHAPTERS as CH_SCIENCES } from './ce2/sciences.js';
 import { LEVELS as SERRE, CHAPTERS as CH_SERRE } from './cp/serre.js';
 import { LEVELS as HISTOIRE, CHAPTERS as CH_HISTOIRE } from './ce2/histoire.js';
+import { LEVELS as GEOGRAPHIE, CHAPTERS as CH_GEOGRAPHIE } from './ce2/geographie.js';
 import { LEVELS as CROISIERE, CHAPTERS as CH_CROISIERE } from './anglais/croisiere.js';
 import { LEVELS as BUS, CHAPTERS as CH_BUS } from './anglais/bus.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
@@ -83,6 +84,8 @@ export const WORLDS = [
     levels: SCIENCES, chapters: CH_SCIENCES, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'histoire', matiere: 'decouvrir', classe: 'CE2', emoji: '🦣', name: 'La Caverne aux Souvenirs', topic: 'Histoire', color: '#7a4a1e', open: true,
     levels: HISTOIRE, chapters: CH_HISTOIRE, lesson: cp.renderLesson, game: cp.renderGame },
+  { id: 'geographie', matiere: 'decouvrir', classe: 'CE2', emoji: '🗺️', name: 'Le Voyage des Cigognes', topic: 'Géographie', color: '#1d6487', open: true,
+    levels: GEOGRAPHIE, chapters: CH_GEOGRAPHIE, lesson: cp.renderLesson, game: cp.renderGame },
 ];
 
 // Chaque niveau connaît son monde, le niveau suivant et le coffre de son chapitre

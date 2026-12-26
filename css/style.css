@@ -1348,7 +1348,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .game--serre-cp .progress__bar { display: none; }
 .game--serre-cp .progress i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 40V24M20 36q-9 0-10-8q9 0 10 8M20 36q9 0 10-8q-9 0-10 8' stroke='%233f7a2a' stroke-width='3' fill='%237cc455'/%3E%3Cellipse cx='20' cy='22' rx='5' ry='7' fill='%239bd077' stroke='%233f7a2a' stroke-width='2'/%3E%3C/svg%3E") center bottom / contain no-repeat; }
 .game--serre-cp .progress .est-monte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 40V24M20 36q-9 0-10-8q9 0 10 8M20 36q9 0 10-8q-9 0-10 8' stroke='%233f7a2a' stroke-width='3' fill='%237cc455'/%3E%3Cg fill='%23ef6f9b'%3E%3Ccircle cx='20' cy='6' r='6'/%3E%3Ccircle cx='28' cy='12' r='6'/%3E%3Ccircle cx='25' cy='21' r='6'/%3E%3Ccircle cx='15' cy='21' r='6'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/g%3E%3Ccircle cx='20' cy='14' r='5' fill='%23ffd45c'/%3E%3C/svg%3E"); }
-.grand svg, .dessin svg { display: block; margin: 0 auto; }
+.grand svg, .dessin svg { display: block; margin: 0 auto; } .dessin svg:not([class]) { width: 1em; height: 1em; }
 .yaourt { width: 1em; height: 1em; }
 .croquis.paysage { width: 1.55em; height: 1.15em; }
 .croquis.thermo { width: auto; height: 190px; }
@@ -1398,6 +1398,47 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .chateau :is(.is-good, .is-bad) { filter: brightness(1.18); stroke: #2e6e2a; stroke-width: 5; paint-order: stroke; } .chateau .is-bad { stroke: #b4322a; }
 .croquis-lecon .an { font-size: 1.7rem; }
 @media (max-width: 340px) { .frise { gap: 2px; } :is(.game--histoire, .lesson) .frise small { font-size: 0.62rem; } }
+
+/* ---------- Le Voyage des Cigognes (géographie CE2) : reprend les réponses et les dessins de la Mare ---------- */
+.map--geographie, .game--geographie { --haut: url(../img/fonds/cigognes-haut.svg); --fond: url(../img/fonds/cigognes.svg); background-color: #c5e3f4; --bord: #7fb0cc; --vert: #1d6487; }
+.map--geographie .trail__path path { stroke: #fff; stroke-width: 7; stroke-dasharray: 14 12; stroke-linecap: round; } /* la route des oiseaux */
+.map--geographie .node { border-color: #3f8fb8; box-shadow: 0 5px 0 #1f5f80; }
+.map--geographie .node.is-done { background: #e2f3fc; }
+.map--geographie .chapter { background: #fffaf0; border: 3px solid var(--vert); }
+/* Des cigognes s'envolent à la place de la barre du haut : une par bonne réponse */
+.game--geographie .progress { display: grid; grid-template-columns: repeat(8, 1fr); height: 40px; padding: 0 4px; border-radius: 12px; background: linear-gradient(#8fcbea, #d9f0fa); mask: none; -webkit-mask: none; }
+.game--geographie .progress__bar { display: none; }
+.game--geographie .progress i { background: radial-gradient(circle, #ffffffd0 4px, transparent 4.5px); }
+.game--geographie .progress .est-monte { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpath d='M4 22q8-14 18-6l16-8q-4 14-16 15-10 4-18-1z' fill='%23fff' stroke='%23566' stroke-width='1.5'/%3E%3Cpath d='M20 16L10 4q12 0 17 9z' fill='%23334'/%3E%3Cpath d='M38 8l5 3-6 1z' fill='%23e2574c'/%3E%3Cpath d='M4 22l-3 5' stroke='%23e2574c' stroke-width='2'/%3E%3Ccircle cx='34' cy='9.5' r='1.2' fill='%23223'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Les cartes */
+.atlas { display: block; width: 100%; max-height: 300px; border-radius: 14px; background: #bfe3f5; }
+.game__stage > .atlas { box-shadow: 0 3px 0 var(--bord); }
+.atlas g { cursor: pointer; }
+.atlas .terre { fill: #f3e2b3; stroke: #a8855a; stroke-width: 1; stroke-linejoin: round; } .atlas .loin { fill: #dfe3e0; stroke: #fff; stroke-width: 1; }
+.atlas .terre--europe { fill: #8fb8ea; } .atlas .terre--afrique { fill: #f2c66b; } .atlas .terre--asie { fill: #f0a48f; } .atlas .terre--amerique { fill: #a8d08a; } .atlas .terre--oceanie { fill: #cda6e0; } .atlas .terre--antarctique { fill: #fff; }
+.atlas .eau-douce { fill: none; stroke: #2b7fc0; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .atlas .eau-large { fill: none; stroke: transparent; stroke-width: 26; stroke-linecap: round; pointer-events: stroke; }
+.atlas .massif { fill: none; stroke: #b98a4e59; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; } .atlas text { font: 800 15px 'Nunito', sans-serif; fill: #3a2b2b; pointer-events: none; }
+.atlas .pic { fill: #8b7a68; stroke: #5f5143; stroke-width: 1; stroke-linejoin: round; }
+.atlas .bouee { fill: #ffd45c; stroke: #8a5f00; stroke-width: 3; } .atlas--villes .eau-douce { stroke-width: 2.5; opacity: 0.55; }
+.atlas :is(.is-good .terre, .is-good .bouee, .is-good .pic, .terre.is-good) { fill: #58b04a; stroke: #1f5a1c; stroke-width: 2.5; } .atlas .is-good .eau-douce { stroke: #2e8a2a; stroke-width: 7; }
+.atlas .is-bad :is(.terre, .bouee, .pic) { fill: #f08a68; stroke: #a5371f; stroke-width: 2.5; } .atlas .is-bad .eau-douce { stroke: #d9502f; stroke-width: 7; }
+.croquis-lecon .atlas { max-height: 210px; } .croquis-lecon span:has(> .atlas) { width: 100%; }
+/* Le plan, sa légende, la rose des vents, le quadrillage */
+.ville { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px; border-radius: 16px; background: #e8e4da; box-shadow: 0 3px 0 var(--bord); }
+.ville > * { display: grid; place-items: center; height: 62px; border-radius: 10px; background: #fffef6; } .ville span { background: #cfe3b8; } .ville svg { width: 40px; height: 40px; }
+.legendes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 0; padding: 8px 10px; list-style: none; border-radius: 12px; background: #fffef6; font: 800 0.95rem/1.2 'Nunito', sans-serif; }
+.legendes li { display: flex; align-items: center; gap: 5px; } .legendes svg { width: 20px; height: 20px; }
+.rose { display: block; width: 92px; height: 92px; } .croquis-lecon .rose { width: 150px; height: 150px; } .croquis-lecon .dessin .rose { width: 1em; height: 1em; }
+.rose-des-lieux { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 6px; place-items: center; } .rose-des-lieux .rose { grid-area: 2 / 2; }
+.rose-des-lieux :is(button, span[class^='au-']) { display: grid; justify-items: center; align-content: center; gap: 3px; width: 100%; height: 88px; border-radius: 12px; background: #fffef6; box-shadow: 0 3px 0 var(--bord); }
+.au-nord { grid-area: 1 / 2; } .au-sud { grid-area: 3 / 2; } .au-est { grid-area: 2 / 3; } .au-ouest { grid-area: 2 / 1; }
+.trajet { position: relative; padding-top: 0; } .trajet .rose { position: absolute; right: 0; top: 50%; width: 84px; height: 84px; transform: translateY(-50%); }
+.quadrillage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: calc(100% - 92px); padding: 6px; border-radius: 12px; background: #7fa968; }
+.quadrillage > * { display: grid; place-items: center; min-width: 0; height: 56px; border-radius: 8px; background: #dcedc6; font-size: 1.7rem; } .quadrillage span { background: #fff; }
+:is(.ville, .rose-des-lieux, .quadrillage) .is-good { background: #bfe8b0; box-shadow: inset 0 0 0 4px #2e6e2a; } :is(.ville, .rose-des-lieux, .quadrillage) .is-bad { background: #ffd9c7; box-shadow: inset 0 0 0 4px #b4503b; }
+@media (max-height: 700px) { .ville > * { height: 54px; } .rose-des-lieux :is(button, span[class^='au-']) { height: 74px; } .rose-des-lieux .dessin { font-size: 1.9rem; } .rose { width: 76px; height: 76px; } .quadrillage > * { height: 50px; } }
+@media (max-width: 340px) { .quadrillage { width: calc(100% - 72px); } .trajet .rose { width: 68px; height: 68px; } }
+@media (max-height: 600px) { .atlas { max-height: 240px; } .ville > * { height: 46px; } .ville svg { width: 32px; height: 32px; } .legendes { font-size: 0.85rem; gap: 3px 10px; } .quadrillage > * { height: 46px; } }
 
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }
