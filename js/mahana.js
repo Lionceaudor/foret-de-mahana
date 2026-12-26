@@ -66,6 +66,7 @@ export const HATS = [
   { id: 'lanterne', name: 'Lanterne en papier', monde: 'lecture-ce1', box: '30 -60 140 120' },
   { id: 'palette', name: 'Béret et pinceau', monde: 'mots-ce1', box: '30 -60 140 120' },
   { id: 'melon', name: 'Chapeau melon', monde: 'anglais-ce1', box: '30 -60 140 120' },
+  { id: 'nenuphar', name: 'Chapeau nénuphar', monde: 'sciences-ce1', box: '30 -60 140 120' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -478,6 +479,8 @@ function accessory(id) {
     case 'melon':
       return `<path d="M58 14 Q52 -44 100 -46 Q148 -44 142 14 Z" fill="#2b2d38" stroke="#14151c" stroke-width="3" stroke-linejoin="round"/><path d="M57 14 Q55 0 57 -8 Q100 6 143 -8 Q145 0 143 14 Q100 26 57 14Z" fill="#c8323a" stroke="#8f1d25" stroke-width="2"/>
         <path d="M36 18 Q30 8 40 8 Q100 30 160 8 Q170 8 164 18 Q132 34 100 34 Q68 34 36 18Z" fill="#2b2d38" stroke="#14151c" stroke-width="3" stroke-linejoin="round"/><path d="M74 -30 Q82 -38 94 -38" fill="none" stroke="#8a8fa3" stroke-width="4" stroke-linecap="round"/>`;
+    case 'nenuphar':
+      return `<path d="M36 16 Q34 -2 100 -4 Q166 -2 164 16 Q160 32 100 32 Q40 32 36 16Z" fill="#5fa83f" stroke="#2f6420" stroke-width="3" stroke-linejoin="round"/><path d="M100 30 L78 4 M100 30 L122 4 M100 30 L52 12 M100 30 L148 12" stroke="#2f6420" stroke-width="2.500" stroke-linecap="round" opacity=".6"/><path d="M100 2 Q66 -2 66 -22 Q86 -20 100 2 Q114 -20 134 -22 Q134 -2 100 2Z" fill="#f28cb0" stroke="#a83f6b" stroke-width="2.500" stroke-linejoin="round"/><path d="M100 4 Q78 -18 86 -38 Q102 -24 100 4 Q98 -24 114 -38 Q122 -18 100 4Z" fill="#ffc2d6" stroke="#a83f6b" stroke-width="2.500" stroke-linejoin="round"/><path d="M100 2 Q88 -20 100 -44 Q112 -20 100 2Z" fill="#fff0f5" stroke="#a83f6b" stroke-width="2.500" stroke-linejoin="round"/>`;
     default:
       return '';
   }

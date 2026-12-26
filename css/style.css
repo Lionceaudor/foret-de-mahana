@@ -1684,6 +1684,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 
 .map--anglais-ce1, .game--anglais-ce1 { --haut: url(../img/fonds/bus-haut.svg); --fond: url(../img/fonds/bus.svg); --trait: #7f92a3; --clair: #dfe9fb; background-color: #d3e2e6; }
 
+.map--sciences-ce1, .game--sciences-ce1 { --haut: url(../img/fonds/mare-haut.svg); --fond: url(../img/fonds/mare.svg); --trait: #5c9c3c; --clair: #e3f3c8; background-color: #a8dcd2; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }

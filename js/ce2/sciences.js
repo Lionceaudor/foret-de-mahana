@@ -17,12 +17,12 @@ export const CHAPTERS = [
 export const maj = (t) => t[0].toUpperCase() + t.slice(1);
 export const image = (x, nom) => `<span class="dessin">${x}</span><small>${nom}</small>`;
 export const carte = (x, cls = '') => `<div class="carte ${cls}">${x}</div>`;
-const devient = (x, y) => carte(`${x}<i>➜</i>${y}`, 'carte--cote cp-cases');
+export const devient = (x, y) => carte(`${x}<i>➜</i>${y}`, 'carte--cote cp-cases');
 export const grand = (e) => `<span class="grand">${e}</span>`;
 // Des cases reliées par des flèches ; html : ce qui est déjà écrit
 export const suite = (cases) => `<ol class="fleches cp-cases">${cases.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 // Trois dessins, une case sous chacun
-const plateau = (l) => `<ol class="plateau cp-cases">${l.map(([e, nom], i) => `<li>${grand(e)}<small>${nom}</small>${kase(i)}</li>`).join('')}</ol>`;
+export const plateau = (l) => `<ol class="plateau cp-cases">${l.map(([e, nom], i) => `<li>${grand(e)}<small>${nom}</small>${kase(i)}</li>`).join('')}</ol>`;
 // Une bonne réponse parmi plusieurs : [clé, ce qui est écrit dessus]
 export const choix = (goal, stage, bon, faux, aide, good, plus = {}) => ({
   say: '', goal, stage, answer: bon[0], good: { html: good }, hint: (k) => ({ html: typeof aide === 'string' ? aide : aide(k) }), layout: 'one',
@@ -49,7 +49,7 @@ const manque = (n) => (Math.random() < 0.4 ? [...Array(n).keys()] : shuffle([...
 
 const PLANTES = [['d\'un plant de tomate', plante('#ffd23f', ['#e5473d', 11, 11])], ['d\'un plant d\'aubergine', plante('#b98be0', ['#5b3580', 8, 14])],
   ['d\'un plant de poivron', plante('#ffffff', ['#f2a51f', 10, 13])], ['d\'un plant de haricot', plante('#f6c6de', ['#6cae3e', 4.5, 16])]];
-function graine(pioche = []) {
+export function graine(pioche = []) {
   const [de, P] = tire(pioche, PLANTES);
   return vie(de, [
     ['graine', P.graine, 'la graine', 'Tout commence sous la terre.'],
@@ -84,7 +84,7 @@ const PETITS = [
   ['cheval', '🐎', 'un cheval', 'le poulain', 'Il galope, et il a une crinière.'], ['cerf', '🦌', 'un cerf', 'le faon', 'Il vit en forêt, et il aura de grands bois sur la tête.'], ['loup', '🐺', 'un loup', 'le louveteau', 'Regarde le début de son nom.'], ['canard', '🦆', 'un canard', 'le caneton', 'Il nage très vite après sa naissance, derrière sa mère.'],
   ['chevre', '🐐', 'une chèvre', 'le chevreau', 'Regarde le début de son nom.'], ['lapin', '🐇', 'un lapin', 'le lapereau', 'Regarde le début de son nom.'], ['aigle', '🦅', 'un aigle', 'l\'aiglon', 'Regarde le début de son nom.'],
 ];
-function deviendra(pioche = []) {
+export function deviendra(pioche = []) {
   const p = tire(pioche, PETITS), [k, , adulte, petit, aide, dessin] = p, larve = PETITS.indexOf(p) < 3, options = shuffle([p, ...autres(PETITS, p, 3)]);
   return {
     ...question(`Que deviendra ${b(petit)} ?`, devient(dessin ? grand(dessin) : `<strong>${petit}</strong>`, kase(0)), [k], options.map(([x, e, nom]) => ({ key: x, html: image(e, nom) })),
@@ -111,7 +111,7 @@ const MENUS = [
   ['l\'ours brun', '🐻', 'omnivore', ['🐟', 'poissons'], ['🫐', 'baies'], ['🌿', 'herbe']],
   ['la poule', '🐔', 'omnivore', ['🌾', 'graines'], ['🪱', 'vers'], ['🐌', 'escargots']],
 ];
-function menu(pioche = []) {
+export function menu(pioche = []) {
   const [nom, e, regime, ...plats] = tire(pioche, MENUS);
   return choix(`Voici ce que mange ${b(nom)}. C'est un animal…`, carte(`${grand(e)}<p>${plats.map(([x, y]) => `<span>${x}<small>${y}</small></span>`).join('')}</p>`, 'carte--menu'),
     [regime], Object.keys(REGIMES).filter((x) => x !== regime).map((x) => [x]), (k) => `Un animal ${k} mange ${REGIMES[k]}. Regarde bien son menu.`,
@@ -119,7 +119,7 @@ function menu(pioche = []) {
 }
 
 // [clé, dessin, avec l'article]
-const N = Object.fromEntries([['herbe', '🌿', 'l\'herbe'], ['feuille', '🍃', 'la feuille'], ['salade', '🥬', 'la salade'], ['ble', '🌾', 'le blé'], ['fleur', '🌸', 'la fleur'], ['gland', '🌰', 'le gland'],
+export const N = Object.fromEntries([['herbe', '🌿', 'l\'herbe'], ['feuille', '🍃', 'la feuille'], ['salade', '🥬', 'la salade'], ['ble', '🌾', 'le blé'], ['fleur', '🌸', 'la fleur'], ['gland', '🌰', 'le gland'],
   ['criquet', '🦗', 'le criquet'], ['grenouille', '🐸', 'la grenouille'], ['serpent', '🐍', 'le serpent'], ['chenille', '🐛', 'la chenille'], ['oiseau', '🐦', 'l\'oiseau'], ['aigle', '🦅', 'l\'aigle'], ['lapin', '🐇', 'le lapin'], ['renard', '🦊', 'le renard'],
   ['souris', '🐁', 'la souris'], ['chouette', '🦉', 'la chouette'], ['escargot', '🐌', 'l\'escargot'], ['herisson', '🦔', 'le hérisson'], ['blaireau', '🦡', 'le blaireau'], ['papillon', '🦋', 'le papillon'], ['araignee', '🕷️', 'l\'araignée'],
   ['sanglier', '🐗', 'le sanglier'], ['loup', '🐺', 'le loup'], ['zebre', '🦓', 'le zèbre'], ['lion', '🦁', 'le lion']].map((x) => [x[0], x]));
@@ -233,7 +233,7 @@ const SANTE = [
   ['Quelle boisson est la meilleure pour le corps ?', '🥛', 'l\'eau', ['le soda', 'le sirop'], 'Elle n\'a pas de sucre du tout.', 'L\'<b>eau</b> suffit au corps. On peut en boire autant qu\'on veut.'],
   ['Pourquoi se laver les mains avant de manger ?', '🧼', 'pour enlever les microbes', ['pour avoir moins faim', 'pour avoir chaud'], 'Ils sont trop petits pour qu\'on les voie.', 'Le savon enlève les <b>microbes</b>, qui peuvent rendre malade.'],
 ];
-function habitude(pioche = []) {
+export function habitude(pioche = []) {
   if (Math.random() < 0.35) return cours(tire(pioche, SANTE));
   const [oui, non] = HABITUDES.map((l) => shuffle(l).slice(0, 3));
   return toucher(`Touche les ${b(3)} bonnes habitudes.`, 'Touche les dessins.', animaux(shuffle([...oui.map((x) => ['oui', ...x]), ...non.map((x) => [x[0], ...x])])), 'oui',
@@ -293,7 +293,7 @@ const OUVERTS = {
   droite: [{ droite: true }, 'Le fil rouge est <b>coupé</b> : l\'électricité ne passe pas.'], gauche: [{ gauche: true }, 'Le fil bleu est <b>coupé</b> : l\'électricité ne passe pas.'],
   meme: [{ meme: true }, 'Les deux fils partent de la même borne, le <b>+</b> : rien n\'arrive au −.'], inter: [{ inter: 'ouvert' }, 'L\'interrupteur est <b>ouvert</b> : il y a un trou dans le circuit.'],
 };
-function allumee() {
+export function allumee() {
   const bon = pick([{}, { inter: 'ferme' }]), l = shuffle([['ferme', bon], ...shuffle(Object.keys(OUVERTS)).slice(0, 2).map((k) => [k, OUVERTS[k][0]])]);
   return toucher(`Touche le circuit où la lampe ${b('s\'allume')}.`, 'Touche un circuit.', `<div class="circuits">${l.map(([k, o], i) => `<button data-part="${k}" aria-label="Circuit ${i + 1}">${circuit(o)}</button>`).join('')}</div>`, 'ferme',
     (k) => ({ html: OUVERTS[k][1] }), 'Le circuit est <b>fermé</b> : l\'électricité fait le tour, d\'une borne de la pile à l\'autre.');
@@ -319,9 +319,9 @@ function conduit(pioche = []) {
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example) => ({ id: `ce2-sc-${id}`, chapter, emoji, title, subtitle, make, intro, example: example && `<div class="croquis-lecon">${example}</div>` });
-const montre = (...l) => l.map(([x, nom]) => `<span>${image(x, nom)}</span>`).join('<i>➜</i>');
-const cote = (...l) => l.map(([x, nom]) => `<span>${image(x, nom)}</span>`).join('');
-const T = PLANTES[0][1];
+export const montre = (...l) => l.map(([x, nom]) => `<span>${image(x, nom)}</span>`).join('<i>➜</i>');
+export const cote = (...l) => l.map(([x, nom]) => `<span>${image(x, nom)}</span>`).join('');
+export const T = PLANTES[0][1];
 
 export const LEVELS = [
   L('graine', 'naitre', '🌱', 'De la graine au fruit', 'la vie d\'une plante', graine,
