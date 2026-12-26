@@ -266,6 +266,7 @@ function renderHome(p) {
             <b class="world__name">${w.name}</b>
             <small class="world__topic">${w.short || w.topic}</small>
             <span class="world__go">${worldProgress(p, w.id)}</span>
+            <span class="world__vue map--${w.id}"></span>
             ${cadeau(w) ? '<span class="world__coffre" role="img" aria-label="Un coffre à ouvrir">🎁</span>' : ''}
           </button>`).join('')}
       </div>`).join('')}
