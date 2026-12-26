@@ -68,6 +68,7 @@ export const HATS = [
   { id: 'melon', name: 'Chapeau melon', monde: 'anglais-ce1', box: '30 -60 140 120' },
   { id: 'nenuphar', name: 'Chapeau nénuphar', monde: 'sciences-ce1', box: '30 -60 140 120' },
   { id: 'facteur', name: 'Casquette de facteur', monde: 'temps-espace-ce1', box: '30 -60 140 120' },
+  { id: 'pompiere', name: 'Casque de pompière', monde: 'civique-ce1', box: '30 -60 140 120' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -484,6 +485,8 @@ function accessory(id) {
       return `<path d="M36 16 Q34 -2 100 -4 Q166 -2 164 16 Q160 32 100 32 Q40 32 36 16Z" fill="#5fa83f" stroke="#2f6420" stroke-width="3" stroke-linejoin="round"/><path d="M100 30 L78 4 M100 30 L122 4 M100 30 L52 12 M100 30 L148 12" stroke="#2f6420" stroke-width="2.500" stroke-linecap="round" opacity=".6"/><path d="M100 2 Q66 -2 66 -22 Q86 -20 100 2 Q114 -20 134 -22 Q134 -2 100 2Z" fill="#f28cb0" stroke="#a83f6b" stroke-width="2.500" stroke-linejoin="round"/><path d="M100 4 Q78 -18 86 -38 Q102 -24 100 4 Q98 -24 114 -38 Q122 -18 100 4Z" fill="#ffc2d6" stroke="#a83f6b" stroke-width="2.500" stroke-linejoin="round"/><path d="M100 2 Q88 -20 100 -44 Q112 -20 100 2Z" fill="#fff0f5" stroke="#a83f6b" stroke-width="2.500" stroke-linejoin="round"/>`;
     case 'facteur':
       return `<path d="M44 14 Q34 -20 62 -34 Q100 -50 138 -34 Q166 -20 156 14 Q100 -2 44 14Z" fill="#2f5fa8" stroke="#1b3a6b" stroke-width="3" stroke-linejoin="round"/><path d="M46 16 Q44 4 48 -4 Q100 -22 152 -4 Q156 4 154 16 Q100 -2 46 16Z" fill="#1b3a6b"/><path d="M50 16 Q100 -2 150 16 Q154 28 144 32 Q100 14 56 32 Q46 28 50 16Z" fill="#26262e" stroke="#111118" stroke-width="2.500" stroke-linejoin="round"/><rect x="82" y="-34" width="36" height="24" rx="3" fill="#ffe08a" stroke="#8a5f00" stroke-width="2.500"/><path d="M84 -32 L100 -20 L116 -32" fill="none" stroke="#8a5f00" stroke-width="2.500" stroke-linejoin="round"/>`;
+    case 'pompiere':
+      return `<path d="M48 14 Q44 -40 100 -44 Q156 -40 152 14 Z" fill="#d8322c" stroke="#8f1d18" stroke-width="3" stroke-linejoin="round"/><path d="M92 -44 Q100 -54 108 -44 L110 10 H90Z" fill="#ffd45c" stroke="#8a5f00" stroke-width="2.500" stroke-linejoin="round"/><path d="M36 16 Q34 6 46 8 Q100 -2 154 8 Q166 6 164 16 Q160 28 100 26 Q40 28 36 16Z" fill="#d8322c" stroke="#8f1d18" stroke-width="3" stroke-linejoin="round"/><path d="M100 -26 L120 -18 Q120 0 100 10 Q80 0 80 -18Z" fill="#fff6d6" stroke="#8a5f00" stroke-width="2.500" stroke-linejoin="round"/><path d="M100 -20 Q110 -8 104 2 Q102 6 98 4 Q90 -2 95 -10 Q97 -6 99 -8 Q98 -14 100 -20Z" fill="#ef7f2f"/>`;
     default:
       return '';
   }

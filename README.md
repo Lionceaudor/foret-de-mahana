@@ -65,6 +65,7 @@ Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec s
 - **Le Taxi Noir** (15 niveaux, anglais) : se saluer, dire comment on va, les nombres jusqu'à vingt, les couleurs, les vêtements, la maison, les animaux, « I can » et « I can't », commander au café, les fêtes et un tour de Londres. L'anglais s'écoute, les consignes se lisent.
 - **Le Ruisseau Curieux** (sciences, 18 niveaux) : les êtres vivants, les plantes, les animaux et leur milieu, le corps et les aliments, l'eau solide et liquide, le thermomètre, les matières, les outils et l'électricité. D'après « Questionner le monde » (2020), en vigueur au CE1 jusqu'à la rentrée 2027.
 - **Le Carnet des Cigognes** (temps et espace, 22 niveaux) : les jours, les mois, le calendrier et les saisons, la famille et ses générations, la frise d'une vie, les objets et l'école d'autrefois, le quartier vu d'en haut, les paysages, les continents, les océans, la France et la vie ailleurs. D'après « Questionner le monde » (2020).
+- **La Rue des Voisins** (enseignement moral et civique, 21 niveaux) : la politesse, les émotions, les disputes, les règles, le harcèlement, les différences, les droits et les devoirs, l'égalité, les symboles de la République, le vote, la mairie, les écrans et internet, les dangers et les secours, le tri et les gestes pour la planète. D'après le programme de 2024.
 
 ### CE2
 
@@ -187,6 +188,7 @@ js/ce1/mots.js                              Palette des Mots : mots, chapitres, 
 js/ce1/anglais.js                           Taxi Noir : chapitres, niveaux, questions en anglais
 js/ce1/sciences.js                          sciences au CE1
 js/ce1/temps-espace.js                      temps et espace au CE1
+js/ce1/civique.js                           enseignement moral et civique au CE1
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions
