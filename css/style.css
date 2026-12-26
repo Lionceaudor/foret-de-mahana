@@ -1621,6 +1621,9 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 
 .map--calcul-ce1, .game--calcul-ce1 { --haut: url(../img/fonds/moulin-haut.svg); --fond: url(../img/fonds/moulin.svg); --trait: #96590a; --clair: #fdebc4; background-color: #f7e7ae; }
 
+.map--tables-ce1, .game--tables-ce1 { --haut: url(../img/fonds/ferme-haut.svg); --fond: url(../img/fonds/ferme.svg); --trait: #a8401f; --clair: #ffe3d6; background-color: #cfe8a6; }
+.cp-cases.ce1-egal { align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); } .ce1-egal i { font-style: normal; font: 800 1.8rem/1 'Baloo 2', sans-serif; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }

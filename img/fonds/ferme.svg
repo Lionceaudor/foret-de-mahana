@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="944" viewBox="0 0 360 944">
+<defs>
+<radialGradient id="he2f2c275"><stop offset="0" stop-color="#e2f2c2" stop-opacity="0.75"/><stop offset="1" stop-color="#e2f2c2" stop-opacity="0"/></radialGradient>
+<radialGradient id="ha9d27c35"><stop offset="0" stop-color="#a9d27c" stop-opacity="0.35"/><stop offset="1" stop-color="#a9d27c" stop-opacity="0"/></radialGradient>
+<radialGradient id="vfff4e0" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#fff8eb"/><stop offset=".5" stop-color="#fff4e0"/><stop offset="1" stop-color="#d0c1bc"/></radialGradient>
+<linearGradient id="le2704fb94a30" x2="0" y2="1"><stop offset="0.00" stop-color="#e2704f"/><stop offset="1.00" stop-color="#b94a30"/></linearGradient>
+<radialGradient id="v8a5f3c" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#b49982"/><stop offset=".5" stop-color="#8a5f3c"/><stop offset="1" stop-color="#77503f"/></radialGradient>
+<radialGradient id="vf0c65a" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#f5db95"/><stop offset=".5" stop-color="#f0c65a"/><stop offset="1" stop-color="#c49e56"/></radialGradient>
+<linearGradient id="lffffffe4dccf" x2="0" y2="1"><stop offset="0.00" stop-color="#ffffff"/><stop offset="1.00" stop-color="#e4dccf"/></linearGradient>
+<linearGradient id="lfffdf8dcd2c2" x2="0" y2="1"><stop offset="0.00" stop-color="#fffdf8"/><stop offset="1.00" stop-color="#dcd2c2"/></linearGradient>
+<linearGradient id="la9774b7c5433h" x2="1" y2="0"><stop offset="0.00" stop-color="#a9774b"/><stop offset="1.00" stop-color="#7c5433"/></linearGradient>
+<radialGradient id="v62ad4c" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#9bcb8c"/><stop offset=".5" stop-color="#62ad4c"/><stop offset="1" stop-color="#588b4c"/></radialGradient>
+<radialGradient id="v7cc35f" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#abd999"/><stop offset=".5" stop-color="#7cc35f"/><stop offset="1" stop-color="#6c9c5a"/></radialGradient>
+<radialGradient id="vffc93c" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#ffdc82"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#d0a03f"/></radialGradient>
+<radialGradient id="v8a5a33" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#b4957c"/><stop offset=".5" stop-color="#8a5a33"/><stop offset="1" stop-color="#774c39"/></radialGradient>
+<radialGradient id="v7fbb55" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#add392"/><stop offset=".5" stop-color="#7fbb55"/><stop offset="1" stop-color="#6e9652"/></radialGradient>
+<radialGradient id="v9ad06a" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#bee1a0"/><stop offset=".5" stop-color="#9ad06a"/><stop offset="1" stop-color="#83a662"/></radialGradient>
+<g id="herbe"><path d="M-9 0 Q-9 -10 -14 -17 Q-4 -13 -3 0Z" fill="#6fb455"/><path d="M-4 0 Q-3 -15 1 -24 Q6 -12 4 0Z" fill="#83c766"/><path d="M3 0 Q5 -10 13 -16 Q11 -6 9 0Z" fill="#62a84b"/></g>
+<g id="poule"><ellipse cy="0" rx="19" ry="4" fill="#2f4a2a" opacity=".16"/><path d="M-4 0 V-10 M5 0 V-10" stroke="#e8912c" stroke-width="3" stroke-linecap="round"/><path d="M-20 -30 Q-24 -8 0 -7 Q20 -8 19 -26 Q20 -44 10 -44 Q2 -44 0 -30 Q-10 -24 -20 -30Z" fill="url(#vfff4e0)"/><path d="M4 -43 q1 -7 5 -4 q3 -5 5 0 q5 -1 3 5Z" fill="#e5484d"/><path d="M19 -37 L27 -34 L19 -31Z" fill="#f2a63a"/><circle cx="13" cy="-37" r="2" fill="#33231f"/><path d="M18 -31 q3 6 -1 7 q-4 -2 1 -7" fill="#e5484d"/><path d="M-10 -20 Q0 -12 8 -20" stroke="#e0c69c" stroke-width="2.500" fill="none" stroke-linecap="round"/></g>
+<g id="poulailler"><ellipse cy="0" rx="40" ry="7" fill="#2f4a2a" opacity=".16"/><path d="M-30 0 V-8 M30 0 V-8" stroke="#7f5735" stroke-width="5"/><rect x="-33" y="-46" width="66" height="40" rx="3" fill="url(#le2704fb94a30)"/><path d="M-33 -36 H33 M-33 -26 H33 M-33 -16 H33" stroke="#9a3a24" stroke-opacity=".5" stroke-width="1.500"/><path d="M-42 -42 L0 -74 L42 -42 L36 -38 L0 -64 L-36 -38Z" fill="url(#v8a5f3c)"/><path d="M-35 -40 L0 -66 L35 -40Z" fill="#c9563b"/><circle cy="-50" r="6" fill="#4a2f22"/><path d="M-9 -6 V-22 Q0 -33 9 -22 V-6Z" fill="#4a2f22"/><path d="M-9 -6 L-24 4 H-14 L9 -6Z" fill="#b07c4d"/><rect x="16" y="-32" width="12" height="12" rx="2" fill="#ffe9a8" stroke="#fff" stroke-width="2"/></g>
+<g id="foin"><ellipse cy="0" rx="30" ry="6" fill="#2f4a2a" opacity=".16"/><rect x="-30" y="-32" width="60" height="32" rx="6" fill="url(#vf0c65a)"/><path d="M-14 -32 V0 M14 -32 V0" stroke="#b9822a" stroke-width="3"/><path d="M-26 -22 h7 M-26 -12 h8 M-7 -24 h9 M-4 -10 h8 M19 -20 h7 M18 -8 h7" stroke="#d9a63a" stroke-width="2" stroke-linecap="round"/></g>
+<g id="barriere"><path d="M-34 0 V-24 L-29 -30 L-24 -24 V0Z" fill="url(#lffffffe4dccf)"/><path d="M-16 0 V-24 L-11 -30 L-6 -24 V0Z" fill="url(#lffffffe4dccf)"/><path d="M2 0 V-24 L7 -30 L12 -24 V0Z" fill="url(#lffffffe4dccf)"/><path d="M20 0 V-24 L25 -30 L30 -24 V0Z" fill="url(#lffffffe4dccf)"/><g fill="url(#lfffdf8dcd2c2)"><rect x="-38" y="-21" width="72" height="5" rx="2.500"/><rect x="-38" y="-10" width="72" height="5" rx="2.500"/></g></g>
+<g id="arbre"><ellipse cy="0" rx="30" ry="7.2" fill="#2f4a2a" opacity=".16"/><path d="M-6 0 Q-4 -18 -5 -34 H6 Q4 -16 8 0Z" fill="url(#la9774b7c5433h)"/><circle cx="-18" cy="-42" r="19" fill="url(#v62ad4c)"/><circle cx="19" cy="-44" r="18" fill="url(#v62ad4c)"/><circle cx="0" cy="-60" r="25" fill="url(#v7cc35f)"/><ellipse cx="-8" cy="-72" rx="9" ry="5" fill="#fff" opacity=".2"/></g>
+<g id="tournesol"><path d="M0 0 Q3 -26 0 -50" stroke="#5aa04a" stroke-width="4.500" fill="none"/><path d="M1 -14 Q14 -30 22 -22 Q15 -8 1 -10Z" fill="#6bb85a"/><path d="M0 -24 Q-13 -38 -20 -30 Q-13 -18 0 -20Z" fill="#7ac463"/><g transform="translate(0 -58)"><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(0)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(30)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(60)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(90)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(120)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(150)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(180)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(210)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(240)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(270)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(300)" fill="url(#vffc93c)"/><ellipse cy="-14" rx="4.500" ry="9" transform="rotate(330)" fill="url(#vffc93c)"/><circle r="9" fill="url(#v8a5a33)"/></g></g>
+<g id="arbre2"><ellipse cy="0" rx="30" ry="7.2" fill="#2f4a2a" opacity=".16"/><path d="M-6 0 Q-4 -18 -5 -34 H6 Q4 -16 8 0Z" fill="url(#la9774b7c5433h)"/><circle cx="-18" cy="-42" r="19" fill="url(#v7fbb55)"/><circle cx="19" cy="-44" r="18" fill="url(#v7fbb55)"/><circle cx="0" cy="-60" r="25" fill="url(#v9ad06a)"/><ellipse cx="-8" cy="-72" rx="9" ry="5" fill="#fff" opacity=".2"/></g>
+</defs>
+<rect width="360" height="944" fill="#cfe8a6"/>
+<ellipse cx="290" cy="105" rx="170" ry="86" fill="url(#he2f2c275)"/>
+<ellipse cx="60" cy="167" rx="130" ry="60" fill="url(#ha9d27c35)"/>
+<ellipse cx="80" cy="245" rx="170" ry="86" fill="url(#he2f2c275)"/>
+<ellipse cx="300" cy="307" rx="130" ry="60" fill="url(#ha9d27c35)"/>
+<ellipse cx="290" cy="385" rx="170" ry="86" fill="url(#he2f2c275)"/>
+<ellipse cx="60" cy="447" rx="130" ry="60" fill="url(#ha9d27c35)"/>
+<ellipse cx="80" cy="525" rx="170" ry="86" fill="url(#he2f2c275)"/>
+<ellipse cx="300" cy="587" rx="130" ry="60" fill="url(#ha9d27c35)"/>
+<ellipse cx="290" cy="665" rx="170" ry="86" fill="url(#he2f2c275)"/>
+<ellipse cx="60" cy="727" rx="130" ry="60" fill="url(#ha9d27c35)"/>
+<use href="#herbe" transform="translate(54 59) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(259 630) scale(0.75 0.75)" opacity="0.75"/>
+<use href="#herbe" transform="translate(116 45) scale(0.5 0.5)" opacity="0.75"/>
+<use href="#herbe" transform="translate(312 863) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(141 642) scale(0.75 0.75)" opacity="0.75"/>
+<use href="#herbe" transform="translate(129 756) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(19 809) scale(0.5 0.5)" opacity="0.75"/>
+<use href="#herbe" transform="translate(135 368) scale(0.75 0.75)" opacity="0.75"/>
+<use href="#herbe" transform="translate(337 114) scale(0.75 0.75)" opacity="0.75"/>
+<use href="#herbe" transform="translate(75 136) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(60 586) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(187 601) scale(0.75 0.75)" opacity="0.75"/>
+<use href="#herbe" transform="translate(203 470) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(111 520) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(61 321) scale(0.75 0.75)" opacity="0.75"/>
+<use href="#herbe" transform="translate(45 481) scale(0.62 0.62)" opacity="0.75"/>
+<use href="#herbe" transform="translate(312 480) scale(0.5 0.5)" opacity="0.75"/>
+<use href="#herbe" transform="translate(16 874) scale(0.5 0.5)" opacity="0.75"/>
+<use href="#poule" transform="translate(44 140)"/>
+<use href="#poulailler" transform="translate(314 150)"/>
+<use href="#foin" transform="translate(318 250) scale(0.95 0.95)"/>
+<use href="#barriere" transform="translate(44 250) scale(0.95 0.95)"/>
+<use href="#poule" transform="translate(300 330) scale(0.9 0.9)"/>
+<use href="#arbre" transform="translate(40 380) scale(0.85 0.85)"/>
+<use href="#barriere" transform="translate(318 440) scale(0.95 0.95)"/>
+<use href="#foin" transform="translate(44 500) scale(0.95 0.95)"/>
+<use href="#poule" transform="translate(322 540)"/>
+<use href="#poulailler" transform="translate(44 650) scale(0.9 0.9)"/>
+<use href="#tournesol" transform="translate(326 660)"/>
+<use href="#poule" transform="translate(42 760)"/>
+<use href="#foin" transform="translate(318 770) scale(0.95 0.95)"/>
+<use href="#barriere" transform="translate(44 860) scale(0.95 0.95)"/>
+<use href="#arbre2" transform="translate(322 900) scale(0.85 0.85)"/>
+</svg>

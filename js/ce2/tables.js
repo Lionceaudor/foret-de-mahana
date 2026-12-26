@@ -33,7 +33,7 @@ const astuce = (a, b) => (FACILE.indexOf(a) < FACILE.indexOf(b) ? ASTUCES[a](b) 
 // Les pièges sont les voisins dans les tables, et l'addition à la place de la multiplication
 const pieges = (a, b) => [a * (b + 1), a * (b - 1), (a + 1) * b, (a - 1) * b, a + b];
 
-function produit(a, b) {
+export function produit(a, b) {
   return {
     say: '',
     goal: 'Combien ça fait ?',
@@ -45,7 +45,7 @@ function produit(a, b) {
   };
 }
 
-const table = (n) => () => produit(...shuffle([n, rand(1, 10)]));
+export const table = (n) => () => produit(...shuffle([n, rand(1, 10)]));
 
 function double() {
   const n = pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 25, 30, 40, 50]);
@@ -62,10 +62,10 @@ function double() {
 // ---------- Comprendre ----------
 
 const OBJETS = [['🍎', 'pommes'], ['🍓', 'fraises'], ['🌰', 'châtaignes'], ['🍄', 'champignons'], ['🍪', 'biscuits']];
-const groupes = (g, k, e) => `<div class="ce2-groupes">${`<span>${e.repeat(k)}</span>`.repeat(g)}</div>`;
+export const groupes = (g, k, e) => `<div class="ce2-groupes">${`<span>${e.repeat(k)}</span>`.repeat(g)}</div>`;
 
-function groupesEgaux() {
-  const g = rand(2, 5), k = rand(3, 5), [e, nom] = pick(OBJETS);
+export function groupesEgaux(objets = OBJETS) {
+  const g = rand(2, 5), k = rand(3, 5), [e, nom] = pick(objets);
   const q = {
     ...produit(g, k),
     stage: groupes(g, k, e),
@@ -83,7 +83,7 @@ function groupesEgaux() {
   };
 }
 
-function tourner() {
+export function tourner() {
   const [a, b] = shuffle([2, 3, 4, 5, 6, 7, 8, 9]);
   const hint = () => ({ html: `<b>${a} lignes de ${b}</b> ou <b>${b} lignes de ${a}</b> : on tourne la grille, et il y en a autant !` });
   const good = { html: `<b>${a} × ${b} = ${b} × ${a} = ${a * b}</b>` };
@@ -101,7 +101,7 @@ function tourner() {
 
 // ---------- Tout retrouver ----------
 
-function nombreCache() {
+export function nombreCache() {
   const a = rand(2, 9), b = rand(2, 9), p = a * b;
   return {
     say: '',
@@ -142,8 +142,8 @@ const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({
   id: `ce2-mu-${id}`, chapter, emoji, title, subtitle, make, example,
   intro: intro.replace(/ ([×+−]) /g, '\u00a0$1\u00a0'), // un calcul ne se coupe pas en fin de ligne
 });
-const T = (n, chapter, intro) => L(`table-${n}`, chapter, `×${n}`, `La table de\u00a0${n}`, `de ${n} × 1 à ${n} × 10`, table(n), intro,
-  `<div class="ce2-fois">${Array.from({ length: 10 }, (_, i) => `<span>${n} × ${i + 1} = <b>${n * (i + 1)}</b></span>`).join('')}</div>`);
+export const recite = (n) => `<div class="ce2-fois">${Array.from({ length: 10 }, (_, i) => `<span>${n} × ${i + 1} = <b>${n * (i + 1)}</b></span>`).join('')}</div>`;
+const T = (n, chapter, intro) => L(`table-${n}`, chapter, `×${n}`, `La table de\u00a0${n}`, `de ${n} × 1 à ${n} × 10`, table(n), intro, recite(n));
 
 export const LEVELS = [
   L('doubles', 'doubles', '👯', 'Les doubles', 'deux fois le même nombre', double,
@@ -151,7 +151,7 @@ export const LEVELS = [
     `<div class="cp-double">${dots(6)}${dots(6, '#7cc576')}</div>`),
   T(2, 'doubles', 'La table de 2, ce sont les <b>doubles</b> : tu la connais déjà ! 2 × 7, c\'est 7 + 7.'),
 
-  L('groupes', 'comprendre', '🧺', 'Des groupes égaux', '3 groupes de 5', groupesEgaux,
+  L('groupes', 'comprendre', '🧺', 'Des groupes égaux', '3 groupes de 5', () => groupesEgaux(),
     'Quand on ajoute plusieurs fois le <b>même</b> nombre, on peut multiplier.<br><b>3 groupes de 5</b>, c\'est 5 + 5 + 5, donc <b>3 × 5 = 15</b>.',
     groupes(3, 5, '🍎')),
   L('tourner', 'comprendre', '🔁', 'On peut tourner', '3 × 5 = 5 × 3', tourner,

@@ -53,6 +53,7 @@ export const HATS = [
   { id: 'garde', name: 'Bonnet de la garde', monde: 'bus', box: '30 -46 140 106' },
   { id: 'matelot', name: 'Bonnet de matelot', monde: 'nombres-ce1', box: '34 -44 132 104' },
   { id: 'meuniere', name: 'Toque de meunière', monde: 'calcul-ce1', box: '34 -44 132 104' },
+  { id: 'poussin', name: 'Poussin sur la tête', monde: 'tables-ce1', box: '46 -44 108 98' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -411,6 +412,12 @@ function accessory(id) {
       return `<path d="M46 34 Q18 20 30 -6 Q42 -26 66 -18 Q80 -40 108 -32 Q132 -36 140 -16 Q172 -14 170 12 Q168 30 152 36 Q100 14 46 34 Z" fill="#fffdf6" stroke="#b59a6a" stroke-width="3" stroke-linejoin="round"/>
         <path d="M44 50 Q42 36 46 30 Q100 10 154 30 Q158 36 156 50 Q100 28 44 50 Z" fill="#f2c14e" stroke="#96590a" stroke-width="3" stroke-linejoin="round"/>
         <path d="M100 24 V-6 M100 10 Q88 8 88 -2 Q98 0 100 10 M100 10 Q112 8 112 -2 Q102 0 100 10 M100 22 Q86 20 85 9 Q97 11 100 22 M100 22 Q114 20 115 9 Q103 11 100 22" fill="#f2c14e" stroke="#96590a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'poussin':
+      return `<path d="M58 34 Q62 14 100 18 Q138 14 142 34 Q128 50 100 48 Q72 50 58 34 Z" fill="#d9a63a" stroke="#8a5f1c" stroke-width="3" stroke-linejoin="round"/><path d="M66 30 L82 40 M84 26 L104 42 M108 26 L122 40 M132 28 L118 44" stroke="#8a5f1c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M72 24 Q66 -8 100 -12 Q134 -8 128 24 Q100 34 72 24 Z" fill="#ffd84d" stroke="#b07a10" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M94 -12 Q90 -24 98 -26 Q98 -20 101 -18 Q104 -28 111 -25 Q106 -18 106 -11" fill="#ffd84d" stroke="#b07a10" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="88" cy="3" r="4" fill="#33231f"/><circle cx="112" cy="3" r="4" fill="#33231f"/><path d="M93 9 H107 L100 18 Z" fill="#f28a2c" stroke="#a5520e" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M74 12 Q62 14 66 26 Q76 26 80 18 M126 12 Q138 14 134 26 Q124 26 120 18" fill="#ffca2e" stroke="#b07a10" stroke-width="2.5" stroke-linejoin="round"/>`;
     default:
       return '';
   }
