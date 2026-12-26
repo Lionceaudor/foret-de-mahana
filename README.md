@@ -50,6 +50,7 @@ Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec s
 - **Le Port des Centaines** (nombres jusqu'à 1 000) : *Cent, dix, un* (plaques, barres et cubes · 17 unités = 1 dizaine et 7 unités · en lettres · place des chiffres · décomposer),
   *Du plus petit au plus grand* (comparer · ranger 5 nombres · bande des nombres · ligne graduée · encadrer) et *Chacun son rang* (rang dans une course · 30e signe d'un motif · pair ou impair).
 - **Le Moulin des Calculs** (15 niveaux) : dans ma tête (le nombre caché des tables d'addition, ajouter ou enlever des dizaines et des centaines, doubles, moitiés), les astuces (ajouter 9, 19, 29, enlever 9, passer par la dizaine, couper pour partager), opérations en colonnes jusqu'à 1 000 (additions de deux ou trois nombres, soustractions en cassant), et un mélange au pavé.
+- **La Ferme des Fois** (18 niveaux) : le sens de la multiplication (groupes pareils, écrire le calcul, tourner, zéro fois et une fois), les tables de 2 à 10 une par une, puis multiplier par 10, couper 13 × 7, le nombre caché, combien de paquets, et un mélange au pavé.
 
 ### CE2
 
@@ -157,6 +158,7 @@ js/ce1/mondes.js                            la liste des mondes du CE1, reprise 
 js/ce1/outils.js                            ce que les mondes du CE1 partagent (question à quatre réponses, niveau)
 js/ce1/nombres.js                           Port des Centaines : chapitres, niveaux, questions
 js/ce1/calcul.js                            Moulin des Calculs : chapitres, niveaux, questions
+js/ce1/tables.js                            Ferme des Fois : chapitres, niveaux, questions
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions
