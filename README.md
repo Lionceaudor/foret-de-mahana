@@ -38,6 +38,8 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   *Mon corps* (les articulations · les familles d'aliments · hygiène et sommeil), *L'eau et le chaud* (eau liquide ou solide · lire un thermomètre · lourd ou léger), *À quoi ça sert ?* (fabriqué ou naturel · choisir l'objet utile), *Protéger la nature* (trier les déchets · les bons gestes)
 - **Le Grand Ballon** (histoire-géographie ; programme du cycle 2, 2026) : *Le temps de ma vie* (le jour et la nuit · la frise de la journée · hier, aujourd'hui, demain · l'arbre de la famille), *Autour de l'école* (le plan de la classe · les lieux de l'école · reconnaître un objet vu d'en haut · suivre un trajet),
   *Vu du ballon* (la terre et la mer · les continents · les océans · la France, l'Europe, le globe et le planisphère)
+- **La Cour des Copains** (enseignement moral et civique ; programme de 2024) : *Mes émotions* (les reconnaître · d'où elles viennent · les apaiser), *Les règles et mes droits* (les règles de l'école · les adultes de l'école · les dangers · les droits de l'enfant),
+  *Mon pays* (le drapeau · reconnaître La Marseillaise à l'oreille). L'intimité, au programme aussi, se parle avec un adulte : elle n'est pas dans le jeu
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
 
 ### CE2
@@ -96,7 +98,7 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   *Dans la rue* (les panneaux · traverser, marcher et rouler sans danger, pour préparer l'attestation de première éducation à la route)
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 52 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 53 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -139,6 +141,7 @@ js/cp/francais2.js                          la suite des questions de français 
 js/cp/maths2.js                             la suite des questions de maths du CP (ligne des nombres, enquêtes, calcul par étapes, prix, chemins)
 js/cp/serre.js                              Serre des Curieux (sciences CP) : chapitres, niveaux, questions, dessins (milieux, pantin, thermomètre, balance)
 js/cp/ballon.js                             Grand Ballon (histoire-géographie CP) : chapitres, niveaux, questions, dessins vus d'en haut ; les cartes viennent des Cigognes
+js/cp/copains.js                            Cour des Copains (enseignement moral et civique CP) : chapitres, niveaux, questions, airs à reconnaître
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
@@ -182,6 +185,7 @@ tools/check_croisiere.py                    idem pour la Croisière des Dauphins
 tools/check_vocabulaire.py                  idem pour le vocabulaire (une seule bonne réponse, aucun mot en double)
 tools/check_serre.py                        idem pour la Serre des Curieux
 tools/check_ballon.py                       idem pour le Grand Ballon (refait les trajets, et demande au dessin si le ballon est sur la terre ou la mer)
+tools/check_copains.py                      idem pour la Cour des Copains
 tools/check_geographie.py                   idem pour la géographie (et replace fleuves et villes sur la carte)
 tools/check_civique.py                      idem pour l'enseignement moral et civique (et relit les panneaux dans leur dessin)
 tools/check_histoire.py                     idem pour l'histoire

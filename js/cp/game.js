@@ -90,6 +90,8 @@ export function renderGame(root, level, p, nav, review) {
     stage.dataset.answer = q.answer;
     bindSay(stage);
     bindSay($('[data-goal]'));
+    const air = stage.querySelector('[data-air]'); // un air à écouter : pas deux fois en même temps
+    if (air) air.onclick = () => { air.disabled = true; setTimeout(() => { air.disabled = false; }, sfx.air(q.air) * 1000); };
     // Même consigne que la question d'avant : on ne dit que l'essentiel (le 🔊 relit toute la consigne)
     const said = !prev || frame(q) !== frame(prev) ? q.say : q.short || q.audio || (q.say === prev.say ? pick(NEXT) : q.say);
     prev = q;

@@ -8,8 +8,8 @@ function ac() {
   return ctx;
 }
 
-function tone(freq, start, dur, type = 'sine', vol = 0.18) {
-  if (isMuted()) return;
+function tone(freq, start, dur, type = 'sine', vol = 0.18, demande = false) {
+  if (isMuted() && !demande) return;
   try {
     const c = ac();
     const t0 = c.currentTime + start;
@@ -27,6 +27,8 @@ function tone(freq, start, dur, type = 'sine', vol = 0.18) {
 }
 
 export const sfx = {
+  // Un air à reconnaître : [hauteur en demi-tons depuis le do du milieu, durée en temps]. L'enfant l'a demandé : il joue même sans les bruitages. Rend sa durée
+  air: (notes, temps = 0.52) => notes.reduce((t, [n, d]) => { tone(261.63 * 2 ** (n / 12), t, d * temps * 0.95, 'triangle', 0.2, true); return t + d * temps; }, 0),
   tap: () => tone(520, 0, 0.08, 'triangle', 0.08),
   tick: () => tone(1400, 0, 0.03, 'square', 0.025),
   good: () => { tone(660, 0, 0.15, 'triangle'); tone(880, 0.1, 0.3, 'triangle'); },
