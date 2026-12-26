@@ -13,7 +13,7 @@ export const PRAISE = ['Bravo !', 'Génial !', 'Super !', 'Bien joué !', 'Excel
 export const AGAIN = ['Presque !', 'Tu y es presque !', 'Pas de souci, on réessaie !', 'Courage, tu vas trouver !'];
 export const pick = (a) => a[Math.floor(Math.random() * a.length)];
 // Espace insécable avant ! ? : pour éviter qu'ils partent seuls à la ligne, et pas de coupure après le tiret de « -er » ni dans « y a-t-il » (\u2060)
-export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/-t-/g, '-\u2060t-\u2060').replace(/(^|[\s>])-(?=\p{L})/gu, '$1-\u2060');
+export const nb = (html) => html.replace(/ ([!?:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/-t-/g, '-\u2060t-\u2060').replace(/-(?=tu\b)/g, '-\u2060').replace(/(^|[\s>])-(?=\p{L})/gu, '$1-\u2060');
 
 // Hasard rejouable : avec la même graine, « make » refait exactement les mêmes questions
 function seeded(seed, make) {
@@ -45,11 +45,11 @@ export function gameShell(root, level, p, nav, replay, review) {
   const mastered = (p.levels[level.id]?.stars || 0) >= 3;
   const pay = (n) => (mastered ? Math.ceil(n / 2) : n);
   root.innerHTML = `
-  <div class="screen game game--${level.world}">
+  <div class="screen game game--${level.world} game--${level.matiere}">
     ${testToolsHTML()}
     <header class="topbar">
       <button class="icon-btn" data-quit aria-label="Arrêter">✕</button>
-      <div class="progress"><div class="progress__bar"></div>${level.world === 'bus' ? AMIS.slice(0, 8).map((a) => `<i>${amiSVG(a, 30)}</i>`).join('') : ['dauphins-cp', 'mare'].includes(level.world) ? '<i></i>'.repeat(8) : ''}</div>
+      <div class="progress"><div class="progress__bar"></div>${level.world === 'bus' ? AMIS.slice(0, 8).map((a) => `<i>${amiSVG(a, 30)}</i>`).join('') : level.world === 'dauphins-cp' || level.matiere === 'decouvrir' ? '<i></i>'.repeat(8) : ''}</div>
       <span data-coins>${coinsHTML(p.coins)}</span>
     </header>
     <div class="talk talk--game">
@@ -89,7 +89,7 @@ export function gameShell(root, level, p, nav, replay, review) {
     progress(f) {
       if (review) f = (review.done + f * review.refs.length) / review.total;
       $('.progress__bar').style.width = `${Math.min(1, f) * 100}%`;
-      root.querySelectorAll('.progress i').forEach((x, i) => x.classList.toggle('est-monte', i < Math.round(f * 8))); // les passagers du Bus Rouge, les dauphins de la Croisière, les nénuphars de la Mare
+      root.querySelectorAll('.progress i').forEach((x, i) => x.classList.toggle('est-monte', i < Math.round(f * 8))); // les passagers du Bus Rouge, les dauphins de la Croisière, les nénuphars de la Mare, les fleurs de la Serre
     },
     missed(q) { // question ratée : à revoir
       if (q.ref && !p.errors.includes(q.ref)) p.errors = [...p.errors, q.ref].slice(-MAX_ERRORS);

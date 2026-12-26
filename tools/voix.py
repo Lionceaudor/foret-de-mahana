@@ -27,6 +27,7 @@ COLLECT = """async () => {
   const { LEVELS: EN, article } = await import('./js/anglais/levels.js');
   const { LEVELS: PE } = await import('./js/anglais/cp.js');
   const { LEVELS: MER } = await import('./js/anglais/croisiere.js');
+  const { LEVELS: SER } = await import('./js/cp/serre.js');
   const { LEVELS: BUS } = await import('./js/anglais/bus.js');
   const { PRAISE, AGAIN } = await import('./js/shell.js');
   const { AMIS } = await import('./js/amis.js');
@@ -38,7 +39,7 @@ COLLECT = """async () => {
     out[f] = s; news++;
   });
   const dites = (l) => { Object.assign(document.createElement('div'), { innerHTML: l.vocab() }).querySelectorAll('[data-say]').forEach((x) => add(x.dataset.say, 'en')); (l.words || []).forEach((w) => add(w.en, 'en')); };
-  for (const l of [...MA, ...FR, ...PE, ...MER]) {
+  for (const l of [...MA, ...FR, ...PE, ...MER, ...SER]) {
     add(l.sayIntro || l.intro); add(l.sayTitle || l.title);
     if (!l.make) continue;
     for (let calm = 0; calm < 30000; calm++) {
