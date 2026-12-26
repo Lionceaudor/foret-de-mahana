@@ -1,9 +1,11 @@
 // Les mondes du CE1, dans l'ordre de l'accueil. worlds.js y ajoute ce qu'ils ont en commun, badges.js et amis.js les relisent.
 // Comme au CE2, l'enfant lit seul : pas de voix, sauf en anglais.
 import * as nombres from './nombres.js';
+import * as calcul from './calcul.js';
 
 const monde = (id, matiere, emoji, name, topic, short, color, { LEVELS, CHAPTERS }) => ({ id, matiere, emoji, name, topic, short, color, levels: LEVELS, chapters: CHAPTERS });
 
 export const CE1 = [
   monde('nombres-ce1', 'maths', '⚓', 'Le Port des Centaines', 'Les nombres jusqu\'à 1\u00a0000', 'Nombres', '#1f5f8f', nombres),
+  monde('calcul-ce1', 'maths', '🌾', 'Le Moulin des Calculs', 'Calculer vite et bien', 'Calcul', '#96590a', calcul),
 ];
