@@ -6,6 +6,7 @@ import * as tables from './tables.js';
 import * as problemes from './problemes.js';
 import * as fractions from './fractions.js';
 import * as mesures from './mesures.js';
+import * as temps from './temps.js';
 
 const monde = (id, matiere, emoji, name, topic, short, color, { LEVELS, CHAPTERS }) => ({ id, matiere, emoji, name, topic, short, color, levels: LEVELS, chapters: CHAPTERS });
 
@@ -16,4 +17,5 @@ export const CE1 = [
   monde('problemes-ce1', 'maths', '🕵️', 'L\'Agence des Enquêtes', 'Problèmes et graphiques', 'Problèmes', '#5a3f8f', problemes),
   monde('fractions-ce1', 'maths', '🍕', 'La Pizzeria de Momo', 'Les fractions', 'Fractions', '#a8321f', fractions),
   monde('mesures-ce1', 'maths', '📏', 'Le Gué des Mesures', 'Longueurs et masses', 'Mesures', '#1c6572', mesures),
+  monde('temps-ce1', 'maths', '⏰', 'La Clairière des Heures', 'L\'heure et les durées', 'L\'heure', '#3b6d2f', temps),
 ];

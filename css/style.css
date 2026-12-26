@@ -1638,7 +1638,10 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce1-fraction .ce2-frac { font-size: 1.8rem; gap: 5px; } .ce1-fraction.cp-cases b { min-width: 58px; height: 48px; }
 
 .map--mesures-ce1, .game--mesures-ce1 { --haut: url(../img/fonds/riviere-haut.svg); --fond: url(../img/fonds/riviere.svg); --trait: #1c6572; --clair: #d5f1f4; background-color: #c8ebe0; }
-.game--mesures-ce1 .options .cp-word--opt { font-size: 1.2rem; } .ce1-emoji { font-size: 2rem; line-height: 1; }
+:is(.game--mesures-ce1, .game--temps-ce1) .options .cp-word--opt { font-size: 1.2rem; } .ce1-emoji { font-size: 2rem; line-height: 1; }
+
+.map--temps-ce1, .game--temps-ce1 { --haut: url(../img/fonds/clairiere-haut.svg); --fond: url(../img/fonds/clairiere.svg); --trait: #3b6d2f; --clair: #e2f5d2; background-color: #cdebb4; }
+.game--temps-ce1 .game__stage .clock { width: min(58vw, 210px); } .ce1-heure .clock { width: 150px; } .ce1-durees { display: grid; gap: 8px; justify-items: center; font-size: 1.4rem; }
 
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
