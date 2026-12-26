@@ -14,14 +14,14 @@ export const CHAPTERS = [
   { id: 'like', emoji: '💚', title: 'I like…', subtitle: 'Dire ce qu\'on aime' },
 ];
 
-const en = (t) => `<span lang="en">${esc(t)}</span>`;
+export const en = (t) => `<span lang="en">${esc(t)}</span>`;
 export const mot = (t) => `<b lang="en">${esc(t)}</b>`;
-const maj = (t) => t[0].toUpperCase() + t.slice(1);
+export const maj = (t) => t[0].toUpperCase() + t.slice(1);
 const affiche = (t) => t.replaceAll('|', ''); // « | » coupe la phrase en plusieurs fichiers audio (voice.js)
 // Une pioche par manche : tout passe une fois avant de revenir
 export const tire = (pioche, liste) => { if (!pioche.length) pioche.push(...shuffle(liste)); return pioche.pop(); };
 export const autres = (liste, bon, n) => shuffle(liste.filter((x) => x !== bon)).slice(0, n);
-const image = (e, fr) => `<span class="bus-image">${e}</span>${fr}`;
+export const image = (e, fr) => `<span class="bus-image">${e}</span>${fr}`;
 export const ami = () => pick(AMIS);
 
 // Le passager (ou un inconnu : « ? ») et sa bulle ; ecrit : son texte se lit tout de suite
@@ -29,18 +29,18 @@ export const parle = (qui, dit, ecrit) => `<div class="passager">${qui ? amiSVG(
 // Des images à toucher : [data-part, émoji, mot écrit à la fin]
 export const cadre = (l, nom, cls = '') => `<div class="cadre ${cls}">${l.map(([part, e, m], i) => `<button data-part="${part}" aria-label="${nom} ${i + 1}">${e}<small lang="en">${m}</small></button>`).join('')}</div>`;
 // Une bonne réponse parmi plusieurs : [clé, ce qui est écrit dessus] ; aide(clé touchée)
-const choix = (goal, dit, stage, bon, faux, good, aide, plus = {}) => ({
+export const choix = (goal, dit, stage, bon, faux, good, aide, plus = {}) => ({
   say: '', goal, dit, stage, answer: bon[0], good: { html: good }, hint: (k) => ({ html: aide(k) }),
   options: shuffle([bon, ...faux]).map((o) => ({ key: o[0], html: o[1] || en(o[0]), correct: o === bon })), ...plus,
 });
-const etiquettes = (mots) => mots.map((x) => ({ key: x, html: en(x) }));
+export const etiquettes = (mots) => mots.map((x) => ({ key: x, html: en(x) }));
 // Une image (ou un mot) à toucher dans la scène ; bon(part) : la bonne
-const toucher = (goal, consigne, dit, stage, answer, good, hint) => ({ say: '', touch: true, consigne, goal, dit, stage, answer, good: { html: good }, hint });
+export const toucher = (goal, consigne, dit, stage, answer, good, hint) => ({ say: '', touch: true, consigne, goal, dit, stage, answer, good: { html: good }, hint });
 
 // ---------- Hello! ----------
 
 // [clé, émoji, quand, français, façons de le dire] ; des moments trop proches ne se proposent pas ensemble
-const SALUTS = [
+export const SALUTS = [
   ['arrive', '👋', 'quand on arrive', 'Bonjour ! ou Salut !', ['Hello!', 'Hi!']],
   ['part', '👣', 'quand on s\'en va', 'Au revoir !', ['Goodbye!', 'Bye-bye!']],
   ['matin', '🌅', 'le matin', 'Bonjour !', ['Good morning!']],
@@ -51,7 +51,7 @@ const SALUTS = [
   ['pardon', '😔', 'pour s\'excuser', 'Pardon !', ['I\'m sorry!']],
 ];
 const PROCHES = ['arrive', 'matin', 'midi'];
-function saluer(pioche = []) {
+export function saluer(pioche = []) {
   const [k, e, quand, fr, textes] = tire(pioche, SALUTS), dit = pick(textes);
   const faux = shuffle(SALUTS.filter(([x]) => x !== k && !(PROCHES.includes(k) && PROCHES.includes(x))));
   return choix('Écoute. Quand dit-on cela ?', dit, parle(ami(), dit), [k, image(e, quand)], faux.slice(0, 3).map(([x, y, z]) => [x, image(y, z)]),
@@ -73,7 +73,7 @@ function ticket(pioche = []) {
 }
 
 // [question, réponse, la question en français, la réponse en français]
-const REPONSES = [
+export const REPONSES = [
   ['How are you?', 'I\'m fine, thank you!', 'Comment vas-tu ?', 'Je vais bien, merci !'],
   ['What\'s your name?', 'My name is Mahana.', 'Comment t\'appelles-tu ?', 'Je m\'appelle Mahana.'],
   ['How old are you?', 'I\'m eight years old.', 'Quel âge as-tu ?', 'J\'ai huit ans.'],
@@ -84,7 +84,7 @@ const REPONSES = [
   ['What\'s this?', 'It\'s a big red bus.', 'Qu\'est-ce que c\'est ?', 'C\'est un grand bus rouge.'],
   ['Can you swim?', 'Yes, I can.', 'Sais-tu nager ?', 'Oui, je sais.'],
 ];
-function repondre(pioche = []) {
+export function repondre(pioche = []) {
   const x = tire(pioche, REPONSES), [q, r, qfr, rfr] = x;
   return choix('Que réponds-tu ?', q, parle(ami(), q, true), [r], autres(REPONSES, x, 2).map(([, y]) => [y]),
     `${mot(q)} ${qfr}<br>${mot(r)} ${rfr}`, () => `${mot(q)} veut dire « ${qfr} »`, { layout: 'one', apres: r });
@@ -106,7 +106,7 @@ function photo(pioche = []) {
     k, `${mot(m)} : ${fr}.`, (x) => ({ html: `Ça, c'est ${mot(x)}, ${FAM(x)[1]}. Écoute encore !` }));
 }
 
-const carte = (e, phrase) => `<div class="carte cp-cases"><span class="bus-image">${e}</span><p lang="en">${phrase}</p></div>`;
+export const carte = (e, phrase) => `<div class="carte cp-cases"><span class="bus-image">${e}</span><p lang="en">${phrase}</p></div>`;
 function presenter(pioche = []) {
   const x = tire(pioche, FAMILLE), [m, fr, e] = x;
   return {
@@ -239,7 +239,7 @@ function phrase() {
   const [x, y] = shuffle(GOUTS), qui = ami(), order = ['I like', x[0], 'but', 'I don\'t like', y[0]];
   return {
     ...question('Écris la phrase dans l\'ordre.', `<div class="carte carte--cote">${amiSVG(qui, 72)}${[[AIME, x], [PAS, y]].map(([e, o]) => `<span class="gout">${e}<span class="bus-image">${o[2]}</span></span>`).join('')}</div><div class="cp-cases cp-cases--mots">${order.map((_, i) => kase(i)).join('')}</div>`,
-      order, etiquettes(shuffle(order)), [`Commence par ce que ${qui.name} aime : ${mot('I like')}.`, `Le cœur est à côté de quoi ? On cherche ${b(x[1])}.`, `${mot('but')} veut dire « mais ».`, `La croix veut dire « je n'aime pas » : ${mot('I don\'t like')}.`, `Il reste ${b(y[1])}.`],
+      order, etiquettes(shuffle(order)), [`Commence par ce qu'aime ${qui.name} : ${mot('I like')}.`, `Le cœur est à côté de quoi ? On cherche ${b(x[1])}.`, `${mot('but')} veut dire « mais ».`, `La croix veut dire « je n'aime pas » : ${mot('I don\'t like')}.`, `Il reste ${b(y[1])}.`],
       `J'aime ${x[1]}, mais je n'aime pas ${y[1]}.`),
     layout: 'tiles', apres: `I like ${x[0]},| but I don't like ${y[0]}.`,
   };
@@ -248,8 +248,8 @@ function phrase() {
 // ---------- Niveaux ----------
 
 // La leçon : des phrases à écouter [anglais, français], ou des mots avec leur image [anglais, français, émoji]
-const phrases = (l) => () => `<div class="card phrases">${l.map(([x, fr]) => `<div class="phrase"><button class="say" data-say="${esc(x)}" aria-label="Écouter : ${esc(affiche(x))}">🔊</button><span><b lang="en">${esc(affiche(x))}</b><small>${fr}</small></span></div>`).join('')}</div>`;
-const mots = (l) => () => `<div class="vocab">${l.map(([x, fr, e]) => `<button class="vocab__item" data-say="${esc(x)}">${e ? `<span class="vocab__pic"><span class="pic-emoji">${e}</span></span>` : ''}<span class="vocab__say">🔊</span><b lang="en">${esc(x)}</b><small>${fr}</small></button>`).join('')}</div>`;
+export const phrases = (l) => () => `<div class="card phrases">${l.map(([x, fr]) => `<div class="phrase"><button class="say" data-say="${esc(x)}" aria-label="Écouter : ${esc(affiche(x))}">🔊</button><span><b lang="en">${esc(affiche(x))}</b><small>${fr}</small></span></div>`).join('')}</div>`;
+export const mots = (l) => () => `<div class="vocab">${l.map(([x, fr, e]) => `<button class="vocab__item" data-say="${esc(x)}">${e ? `<span class="vocab__pic"><span class="pic-emoji">${e}</span></span>` : ''}<span class="vocab__say">🔊</span><b lang="en">${esc(x)}</b><small>${fr}</small></button>`).join('')}</div>`;
 const L = (id, chapter, emoji, title, subtitle, make, intro, vocab) => ({ id: `en-bus-${id}`, chapter, emoji, title, subtitle, make, intro, vocab });
 
 export const LEVELS = [

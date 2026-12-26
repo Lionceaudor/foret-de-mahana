@@ -14,6 +14,7 @@ import * as grammaire from './grammaire.js';
 import * as verbes from './verbes.js';
 import * as lecture from './lecture.js';
 import * as mots from './mots.js';
+import * as anglais from './anglais.js';
 
 const monde = (id, matiere, emoji, name, topic, short, color, { LEVELS, CHAPTERS }) => ({ id, matiere, emoji, name, topic, short, color, levels: LEVELS, chapters: CHAPTERS });
 
@@ -32,4 +33,5 @@ export const CE1 = [
   monde('verbes-ce1', 'francais', '🌱', 'Le Verger des Verbes', 'Présent, futur, imparfait, passé composé', 'Conjugaison', '#2f6b3a', verbes),
   monde('lecture-ce1', 'francais', '🏮', 'Les Lanternes du Soir', 'Lire et comprendre', 'Lecture', '#6b4a12', lecture),
   monde('mots-ce1', 'francais', '🎨', 'La Palette des Mots', 'Le sens des mots', 'Vocabulaire', '#1f6b57', mots),
+  monde('anglais-ce1', 'anglais', '🚕', 'Le Taxi Noir', 'Écouter et parler anglais', 'Anglais', '#26365f', anglais),
 ];

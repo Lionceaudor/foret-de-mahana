@@ -1142,9 +1142,9 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .game--bus .progress::before, .game--bus .progress::after { content: ''; position: absolute; bottom: -9px; left: 20px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(#d9dee6 0 26%, #2f3542 32%); }
 .game--bus .progress::after { left: auto; right: 28px; }
 /* Le passager et ce qu'il dit */
-.game--bus .game__view { container-type: size; }
-.game--bus .game__stage { gap: 10px; }
-.game--bus .game__stage > * { width: 100%; max-width: 340px; margin: 0 auto; }
+:is(.game--bus, .game--anglais-ce1) .game__view { container-type: size; }
+:is(.game--bus, .game--anglais-ce1) .game__stage { gap: 10px; }
+:is(.game--bus, .game--anglais-ce1) .game__stage > * { width: 100%; max-width: 340px; margin: 0 auto; }
 .passager { display: flex; align-items: center; gap: 12px; }
 .passager > svg { flex: none; width: 72px; height: 72px; }
 .parole { position: relative; flex: 1; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 12px 6px 8px; border-radius: 20px; background: #fff; box-shadow: 0 3px 0 var(--bord); font: 800 1.1rem/1.22 'Nunito', sans-serif; color: var(--ink); text-align: left; }
@@ -1165,10 +1165,10 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .carte .bus-image { font-size: 3.2rem; }
 .carte--cote { display: flex; align-items: center; justify-content: center; gap: 22px; }
 .gout { display: grid; justify-items: center; gap: 4px; font-size: 1.5rem; line-height: 1; }
-.game--bus .cp-cases b { min-width: 92px; height: 42px; padding: 0 8px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #8ea3b0; font: 800 1.2rem/1 'Nunito', sans-serif; }
-.game--bus .cp-cases b:not(:empty) { background: #d9f2cf; box-shadow: inset 0 0 0 2px #3f8f3a; }
-.game--bus .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
-.game--bus .cp-cases b.is-ici::before { content: '?'; }
+:is(.game--bus, .game--anglais-ce1) .cp-cases b { min-width: 92px; height: 42px; padding: 0 8px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #8ea3b0; font: 800 1.2rem/1 'Nunito', sans-serif; }
+:is(.game--bus, .game--anglais-ce1) .cp-cases b:not(:empty) { background: #d9f2cf; box-shadow: inset 0 0 0 2px #3f8f3a; }
+:is(.game--bus, .game--anglais-ce1) .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
+:is(.game--bus, .game--anglais-ce1) .cp-cases b.is-ici::before { content: '?'; }
 .cadre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 9px; border-radius: 16px; background: #48598a; box-shadow: 0 3px 0 var(--marine); }
 .cadre--photo { background: #8a5f3c; box-shadow: 0 3px 0 #5f3f25; }
 .cadre button { display: grid; place-items: center; align-content: center; gap: 3px; height: 76px; padding: 2px; border-radius: 12px; background: #fffaf0; box-shadow: inset 0 0 0 2px var(--bord); color: var(--ink); font-size: 2.6rem; line-height: 1; }
@@ -1182,14 +1182,14 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .panneau.cp-cases { display: grid; justify-content: stretch; gap: 6px; padding: 10px; list-style: none; border-radius: 16px; background: var(--marine); box-shadow: 0 3px 0 #131d38; }
 .panneau li { display: grid; place-items: center; min-height: 42px; border-radius: 10px; background: #fffdf5; font: 800 1.2rem/1 'Nunito', sans-serif; }
 .panneau li:has(> b:only-child) { background: none; }
-.game--bus .panneau b { width: 100%; min-width: 0; color: var(--ink); }
+:is(.game--bus, .game--anglais-ce1) .panneau b { width: 100%; min-width: 0; color: var(--ink); }
 .panneau--deux li { grid-template-columns: 1fr 1.3fr; background: none; color: #fff; gap: 8px; justify-items: start; }
 .panneau--trois.cp-cases { grid-template-columns: repeat(3, 1fr); }
 .panneau--trois li { gap: 6px; padding: 8px 4px; font-size: 1.02rem; }
-.game--bus .panneau--trois b { width: 64px; height: 52px; font-size: 2rem; }
+:is(.game--bus, .game--anglais-ce1) .panneau--trois b { width: 64px; height: 52px; font-size: 2rem; }
 .plateau.cp-cases { display: grid; justify-content: stretch; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; list-style: none; border-radius: 16px; background: #fffdf5; box-shadow: 0 3px 0 var(--bord); }
 .plateau li { display: grid; justify-items: center; gap: 6px; } .plateau .bus-image { font-size: 2.7rem; }
-.game--bus .plateau b { min-width: 64px; font-size: 1.5rem; }
+:is(.game--bus, .game--anglais-ce1) .plateau b { min-width: 64px; font-size: 1.5rem; }
 /* Sur la table, sous la table, dans la boîte */
 .ou { position: relative; display: block; width: 100px; height: 82px; margin: 0 auto; }
 .ou i { position: absolute; left: 4px; right: 4px; top: 38px; height: 44px; border: solid #a9744a; border-width: 8px 7px 0; border-radius: 6px 6px 0 0; }
@@ -1197,21 +1197,32 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ou--under > span { top: 48px; font-size: 2.05rem; }
 .ou--in i { z-index: 1; left: 14px; right: 14px; top: 40px; height: 42px; border: 0; border-radius: 3px 3px 8px 8px; background: linear-gradient(#c79460 0 7px, #dcae7b 7px); }
 .ou--in > span { top: 14px; }
-.game--bus .options { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
-.game--bus .options .option { display: flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.15; }
-.game--bus .options .option:has(.bus-image) { padding: 4px 6px; font-size: 1rem; text-align: left; }
-.game--bus .options [lang='en'] { font-size: 1.3rem; }
-.game--bus .option:disabled:not(.is-bad, .is-good) { opacity: 0.35; } /* déjà posée */
-.game--bus:has(.cp-cases) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà dans les cases */
+:is(.game--bus, .game--anglais-ce1) .options { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+:is(.game--bus, .game--anglais-ce1) .options .option { display: flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.15; }
+:is(.game--bus, .game--anglais-ce1) .options .option:has(.bus-image) { padding: 4px 6px; font-size: 1rem; text-align: left; }
+:is(.game--bus, .game--anglais-ce1) .options [lang='en'] { font-size: 1.3rem; }
+:is(.game--bus, .game--anglais-ce1) .option:disabled:not(.is-bad, .is-good) { opacity: 0.35; } /* déjà posée */
+:is(.game--bus, .game--anglais-ce1):has(.cp-cases) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà dans les cases */
 @media (max-height: 700px) {
-  .passager > svg { width: 60px; height: 60px; } .parole { min-height: 52px; } .game--bus .game__stage { gap: 7px; }
+  .passager > svg { width: 60px; height: 60px; } .parole { min-height: 52px; } :is(.game--bus, .game--anglais-ce1) .game__stage { gap: 7px; }
   .cadre:not(.cadre--mois) button { height: 62px; font-size: 2.2rem; } .game:has(.sheet.is-open) .cadre:not(.cadre--mois) button { font-size: 1.8rem; } .cadre--mois { gap: 4px; padding: 6px; } .cadre--mois button { height: 44px; }
-  .panneau.cp-cases { gap: 4px; padding: 7px; } .panneau li, .game--bus .panneau:not(.panneau--trois) b { min-height: 36px; height: 36px; } .panneau--trois li { height: auto; }
+  .panneau.cp-cases { gap: 4px; padding: 7px; } .panneau li, :is(.game--bus, .game--anglais-ce1) .panneau:not(.panneau--trois) b { min-height: 36px; height: 36px; } .panneau--trois li { height: auto; }
   .carte .bus-image { font-size: 2.6rem; } .ou { zoom: 0.88; }
 }
-@media (max-height: 600px) { .carte { padding: 6px 12px 8px; } .carte > svg { width: 52px; height: 52px; } .carte .bus-image { font-size: 2.2rem; } .game--bus .cp-cases b { height: 36px; } }
-@media (max-width: 340px) { .parole { font-size: 1rem; } .cadre { gap: 5px; padding: 6px; } .cadre--mois button { font-size: 0.9rem; } .cadre small { font-size: 0.75rem; } .game--bus .options .option:has(.bus-image) { gap: 5px; font-size: 0.92rem; } .option .bus-image { font-size: 1.9rem; } .game--bus .options [lang='en'] { font-size: 1.15rem; } }
+@media (max-height: 600px) { .carte { padding: 6px 12px 8px; } .carte > svg { width: 52px; height: 52px; } .carte .bus-image { font-size: 2.2rem; } :is(.game--bus, .game--anglais-ce1) .cp-cases b { height: 36px; } }
+@media (max-width: 340px) { .parole { font-size: 1rem; } .cadre { gap: 5px; padding: 6px; } .cadre--mois button { font-size: 0.9rem; } .cadre small { font-size: 0.75rem; } :is(.game--bus, .game--anglais-ce1) .options .option:has(.bus-image) { gap: 5px; font-size: 0.92rem; } .option .bus-image { font-size: 1.9rem; } :is(.game--bus, .game--anglais-ce1) .options [lang='en'] { font-size: 1.15rem; } }
 @media (prefers-reduced-motion: reduce) { .game--bus .progress i svg { transition: none; } }
+
+/* ---------- Le Taxi Noir (anglais CE1) : reprend le passager, la carte et le plateau du Bus Rouge ---------- */
+.game--anglais-ce1, .lesson--anglais-ce1 { --rouge: #c8323a; --marine: #26365f; --bord: #a9bcc6; }
+.taxi { display: block; width: 100%; height: auto; }
+.taxi-choix { display: block; width: 118px; margin: 0 auto; }
+.lesson--anglais-ce1 .vocab b { font-size: min(1.02rem, 4.4vw); }
+.lesson--anglais-ce1 .vocab__item:not(:has(.vocab__pic)) .vocab__say { position: static; }
+.lesson--anglais-ce1 .taxi { width: 76px; margin: 0 auto; }
+.game.game--anglais-ce1 .options--cp:not(.options--tiles, .options--three, .options--pics) .option { padding: 4px 8px; font-size: 1.15rem; }
+.game.game--anglais-ce1 .options--cp:not(.options--tiles, .options--three, .options--pics) .option:has(.bus-image) { padding: 4px 6px; font-size: 1rem; }
+.troupeau { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; max-width: 290px; font-size: 2.1rem; line-height: 1.1; }
 
 /* ---------- La Croisière des Dauphins (anglais CP) : reprend la bulle, les cases et le cadre du Bus Rouge ---------- */
 .map--dauphins-cp, .game--dauphins-cp { --haut: url(../img/fonds/dauphins-haut.svg); --fond: url(../img/fonds/dauphins.svg); background-color: #a9bdf0; --bord: #8296cc; }
@@ -1670,6 +1681,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--lecture-ce1, .game--lecture-ce1 { --haut: url(../img/fonds/lucioles-haut.svg); --fond: url(../img/fonds/lucioles.svg); --trait: #ffd45c; --clair: #fff1c9; background-color: #2f4a63; }
 
 .map--mots-ce1, .game--mots-ce1 { --haut: url(../img/fonds/cameleon-haut.svg); --fond: url(../img/fonds/cameleon.svg); --trait: #ef8f6a; --clair: #d5f3e6; background-color: #d3ecc4; }
+
+.map--anglais-ce1, .game--anglais-ce1 { --haut: url(../img/fonds/bus-haut.svg); --fond: url(../img/fonds/bus.svg); --trait: #7f92a3; --clair: #dfe9fb; background-color: #d3e2e6; }
 
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }

@@ -31,6 +31,7 @@ COLLECT = """async () => {
   const { LEVELS: BAL } = await import('./js/cp/ballon.js');
   const { LEVELS: COP } = await import('./js/cp/copains.js');
   const { LEVELS: BUS } = await import('./js/anglais/bus.js');
+  const { LEVELS: TAXI } = await import('./js/ce1/anglais.js');
   const { PRAISE, AGAIN } = await import('./js/shell.js');
   const { AMIS } = await import('./js/amis.js');
   const out = {}; let news = 0;
@@ -55,7 +56,7 @@ COLLECT = """async () => {
     }
   }
   for (const l of MER) dites(l); // ce qu'on touche dans la leçon, et le memory
-  for (const l of BUS) { // le Bus Rouge : ce que disent les passagers, et la leçon
+  for (const l of [...BUS, ...TAXI]) { // le Bus Rouge et le Taxi Noir : ce que disent les passagers, et la leçon
     dites(l);
     for (let calm = 0; calm < 3000; calm++) {
       const q = l.make(); news = 0;
