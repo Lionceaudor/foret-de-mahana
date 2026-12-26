@@ -1619,6 +1619,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce1-motif li { width: 40px; text-align: center; }
 .ce1-pairs { margin: 0; padding: 14px 18px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font: 800 1.7rem/1.2 'Baloo 2', sans-serif; }
 
+.map--calcul-ce1, .game--calcul-ce1 { --haut: url(../img/fonds/moulin-haut.svg); --fond: url(../img/fonds/moulin.svg); --trait: #96590a; --clair: #fdebc4; background-color: #f7e7ae; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }
@@ -1721,6 +1723,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce2-posee:has(> .ce2-posee__virgule) { gap: 2px; padding-inline: 8px; }
 .ce2-posee > .ce2-posee__virgule { min-width: 10px; }
 .ce2-posee i { font-style: normal; }
+.ce2-posee--trois > span { grid-template-rows: 26px 34px 34px 38px 48px; } .ce2-posee--trois > span:first-child { grid-template-rows: 132px; }
+.ce2-posee.ce2-posee--trois > span:not(:first-child) { background-position: 0 132px; }
 .ce2-posee--moins :has(> .ce2-posee__aide > .is-haut:not(:empty)) i { color: var(--muted); text-decoration: line-through 3px #b4503b; }
 .ce2-posee b { min-width: 24px; height: 28px; padding: 0; border-radius: 7px; font-size: 1.25rem; color: #a03d29; }
 .ce2-posee b:not(.is-res, .is-ici) { background: none; box-shadow: none; } /* les retenues n'apparaissent qu'à leur tour */

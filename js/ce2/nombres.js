@@ -226,7 +226,7 @@ export const calcul = (parts, r, faux, good, indice) => ({
 });
 
 // 47 + 38 = 47 + 40 − 2, et 84 − 29 = 84 − 30 + 1
-const parDizaine = (signe, autres) => () => {
+export const parDizaine = (signe, autres) => () => {
   const k = pick(autres), rond = Math.ceil(k / 10) * 10, ecart = rond - k, s = signe === '+' ? 1 : -1, inverse = s > 0 ? '−' : '+';
   const a = rand(s > 0 ? 14 : k + 11, s > 0 ? 160 : 190), r = a + s * k;
   return calcul([a, signe, k, '=', '?'], r, shuffle([a + s * rond, a + s * (rond + ecart), r + 10, r - 10]),
@@ -257,18 +257,19 @@ function doublesMoities() {
 // ---------- Poser une opération ----------
 
 // Les cases d'une opération, dans l'ordre où l'enfant les remplit : { col, ligne, v, aide }
+// y : le nombre du bas, ou plusieurs nombres à ajouter ; n : le nombre de colonnes
 // ligne : 'res' (le résultat), 'haut' (la retenue, ou le chiffre qui reste après avoir cassé), 'dix' (le 1 devant le chiffre)
-function etapes(x, y, signe, rangs = RANGS) {
-  const h = chiffres(x), l = chiffres(y), cases = [];
+export function etapes(x, y, signe, rangs = RANGS, n = 4) {
+  const h = chiffres(x), ys = [y].flat(), ls = ys.map(chiffres), [l] = ls, cases = [];
   const add = (col, ligne, v, aide) => cases.push({ col, ligne, v, aide });
   let retenue = 0;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < n; i++) {
     const rang = `Colonne des <b>${pluriel(rangs[i])}</b> :`;
     if (signe === '+') {
-      const s = h[i] + l[i] + retenue;
-      add(i, 'res', s % 10, `${rang} calcule ${h[i]} + ${l[i]}${retenue ? ' + 1, la retenue' : ''}. S'il y a deux chiffres, écris celui de <b>droite</b>.`);
-      retenue = s > 9 ? 1 : 0;
-      if (retenue) add(i + 1, 'haut', 1, `On a trouvé ${s}, c'est <b>10 ${pluriel(rangs[i])}</b> et ${s - 10}. Écris la retenue <b>1</b> dans la colonne des ${pluriel(rangs[i + 1])}.`);
+      const s = ls.reduce((t, m) => t + m[i], h[i] + retenue), vus = ls.filter((_, k) => n > 3 || !i || ys[k] >= 10 ** i).map((m) => ` + ${m[i]}`).join('');
+      add(i, 'res', s % 10, `${rang} calcule ${h[i]}${vus}${retenue ? ` + ${retenue}, la retenue` : ''}. S'il y a deux chiffres, écris celui de <b>droite</b>.`);
+      retenue = Math.floor(s / 10);
+      if (retenue) add(i + 1, 'haut', retenue, `On a trouvé ${s}, c'est <b>${10 * retenue} ${pluriel(rangs[i])}</b> et ${s % 10}. Écris la retenue <b>${retenue}</b> dans la colonne des ${pluriel(rangs[i + 1])}.`);
       continue;
     }
     if (h[i] < l[i]) {
@@ -287,23 +288,23 @@ function etapes(x, y, signe, rangs = RANGS) {
 }
 
 // euros : x et y sont en centimes, et une virgule se glisse avant les deux derniers chiffres
-export function posee(x, y, signe, euros) {
-  const cases = etapes(x, y, signe, euros && RANGS_EUROS), h = chiffres(x), l = chiffres(y), r = signe === '+' ? x + y : x - y;
+export function posee(x, y, signe, euros, n = 4) {
+  const ys = [y].flat(), cases = etapes(x, y, signe, euros ? RANGS_EUROS : undefined, n), h = chiffres(x), r = signe === '+' ? ys.reduce((s, m) => s + m, x) : x - y;
   // data-i : le tour de la case ; les cases sont écrites colonne par colonne
   const kase = (col, ligne) => { const i = cases.findIndex((c) => c.col === col && c.ligne === ligne); return i < 0 ? '' : `<b class="is-${ligne}" data-i="${i}"></b>`; };
-  const vide = (n, i) => i === 3 && n < 1000; // 4,56 € : pas de zéro devant
+  const vide = (m, i) => i > (euros ? 2 : 0) && m < 10 ** i; // 4,56 € : pas de zéro devant
   const colonne = (i) => {
     const haut = kase(i, 'haut'), dix = kase(i, 'dix');
-    return `<span><span class="ce2-posee__aide">${haut && dix}${haut}</span><span>${haut ? '' : dix}<i>${vide(x, i) ? '' : h[i]}</i></span><span>${vide(y, i) ? '' : l[i]}</span>${kase(i, 'res')}</span>${euros && i === 2 ? '<span class="ce2-posee__virgule"><span></span><span>,</span><span>,</span><span>,</span></span>' : ''}`;
+    return `<span><span class="ce2-posee__aide">${haut && dix}${haut}</span><span>${haut ? '' : dix}<i>${vide(x, i) ? '' : h[i]}</i></span>${ys.map((m) => `<span>${vide(m, i) ? '' : chiffres(m)[i]}</span>`).join('')}${kase(i, 'res')}</span>${euros && i === 2 ? '<span class="ce2-posee__virgule"><span></span><span>,</span><span>,</span><span>,</span></span>' : ''}`;
   };
   return {
     say: '',
     goal: 'Remplis la case jaune, en partant des <b>unités</b>',
-    stage: `<div class="cp-cases ce2-posee ${signe === '−' ? 'ce2-posee--moins' : ''}" role="group" aria-label="${nombre(x)} ${signe} ${nombre(y)}"><span>${signe}</span>${[3, 2, 1, 0].map(colonne).join('')}</div>`,
+    stage: `<div class="cp-cases ce2-posee ${signe === '−' ? 'ce2-posee--moins' : ''} ${ys[1] ? 'ce2-posee--trois' : ''}" role="group" aria-label="${[x, ...ys].map(nombre).join(` ${signe} `)}"><span>${signe}</span>${[3, 2, 1, 0].slice(4 - n).map(colonne).join('')}</div>`,
     layout: 'chiffres', order: cases.map((c) => String(c.v)),
     options: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => ({ key: String(k), html: `<span class="cp-num">${k}</span>` })),
     answer: String(r),
-    good: { html: `${nombre(x)} ${signe} ${nombre(y)} = ${b(r)}` },
+    good: { html: `${[x, ...ys].map(nombre).join(` ${signe} `)} = ${b(r)}` },
     hint: (_, i) => ({ html: cases[i].aide }),
   };
 }
@@ -377,8 +378,8 @@ const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({
 });
 const fiche = (...lignes) => `<div class="ce2-fiche">${lignes.map((x) => `<span>${x}</span>`).join('')}</div>`;
 // Une opération déjà remplie, pour la leçon
-export const modele = (x, y, signe, euros) => {
-  const q = posee(x, y, signe, euros);
+export const modele = (x, y, signe, euros, n) => {
+  const q = posee(x, y, signe, euros, n);
   return q.stage.replace(/data-i="(\d+)"><\/b>/g, (_, i) => `>${q.order[i]}</b>`);
 };
 
