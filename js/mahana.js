@@ -72,6 +72,7 @@ export const NECK = [
   { id: 'carottes', name: 'Collier de carottes', monde: 'mesures-cp', box: '26 142 148 72' },
   { id: 'gousset', name: 'Montre à gousset', monde: 'heure', box: '44 142 112 84' },
   { id: 'noisettes', name: 'Collier de noisettes', monde: 'monnaie', box: '26 144 148 66' },
+  { id: 'tricolore', name: 'Écharpe tricolore', monde: 'civique', box: '26 138 148 84' },
 ].map(item('neck'));
 
 // Couleurs du pelage : dark = taches/oreilles, inner = intérieur des oreilles, face = visage
@@ -225,6 +226,9 @@ function accessory(id) {
         <path d="M0 0 L-26 -14 L-26 14 Z M0 0 L26 -14 L26 14 Z" fill="#e53935" stroke="#b71c1c" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="-16" cy="-3" r="2.5" fill="#fff"/><circle cx="-18" cy="6" r="2.5" fill="#fff"/><circle cx="16" cy="-3" r="2.5" fill="#fff"/><circle cx="18" cy="6" r="2.5" fill="#fff"/>
         <rect x="-6" y="-7" width="12" height="14" rx="4" fill="#c62828"/></g>`;
+    case 'tricolore':
+      return `<g fill="none" stroke-linejoin="round"><path d="M44 150 Q88 168 146 212" stroke="#7a5a12" stroke-width="31"/><path d="M41 157.500 Q84 176 139 219" stroke="#e23c43" stroke-width="9"/><path d="M44 150 Q88 168 146 212" stroke="#ffffff" stroke-width="9"/><path d="M47.500 142 Q92 160 152 204" stroke="#2a56c6" stroke-width="9"/></g>
+        <path d="M128 206 L156 218 L150 226 L122 214 Z" fill="#ffd257" stroke="#7a5a12" stroke-width="2"/>`;
     case 'echarpe':
       return `<g stroke="#00796b" stroke-width="3" stroke-linejoin="round">
         <path d="M34 152 Q100 186 166 152 L170 170 Q100 204 30 170 Z" fill="#26a69a"/>

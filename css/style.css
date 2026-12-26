@@ -1440,6 +1440,29 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-width: 340px) { .quadrillage { width: calc(100% - 72px); } .trajet .rose { width: 68px; height: 68px; } }
 @media (max-height: 600px) { .atlas { max-height: 240px; } .ville > * { height: 46px; } .ville svg { width: 32px; height: 32px; } .legendes { font-size: 0.85rem; gap: 3px 10px; } .quadrillage > * { height: 46px; } }
 
+/* ---------- La Place du Village (enseignement moral et civique CE2) : reprend les réponses et les dessins de la Mare ---------- */
+.map--civique, .game--civique { --haut: url(../img/fonds/village-haut.svg); --fond: url(../img/fonds/village.svg); background-color: #efe1c9; --bord: #c9ab7f; --vert: #2f4f93; }
+.map--civique .trail__path path { stroke: #fffaf0; stroke-width: 20; stroke-dasharray: 15 5; } /* des pavés */
+.map--civique .node { border-color: #5c7bc0; box-shadow: 0 5px 0 #2f4f93; }
+.map--civique .node.is-done { background: #e3ebff; }
+.map--civique .chapter { background: #fffaf0; border: 3px solid var(--vert); }
+/* Une guirlande de fanions à la place de la barre du haut : un fanion par bonne réponse */
+.game--civique .progress { display: grid; grid-template-columns: repeat(8, 1fr); height: 40px; padding: 0 4px; border-radius: 12px; background: #fffaf0; mask: none; -webkit-mask: none; }
+.game--civique .progress__bar { display: none; }
+.game--civique .progress i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M0 7h30' stroke='%238a6a4a' stroke-width='2.5'/%3E%3Cpath d='M4 8h22L15 34z' fill='%23fffaf0' stroke='%23cdb58c' stroke-width='2'/%3E%3C/svg%3E") center / auto 100% no-repeat; }
+.game--civique .progress .est-monte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M0 7h30' stroke='%238a6a4a' stroke-width='2.5'/%3E%3Cpath d='M4 8h22L15 34z' fill='%232a56c6' stroke='%231b3c91' stroke-width='2'/%3E%3C/svg%3E"); }
+.game--civique .progress .est-monte:nth-of-type(3n + 2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M0 7h30' stroke='%238a6a4a' stroke-width='2.5'/%3E%3Cpath d='M4 8h22L15 34z' fill='%23ffffff' stroke='%238a8f9c' stroke-width='2'/%3E%3C/svg%3E"); }
+.game--civique .progress .est-monte:nth-of-type(3n) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M0 7h30' stroke='%238a6a4a' stroke-width='2.5'/%3E%3Cpath d='M4 8h22L15 34z' fill='%23e23c43' stroke='%239d1f28' stroke-width='2'/%3E%3C/svg%3E"); }
+/* La devise gravée, les panneaux de la rue, les voix du vote */
+.fronton { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 16px 8px; border-radius: 6px; background: #f3e6cd; border-block: 6px solid #d5bd94; font: 800 clamp(0.95rem, 4.6vw, 1.25rem)/1.2 'Baloo 2', sans-serif; color: #4a3320; }
+.fronton b { flex: 0 0 72px; padding: 6px 0; border-radius: 8px; border: 2px dashed var(--vert); background: #fff; text-align: center; }
+.panneau { display: block; width: 1em; height: 1em; }
+.carte > .grand:has(.panneau) { font-size: 6.4rem; } .panneaux .grand { font-size: 4rem; }
+.voix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.voix li { display: grid; justify-items: center; gap: 5px; padding: 10px 4px; border-radius: 14px; background: #fffef6; box-shadow: 0 3px 0 var(--bord); text-align: center; } .voix b { font-size: 1.15rem; }
+@media (max-height: 700px) { .carte > .grand:has(.panneau) { font-size: 5rem; } .panneaux .grand { font-size: 3.6rem; } }
+@media (max-height: 600px) { .carte > .grand:has(.panneau) { font-size: 4.2rem; } .panneaux .grand { font-size: 3rem; } }
+
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }
 .map--donnees .trail__path path { stroke: #ffe08a; stroke-width: 12; }
