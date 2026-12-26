@@ -1,4 +1,4 @@
-"""Mode test : l'ouvre par le geste caché, joue tous les niveaux du CP et du CE2 avec « Répondre », puis vérifie que rien n'a été enregistré.
+"""Mode test : l'ouvre par le geste caché, joue tous les niveaux du CP au CE2 avec « Répondre », puis vérifie que rien n'a été enregistré.
 Usage : uv run --with playwright python tools/test_mode_test.py [url] [dossier]   (serveur local lancé sur le port 8765)"""
 import sys, asyncio, pathlib
 from playwright.async_api import async_playwright
@@ -57,6 +57,6 @@ async def play(b, classe, part):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        await asyncio.gather(*(play(b, c, i) for c in ('CP', 'CE2') for i in range(3)))
+        await asyncio.gather(*(play(b, c, i) for c in ('CP', 'CE1', 'CE2') for i in range(3)))
         await b.close()
 asyncio.run(main())

@@ -85,7 +85,7 @@ async def play(b, classe):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        problems = sum(await asyncio.gather(play(b, 'CP'), play(b, 'CE2')), [])
+        problems = sum(await asyncio.gather(play(b, 'CP'), play(b, 'CE1'), play(b, 'CE2')), [])
         await b.close()
     print('\n'.join(problems) or 'Revoir mes erreurs : OK')
     sys.exit(bool(problems))

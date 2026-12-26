@@ -1,6 +1,6 @@
 # 🐼 La Forêt de Mahana
 
-Webapp de révisions pour le CP et le CE2, avec **Mahana la panda**.
+Webapp de révisions du CP au CE2, avec **Mahana la panda**.
 Mobile d'abord, installable (PWA), sans compte, sans pub, sans traqueur.
 
 ## Lancer en local
@@ -12,7 +12,7 @@ python3 -m http.server 8765
 
 ## Contenu
 
-Chaque profil a une **classe** (CP ou CE2), choisie à la création et modifiable dans Options › Modifier.
+Chaque profil a une **classe** (CP, CE1 ou CE2), choisie à la création et modifiable dans Options › Modifier.
 L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par matière, dans des onglets : maths, français, anglais et découvrir.
 
 ### CP (consignes lues par la voix française du jeu : l'enfant ne sait pas encore lire)
@@ -41,6 +41,14 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
 - **La Cour des Copains** (enseignement moral et civique ; programme de 2024) : *Mes émotions* (les reconnaître · d'où elles viennent · les apaiser), *Les règles et mes droits* (les règles de l'école · les adultes de l'école · les dangers · les droits de l'enfant),
   *Mon pays* (le drapeau · reconnaître La Marseillaise à l'oreille). L'intimité, au programme aussi, se parle avec un adulte : elle n'est pas dans le jeu
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
+
+### CE1
+
+L'enfant lit seul, avec des phrases courtes : pas de voix, sauf en anglais. D'après les programmes du cycle 2 : maths et français de 2024, enseignement moral et civique de 2024.
+Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec son premier monde.
+
+- **Le Port des Centaines** (nombres jusqu'à 1 000) : *Cent, dix, un* (plaques, barres et cubes · 17 unités = 1 dizaine et 7 unités · en lettres · place des chiffres · décomposer),
+  *Du plus petit au plus grand* (comparer · ranger 5 nombres · bande des nombres · ligne graduée · encadrer) et *Chacun son rang* (rang dans une course · 30e signe d'un motif · pair ou impair).
 
 ### CE2
 
@@ -144,6 +152,9 @@ js/cp/ballon.js                             Grand Ballon (histoire-géographie C
 js/cp/copains.js                            Cour des Copains (enseignement moral et civique CP) : chapitres, niveaux, questions, airs à reconnaître
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
+js/ce1/mondes.js                            la liste des mondes du CE1, reprise par worlds.js, badges.js et amis.js
+js/ce1/outils.js                            ce que les mondes du CE1 partagent (question à quatre réponses, niveau)
+js/ce1/nombres.js                           Port des Centaines : chapitres, niveaux, questions
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions
@@ -171,6 +182,7 @@ tools/test_etapes.py                        joue les étapes 7 à 9 et prend des
 tools/check_questions.py                    génère et contrôle 300 manches par niveau
 tools/check_anglais.py                      idem pour l'anglais
 tools/check_cp.py                           idem pour le CP (et recalcule les réponses)
+tools/check_ce1.py, ce1/                    idem pour tous les mondes du CE1 : une règle par niveau, dans tools/ce1/<monde>.js
 tools/check_nombres.py                      idem pour les nombres (et refait chaque opération posée)
 tools/check_phrases.py                      idem pour la grammaire (et vérifie les phrases étiquetées)
 tools/check_tables.py                       idem pour les multiplications (et recalcule les réponses)

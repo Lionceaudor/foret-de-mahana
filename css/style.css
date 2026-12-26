@@ -730,7 +730,7 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 
 /* ---------- Niveau CP ---------- */
 /* Choix de la classe */
-.classe-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.classe-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
 .classe { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 16px; background: #f7e8c8; border: 3px solid transparent; }
 .classe b { font-family: 'Baloo 2', sans-serif; font-size: 1.7rem; line-height: 1; color: var(--forest-d); }
 .classe small { color: var(--muted); font-size: 0.85rem; }
@@ -1595,6 +1595,29 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 }
 @media (max-width: 340px) { .releve.cp-cases { font-size: 1.1rem; } .releve th { font-size: 0.88rem; } .releve th[scope='row'] { padding: 0 5px; } .game--donnees .options--cp:not(.options--chiffres) .option { font-size: 1.05rem; } }
 @media (prefers-reduced-motion: reduce) { .baton { transition: none; } }
+
+/* ---------- Le CE1 : ce que ses mondes partagent (chaque monde donne --haut, --fond, --trait et --clair) ---------- */
+.map:is([class*='-ce1']) .node { border-color: var(--trait); box-shadow: 0 5px 0 color-mix(in srgb, var(--trait) 70%, #000); }
+.map:is([class*='-ce1']) .node.is-done { background: var(--clair); }
+.map:is([class*='-ce1']) .chapter { background: #fffaf0; border: 3px solid var(--trait); }
+.map:is([class*='-ce1']) .trail__path path { stroke: var(--chemin, #fff3d0); stroke-width: 18; }
+.game--CE1 .cp-cases b { background: #fff; box-shadow: inset 0 0 0 2px #8ea3b0; }
+.game--CE1 .cp-cases b:not(:empty) { background: #d9f2cf; box-shadow: inset 0 0 0 2px #3f8f3a; }
+.game--CE1 .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
+.game--CE1 .cp-cases b.is-ici::before { content: '?'; }
+.game--CE1 .options--cp:not(.options--chiffres, .options--three) .option { padding: 6px 12px; font-size: 1.35rem; line-height: 1.2; }
+.game--CE1:has(.cp-cases b) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà dans les cases */
+.ce1-carte { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 16px 14px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-size: 1.2rem; line-height: 1.4; text-align: center; }
+.ce1-carte p { margin: 0; } .ce1-grand { font-size: 3.4rem; line-height: 1; }
+
+/* ---------- Le Port des Centaines (nombres CE1) ---------- */
+.map--nombres-ce1, .game--nombres-ce1 { --haut: url(../img/fonds/port-haut.svg); --fond: url(../img/fonds/port.svg); --trait: #1f5f8f; --clair: #d5ecfa; background-color: #a9dcec; }
+.ce1-bande { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; max-width: 340px; margin: 0; padding: 8px 0; list-style: none; border-radius: 12px; background: #fff; box-shadow: var(--shadow); font: 800 1.2rem/1 'Baloo 2', sans-serif; }
+.ce1-bande.cp-cases { gap: 0; } .ce1-bande li { display: grid; place-items: center; height: 48px; } .ce1-bande li + li { border-left: 2px solid #c9d6de; }
+.ce1-bande.cp-cases b { min-width: 0; width: 94%; height: 44px; padding: 0; font-size: 1.2rem; }
+.ce1-motif { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 14px 8px; list-style: none; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font: 800 1.6rem/1.2 'Baloo 2', sans-serif; }
+.ce1-motif li { width: 40px; text-align: center; }
+.ce1-pairs { margin: 0; padding: 14px 18px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font: 800 1.7rem/1.2 'Baloo 2', sans-serif; }
 
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }

@@ -27,6 +27,7 @@ import { LEVELS as GEOGRAPHIE, CHAPTERS as CH_GEOGRAPHIE } from './ce2/geographi
 import { LEVELS as CIVIQUE, CHAPTERS as CH_CIVIQUE } from './ce2/civique.js';
 import { LEVELS as CROISIERE, CHAPTERS as CH_CROISIERE } from './anglais/croisiere.js';
 import { LEVELS as BUS, CHAPTERS as CH_BUS } from './anglais/bus.js';
+import { CE1 } from './ce1/mondes.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
 import { CATALOG } from './mahana.js';
 
@@ -59,6 +60,7 @@ export const WORLDS = [
     levels: BALLON, chapters: CH_BALLON, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'copains-cp', matiere: 'decouvrir', classe: 'CP', emoji: '🤝', name: 'La Cour des Copains', topic: 'Vivre ensemble', color: '#6b4397', open: true, fr: true,
     levels: COPAINS, chapters: CH_COPAINS, lesson: cp.renderLesson, game: cp.renderGame },
+  ...CE1.map((w) => ({ classe: 'CE1', open: true, lesson: cp.renderLesson, game: cp.renderGame, ...w })),
   { id: 'heure', matiere: 'maths', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', matiere: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,
@@ -102,6 +104,7 @@ for (const w of WORLDS.filter((x) => x.open)) {
   w.levels.forEach((l, i) => {
     l.world = w.id;
     l.matiere = w.matiere;
+    l.classe = w.classe;
     if (w.fr) l.fr = true; // consignes lues en français (CP)
     const n = w.levels[i + 1];
     l.next = n && !n.soon && n.chapter === l.chapter ? n : null;

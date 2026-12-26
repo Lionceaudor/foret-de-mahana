@@ -29,7 +29,7 @@ async def essai(b, classe, w, h, **p):
     mondes = await pg.evaluate("async (c) => (await import('./js/worlds.js')).WORLDS.filter((w) => w.classe === c).map((w) => w.id).sort()", classe)
     vus = []
     taille = await pg.eval_on_selector_all('.matiere', 'els => els.map((e) => [e.offsetTop, e.offsetHeight])')
-    matieres = ['maths', 'francais', 'anglais', 'decouvrir']
+    matieres = await pg.evaluate("async (c) => { const { MATIERES, WORLDS } = await import('./js/worlds.js'); return MATIERES.map(([id]) => id).filter((id) => WORLDS.some((w) => w.classe === c && w.matiere === id)); }", classe)
     assert await pg.eval_on_selector_all('.matiere', 'els => els.map((e) => e.dataset.matiere)') == matieres
     for m in matieres:
         await pg.click(f'.matiere[data-matiere={m}]')
@@ -81,7 +81,7 @@ async def suite(b):  # l'onglet du dernier niveau joué
 async def main():
     async with async_playwright() as p:
         b = await getattr(p, NAV).launch()
-        await asyncio.gather(suite(b), change(b), *[essai(b, c, w, h) for c in ('CP', 'CE2') for w, h in ((320, 568), (360, 740), (412, 915))])
+        await asyncio.gather(suite(b), change(b), *[essai(b, c, w, h) for c in ('CP', 'CE1', 'CE2') for w, h in ((320, 568), (360, 740), (412, 915))])
         await b.close()
     print('Accueil : OK', NAV)
 

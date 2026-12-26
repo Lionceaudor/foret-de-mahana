@@ -3,6 +3,7 @@ import { LEVELS as HEURE } from './heure/levels.js';
 import { LEVELS as ANGLAIS, CHAPTERS } from './anglais/levels.js';
 import { LEVELS as MATHS_CP } from './cp/maths.js';
 import { LEVELS as FRANCAIS_CP } from './cp/francais.js';
+import { CE1 } from './ce1/mondes.js';
 import { peluche, two, eyes, mouth, nose, INK } from './dessin.js';
 import { badgesFor } from './badges.js';
 import { totalStars, classeOf } from './store.js';
@@ -10,16 +11,17 @@ import { totalStars, classeOf } from './store.js';
 const playable = (L) => L.filter((l) => !l.soon);
 const done = (p, L) => playable(L).filter((l) => p.levels[l.id]?.stars).length;
 const chaptersDone = (p) => CHAPTERS.filter((c) => ANGLAIS.filter((l) => l.chapter === c.id && !l.soon).every((l) => p.levels[l.id]?.stars)).length;
+const chapitresCE1 = (p) => CE1.flatMap((w) => w.chapters.map((c) => w.levels.filter((l) => l.chapter === c.id))).filter((L) => L.every((l) => p.levels[l.id]?.stars)).length;
 const mondeCP = (p, L, id) => { const l = L.filter((x) => x.world === id); return [done(p, l), l.length, 'niveaux']; }; // x.world : posé par worlds.js
 const parClasse = (p, cp, ce2) => (classeOf(p) === 'CP' ? cp : ce2);
 // progrès vers le déblocage : [valeur, objectif, unité]
 const PROGRESS = {
   bao: (p) => [totalStars(p), 10, '⭐'],
   lani: (p) => [totalStars(p), 25, '⭐'],
-  // Hina et Momo : finir un monde de sa classe (au CP, la Prairie des Nombres et la Cabane des Mots)
-  hina: (p) => (classeOf(p) === 'CP' ? mondeCP(p, MATHS_CP, 'maths-cp') : [done(p, HEURE), playable(HEURE).length, 'niveaux']),
+  // Hina et Momo : finir un monde de sa classe (au CP, la Prairie des Nombres et la Cabane des Mots) ; au CE1, le Port des Centaines, puis 4 chapitres au choix
+  hina: (p) => (classeOf(p) === 'CP' ? mondeCP(p, MATHS_CP, 'maths-cp') : classeOf(p) === 'CE1' ? mondeCP(p, CE1.flatMap((w) => w.levels), 'nombres-ce1') : [done(p, HEURE), playable(HEURE).length, 'niveaux']),
   nalu: (p) => [totalStars(p), 40, '⭐'],
-  momo: (p) => (classeOf(p) === 'CP' ? mondeCP(p, FRANCAIS_CP, 'francais-cp') : [chaptersDone(p), CHAPTERS.length, 'chapitres']),
+  momo: (p) => (classeOf(p) === 'CP' ? mondeCP(p, FRANCAIS_CP, 'francais-cp') : classeOf(p) === 'CE1' ? [chapitresCE1(p), 4, 'chapitres'] : [chaptersDone(p), CHAPTERS.length, 'chapitres']),
   poe: (p) => [p.badges.length, 6, 'badges'],
   vai: (p) => [(p.days || []).length, 7, 'jours'],
   koa: (p) => [totalStars(p), 80, '⭐'],
@@ -50,7 +52,7 @@ export const AMIS = [
         + (m === 'cheer' ? '' : '<path d="M94 126 h12 v9 q0 3 -6 3 q-6 0 -6 -3Z" fill="#fff" stroke="#dccbd0" stroke-width="1.6"/>') + eyes(m, { iris: '#7a4a86' }) + nose(112, '#ef6f95') + mouth(m, 122, 12) }),
   },
   {
-    id: 'hina', name: 'Hina', animal: 'la chouette', sens: '« la lune »', unlock: '🕐 Finir la Clairière du Temps', unlockCP: '🐞 Finir la Prairie des Nombres',
+    id: 'hina', name: 'Hina', animal: 'la chouette', sens: '« la lune »', unlock: '🕐 Finir la Clairière du Temps', unlockCP: '🐞 Finir la Prairie des Nombres', unlockCE1: '⚓ Finir le Port des Centaines',
     fact: "La chouette ne peut pas bouger ses yeux : elle tourne la tête, presque jusque derrière elle !",
     dessin: (k, m) => ({ head: '#a9745a', limb: '#80523f', belly: '#f7e3c8', pad: '#f3a22d',
       back: two((t) => `<path ${t} d="M30 82 C18 50 20 26 28 20 C46 26 66 34 80 46Z" fill="${k('#80523f')}"/>`),
@@ -66,7 +68,7 @@ export const AMIS = [
         + two((t) => `<path ${t} d="M62 126 L38 121 M62 134 L38 136" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`) + eyes(m, { y: 92 }) + nose(113) + mouth(m, 124) }),
   },
   {
-    id: 'momo', name: 'Momo', animal: 'le petit singe des neiges', sens: '« la pêche » en japonais', unlock: '🧭 Finir le Sentier de la Découverte', unlockCP: '🏡 Finir la Cabane des Mots',
+    id: 'momo', name: 'Momo', animal: 'le petit singe des neiges', sens: '« la pêche » en japonais', unlock: '🧭 Finir le Sentier de la Découverte', unlockCP: '🏡 Finir la Cabane des Mots', unlockCE1: '📚 Finir 4 chapitres',
     fact: "Au Japon, les singes des neiges se réchauffent l’hiver dans des bains d’eau chaude.",
     dessin: (k, m) => ({ head: '#cdbfb6', limb: '#b3a298', belly: '#efe4dc', pad: '#f3a396',
       back: two((t) => `<g ${t}><circle cx="24" cy="106" r="19" fill="${k('#f3a396')}"/><circle cx="25" cy="107" r="9" fill="#e08377"/></g>`)
@@ -144,8 +146,8 @@ export const AMIS = [
   },
 ];
 
-// Condition affichée : certaines changent au CP
-export const unlockOf = (p, a) => (classeOf(p) === 'CP' && a.unlockCP) || a.unlock;
+// Condition affichée : certaines changent au CP et au CE1
+export const unlockOf = (p, a) => a[`unlock${classeOf(p)}`] || a.unlock;
 
 export const amiOf = (id) => AMIS.find((a) => a.id === id);
 

@@ -51,6 +51,7 @@ export const HATS = [
   { id: 'aviatrice', name: 'Bonnet d\'aviatrice', monde: 'geographie', box: '34 -36 132 98' },
   { id: 'chouette', name: 'Bonnet chouette', monde: 'donnees', box: '34 -36 132 98' },
   { id: 'garde', name: 'Bonnet de la garde', monde: 'bus', box: '30 -46 140 106' },
+  { id: 'matelot', name: 'Bonnet de matelot', monde: 'nombres-ce1', box: '34 -44 132 104' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -400,6 +401,11 @@ function accessory(id) {
         + [[48, 164, 18], [74, 176, 9], [100, 180, 0], [126, 176, -9], [152, 164, -18]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">
           <path d="M-12 2 Q-12 22 0 28 Q12 22 12 2 Z" fill="#b8733a" stroke="#7a4519" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5 8 Q-6 15 -2 20" fill="none" stroke="#e9b683" stroke-width="3" stroke-linecap="round"/>
           <path d="M-14 4 Q-13 -9 0 -10 Q13 -9 14 4 L8 1 L4 6 L0 1 L-4 6 L-8 1 Z" fill="#8bbf4d" stroke="#54802a" stroke-width="2.5" stroke-linejoin="round"/></g>`).join('');
+    case 'matelot':
+      return `<path d="M36 26 Q30 -16 100 -18 Q170 -16 164 26 Q100 4 36 26 Z" fill="#ffffff" stroke="#8ea0b8" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="100" cy="-24" r="13" fill="#e5484d" stroke="#8f1d25" stroke-width="3"/><path d="M58 -2 Q76 -10 96 -11" fill="none" stroke="#dbe4ee" stroke-width="4" stroke-linecap="round"/>
+        <path d="M42 50 Q38 26 44 20 Q100 0 156 20 Q162 26 158 50 Q100 28 42 50 Z" fill="#2b4f8f" stroke="#1a2f5c" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 40 Q100 19 154 40" fill="none" stroke="#ffffff" stroke-width="3"/>`;
     default:
       return '';
   }
