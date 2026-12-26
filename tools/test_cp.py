@@ -110,7 +110,7 @@ async def main():
         st = await pg.evaluate("JSON.parse(localStorage.getItem('foret-bambou-v1'))")
         if st['version'] != 5 or st['profiles'][0].get('classe') != 'CE2': problems.append(f"migration : {st['version']} {st['profiles'][0].get('classe')}")
         ids = await pg.eval_on_selector_all('[data-world]', 'els => els.map(e => e.dataset.world)')
-        if ids != ['heure', 'nombres', 'tables', 'operations', 'donnees', 'monnaie', 'mesures', 'geometrie', 'conjugaison', 'phrases', 'lecture', 'vocabulaire', 'anglais', 'bus', 'mare']: problems.append(f'mondes affichés au CE2 : {ids}')
+        if ids != ['heure', 'nombres', 'tables', 'operations', 'donnees', 'monnaie', 'mesures', 'geometrie', 'conjugaison', 'phrases', 'lecture', 'vocabulaire', 'anglais', 'bus', 'mare', 'histoire']: problems.append(f'mondes affichés au CE2 : {ids}')
         await shot('50-accueil-ce2')
         # « Modifier » : passer en CP puis revenir en CE2
         await pg.goto(URL + '#/modifier'); await pg.wait_for_timeout(400)
