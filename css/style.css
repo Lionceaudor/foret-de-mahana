@@ -1630,6 +1630,13 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .ce1-schema.cp-cases b { width: 100%; height: 36px; min-height: 0; }
 .game--problemes-ce1 .options--cp.options--one:not(.options--chiffres) .option { font-size: 1.05rem; line-height: 1.15; } .cp-problem:has(+ .ce1-schema) .cp-problem__e { display: none; }
 
+[class*="-ce1"] .options { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); } [class*="-ce1"] .option { min-width: 0; } /* des boutons de même largeur, même avant l'arrivée de la police */
+.map--fractions-ce1, .game--fractions-ce1 { --haut: url(../img/fonds/pizzeria-haut.svg); --fond: url(../img/fonds/pizzeria.svg); --trait: #a8321f; --clair: #ffe2d3; background-color: #fbd9b8; }
+.ce1-pizza { width: min(190px, 100%); height: auto; }
+.options .ce1-pizza { width: auto; height: calc(var(--rep-image) - 16px); } .bubble .ce1-pizza { width: 92px; }
+.ce1-pizzas { display: flex; align-items: center; justify-content: center; gap: 16px; } .ce1-pizzas .ce1-pizza { width: 130px; } .bubble .ce1-pizzas { margin-top: 6px; } .bubble .ce1-pizzas .ce1-pizza { width: 92px; }
+.ce1-fraction .ce2-frac { font-size: 1.8rem; gap: 5px; } .ce1-fraction.cp-cases b { min-width: 58px; height: 48px; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }
