@@ -60,6 +60,7 @@ export const HATS = [
   { id: 'coucou', name: 'Réveil sur la tête', monde: 'temps-ce1', box: '44 -48 112 108' },
   { id: 'panier', name: 'Panier de fruits', monde: 'monnaie-ce1', box: '40 -50 120 110' },
   { id: 'robot', name: 'Casque de robot', monde: 'geometrie-ce1', box: '30 -56 140 110' },
+  { id: 'ruche', name: 'Chapeau ruche', monde: 'sons-ce1', box: '30 -60 140 120' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -449,6 +450,10 @@ function accessory(id) {
     case 'robot':
       return `<path d="M100 -14V-34" stroke="#23466f" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="-38" r="8" fill="#e5484d" stroke="#8f1d25" stroke-width="3"/><rect x="50" y="-14" width="100" height="50" rx="16" fill="#5b95d8" stroke="#23466f" stroke-width="3.5"/>
         <rect x="36" y="4" width="16" height="22" rx="6" fill="#f7a62b" stroke="#23466f" stroke-width="3"/><rect x="148" y="4" width="16" height="22" rx="6" fill="#f7a62b" stroke="#23466f" stroke-width="3"/><rect x="66" y="-2" width="68" height="24" rx="10" fill="#12304f"/><circle cx="84" cy="10" r="6" fill="#7df0c4"/><circle cx="116" cy="10" r="6" fill="#7df0c4"/><path d="M62 -6h20" stroke="#cfe5fa" stroke-width="4" stroke-linecap="round"/>`;
+    case 'ruche':
+      return `<path d="M44 40 Q34 24 50 18 Q44 2 62 -2 Q60 -18 78 -20 Q84 -38 100 -38 Q116 -38 122 -20 Q140 -18 138 -2 Q156 2 150 18 Q166 24 156 40 Q100 22 44 40 Z" fill="#f5b829" stroke="#8a5200" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M50 18 Q100 4 150 18 M62 -2 Q100 -14 138 -2 M78 -20 Q100 -27 122 -20" fill="none" stroke="#8a5200" stroke-width="3" stroke-linecap="round"/><path d="M88 32 Q88 12 100 12 Q112 12 112 32 Q100 29 88 32 Z" fill="#4a2c08"/>
+        <g stroke="#3a2b1c" stroke-width="2"><ellipse cx="146" cy="-28" rx="7" ry="9" fill="#e6f4fb" transform="rotate(20 146 -28)"/><ellipse cx="156" cy="-26" rx="7" ry="9" fill="#e6f4fb" transform="rotate(50 156 -26)"/><ellipse cx="148" cy="-16" rx="12" ry="8" fill="#ffd84d"/><path d="M144 -23v14M151 -23v14" stroke-width="4"/></g>`;
     default:
       return '';
   }
