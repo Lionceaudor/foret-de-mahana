@@ -382,7 +382,7 @@ function codeAuHasard(depart) {
     if (code.length > 2 && code.length < 6 && dedans(depart, code)) return code;
   }
 }
-const terrain = (cellule) => `<div class="cp-terrain">${zeroA(COTE * COTE).map((k) => cellule(Math.floor(k / COTE), k % COTE)).join('')}</div>`;
+export const terrain = (cellule) => `<div class="cp-terrain">${zeroA(COTE * COTE).map((k) => cellule(Math.floor(k / COTE), k % COTE)).join('')}</div>`;
 
 export function deplacement() {
   const depart = [rand(0, COTE - 1), rand(0, COTE - 1)], code = codeAuHasard(depart), fin = String(arrivee(depart, code)), ici = (l, c, x) => String([l, c]) === String(x);

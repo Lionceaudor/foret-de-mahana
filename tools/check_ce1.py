@@ -20,26 +20,27 @@ JOUER = """async (seul) => {
       const R = Array.from({ length: 60 }, () => makeRound(l)); // makeRound ne finit pas s'il n'y a pas 8 questions différentes
       for (const q of R.flat()) {
         n++;
-        const s = O.el(q.stage || ''), bad = (why) => noter(l, why, q), keys = (q.options || []).map((o) => o.key);
+        const s = O.el(q.stage || ''), bad = (why) => noter(l, why, q), options = q.options || [];
+        const keys = q.touch ? [...new Set([...s.querySelectorAll('[data-part]')].map((e) => e.dataset.part))].filter((k) => k !== q.answer) : options.map((o) => o.key);
         if (q.monter) { if (!s.querySelector('[data-i="0"]')) bad('pas de barre'); } else if (q.order) {
           if (!q.pad && q.layout !== 'chiffres' && q.order.some((x) => !keys.includes(x))) bad('réponse absente');
           q.order.forEach((_, i) => { if (!q.hint('', i).html) bad('pas d\\'indice'); });
           const c = [...s.querySelectorAll('.cp-cases b')].sort((x, y) => x.dataset.i - y.dataset.i || 0);
           if (q.layout !== 'etapes' && c.length !== q.order.length) bad('cases');
           c.forEach((x, i) => { x.textContent = q.order[i]; }); // on relit l'écran rempli
-        } else if (q.touch) { if (!s.querySelector(`[data-part="${q.answer}"]`)) bad('rien à toucher'); } else if (q.options) {
+        } else if (q.touch) { if (!s.querySelector(`[data-part="${q.answer}"]`)) bad('rien à toucher'); if (!keys.length || keys.some((k) => !q.hint(k).html)) bad('pas d\\'indice'); } else if (q.options) {
           const justes = q.options.filter((o) => o.correct);
           if (justes.length !== 1 || justes[0].key !== q.answer || keys.length < 2) bad('bonne réponse');
           q.options.forEach((o) => { if (!o.correct && !q.hint(o.key).html) bad('pas d\\'indice'); });
         }
         if (new Set(keys).size !== keys.length) bad('réponse en double');
-        if (new Set((q.options || []).map((o) => o.html)).size !== keys.length) bad('réponses pareilles');
-        const dit = O.texte(O.el([q.goal, q.stage, q.good.html, ...keys.map((k, i) => q.hint(k, q.order ? i % q.order.length : undefined).html), ...(q.options || []).map((o) => o.html)].join(' | ')));
+        if (new Set(options.map((o) => o.html)).size !== options.length) bad('réponses pareilles');
+        const dit = O.texte(O.el([q.goal, q.stage, q.good.html, ...keys.map((k, i) => q.hint(k, q.order ? i % q.order.length : undefined).html), ...options.map((o) => o.html)].join(' | ')));
         const m = dit.match(/.{0,25}(undefined|(?<!\\p{L})(?:NaN|null)(?!\\p{L})|Infinity|\\d\\.\\d|(?<!\\p{L})(?:(?:de|à) les? |(?:de|que|le|la|du|au|je|ne|se) [aeiouéèêœ](?!nze)|une? s )).{0,25}/iu);
         if (m) bad('texte abîmé « ' + m[0] + ' »');
         try { const ok = regle({ q, s, t: O.texte(s), but: O.texte(O.el(q.goal)), rep: q.answer, bon: O.texte(O.el(q.good.html)) }); if (ok !== true) bad('règle' + (ok ? ' ' + ok : '')); } catch (e) { bad(e.message); }
       }
-      const q = R[0][0]; vus.push(`— ${l.id} : ${O.texte(O.el(q.goal))} // ${O.texte(O.el(q.stage || '')).slice(0, 110)} // ${q.answer} // ${O.texte(O.el(q.hint(q.options?.find((o) => !o.correct)?.key ?? '', 0).html))} // ${O.texte(O.el(q.good.html))}`);
+      const q = R[0][0]; vus.push(`— ${l.id} : ${O.texte(O.el(q.goal))} // ${O.texte(O.el(q.stage || '')).slice(0, 110)} // ${q.answer} // ${O.texte(O.el(q.hint((q.touch ? O.el(q.stage).querySelector(`[data-part]:not([data-part="${q.answer}"])`).dataset.part : q.options?.find((o) => !o.correct)?.key) ?? '', 0).html))} // ${O.texte(O.el(q.good.html))}`);
     }
   }
   return [vus, [...pb.values()], n];

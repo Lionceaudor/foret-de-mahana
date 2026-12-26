@@ -59,6 +59,7 @@ export const HATS = [
   { id: 'rainette', name: 'Grenouille sur la tête', monde: 'mesures-ce1', box: '44 -44 112 104' },
   { id: 'coucou', name: 'Réveil sur la tête', monde: 'temps-ce1', box: '44 -48 112 108' },
   { id: 'panier', name: 'Panier de fruits', monde: 'monnaie-ce1', box: '40 -50 120 110' },
+  { id: 'robot', name: 'Casque de robot', monde: 'geometrie-ce1', box: '30 -56 140 110' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -445,6 +446,9 @@ function accessory(id) {
       return `<circle cx="78" cy="0" r="17" fill="#e5484d" stroke="#8f1d25" stroke-width="3"/><circle cx="108" cy="-10" r="18" fill="#f7a62b" stroke="#a5610e" stroke-width="3"/><path d="M122 6 Q150 -4 146 -30 Q154 -28 155 -18 Q156 12 126 18 Z" fill="#ffd84d" stroke="#a5800e" stroke-width="3" stroke-linejoin="round"/>
         <path d="M78 -16 Q80 -26 88 -28 M108 -28 Q106 -36 100 -38" fill="none" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/><path d="M88 -28 Q98 -32 100 -24 Q92 -20 88 -28 Z" fill="#6cb84f" stroke="#2f6e33" stroke-width="2"/>
         <path d="M48 10 Q100 -4 152 10 L144 44 Q100 26 56 44 Z" fill="#c98a4b" stroke="#6b3f1a" stroke-width="3" stroke-linejoin="round"/><path d="M50 21 Q100 7 150 21 M53 32 Q100 17 147 32 M68 8 L72 38 M88 4 L89 33 M112 4 L111 33 M132 8 L128 38" fill="none" stroke="#8a5a2b" stroke-width="2.5"/>`;
+    case 'robot':
+      return `<path d="M100 -14V-34" stroke="#23466f" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="-38" r="8" fill="#e5484d" stroke="#8f1d25" stroke-width="3"/><rect x="50" y="-14" width="100" height="50" rx="16" fill="#5b95d8" stroke="#23466f" stroke-width="3.5"/>
+        <rect x="36" y="4" width="16" height="22" rx="6" fill="#f7a62b" stroke="#23466f" stroke-width="3"/><rect x="148" y="4" width="16" height="22" rx="6" fill="#f7a62b" stroke="#23466f" stroke-width="3"/><rect x="66" y="-2" width="68" height="24" rx="10" fill="#12304f"/><circle cx="84" cy="10" r="6" fill="#7df0c4"/><circle cx="116" cy="10" r="6" fill="#7df0c4"/><path d="M62 -6h20" stroke="#cfe5fa" stroke-width="4" stroke-linecap="round"/>`;
     default:
       return '';
   }

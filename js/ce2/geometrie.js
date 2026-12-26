@@ -31,7 +31,7 @@ function dessinTrait(nom, y) {
   const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) / RAD, d = chemin([a, b], false);
   return [zone(d), ligne(d) + (nom === 'segment' ? bout(a, angle) + bout(b, angle) : '')];
 }
-function traits() {
+export function traits() {
   const nom = pick(Object.keys(TRAITS));
   return {
     say: '', touch: true, answer: nom,
@@ -41,7 +41,7 @@ function traits() {
     hint: (t) => ({ html: `Ça, c'est ${TRAITS[t][0]}. ${TRAITS[t][1]}` }),
   };
 }
-function leMilieu() {
+export function leMilieu() {
   // peu penché : le segment reste long, et les points assez écartés pour le doigt
   const [a, b] = cadrer([[0, 0], [1, 0]], 300, 200, 34, rand(-25, 25)), sur = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const places = [[rand(20, 30) / 100, 0], [0.5, 1], [rand(70, 80) / 100, 0]];
@@ -94,14 +94,14 @@ function nommer() {
 }
 
 // Toucher un côté, un sommet, une diagonale ou un angle
-const MOTS = {
+export const MOTS = {
   'côté': ['un côté', 'Un <b>côté</b> est un trait du bord de la figure.'],
   sommet: ['un sommet', 'Un <b>sommet</b> est un coin, là où deux côtés se rencontrent.'],
   diagonale: ['une diagonale', 'Une <b>diagonale</b> passe à l\'intérieur et relie deux sommets en face l\'un de l\'autre.'],
   angle: ['un angle', 'Un <b>angle</b> est l\'ouverture entre deux côtés.'],
 };
-function vocabulaire() {
-  const avecAngles = Math.random() < 0.4, mot = pick(avecAngles ? ['angle', 'angle', 'sommet', 'côté'] : ['diagonale', 'diagonale', 'sommet', 'côté']);
+export function vocabulaire(avecAngles = Math.random() < 0.4) {
+  const mot = pick(avecAngles ? ['angle', 'angle', 'sommet', 'côté'] : ['diagonale', 'diagonale', 'sommet', 'côté']);
   const pts = cadrer(figure(avecAngles ? pick(['triangle', 'quadrilatère']) : 'quadrilatère')), n = pts.length;
   const seg = (a, b) => { const d = chemin([a, b], false); return zone(d) + ligne(d); };
   const secteur = (i) => { const voisins = [pts[(i + n - 1) % n], pts[(i + 1) % n]], r = n1(Math.min(48, ...voisins.map((p) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]) * 0.42))); // sans toucher l'angle d'à côté
@@ -131,14 +131,17 @@ const EQUERRE = 'M0 0H92L0 -70ZM14 -14V-42L52 -14Z';
 const equerre = (s, tour, attente) => `<g class="geo-equerre" style="--attente:${attente};--pose:translate(${n1(s[0])}px,${n1(s[1])}px) rotate(${tour}deg)"><path fill-rule="evenodd" d="${EQUERRE}"/></g>`;
 const deuxTraits = (s, r, tour, a) => ligne(`M${xy(polaire(r, tour, s))}L${xy(s)}L${xy(polaire(r, tour - a, s))}`);
 
-function angleDroit() {
+export function angleDroit() {
   const sorte = shuffle(['droit', 'aigu', 'obtus', pick(['aigu', 'obtus'])]);
   const vus = {};
   return {
     say: '', layout: 'pics', stage: '', answer: 'droit',
     goal: 'Quel angle est droit ?', variante: Math.random(),
     options: sorte.map((t) => {
-      const tour = rand(0, 359), a = rand(...ANGLES[t]), pts = [polaire(1, tour), [0, 0], polaire(1, tour - a)];
+      let tour, a;
+      do { tour = rand(0, 359); a = rand(...ANGLES[t]); } while (vus[[t, tour, a]]); // jamais deux fois le même angle
+      vus[[t, tour, a]] = true;
+      const pts = [polaire(1, tour), [0, 0], polaire(1, tour - a)];
       // centré dans son cadre, sans changer sa taille
       const R = 44, X = pts.map((p) => p[0] * R), Y = pts.map((p) => p[1] * R);
       const s = [60 - (Math.max(...X) + Math.min(...X)) / 2, 45 - (Math.max(...Y) + Math.min(...Y)) / 2];
@@ -149,7 +152,7 @@ function angleDroit() {
     hint: (k) => ({ html: `Regarde l'équerre : cet angle est plus ${/aigu/.test(k) ? 'serré' : 'ouvert'} qu'elle. Cherche celui où elle rentre pile.` }),
   };
 }
-function sorteAngle() {
+export function sorteAngle() {
   const nom = pick(Object.keys(ANGLES)), tour = rand(0, 359), s = [190, 105];
   return {
     say: '', layout: 'three', answer: nom,
@@ -165,7 +168,7 @@ const A_COMPTER = [
   () => { const b = rand(50, 65) / 100; return [[0, 0], [1, 0], [b, 0.6], [0, 0.6]]; }, // deux angles droits, à côté
   () => [[0, 0], [1, 0], [1, 0.55], [0.5, 0.55 + rand(20, 30) / 100], [0, 0.55]], // une maison
 ];
-function compterDroits() {
+export function compterDroits() {
   const pts = cadrer(pick(A_COMPTER)()), n = pts.filter((_, i) => droit(angleEn(pts, i))).length;
   return {
     say: '', layout: 'quatre', answer: String(n),
@@ -179,7 +182,7 @@ function compterDroits() {
 
 // ---------- Les figures ----------
 
-const PORTRAIT = {
+export const PORTRAIT = {
   'carré': '4 côtés égaux et 4 angles droits', rectangle: '4 angles droits, 2 côtés longs et 2 côtés courts',
   losange: '4 côtés égaux, mais pas d\'angle droit', triangle: '3 côtés',
 };
@@ -196,7 +199,7 @@ function reconnaitre() {
       : `Regarde bien les côtés et les angles. Un ${k}, c'est ${PORTRAIT[k]}.` }),
   };
 }
-function triangleRectangle() {
+export function triangleRectangle() {
   const sorte = shuffle(['rectangle', 'a', 'b', 'c']);
   return {
     say: '', layout: 'pics', stage: '', answer: 'rectangle', variante: Math.random(),
@@ -211,7 +214,7 @@ const CODES = {
   droit: ['un angle droit', 'Le petit carré veut dire : <b>angle droit</b>.'],
   egal: ['des côtés de même longueur', 'Les côtés qui ont les mêmes petits traits ont la <b>même longueur</b>.'],
 };
-function lireCode() {
+export function lireCode() {
   const code = pick(['droit', 'egal']), nom = pick(code === 'droit' ? ['rectangle', 'carré'] : ['rectangle', 'carré', 'losange']), pts = cadrer(figure(nom));
   return {
     say: '', layout: 'one', answer: code,
@@ -228,7 +231,7 @@ const EGAUX = { // pour chaque côté, son nombre de petits traits (0 : rien)
   'cerf-volant': [() => [[0, 0], [0.5, -0.45], [1.6, 0], [0.5, 0.45]], [1, 2, 2, 1]],
   isocele: [() => [[0, 0], [0.4, 1.1], [-0.4, 1.1]], [1, 0, 1]],
 };
-function memeLongueur() {
+export function memeLongueur() {
   const [f, traits] = EGAUX[pick(Object.keys(EGAUX))], pts = cadrer(f()), n = pts.length;
   const rouge = pick(traits.flatMap((t, i) => (t ? [i] : []))), bon = traits.findIndex((t, i) => i !== rouge && t === traits[rouge]);
   const cote = (i) => chemin([pts[i], pts[(i + 1) % n]], false);
@@ -256,8 +259,8 @@ for (const [x, y] of POINTS) {
   }
 }
 const PAS = 48, place = ([x, y]) => [24 + x * PAS, 24 + y * PAS];
-function sommetManquant() {
-  const nom = pick(Object.keys(SUR_POINTS)), f = pick(SUR_POINTS[nom]), k = rand(0, 3);
+export function sommetManquant(noms = Object.keys(SUR_POINTS)) {
+  const nom = pick(noms), f = pick(SUR_POINTS[nom]), k = rand(0, 3);
   const [a, b, c, manque] = [0, 1, 2, 3].map((i) => f[(i + k) % 4]), trois = [a, b, c];
   return {
     say: '', touch: true, answer: manque.join(),
@@ -271,7 +274,7 @@ function sommetManquant() {
   };
 }
 
-const CERCLE = {
+export const CERCLE = {
   centre: ['le centre', 'Le <b>centre</b> est le point au milieu du cercle.'],
   rayon: ['le rayon', 'Le <b>rayon</b> va du centre jusqu\'au cercle.'],
   'diamètre': ['le diamètre', 'Le <b>diamètre</b> traverse le cercle en passant par le centre.'],
@@ -324,7 +327,7 @@ export const DEVINETTES = [
   ['Je suis le point à égale distance des deux bouts d\'un segment.', 'milieu', ['sommet', 'angle', 'côté'], 'Je suis juste entre les deux bouts.'],
   ['Je suis le coin où deux côtés se rencontrent.', 'sommet', ['milieu', 'centre', 'diagonale'], 'Un triangle en a 3, un carré en a 4.'],
 ];
-const quiSuisJe = (jeu) => () => {
+export const quiSuisJe = (jeu) => () => {
   const [texteD, bon, pieges, indice] = pick(jeu);
   return {
     say: '', answer: bon, layout: 'mots',
@@ -363,8 +366,8 @@ export const VRAI_FAUX = [
   ['Un cylindre a 6 faces plates.', false, 'Il a 2 disques, et une surface courbe qui roule.'],
   ['Un triangle a 3 côtés et 3 sommets.', true, 'Chaque sommet est au bout de deux côtés.'],
 ];
-function vraiFaux(pioche = []) {
-  const [phrase, vrai, pourquoi, nom] = tire(pioche, VRAI_FAUX), pts = nom && cadrer(figure(nom), 260, 140, 14);
+export const vraiFaux = (jeu) => (pioche = []) => {
+  const [phrase, vrai, pourquoi, nom] = tire(pioche, jeu), pts = nom && cadrer(figure(nom), 260, 140, 14);
   return {
     say: '', layout: 'two', answer: vrai ? 'Vrai' : 'Faux',
     goal: 'Vrai ou faux ?',
@@ -374,19 +377,19 @@ function vraiFaux(pioche = []) {
     good: { html: `C'est <b>${vrai ? 'vrai' : 'faux'}</b>. ${pourquoi}` },
     hint: () => ({ html: pourquoi }),
   };
-}
+};
 // Une question de chaque sorte, avant de reprendre
 const grandMelange = (pioche = []) => tire(pioche, [vocabulaire, sorteAngle, compterDroits, reconnaitre, memeLongueur, sommetManquant, cercle, rayonDiametre,
-  Y.axe, Y.combien, Y.moitie, Y.completer(true), V.parties, V.compter, V.faces, V.patron, vraiFaux])();
+  Y.axe, Y.combien, Y.moitie, Y.completer(true), V.parties, V.compter, V.faces, V.patron, vraiFaux(VRAI_FAUX)])();
 
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({ id: `ce2-ge-${id}`, chapter, emoji, title, subtitle, make, intro, example });
 const fiche = (...lignes) => `<div class="ce2-fiche">${lignes.map((x) => `<span>${x}</span>`).join('')}</div>`;
 const modele = (nom) => cadrer(FIGURES[nom](), 120, 90, 9, 0);
-const vignettes = (...L) => `<div class="cp-examples">${L.map(([corps, nom]) => `<span><svg class="geo-mini" viewBox="0 0 120 90" aria-hidden="true">${corps}</svg><b>${nom}</b></span>`).join('')}</div>`;
-const figureCodee = (nom) => { const pts = modele(nom); return ligne(chemin(pts), 'geo-plein') + codesDroits(pts) + (nom === 'triangle rectangle' ? '' : codesCotes(nom, pts)); };
-const exempleAngle = (a) => deuxTraits([a > 90 ? 62 : 34, 74], 56, 0, a);
+export const vignettes = (...L) => `<div class="cp-examples">${L.map(([corps, nom]) => `<span><svg class="geo-mini" viewBox="0 0 120 90" aria-hidden="true">${corps}</svg><b>${nom}</b></span>`).join('')}</div>`;
+export const figureCodee = (nom) => { const pts = modele(nom); return ligne(chemin(pts), 'geo-plein') + codesDroits(pts) + (nom === 'triangle rectangle' ? '' : codesCotes(nom, pts)); };
+export const exempleAngle = (a) => deuxTraits([a > 90 ? 62 : 34, 74], 56, 0, a);
 
 export const LEVELS = [
   L('traits', 'polygones', '✏️', 'Point, droite, segment', 'et milieu d\'un segment', parmi(traits, leMilieu),
@@ -396,7 +399,7 @@ export const LEVELS = [
     'Un <b>polygone</b> est une figure <b>fermée</b>, et tous ses côtés sont <b>droits</b>. Un rond n\'est pas un polygone !', vignettes([ligne(chemin(modele('losange')), 'geo-plein'), 'polygone'], [PAS_POLYGONES.rond[0](), 'pas un polygone'])),
   L('nommer', 'polygones', '🔢', 'Compter les côtés', 'triangle, quadrilatère, pentagone, hexagone', nommer,
     'Le nom d\'un polygone dépend de son nombre de côtés. Compte-les en faisant le tour !', fiche(LISTE_COTES)),
-  L('mots', 'polygones', '👆', 'Les mots de la figure', 'côté, sommet, angle, diagonale', vocabulaire,
+  L('mots', 'polygones', '👆', 'Les mots de la figure', 'côté, sommet, angle, diagonale', () => vocabulaire(),
     'Chaque partie d\'une figure a son nom. Tu vas la <b>toucher</b> avec ton doigt sur le dessin.', fiche(...Object.values(MOTS).map(([, d]) => d))),
 
   L('droit', 'angles', '📐', 'L\'angle droit', 'avec l\'équerre', angleDroit,
@@ -412,7 +415,7 @@ export const LEVELS = [
     'Un <b>triangle rectangle</b> a un <b>angle droit</b>. Il peut être penché : cherche le coin qui va avec l\'équerre.', vignettes([figureCodee('triangle rectangle'), 'triangle rectangle'])),
   L('codes', 'figures', '🔴', 'Les petits codes', 'angle droit et côtés égaux', parmi(lireCode, memeLongueur),
     'Sur un plan, un <b>petit carré</b> veut dire « angle droit ». Les côtés avec les <b>mêmes petits traits</b> ont la même longueur.', vignettes([figureCodee('rectangle'), 'rectangle codé'])),
-  L('sommet', 'figures', '📌', 'Le sommet qui manque', 'finir la figure sur les points', sommetManquant,
+  L('sommet', 'figures', '📌', 'Le sommet qui manque', 'finir la figure sur les points', () => sommetManquant(),
     'Trois sommets sont déjà placés. <b>Touche le point</b> où il faut mettre le quatrième. Attention, la figure peut être penchée !'),
   L('cercle', 'figures', '⭕', 'Le cercle', 'centre, rayon et diamètre', cercle,
     'Le <b>centre</b> est au milieu du cercle. Tu vas <b>toucher</b> chaque partie sur le dessin.', fiche(...Object.values(CERCLE).map(([, d]) => d))),
@@ -445,7 +448,7 @@ export const LEVELS = [
   L('devinettes-solides', 'solides', '🕵️', 'Quel solide suis-je ?', 'les devinettes des castors', quiSuisJe(V.DEVINETTES),
     'Les castors ont caché un solide. Lis bien l\'indice pour le retrouver !'),
 
-  L('vrai-faux', 'chantier', '⚖️', 'Vrai ou faux ?', 'lire et vérifier', vraiFaux,
+  L('vrai-faux', 'chantier', '⚖️', 'Vrai ou faux ?', 'lire et vérifier', vraiFaux(VRAI_FAUX),
     'Lis la phrase, regarde le dessin, et vérifie avant de répondre.'),
   L('melange', 'chantier', '🏆', 'Le grand mélange', 'tout le Chantier des Castors', grandMelange,
     'Le village des castors est presque fini. Il faut un peu de tout pour le terminer !'),

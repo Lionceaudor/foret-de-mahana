@@ -6,7 +6,7 @@ import { chemin, dessin, ligne, milieu, n1, partie, texte, tire, touche, uneOpti
 const [W, H] = [300, 210];
 export const NOMS = ['cube', 'pavé', 'pyramide', 'boule', 'cylindre', 'cône'];
 const le = (nom) => (/^(boule|pyramide)$/.test(nom) ? 'la ' : 'le ') + nom;
-const un = (nom) => (/^(boule|pyramide)$/.test(nom) ? 'une ' : 'un ') + nom;
+export const un = (nom) => (/^(boule|pyramide)$/.test(nom) ? 'une ' : 'un ') + nom;
 
 // ---------- Les dessins ----------
 
@@ -39,7 +39,7 @@ const images = (noms, bon) => shuffle(noms).map((k) => uneOption(k, mini(k), k =
 
 // ---------- Les nommer ----------
 
-const INDICES = {
+export const INDICES = {
   cube: 'toutes ses faces sont des carrés, comme un dé', 'pavé': 'il ressemble à une boîte à chaussures', pyramide: 'elle a une pointe et des faces en triangle',
   boule: 'elle est toute ronde, comme un ballon', cylindre: 'il ressemble à une boîte de conserve', 'cône': 'il a une pointe, et un disque en dessous',
 };
@@ -52,7 +52,7 @@ export function nommer() {
     stage: dessin(W, H, solide(nom)),
     options: choix(nom, trois(nom)),
     good: { html: `C'est <b>${un(nom)}</b> : ${INDICES[nom]}.` },
-    hint: (k) => ({ html: `Pense à ${le(k)} : ${INDICES[k]}. Pas ici !` }),
+    hint: (k) => ({ html: `Pense ${`à ${le(k)}`.replace('à le ', 'au ')} : ${INDICES[k]}. Pas ici !` }),
   };
 }
 export function trouver() {
@@ -108,7 +108,7 @@ export function compter(pioche = []) {
 // Un cube a aussi 6 faces « rectangles » : les deux ne sont jamais proposés ensemble pour lui
 const FACES = { cube: '6 carrés', 'pavé': '6 rectangles', pyramide: '1 carré et 4 triangles', cylindre: '2 disques et une surface courbe', 'cône': '1 disque et une surface courbe' };
 const CHERCHE = { cube: 'a 6 faces carrées', 'pavé': 'a 6 faces rectangles', pyramide: 'a des faces en triangle', cylindre: 'a 2 faces en disque', 'cône': 'a une seule face en disque', boule: 'n\'a aucune face plate' };
-const sansPiege = (nom, noms) => noms.filter((n) => n !== nom && !(/^(cube|pavé)$/.test(n) && /^(cube|pavé)$/.test(nom)));
+export const sansPiege = (nom, noms) => noms.filter((n) => n !== nom && !(/^(cube|pavé)$/.test(n) && /^(cube|pavé)$/.test(nom)));
 export function faces(pioche = []) {
   const [nom, image] = tire(pioche, [...Object.keys(FACES).map((n) => [n, false]), ...NOMS.map((n) => [n, true])]);
   const pieges = shuffle(sansPiege(nom, Object.keys(image ? CHERCHE : FACES)));
