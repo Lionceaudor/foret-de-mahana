@@ -61,6 +61,7 @@ export const HATS = [
   { id: 'panier', name: 'Panier de fruits', monde: 'monnaie-ce1', box: '40 -50 120 110' },
   { id: 'robot', name: 'Casque de robot', monde: 'geometrie-ce1', box: '30 -56 140 110' },
   { id: 'ruche', name: 'Chapeau ruche', monde: 'sons-ce1', box: '30 -60 140 120' },
+  { id: 'plume', name: 'Encrier et plume', monde: 'grammaire-ce1', box: '30 -60 140 120' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -454,6 +455,9 @@ function accessory(id) {
       return `<path d="M44 40 Q34 24 50 18 Q44 2 62 -2 Q60 -18 78 -20 Q84 -38 100 -38 Q116 -38 122 -20 Q140 -18 138 -2 Q156 2 150 18 Q166 24 156 40 Q100 22 44 40 Z" fill="#f5b829" stroke="#8a5200" stroke-width="3" stroke-linejoin="round"/>
         <path d="M50 18 Q100 4 150 18 M62 -2 Q100 -14 138 -2 M78 -20 Q100 -27 122 -20" fill="none" stroke="#8a5200" stroke-width="3" stroke-linecap="round"/><path d="M88 32 Q88 12 100 12 Q112 12 112 32 Q100 29 88 32 Z" fill="#4a2c08"/>
         <g stroke="#3a2b1c" stroke-width="2"><ellipse cx="146" cy="-28" rx="7" ry="9" fill="#e6f4fb" transform="rotate(20 146 -28)"/><ellipse cx="156" cy="-26" rx="7" ry="9" fill="#e6f4fb" transform="rotate(50 156 -26)"/><ellipse cx="148" cy="-16" rx="12" ry="8" fill="#ffd84d"/><path d="M144 -23v14M151 -23v14" stroke-width="4"/></g>`;
+    case 'plume':
+      return `<path d="M118 18 Q112 -34 158 -54 Q166 -20 128 20 Z" fill="#8fd0f2" stroke="#1f5f86" stroke-width="3" stroke-linejoin="round"/><path d="M121 20 Q130 -18 152 -44" fill="none" stroke="#1f5f86" stroke-width="3" stroke-linecap="round"/><path d="M128 -8l14-4M133 -20l13-5" stroke="#1f5f86" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="82" y="-6" width="36" height="14" rx="5" fill="#e8b04a" stroke="#6b4312" stroke-width="3"/><path d="M70 40 Q62 8 86 8 H114 Q138 8 130 40 Q100 28 70 40 Z" fill="#2f4f86" stroke="#162a4c" stroke-width="3" stroke-linejoin="round"/><path d="M78 30 Q74 16 86 15" fill="none" stroke="#a9c6f0" stroke-width="5" stroke-linecap="round"/>`;
     default:
       return '';
   }

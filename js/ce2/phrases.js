@@ -28,18 +28,18 @@ export const ORDRE = [
 ];
 
 // data-s : sans elle, deux phrases de même longueur passeraient pour la même question (makeRound)
-function ranger() {
-  const s = pick(ORDRE), order = s.split(' ');
+export const ranger = (jeu) => () => {
+  const s = pick(jeu), order = s.split(' ');
   return Q({
     goal: 'Range les mots pour faire la phrase.',
-    stage: `<div class="cp-cases cp-cases--mots" aria-live="polite" data-s="${ORDRE.indexOf(s)}">${order.map(() => '<b></b>').join('')}</div>`,
+    stage: `<div class="cp-cases cp-cases--mots" aria-live="polite" data-s="${jeu.indexOf(s)}">${order.map(() => '<b></b>').join('')}</div>`,
     layout: 'tiles', order,
     options: shuffle(order).map((k) => ({ key: k, html: word(k) })),
     answer: s,
     good: `<b>${s}</b>`,
     hint: (k, i) => (i ? `Relis le début : « <b>${order.slice(0, i).join(' ')}</b>… » Quel mot vient après ?` : 'Le premier mot a une <b>majuscule</b>.'),
   });
-}
+};
 
 export const PHRASES = {
   '.': ['Le train part à huit heures', 'Mon chat dort sur le canapé', 'Ce soir, nous mangeons de la soupe', 'Papa écrit une carte à mamie', 'En hiver, les marmottes dorment', 'Léa range ses livres', 'Tom ne prend pas le bus', 'La forêt est loin du village'],
@@ -51,9 +51,9 @@ const POINT = {
   '?': ['point d\'interrogation', 'Cette phrase <b>pose une question</b> : on attend une réponse.'],
   '!': ['point d\'exclamation', 'Cette phrase montre une <b>émotion forte</b> : la joie, la surprise, la peur…'],
 };
-const finir = (s, p) => s + (p === '.' ? '.' : `\u00a0${p}`);
+export const finir = (s, p) => s + (p === '.' ? '.' : `\u00a0${p}`);
 
-function quelPoint() {
+export function quelPoint() {
   const p = pick(Object.keys(PHRASES)), s = pick(PHRASES[p]);
   return Q({
     goal: 'Quel point va à la fin ?',
@@ -73,7 +73,7 @@ const TYPES = {
   impérative: ['donner un ordre', 'On demande à quelqu\'un de <b>faire</b> quelque chose. Et on ne voit pas de sujet, comme « tu » ou « vous » !'],
 };
 
-function quelType() {
+export function quelType() {
   const t = pick(Object.keys(TYPES));
   const s = t === 'impérative' ? pick(ORDRES) : t === 'déclarative' ? finir(pick(PHRASES['.']), '.') : finir(pick(PHRASES['?']), '?');
   return Q({
@@ -94,7 +94,7 @@ const AFFIRMER = [
   ['Les oiseaux', 'volent', 'très haut'], ['', 'marche', 'dans les flaques'], ['Elle', 'habite', 'à Paris'], ['Vous', 'écoutez', 'la consigne'],
 ];
 
-function negation() {
+export function negation() {
   const [s, v, c] = pick(AFFIRMER);
   const dire = (...mots) => `${cap(mots.filter(Boolean).join(' '))}.`;
   const ne = /^[aeiouéèêh]/.test(v) ? `n'${v}` : `ne ${v}`;
@@ -199,14 +199,14 @@ export const BANQUE = [
 const seul = (m) => (m.c === 'N' ? m.t : m.t[0].toLowerCase() + m.t.slice(1));
 const texte = (g) => g.map((m) => m.t + (m.fin || '')).join(' ');
 const montrer = (s, ici, html_) => html(`${s.map((g) => g.map((m) => (m === ici ? html_ : m.t) + (m.fin || '')).join(' ')).join(' ')}.`);
-const avec = (c) => BANQUE.filter((s) => s.flat().some((m) => m.c === c));
+const avec = (c, jeu = BANQUE) => jeu.filter((s) => s.flat().some((m) => m.c === c));
 const mot = (s, c) => pick(s.flat().filter((m) => m.c === c));
 const estNom = (c) => c === 'n' || c === 'N';
 const autre = (c, d) => c && c !== d && !(estNom(c) && estNom(d)); // un nom propre est aussi un nom
 const un = (c) => `un ${NATURES[c][0]}`;
 
-const trouver = (c) => () => {
-  const s = pick(avec(c)), ok = mot(s, c);
+export const trouver = (c, jeu) => () => {
+  const s = pick(avec(c, jeu)), ok = mot(s, c);
   const wrong = new Map(shuffle(s.flat().filter((m) => autre(m.c, c))).map((m) => [seul(m), m.c]));
   return Q({
     goal: `Quel mot est <b>${un(c)}</b> ?`,
@@ -219,9 +219,10 @@ const trouver = (c) => () => {
   });
 };
 
-const completer = (c) => () => {
-  const s = pick(avec(c).filter((x) => x[0][0].c !== c)), ici = mot(s, c), ok = ici.t;
-  const wrong = shuffle(Object.keys(NATURES).filter((x) => autre(x, c) && x !== 'N')).slice(0, 3).map((x) => [seul(mot(pick(avec(x)), x)), x]);
+// cs : les natures déjà apprises
+export const completer = (c, jeu, cs = Object.keys(NATURES)) => () => {
+  const s = pick(avec(c, jeu).filter((x) => x[0][0].c !== c)), ici = mot(s, c), ok = ici.t;
+  const wrong = shuffle(cs.filter((x) => autre(x, c) && x !== 'N')).slice(0, 3).map((x) => [seul(mot(pick(avec(x)), x)), x]);
   return Q({
     goal: `Complète avec <b>${un(c)}</b>.`,
     stage: montrer(s, ici, BLANK),
@@ -233,8 +234,8 @@ const completer = (c) => () => {
   });
 };
 
-function communOuPropre() {
-  const c = pick(['n', 'N']), s = pick(avec(c)), ici = mot(s, c);
+export function communOuPropre(jeu) {
+  const c = pick(['n', 'N']), s = pick(avec(c, jeu)), ici = mot(s, c);
   return Q({
     goal: 'Nom commun ou nom propre ?',
     stage: montrer(s, ici, `<u>${ici.t}</u>`),
@@ -252,7 +253,7 @@ const NOMS = [
   ['chaise', 'chaises', 'f'], ['lapin', 'lapins', 'm'], ['fleur', 'fleurs', 'f'], ['gâteau', 'gâteaux', 'm'], ['voiture', 'voitures', 'f'],
 ];
 
-function bonDeterminant() {
+export function bonDeterminant() {
   const [sing, plur, genre] = pick(NOMS), g = Math.random() < 0.4 ? 'p' : genre, nom = g === 'p' ? plur : sing;
   const ok = pick(DETS[g]), [x, y] = Object.keys(DETS).filter((k) => k !== g);
   return Q({
@@ -292,9 +293,9 @@ function enMent() {
   });
 }
 
-function nature() {
-  const c = pick(Object.keys(NATURES)), s = pick(avec(c)), ici = mot(s, c);
-  const choices = [c, ...shuffle(Object.keys(NATURES).filter((k) => k !== c)).slice(0, 3)];
+export function nature(jeu, cs = Object.keys(NATURES)) {
+  const c = pick(cs), s = pick(avec(c, jeu)), ici = mot(s, c);
+  const choices = [c, ...shuffle(cs.filter((k) => k !== c)).slice(0, 3)];
   return Q({
     goal: 'Quelle est la <b>nature</b> du mot souligné ?',
     stage: montrer(s, ici, `<u>${ici.t}</u>`),
@@ -311,7 +312,7 @@ function nature() {
 const rangVerbe = (s) => s.findIndex((g) => g[0].c === 'v'); // le sujet est toujours juste avant
 const groupe = (g) => [seul(g[0]), ...g.slice(1).map((m) => m.t)].join(' ');
 
-function trouverSujet() {
+export function trouverSujet() {
   const s = pick(BANQUE), v = rangVerbe(s), ok = groupe(s[v - 1]), verbe = s[v][0].t;
   return Q({
     goal: `Quel est le <b>sujet</b> du verbe « ${verbe} » ?`,
@@ -331,7 +332,7 @@ const FONCTIONS = {
   complément: 'Est-ce que ce groupe fait l\'action, ou est-ce qu\'il ajoute une information : quoi, où, quand ?',
 };
 
-function fonction() {
+export function fonction() {
   const f = pick(Object.keys(FONCTIONS));
   const role = (s, i) => (i === rangVerbe(s) ? 'verbe' : i === rangVerbe(s) - 1 ? 'sujet' : 'complément');
   // un adverbe seul, c'est déjà une nature : on ne demande pas en plus sa fonction
@@ -359,8 +360,8 @@ const ACTIONS = [
   ['voir', 'un écureuil'], ['prendre', 'un gâteau'], ['être', 'sous le grand arbre'], ['avoir', 'très faim'], ['vouloir', 'une glace'], ['aller', 'dans la forêt'],
 ];
 
-function accorder() {
-  const [sing, plur, il] = pick(SUJETS), [inf, suite] = pick(ACTIONS), n = pick([2, 5]);
+export const accorder = (actions) => () => {
+  const [sing, plur, il] = pick(SUJETS), [inf, suite] = pick(actions), n = pick([2, 5]);
   const sujet = n === 2 ? sing : plur, ok = form(inf, 'present', n), pronom = n === 2 ? il : `${il}s`;
   return Q({
     goal: `Accorde le verbe <b>${inf}</b> avec son sujet.`,
@@ -371,7 +372,7 @@ function accorder() {
     good: `<b>${sujet} ${ok} ${suite}.</b>`,
     hint: () => `Le sujet, c'est <b>${sujet}</b>. On peut dire <b>${pronom}</b>. ${n === 5 ? 'Avec ils ou elles, le verbe finit par <b>-nt</b>.' : 'Avec il ou elle, il n\'y a pas de <b>-nt</b> à la fin du verbe.'}`,
   });
-}
+};
 
 // ---------- Niveaux ----------
 
@@ -385,7 +386,7 @@ const lecon = (paire) => {
 };
 
 export const LEVELS = [
-  L('ordre', 'phrase', '🧩', 'La phrase en désordre', 'remettre les mots à leur place', ranger,
+  L('ordre', 'phrase', '🧩', 'La phrase en désordre', 'remettre les mots à leur place', ranger(ORDRE),
     'Une phrase a un <b>sens</b>. Elle commence par une <b>majuscule</b> et finit par un <b>point</b>.<br>Touche les mots dans l\'ordre !'),
   L('point', 'phrase', '❓', 'Quel point à la fin\u00a0?', '. ou ? ou !', quelPoint,
     'Le <b>point</b> finit une phrase qui raconte. Le <b>point d\'interrogation</b> finit une question. Le <b>point d\'exclamation</b> montre la joie, la surprise ou la peur.',
@@ -412,7 +413,7 @@ export const LEVELS = [
   L('adverbe', 'nature', '⏳', 'L\'adverbe', 'vite, demain, doucement…', melange(trouver('r'), completer('r'), enMent),
     `${NATURES.r[1]}<br>Beaucoup d'adverbes finissent par <b>-ment</b>.`,
     html('Je cours <u>vite</u>.<br>Nous courons <u>vite</u>.')),
-  L('tri', 'nature', '🧺', 'Le grand tri', 'quelle est sa nature ?', nature,
+  L('tri', 'nature', '🧺', 'Le grand tri', 'quelle est sa nature ?', () => nature(),
     'La <b>nature</b> d\'un mot, c\'est sa famille : nom, déterminant, adjectif, verbe, pronom ou adverbe. À toi de trier !',
     fiche(...[['d', 'le, une, mes'], ['n', 'chat, école'], ['N', 'Léa, Paris'], ['a', 'petit, rouge'], ['v', 'dort, jouons'], ['p', 'je, elle, nous'], ['r', 'vite, demain']].map(([c, m]) => [`<b>${NATURES[c][0]}</b>`, m]))),
 
@@ -422,7 +423,7 @@ export const LEVELS = [
   L('fonction', 'accord', '🔎', 'Sujet, verbe, complément', 'le rôle de chaque groupe', fonction,
     'Dans la phrase, chaque groupe a un rôle. Le <b>sujet</b> fait l\'action, le <b>verbe</b> dit l\'action, et le <b>complément</b> ajoute une information.',
     fiche(['<b>sujet</b>', 'Le chat'], ['<b>verbe</b>', 'mange'], ['<b>complément</b>', 'une souris'])),
-  L('accord', 'accord', '👯', 'Accorder le verbe', 'le chat joue, les chats jouent', accorder,
+  L('accord', 'accord', '👯', 'Accorder le verbe', 'le chat joue, les chats jouent', accorder(ACTIONS),
     'Le verbe s\'accorde avec son <b>sujet</b>. S\'il y en a <b>plusieurs</b>, le verbe finit par <b>-nt</b>, même si on ne l\'entend pas toujours !',
     html('Le chat jou<u>e</u>.<br>Les chats jou<u>ent</u>.')),
 
@@ -438,7 +439,7 @@ export const LEVELS = [
   L('pluriel-al', 'accords', '🐴', 'Un cheval, des chevaux', 'les noms en -al', O.plurielAl,
     'Les noms en <b>-al</b> font <b>-aux</b> au pluriel. Quelques-uns prennent juste un <b>s</b> : des bals, des carnavals, des festivals, des récitals.',
     fiche(['un anim<b>al</b>', 'des anim<b>aux</b>'], ['un bal', 'des bal<b>s</b>'])),
-  L('groupe', 'accords', '🚂', 'Accorder tout le groupe', 'les petites fleurs jaunes', O.accorderGroupe,
+  L('groupe', 'accords', '🚂', 'Accorder tout le groupe', 'les petites fleurs jaunes', O.accorderGroupe(O.GROUPES),
     'Le déterminant, le nom et les adjectifs se tiennent comme les wagons d\'un train. Si le nom est au <b>pluriel</b>, tout le groupe est au pluriel !',
     html('un petit chat noir<br>deux petit<u>s</u> chat<u>s</u> noir<u>s</u>')),
 
@@ -464,6 +465,6 @@ export const LEVELS = [
     'Ces petits mots sont partout, et ils s\'écrivent <b>toujours pareil</b>. Regarde bien leurs lettres muettes et leurs accents !',
     html('toujour<u>s</u>, beaucou<u>p</u>,<br>d<u>é</u>j<u>à</u>, tr<u>è</u>s')),
   L('melange', 'ecrire', '🏆', 'Le grand mélange', 'tout ce que tu sais écrire',
-    melange(O.femininNom, O.femininAdjectif, O.pluriel, O.plurielAl, O.accorderGroupe, O.invariable, ...Object.keys(O.PAIRES).map(O.homophone), ...Object.keys(O.SONS).map(O.ecrireSon)),
+    melange(O.femininNom, O.femininAdjectif, O.pluriel, O.plurielAl, O.accorderGroupe(O.GROUPES), O.invariable, ...Object.keys(O.PAIRES).map(O.homophone), ...Object.keys(O.SONS).map(O.ecrireSon)),
     'Accords, petits mots, sons… Tout est mélangé ! Lis bien la consigne avant de répondre.'),
 ];

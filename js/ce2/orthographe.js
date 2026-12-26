@@ -31,7 +31,7 @@ export const ADJ_F = [
   ['Cet adjectif change beaucoup au féminin. Dis-le tout haut !', ['blanc', 'blanche', 'blanc', 'blance'], ['long', 'longue', 'long', 'longe'], ['doux', 'douce', 'doux', 'douxe'], ['beau', 'belle', 'beau', 'beaue'], ['vieux', 'vieille', 'vieux', 'vieuse']],
   ['Il finit déjà par un <b>e</b> au masculin : il ne change pas.', ['jaune', 'jaune', 'jaunne', 'jaunee'], ['drôle', 'drôle', 'drôlle', 'drôlee']],
 ];
-const parRegle = (regles, goal, stage, good) => () => {
+export const parRegle = (regles, goal, stage, good) => () => {
   const [regle, ...mots] = pick(regles), [m, ok, ...wrong] = pick(mots);
   return Q({ goal, stage: html(stage(m, BLANK)), layout: 'words', options: choix(ok, wrong), answer: ok, fill: ok, good: `<b>${good(m, ok)}</b>`, hint: () => regle });
 };
@@ -77,8 +77,8 @@ export const GROUPES = [
   ['une', 'belle robe bleue', 'belles robes bleues'], ['une', 'grande porte verte', 'grandes portes vertes'], ['un', 'bon gâteau rond', 'bons gâteaux ronds'],
   ['un', 'gentil chien noir', 'gentils chiens noirs'], ['une', 'petite chatte noire', 'petites chattes noires'], ['un', 'petit caillou rond', 'petits cailloux ronds'],
 ];
-export function accorderGroupe() {
-  const [un, sing, plur] = pick(GROUPES), s = sing.split(' '), p = plur.split(' ');
+export const accorderGroupe = (jeu) => () => {
+  const [un, sing, plur] = pick(jeu), s = sing.split(' '), p = plur.split(' ');
   const oublis = new Map(p.map((_, i) => [`deux ${p.map((m, j) => (j === i ? s[j] : m)).join(' ')}`, s[i]]));
   const ok = `deux ${plur}`;
   return Q({
@@ -88,7 +88,7 @@ export function accorderGroupe() {
     answer: ok, fill: ok, good: `<b>${ok}</b>`,
     hint: (k) => `Regarde « <b>${oublis.get(k)}</b> » : il y en a <b>deux</b>, alors tout le groupe est au pluriel.`,
   });
-}
+};
 
 // ---------- Les mots qui se ressemblent ----------
 

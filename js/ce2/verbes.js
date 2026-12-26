@@ -46,7 +46,7 @@ const au = (t) => (t === 'imparfait' ? 'à l\'imparfait' : `au ${NAME[t]}`);
 const le = (t) => (t === 'imparfait' ? 'l\'imparfait' : `le ${NAME[t]}`);
 const END = { futur: ['ai', 'as', 'a', 'ons', 'ez', 'ont'], imparfait: ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'] };
 const WHEN = { present: 'présent', futur: 'futur', imparfait: 'passé', 'passe-compose': 'passé' };
-const MARKERS = {
+export const MARKERS = {
   present: ['Aujourd\'hui', 'Maintenant', 'En ce moment'],
   futur: ['Demain', 'Plus tard', 'L\'été prochain'],
   imparfait: ['Autrefois', 'Avant', 'Il y a longtemps'],
@@ -116,8 +116,8 @@ export function conjuguer(tense, verbs) {
 
 // ---------- Choisir le bon temps (même personne, 3 temps) ----------
 // Un seul temps du passé à la fois : « Hier, je chantais » serait juste aussi.
-export function bonTemps() {
-  const tense = pick(TENSES), inf = pick(Object.keys(VERBS)), S = pick(SUBJECTS);
+export const bonTemps = (verbs) => () => {
+  const tense = pick(TENSES), inf = pick(verbs), S = pick(SUBJECTS);
   const past = tense === 'imparfait' || tense === 'passe-compose' ? tense : pick(['imparfait', 'passe-compose']);
   const marker = pick(MARKERS[tense]);
   const forms = ['present', 'futur', past].map((t) => [t, form(inf, t, S.n, S.g)]);
@@ -133,14 +133,15 @@ export function bonTemps() {
     good: { html: `<b>${full}</b><br><small>${marker} : c'est ${le(tense)}.</small>`, say: full },
     hint: () => ({ html: `<b>${marker}</b> : ça se passe ${tense === 'present' ? 'maintenant' : tense === 'futur' ? 'plus tard, dans le <b>futur</b>' : 'avant, dans le <b>passé</b>'}.` }),
   };
-}
+};
 
 // ---------- Hier, aujourd'hui, demain ----------
 
 const SIMPLE = ['present', 'futur', 'imparfait'];
 
-function trouverVerbe() {
-  const tense = pick(SIMPLE), inf = pick(Object.keys(VERBS).filter((v) => v !== 'pouvoir')); // « peut grimper » : deux verbes
+// « peut grimper » : deux verbes, alors sans pouvoir
+export const trouverVerbe = (verbs) => () => {
+  const tense = pick(SIMPLE), inf = pick(verbs);
   const S = pick(SUBJECTS.filter((x) => x.s[0] === x.s[0].toUpperCase() || x.s.includes(' '))); // un nom, pas un pronom
   const ans = form(inf, tense, S.n);
   const c = VERBS[inf].c, words = c.split(' ');
@@ -157,10 +158,10 @@ function trouverVerbe() {
     good: { html: `Le verbe, c'est <b>${ans}</b> (verbe <b>${inf}</b>).`, say: `Le verbe, c'est ${ans}. Le verbe ${inf}.` },
     hint: () => ({ html: `Le verbe change quand on change de moment : essaie de dire la phrase avec « hier » ou « demain ». Le mot qui change, c'est le verbe ! <small>(${others.join(', ')}…)</small>` }),
   };
-}
+};
 
-function quelMoment() {
-  const tense = pick(TENSES), inf = pick(Object.keys(VERBS)), S = pick(SUBJECTS);
+export const quelMoment = (verbs) => () => {
+  const tense = pick(TENSES), inf = pick(verbs), S = pick(SUBJECTS);
   const marker = Math.random() < 0.5 ? pick(MARKERS[tense]) : '';
   const verb = form(inf, tense, S.n, S.g);
   const full = sentence(marker, S, verb, VERBS[inf].c, `<u>${verb}</u>`);
@@ -176,7 +177,7 @@ function quelMoment() {
     good: { html: `<b>${verb}</b> : c'est ${le(tense)}, ${ans === 'passé' ? 'dans le passé' : ans === 'futur' ? 'plus tard' : 'maintenant'}.`, say: `${verb} : c'est ${le(tense)}.` },
     hint: () => ({ html: `Ajoute « hier », « maintenant » ou « demain » devant la phrase : lequel sonne juste ?` }),
   };
-}
+};
 
 // Remplacer le sujet par un pronom
 const NOUNS = [
@@ -220,25 +221,25 @@ export function table(inf, tense) {
   });
   return `<div class="ce2-table"><h3>${inf}</h3>${rows.join('')}</div>`;
 }
-const tables = (tense, verbs) => `<div class="ce2-tables">${verbs.map((v) => table(v, tense)).join('')}</div>`;
+export const tables = (tense, verbs) => `<div class="ce2-tables">${verbs.map((v) => table(v, tense)).join('')}</div>`;
 
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example = '') => ({ id: `ce2-cj-${id}`, chapter, emoji, title, subtitle, make, intro, example });
-const ER_LIST = Object.keys(ER);
+export const ER_LIST = Object.keys(ER);
 const GROUPS = [
   ['etre-avoir', '⭐', 'Être et avoir', 'les deux verbes les plus utiles', ['être', 'avoir']],
   ['er', '🎵', 'Les verbes en -\u2060er', 'chanter, jouer, danser…', ER_LIST],
   ['aller-faire', '🎒', 'Aller, faire, dire', 'des verbes qui n\'en font qu\'à leur tête', ['aller', 'faire', 'dire']],
   ['venir-voir', '🔭', 'Venir, voir, prendre…', 'et partir, pouvoir, vouloir', ['venir', 'partir', 'prendre', 'pouvoir', 'voir', 'vouloir']],
 ];
-const INTRO = {
+export const INTRO = {
   present: 'Le <b>présent</b>, c\'est ce qui se passe <b>maintenant</b>.',
   futur: 'Le <b>futur</b>, c\'est ce qui se passera <b>plus tard</b>. Les terminaisons sont toujours les mêmes : <b>-ai, -as, -a, -ons, -ez, -ont</b>.',
   imparfait: 'L\'<b>imparfait</b> raconte ce qui se passait <b>autrefois</b>. Terminaisons : <b>-ais, -ais, -ait, -ions, -iez, -aient</b>.',
   'passe-compose': 'Le <b>passé composé</b> a deux morceaux : <b>avoir</b> (ou <b>être</b>) au présent + le participe passé : <b>j\'ai chanté</b>.',
 };
-const EXTRA = {
+export const EXTRA = {
   'present-er': 'Avec les verbes en -er : <b>-e, -es, -e, -ons, -ez, -ent</b>. Le -ent de « ils chantent » ne s\'entend pas !',
   'futur-er': 'Pour les verbes en -er, on garde tout le verbe : <b>chanter</b> + <b>ai</b> = je chanter<b>ai</b>.',
   'imparfait-er': 'Les terminaisons <b>-ais, -ait, -aient</b> se prononcent pareil : regarde bien le sujet !',
@@ -250,19 +251,19 @@ const EXTRA = {
 };
 
 export const LEVELS = [
-  L('verbe', 'temps', '🔎', 'Trouver le verbe', 'le mot qui dit l\'action', trouverVerbe,
+  L('verbe', 'temps', '🔎', 'Trouver le verbe', 'le mot qui dit l\'action', trouverVerbe(Object.keys(VERBS).filter((v) => v !== 'pouvoir')),
     'Le <b>verbe</b> dit ce qu\'on fait. Pour le trouver, change de moment : « Léa <b>chante</b> », « hier, Léa <b>chantait</b> ». Le mot qui change, c\'est le verbe !',
     html('Léa <u>chante</u> une chanson.')),
   L('pronom', 'temps', '👥', 'Qui fait l\'action ?', 'remplacer le sujet par il, elle, nous…', pronom,
     'Le <b>sujet</b> fait l\'action. On peut le remplacer par un petit mot : <b>Léa</b> → <b>elle</b>, <b>Tom et moi</b> → <b>nous</b>.',
     html('<s>Léa et Tom</s> → <b>ils</b> jouent.')),
-  L('moment', 'temps', '🕰️', 'Passé, présent ou futur ?', 'quand se passe l\'action', quelMoment,
+  L('moment', 'temps', '🕰️', 'Passé, présent ou futur ?', 'quand se passe l\'action', quelMoment(Object.keys(VERBS)),
     'Hier, c\'est le <b>passé</b> ⏪. Maintenant, c\'est le <b>présent</b> ▶️. Demain, c\'est le <b>futur</b> ⏩. Le verbe change selon le moment !',
     html('Hier, je <u>chantais</u>.<br>Maintenant, je <u>chante</u>.<br>Demain, je <u>chanterai</u>.')),
   ...TENSES.flatMap((t) => GROUPS.map(([g, emoji, title, subtitle, verbs]) =>
     L(`${t}-${g}`, t, emoji, title, subtitle, conjuguer(t, verbs),
       `${INTRO[t]}${EXTRA[`${t}-${g}`] ? `<br>${EXTRA[`${t}-${g}`]}` : ''}`,
       tables(t, g === 'er' ? ['chanter'] : verbs.slice(0, 3))))),
-  L('bon-temps', 'melange', '🦋', 'Le bon temps', 'hier, maintenant ou demain ?', bonTemps,
+  L('bon-temps', 'melange', '🦋', 'Le bon temps', 'hier, maintenant ou demain ?', bonTemps(Object.keys(VERBS)),
     'Lis bien le début de la phrase : <b>hier</b>, <b>maintenant</b>, <b>demain</b>… Il te dit quel temps choisir !'),
 ];

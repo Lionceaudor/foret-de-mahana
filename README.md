@@ -58,6 +58,7 @@ Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec s
 - **Le Petit Marché** (14 niveaux) : compter des euros et des centimes, 100 centimes = 1 €, le prix à virgule, comparer des porte-monnaie et ranger des prix, payer juste, ajouter deux prix, rendre la monnaie, problèmes et mélange.
 - **L'Atelier des Castors** (25 niveaux) : point, droite, segment, milieu et points alignés, angles, carré, rectangle, triangle rectangle, cercle et disque, solides et cubes empilés, se repérer, avancer et pivoter avec un robot, vrai ou faux et mélange.
 - **La Ruche des Sons** (22 niveaux) : ce que disent les lettres c, g et s, les sons longs (oin, euil, gn…), choisir l'écriture d'un son, m devant m, b et p, les accents, les lettres muettes, les petits mots, les mots en -eur et -euse, les syllabes.
+- **La Cascade des Phrases** (20 niveaux) : la phrase et ses points, raconter, demander, ordonner ou s'exclamer, la négation, le sujet, le verbe et les compléments, les pronoms, les classes de mots, les accords au pluriel et au féminin, le verbe en -nt.
 
 ### CE2
 
@@ -173,6 +174,7 @@ js/ce1/temps.js                             Clairière des Heures : chapitres, n
 js/ce1/monnaie.js                           Petit Marché : chapitres, niveaux, questions
 js/ce1/geometrie.js                         Atelier des Castors : chapitres, niveaux, questions
 js/ce1/sons.js                              Ruche des Sons : chapitres, niveaux, questions
+js/ce1/grammaire.js                         Cascade des Phrases : chapitres, niveaux, questions
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions
