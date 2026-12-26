@@ -43,6 +43,7 @@ export const HATS = [
   { id: 'veilleuse', name: 'Bonnet à lanterne', monde: 'lecture', box: '40 -26 146 112' },
   { id: 'beret', name: 'Béret au caméléon', monde: 'vocabulaire', box: '30 -34 146 94' },
   { id: 'bain', name: 'Bonnet de bain poisson', monde: 'operations', box: '30 -32 144 98' },
+  { id: 'grenouille', name: 'Bonnet grenouille', monde: 'mare', box: '34 -36 132 98' },
   { id: 'chouette', name: 'Bonnet chouette', monde: 'donnees', box: '34 -36 132 98' },
   { id: 'garde', name: 'Bonnet de la garde', monde: 'bus', box: '30 -46 140 106' },
 ].map(item('hat'));
@@ -313,6 +314,11 @@ function accessory(id) {
         <g fill="none" stroke="#ffd2b3" stroke-width="4" stroke-linecap="round"><path d="M72 6 q8 9 16 0 M96 2 q8 9 16 0 M120 8 q8 9 16 0 M84 20 q8 9 16 0 M108 20 q8 9 16 0"/></g>
         <circle cx="62" cy="20" r="9" fill="#ffffff"/><circle cx="60" cy="20" r="4.5" fill="#33231f"/>
         <path d="M40 46 Q100 24 160 46 Q164 56 156 58 Q100 38 44 58 Q36 56 40 46 Z" fill="#2f9fd0" stroke="#1c6f96" stroke-width="3" stroke-linejoin="round"/>`;
+    case 'grenouille':
+      return `<path d="M42 50 Q38 -14 100 -14 Q162 -14 158 50 Q100 30 42 50 Z" fill="#7cc455" stroke="#3f7a2a" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#7cc455" stroke="#3f7a2a" stroke-width="3"><circle cx="68" cy="-12" r="19"/><circle cx="132" cy="-12" r="19"/></g><g fill="#ffffff"><circle cx="68" cy="-13" r="12"/><circle cx="132" cy="-13" r="12"/></g><g fill="#33231f"><circle cx="70" cy="-12" r="7"/><circle cx="130" cy="-12" r="7"/></g>
+        <path d="M80 14 Q100 27 120 14" fill="none" stroke="#2f5a22" stroke-width="4" stroke-linecap="round"/><g fill="#f7a8b8"><ellipse cx="66" cy="16" rx="7" ry="5"/><ellipse cx="134" cy="16" rx="7" ry="5"/></g>
+        <path d="M40 46 Q100 24 160 46 Q164 56 156 58 Q100 38 44 58 Q36 56 40 46 Z" fill="#c9e8a8" stroke="#3f7a2a" stroke-width="3" stroke-linejoin="round"/>`;
     case 'chouette':
       return `<path d="M50 -4 L42 -32 L74 -12 Z M150 -4 L158 -32 L126 -12 Z" fill="#80523f" stroke="#57362a" stroke-width="3" stroke-linejoin="round"/>
         <path d="M42 50 Q38 -14 100 -14 Q162 -14 158 50 Q100 30 42 50 Z" fill="#a9745a" stroke="#57362a" stroke-width="3" stroke-linejoin="round"/>

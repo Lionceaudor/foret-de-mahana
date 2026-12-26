@@ -242,8 +242,8 @@ function renderHome(p) {
   const play = [...open].sort((a, b) => (findLevel(p.last)?.w === b) - (findLevel(p.last)?.w === a))
     .map((w) => ({ w, l: levelToPlay(w, stars, p.last) })).find((x) => x.l);
   const errors = toReview(p);
-  const onglets = MATIERES.map(([id, emoji, nom]) => ({ id, emoji, nom, mondes: open.filter((w) => w.matiere === id) }));
-  const ouvert = matiere || play?.w.matiere || 'maths';
+  const onglets = MATIERES.map(([id, emoji, nom]) => ({ id, emoji, nom, mondes: open.filter((w) => w.matiere === id) })).filter((o) => o.mondes.length);
+  const ouvert = [matiere, play?.w.matiere, 'maths'].find((m) => onglets.some((o) => o.id === m)); // un onglet du CE2 peut manquer au CP
   const cadeau = (w) => w.coffres.some((c) => store.coffrePret(p, c));
   mainFrame(p, '#/accueil', `
     <div class="home__scene decor decor--${p.decor}">

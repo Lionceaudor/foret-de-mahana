@@ -29,7 +29,9 @@ async def essai(b, classe, w, h, **p):
     mondes = await pg.evaluate("async (c) => (await import('./js/worlds.js')).WORLDS.filter((w) => w.classe === c).map((w) => w.id).sort()", classe)
     vus = []
     taille = await pg.eval_on_selector_all('.matiere', 'els => els.map((e) => [e.offsetTop, e.offsetHeight])')
-    for m in ['maths', 'francais', 'anglais']:
+    matieres = ['maths', 'francais', 'anglais', *(['decouvrir'] if classe == 'CE2' else [])]  # pas encore de sciences au CP
+    assert await pg.eval_on_selector_all('.matiere', 'els => els.map((e) => e.dataset.matiere)') == matieres
+    for m in matieres:
         await pg.click(f'.matiere[data-matiere={m}]')
         assert await pg.evaluate(OUVERT) == m and await pg.get_attribute('.matiere[aria-selected=true]', 'data-matiere') == m
         assert await pg.eval_on_selector_all('.matiere', 'els => els.map((e) => [e.offsetTop, e.offsetHeight])') == taille, 'un onglet change de taille'
@@ -43,11 +45,21 @@ async def essai(b, classe, w, h, **p):
     # on revient d'un monde : le même onglet est ouvert
     await pg.locator('.worlds:not([hidden]) .world').first.click(); await pg.wait_for_selector('.trail, .map, [class*=map]')
     await pg.evaluate("location.hash = '#/accueil'"); await pg.wait_for_selector('.matiere')
-    assert await pg.evaluate(OUVERT) == 'anglais'
+    assert await pg.evaluate(OUVERT) == matieres[-1]
     await pg.focus('.matiere'); await pg.keyboard.press('Enter')
     assert await pg.evaluate(OUVERT) == 'maths'
     assert not errors, errors
     await ctx.close()
+
+
+async def change(b):  # un onglet du CE2 ouvert à la main, puis la classe passe en CP : un onglet reste ouvert
+    ctx = await b.new_context(service_workers='block')
+    await ctx.add_init_script(f"localStorage['foret-bambou-v1'] ||= {json.dumps(json.dumps(save('CE2')))}")
+    pg = await ctx.new_page()
+    await pg.goto(URL + '#/accueil'); await pg.click('.matiere[data-matiere=decouvrir]')
+    await pg.evaluate("location.hash = '#/modifier'"); await pg.click('[data-c="CP"]'); await pg.click('button[type=submit]')
+    await pg.evaluate("location.hash = '#/accueil'"); await pg.wait_for_selector('.matiere')
+    assert await pg.evaluate(OUVERT) == 'maths'
 
 
 async def suite(b):  # l'onglet du dernier niveau joué
@@ -61,7 +73,7 @@ async def suite(b):  # l'onglet du dernier niveau joué
 async def main():
     async with async_playwright() as p:
         b = await getattr(p, NAV).launch()
-        await asyncio.gather(suite(b), *[essai(b, c, w, h) for c in ('CP', 'CE2') for w, h in ((320, 568), (360, 740), (412, 915))])
+        await asyncio.gather(suite(b), change(b), *[essai(b, c, w, h) for c in ('CP', 'CE2') for w, h in ((320, 568), (360, 740), (412, 915))])
         await b.close()
     print('Accueil : OK', NAV)
 
