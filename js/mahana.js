@@ -45,6 +45,7 @@ export const HATS = [
   { id: 'beret', name: 'Béret au caméléon', monde: 'vocabulaire', box: '30 -34 146 94' },
   { id: 'bain', name: 'Bonnet de bain poisson', monde: 'operations', box: '30 -32 144 98' },
   { id: 'grenouille', name: 'Bonnet grenouille', monde: 'mare', box: '34 -36 132 98' },
+  { id: 'chevalier', name: 'Casque de chevalier', monde: 'histoire', box: '34 -46 132 110' },
   { id: 'chouette', name: 'Bonnet chouette', monde: 'donnees', box: '34 -36 132 98' },
   { id: 'garde', name: 'Bonnet de la garde', monde: 'bus', box: '30 -46 140 106' },
 ].map(item('hat'));
@@ -320,6 +321,11 @@ function accessory(id) {
         <g fill="#f58fb0" stroke="#b8486f" stroke-width="2"><circle cx="100" cy="-36" r="6"/><circle cx="108" cy="-29" r="6"/><circle cx="105" cy="-20" r="6"/><circle cx="95" cy="-20" r="6"/><circle cx="92" cy="-29" r="6"/></g><circle cx="100" cy="-27" r="6" fill="#ffd45c"/>
         <path d="M58 6 H142 L152 50 Q100 30 48 50 Z" fill="#d9804f" stroke="#8a4a28" stroke-width="3" stroke-linejoin="round"/>
         <path d="M52 -8 H148 Q152 -8 152 -4 V6 Q152 10 148 10 H52 Q48 10 48 6 V-4 Q48 -8 52 -8 Z" fill="#ea9a68" stroke="#8a4a28" stroke-width="3"/><path d="M66 22 Q100 12 134 22" fill="none" stroke="#ffe0c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>`;
+    case 'chevalier':
+      return `<path d="M100 -16 Q92 -44 122 -42 Q150 -38 156 -10 Q140 -24 122 -22 Q108 -20 100 -10 Z" fill="#d9534e" stroke="#8f2f2b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M42 50 Q38 -14 100 -14 Q162 -14 158 50 Q100 30 42 50 Z" fill="#c3ccd8" stroke="#5f6c7d" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M94 -14 H106 V34 H94 Z" fill="#e8edf3" stroke="#5f6c7d" stroke-width="2"/><g stroke="#5f6c7d" stroke-width="4" stroke-linecap="round"><path d="M62 16 L84 11 M61 26 L84 21 M116 11 L138 16 M116 21 L139 26"/></g>
+        <path d="M40 46 Q100 24 160 46 Q164 56 156 58 Q100 38 44 58 Q36 56 40 46 Z" fill="#8d99aa" stroke="#5f6c7d" stroke-width="3" stroke-linejoin="round"/><g fill="#ffd45c"><circle cx="58" cy="47" r="3"/><circle cx="79" cy="41" r="3"/><circle cx="121" cy="41" r="3"/><circle cx="142" cy="47" r="3"/></g>`;
     case 'grenouille':
       return `<path d="M42 50 Q38 -14 100 -14 Q162 -14 158 50 Q100 30 42 50 Z" fill="#7cc455" stroke="#3f7a2a" stroke-width="3" stroke-linejoin="round"/>
         <g fill="#7cc455" stroke="#3f7a2a" stroke-width="3"><circle cx="68" cy="-12" r="19"/><circle cx="132" cy="-12" r="19"/></g><g fill="#ffffff"><circle cx="68" cy="-13" r="12"/><circle cx="132" cy="-13" r="12"/></g><g fill="#33231f"><circle cx="70" cy="-12" r="7"/><circle cx="130" cy="-12" r="7"/></g>
