@@ -8,6 +8,7 @@ import * as fractions from './fractions.js';
 import * as mesures from './mesures.js';
 import * as temps from './temps.js';
 import * as monnaie from './monnaie.js';
+import * as geometrie from './geometrie.js';
 
 const monde = (id, matiere, emoji, name, topic, short, color, { LEVELS, CHAPTERS }) => ({ id, matiere, emoji, name, topic, short, color, levels: LEVELS, chapters: CHAPTERS });
 
@@ -20,4 +21,5 @@ export const CE1 = [
   monde('mesures-ce1', 'maths', '📏', 'Le Gué des Mesures', 'Longueurs et masses', 'Mesures', '#1c6572', mesures),
   monde('temps-ce1', 'maths', '⏰', 'La Clairière des Heures', 'L\'heure et les durées', 'L\'heure', '#3b6d2f', temps),
   monde('monnaie-ce1', 'maths', '🪙', 'Le Petit Marché', 'Les euros et les centimes', 'Monnaie', '#8a4b12', monnaie),
+  monde('geometrie-ce1', 'maths', '📐', 'L\'Atelier des Castors', 'Figures, solides et déplacements', 'Géométrie', '#7a4a1c', geometrie),
 ];
