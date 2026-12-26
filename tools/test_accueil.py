@@ -42,6 +42,14 @@ async def essai(b, classe, w, h, **p):
         await pg.evaluate('scrollTo(0, 1e5)')  # le dernier monde ne passe pas sous le menu du bas
         assert await pg.evaluate("document.querySelector('.worlds:not([hidden])').lastElementChild.getBoundingClientRect().bottom < document.querySelector('.mainnav').getBoundingClientRect().top"), m
     assert sorted(vus) == mondes, set(mondes) ^ set(vus)
+    # la page descendue, passer à une matière qui a moins de mondes ne la fait pas remonter
+    sauts = await pg.evaluate("""(ms) => {
+        const onglet = (m) => document.querySelector(`.matiere[data-matiere=${m}]`);
+        onglet('maths').click(); scrollTo(0, 0); scrollTo(0, onglet('maths').getBoundingClientRect().top - 72); // juste sous la barre du haut
+        const y = scrollY;
+        return ms.map((m) => { onglet(m).click(); return scrollY - y; });
+    }""", matieres)
+    assert not any(sauts), f'la page saute de {sauts} px'
     # on revient d'un monde : le même onglet est ouvert
     await pg.locator('.worlds:not([hidden]) .world').first.click(); await pg.wait_for_selector('.trail, .map, [class*=map]')
     await pg.evaluate("location.hash = '#/accueil'"); await pg.wait_for_selector('.matiere')
