@@ -1,12 +1,13 @@
-"""Un robot joue tous les niveaux du CP et du CE2 : une fois sans faute, une fois tout faux, une fois au hasard, puis il vide « Revoir mes erreurs ».
+"""Un robot joue tous les niveaux du CP au CE2 : une fois sans faute, une fois tout faux, une fois au hasard, puis il vide « Revoir mes erreurs ».
 Il signale les erreurs de page, les voix qui manquent, les textes abîmés, les réponses hors de l'écran et les étoiles mal comptées.
-Usage : python tools/test_robot.py [firefox]   (serveur local : python3 -m http.server 8765)"""
+Usage : python tools/test_robot.py [firefox] [CP] [CE1] [CE2]   (serveur local : python3 -m http.server 8765)"""
 import asyncio, pathlib, sys
 from playwright.async_api import async_playwright
 
 URL = 'http://127.0.0.1:8765/'
 NAV = 'firefox' if 'firefox' in sys.argv else 'chromium'
 PAGES = 4  # par classe
+CLASSES = [c for c in ('CP', 'CE1', 'CE2') if c in sys.argv] or ['CP', 'CE1', 'CE2']
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VOIX = [str(f.relative_to(ROOT)) for f in ROOT.glob('voix/*/*.mp3')]
 
@@ -47,7 +48,7 @@ async def joue(b, classe, part):
 async def main():
     async with async_playwright() as p:
         b = await getattr(p, NAV).launch()
-        pb = sum(await asyncio.gather(*(joue(b, c, i) for c in ('CP', 'CE2') for i in range(PAGES))), [])
+        pb = sum(await asyncio.gather(*(joue(b, c, i) for c in CLASSES for i in range(PAGES))), [])
         await b.close()
     print('\n'.join(pb) or f'Robot : OK {NAV}')
     sys.exit(bool(pb))

@@ -124,6 +124,7 @@ export function resetProgress(p) { Object.assign(p, freshProgress()); save(); }
 // Les classes proposées : chacune a ses propres mondes
 export const CLASSES = [
   { id: 'CP', name: 'CP', sub: 'Je commence à lire' },
+  { id: 'CE1', name: 'CE1', sub: 'Je lis des phrases' },
   { id: 'CE2', name: 'CE2', sub: 'Je lis tout seul' },
 ];
 export const classeOf = (p) => p?.classe || 'CE2';

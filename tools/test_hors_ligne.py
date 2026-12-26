@@ -19,7 +19,7 @@ async def main():
         await ctx.set_offline(True)
         pg.on('requestfailed', lambda r: pb.add(f'manque hors ligne : {r.url}') if '127.0.0.1' in r.url and '/voix/' not in r.url else None)
         await pg.reload()
-        for classe in ('CP', 'CE2'):
+        for classe in ('CP', 'CE1', 'CE2'):
             mondes = await pg.evaluate("""async (c) => {
               (await import('/js/store.js')).newProfile('Zoé', '🐼', c);
               return (await import('/js/worlds.js')).WORLDS.filter((w) => w.classe === c).map((w) => [w.id, w.levels[0].id]); }""", classe)

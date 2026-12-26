@@ -45,7 +45,7 @@ export function gameShell(root, level, p, nav, replay, review) {
   const mastered = (p.levels[level.id]?.stars || 0) >= 3;
   const pay = (n) => (mastered ? Math.ceil(n / 2) : n);
   root.innerHTML = `
-  <div class="screen game game--${level.world} game--${level.matiere}">
+  <div class="screen game game--${level.world} game--${level.matiere} game--${level.classe}">
     ${testToolsHTML()}
     <header class="topbar">
       <button class="icon-btn" data-quit aria-label="Arrêter">✕</button>

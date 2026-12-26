@@ -9,9 +9,9 @@ Le dépôt est public. Dans le code, les commits, les PR et les commentaires :
 - décrire ce qui change dans le jeu, jamais qui l'a demandé ou validé.
 
 ## Contenu
-- Suivre les programmes officiels du CP et du CE2, et le dire dans le README.
+- Suivre les programmes officiels du CP, du CE1 et du CE2, et le dire dans le README.
 - Une question a une seule bonne réponse, et chaque erreur a un indice qui explique. 🤖
-- Pas de chrono, pas de « game over », pas de voix au CE2 (sauf en anglais).
+- Pas de chrono, pas de « game over », pas de voix au CE1 ni au CE2 (sauf en anglais).
 - Mahana est une fille : « elle », « fière », « contente ».
 - Se méfier des mots collés par le code : « de le renard », « que Inès », « à le sapin », et des syllabes proposées au hasard, qui peuvent former un gros mot.
 - Le hasard d'une question se tire dans `make`, sans rien garder ailleurs, et l'ordre des tirages d'un niveau en ligne ne change pas : « Revoir mes erreurs » rejoue la question à l'identique. 🤖
@@ -32,7 +32,7 @@ Le dépôt est public. Dans le code, les commits, les PR et les commentaires :
 
 ## Ajouter un monde
 Des maquettes d'abord, puis :
-1. `js/ce2/….js` ou `js/cp/….js` : chapitres, niveaux, questions ; reprendre le moteur `js/cp/game.js`.
+1. `js/ce2/….js`, `js/ce1/….js` ou `js/cp/….js` : chapitres, niveaux, questions ; reprendre le moteur `js/cp/game.js`.
 2. `js/worlds.js` : le monde et sa matière.
 3. `css/style.css` et `img/fonds/` : son décor, en deux images (`nom.svg`, `nom-haut.svg`).
 4. `js/mahana.js` : son objet trésor. `js/badges.js` : ses niveaux dans `tous()`. 🤖
@@ -40,6 +40,7 @@ Des maquettes d'abord, puis :
 6. `tools/emojis.py` si un émoji est nouveau.
 7. `sw.js` : les nouveaux fichiers dans `FILES`. 🤖
 8. `tools/check_….py` : recalculer chaque réponse depuis l'écran, et finir par un `assert`. Ajouter le monde aux listes de `tools/test_cp.py`.
+   Au CE1 : ajouter le monde à `js/ce1/mondes.js` (au lieu de `js/worlds.js`), son badge avec `badgeCE1`, et une règle par niveau dans `tools/ce1/<monde>.js`.
 9. `README.md` : le contenu du monde et ses fichiers.
 
 ## Mettre en ligne

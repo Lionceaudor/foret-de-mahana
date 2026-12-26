@@ -17,17 +17,17 @@ export const CHAPTERS = [
 ];
 
 const BLANK = '<span class="blank">?</span>';
-const calc = (...parts) => `<div class="cp-calc">${parts.map((x) => (x === '?' ? BLANK : `<span class="${typeof x === 'number' ? 'ce2-mesure' : 'cp-op'}">${typeof x === 'number' ? nombre(x) : x}</span>`)).join('')}</div>`;
-const grand = (html) => `<div class="cp-big">${html}</div>`;
-const b = (n) => `<b>${nombre(n)}</b>`;
-const plural = (n, nom) => `${nombre(n)}\u00a0${nom}${n > 1 ? 's' : ''}`;
-const liste = (mots) => mots.join(', ').replace(/, ([^,]*)$/, ' et $1');
+export const calc = (...parts) => `<div class="cp-calc">${parts.map((x) => (x === '?' ? BLANK : `<span class="${typeof x === 'number' ? 'ce2-mesure' : 'cp-op'}">${typeof x === 'number' ? nombre(x) : x}</span>`)).join('')}</div>`;
+export const grand = (html) => `<div class="cp-big">${html}</div>`;
+export const b = (n) => `<b>${nombre(n)}</b>`;
+export const plural = (n, nom) => `${nombre(n)}\u00a0${nom}${n > 1 ? 's' : ''}`;
+export const liste = (mots) => mots.join(', ').replace(/, ([^,]*)$/, ' et $1');
 
 const RANGS = ['unité', 'dizaine', 'centaine', 'millier'];
 const RANGS_EUROS = ['centime', 'dizaine de centimes', 'euro', 'dizaine d\'euros'];
 const pluriel = (rang) => rang.replace(/^\S+/, '$&s'); // dizaines de centimes
 // Les chiffres d'un nombre, en partant des unités
-const chiffres = (n) => [0, 1, 2, 3].map((i) => Math.floor(n / 10 ** i) % 10);
+export const chiffres = (n) => [0, 1, 2, 3].map((i) => Math.floor(n / 10 ** i) % 10);
 
 // Un nombre à 4 chiffres, avec un zéro une fois sur deux : c'est lui, le piège
 function nombre4() {
@@ -56,12 +56,13 @@ const BLOCS = [
   ['gros cube', `<svg viewBox="0 0 52 52" width="58"><path d="M0 12L12 0H52L40 12Z" fill="#e58a74"/><path d="M40 12L52 0V40L40 52Z" fill="#8f3a29"/><g transform="translate(0 12)">${bloc(40, 40, '#b4503b')}</g></svg>`],
 ];
 const combien = (n, i) => plural(n, BLOCS[i][0]).replace('petit cubes', 'petits cubes');
-const blocs = (n) => {
-  const rangs = chiffres(n).map((c, i) => [c, i]).filter(([c]) => c).reverse();
-  return `<div class="ce2-blocs" role="img" aria-label="${liste(rangs.map(([c, i]) => combien(c, i)))}">${rangs.map(([c, i]) => `<div>${BLOCS[i][1].repeat(c)}</div>`).join('')}</div>`;
+// c : le nombre de blocs de chaque sorte ; il peut y en avoir plus de dix
+export const blocs = (n, c = chiffres(n)) => {
+  const rangs = c.map((k, i) => [k, i]).filter(([k]) => k).reverse();
+  return `<div class="ce2-blocs" role="img" aria-label="${liste(rangs.map(([k, i]) => combien(k, i)))}">${rangs.map(([k, i]) => `<div>${BLOCS[i][1].repeat(k)}</div>`).join('')}</div>`;
 };
-const valeurs = (n) => chiffres(n).map((c, i) => c * 10 ** i).reverse().filter(Boolean);
-const somme = (n) => valeurs(n).map(nombre).join(' + ');
+export const valeurs = (n) => chiffres(n).map((c, i) => c * 10 ** i).reverse().filter(Boolean);
+export const somme = (n) => valeurs(n).map(nombre).join(' + ');
 
 function compterBlocs() {
   const c = [rand(1, 5), rand(1, 5), rand(1, 5), rand(1, 4)];
@@ -185,7 +186,7 @@ function ranger() {
 }
 
 // Une ligne de 10 pas, avec une flèche sous l'un des traits
-const ligne = (de, pas, k) => `<svg class="ce2-dessin ce2-ligne" viewBox="-16 0 372 100" role="img" aria-label="Une ligne graduée de ${nombre(de)} à ${nombre(de + 10 * pas)}, en 10 pas. La flèche est au trait ${k} après ${nombre(de)}.">
+export const ligne = (de, pas, k) => `<svg class="ce2-dessin ce2-ligne" viewBox="-16 0 372 100" role="img" aria-label="Une ligne graduée de ${nombre(de)} à ${nombre(de + 10 * pas)}, en 10 pas. La flèche est au trait ${k} après ${nombre(de)}.">
   <path d="M20 46H320${Array.from({ length: 11 }, (_, i) => `M${20 + i * 30} ${i % 10 ? 38 : 32}v${i % 10 ? 16 : 28}`).join('')}" stroke="#3b2f2a" stroke-width="3" stroke-linecap="round"/>
   <text x="20" y="22">${nombre(de)}</text><text x="320" y="22">${nombre(de + 10 * pas)}</text>
   <path d="M${20 + k * 30} 62l9 15h-6v16h-6v-16h-6Z" fill="#b4503b"/></svg>`;
@@ -220,7 +221,7 @@ function graduee() {
 // ---------- Calculer malin ----------
 
 // Un calcul à trou ; la réponse r remplace le « ? »
-const calcul = (parts, r, faux, good, indice) => ({
+export const calcul = (parts, r, faux, good, indice) => ({
   say: '', goal: 'Calcule dans ta tête', stage: calc(...parts), options: choix(r, faux), answer: String(r), fill: nombre(r), good: { html: good }, hint: () => ({ html: indice }),
 });
 
