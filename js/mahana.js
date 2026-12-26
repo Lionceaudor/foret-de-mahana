@@ -57,6 +57,7 @@ export const HATS = [
   { id: 'loupe', name: 'Casquette de détective', monde: 'problemes-ce1', box: '30 -40 140 104' },
   { id: 'pizza', name: 'Chapeau pizza', monde: 'fractions-ce1', box: '34 -46 132 106' },
   { id: 'rainette', name: 'Grenouille sur la tête', monde: 'mesures-ce1', box: '44 -44 112 104' },
+  { id: 'coucou', name: 'Réveil sur la tête', monde: 'temps-ce1', box: '44 -48 112 108' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -435,6 +436,10 @@ function accessory(id) {
       return `<path d="M50 42 Q34 40 36 26 Q48 18 62 28 M150 42 Q166 40 164 26 Q152 18 138 28" fill="#6cb84f" stroke="#2f6e33" stroke-width="3" stroke-linejoin="round"/><path d="M52 38 Q48 -6 100 -8 Q152 -6 148 38 Q100 24 52 38 Z" fill="#7cc95c" stroke="#2f6e33" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="76" cy="-12" r="14" fill="#7cc95c" stroke="#2f6e33" stroke-width="3"/><circle cx="124" cy="-12" r="14" fill="#7cc95c" stroke="#2f6e33" stroke-width="3"/><circle cx="76" cy="-12" r="7" fill="#fff"/><circle cx="124" cy="-12" r="7" fill="#fff"/><circle cx="77" cy="-11" r="4" fill="#33231f"/><circle cx="123" cy="-11" r="4" fill="#33231f"/>
         <path d="M78 14 Q100 28 122 14" fill="none" stroke="#2f6e33" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="12" r="5" fill="#f7a1a1"/><circle cx="132" cy="12" r="5" fill="#f7a1a1"/>`;
+    case 'coucou':
+      return `<path d="M66 40 L58 52 M134 40 L142 52" stroke="#7a2f1c" stroke-width="7" stroke-linecap="round"/><path d="M58 -18 Q50 -34 68 -38 Q82 -36 82 -24 Z M142 -18 Q150 -34 132 -38 Q118 -36 118 -24 Z" fill="#ffc94d" stroke="#8a5f1c" stroke-width="3" stroke-linejoin="round"/><path d="M100 -30 V-40 M92 -41 H108" stroke="#8a5f1c" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="10" r="40" fill="#e5533d" stroke="#7a2f1c" stroke-width="3"/><circle cx="100" cy="10" r="30" fill="#fffaf0" stroke="#7a2f1c" stroke-width="2.5"/>
+        <path d="M100 -14 V-9 M100 29 V34 M76 10 H81 M119 10 H124" stroke="#33231f" stroke-width="3" stroke-linecap="round"/><path d="M100 10 V-4" stroke="#2f72c4" stroke-width="4" stroke-linecap="round"/><path d="M100 10 L111 16" stroke="#e8792b" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="10" r="3.5" fill="#33231f"/>`;
     default:
       return '';
   }
