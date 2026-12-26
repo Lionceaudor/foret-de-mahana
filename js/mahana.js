@@ -54,6 +54,7 @@ export const HATS = [
   { id: 'matelot', name: 'Bonnet de matelot', monde: 'nombres-ce1', box: '34 -44 132 104' },
   { id: 'meuniere', name: 'Toque de meunière', monde: 'calcul-ce1', box: '34 -44 132 104' },
   { id: 'poussin', name: 'Poussin sur la tête', monde: 'tables-ce1', box: '46 -44 108 98' },
+  { id: 'loupe', name: 'Casquette de détective', monde: 'problemes-ce1', box: '30 -40 140 104' },
 ].map(item('hat'));
 
 export const GLASSES = [
@@ -418,6 +419,11 @@ function accessory(id) {
         <path d="M94 -12 Q90 -24 98 -26 Q98 -20 101 -18 Q104 -28 111 -25 Q106 -18 106 -11" fill="#ffd84d" stroke="#b07a10" stroke-width="2.5" stroke-linejoin="round"/>
         <circle cx="88" cy="3" r="4" fill="#33231f"/><circle cx="112" cy="3" r="4" fill="#33231f"/><path d="M93 9 H107 L100 18 Z" fill="#f28a2c" stroke="#a5520e" stroke-width="2" stroke-linejoin="round"/>
         <path d="M74 12 Q62 14 66 26 Q76 26 80 18 M126 12 Q138 14 134 26 Q124 26 120 18" fill="#ffca2e" stroke="#b07a10" stroke-width="2.5" stroke-linejoin="round"/>`;
+    case 'loupe':
+      return `<path d="M40 40 Q34 -22 100 -24 Q166 -22 160 40 Q100 14 40 40 Z" fill="#b98a55" stroke="#5d3a1a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M66 -14 Q58 6 62 26 M100 -24 V20 M134 -14 Q142 6 138 26 M44 14 Q100 -12 156 14" fill="none" stroke="#8a5f33" stroke-width="3"/>
+        <path d="M34 46 Q24 60 52 58 Q100 34 148 58 Q176 60 166 46 Q100 14 34 46 Z" fill="#9c6f3e" stroke="#5d3a1a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="100" cy="-26" r="6" fill="#7a4f28" stroke="#5d3a1a" stroke-width="2.5"/><path d="M100 -20 Q84 -30 80 -20 Q84 -10 100 -20 Q116 -30 120 -20 Q116 -10 100 -20" fill="#c8623c" stroke="#5d3a1a" stroke-width="2.5" stroke-linejoin="round"/>`;
     default:
       return '';
   }

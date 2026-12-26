@@ -5,13 +5,13 @@ import { choix } from './mesures.js';
 
 // Une rangée : [nom, [étiquette, largeur, classe], …]. Ce qu'on cherche contient « ? » et passe en jaune.
 export const barres = (...rangees) => `<div class="ce2-barres">${rangees.map(([nom, ...cases]) => `<div><em>${nom}</em>${cases.map(([t, l, c = '']) => `<span style="flex:${l}" class="${c || (String(t).includes('?') ? 'is-cherche' : '')}">${t}</span>`).join('')}</div>`).join('')}</div>`;
-const part = (a, b) => Math.min(0.7, Math.max(0.3, a / (a + b))); // une petite part garde la place de son nombre
-const fois = (n, t) => Array.from({ length: n }, () => [t, 1]);
+export const part = (a, b) => Math.min(0.7, Math.max(0.3, a / (a + b))); // une petite part garde la place de son nombre
+export const fois = (n, t) => Array.from({ length: n }, () => [t, 1]);
 
 // « reste-t-il » ne se coupe pas en fin de ligne
-const enonce = (e, texte) => `<div class="cp-problem"><span class="cp-problem__e">${e}</span><p>${texte.replace(/-(?=t-|elle|il)/g, '-\u2060')}</p></div>`;
+export const enonce = (e, texte) => `<div class="cp-problem"><span class="cp-problem__e">${e}</span><p>${texte.replace(/-(?=t-|elle|il)/g, '-\u2060')}</p></div>`;
 // lien : « 7 × 6 = 42 : 7 boîtes », quand la réponse n'est pas au bout du calcul
-const bravo = ({ calculs, r, nom, lien = ' = ' }) => ({ html: `${calculs.join('<br>')}${lien}<b>${r}\u00a0${nom}</b>` });
+export const bravo = ({ calculs, r, nom, lien = ' = ' }) => ({ html: `${calculs.join('<br>')}${lien}<b>${r}\u00a0${nom}</b>` });
 
 // Le problème, avec quatre réponses
 export const probleme = (...jeux) => () => {
@@ -52,8 +52,8 @@ export function reunir() {
 }
 
 // L'enfant choisit d'abord le signe, puis le résultat
-export function sens() {
-  const p = reunir(), { x, signe, y, r } = p, order = [signe, String(r)];
+export function sens(p = reunir()) {
+  const { x, signe, y, r } = p, order = [signe, String(r)];
   const autres = [...new Set([p.pieges[0], r + 10, r > 10 ? r - 10 : r + 20])].filter((n) => n > 0 && n !== r).slice(0, 2);
   return {
     say: '',

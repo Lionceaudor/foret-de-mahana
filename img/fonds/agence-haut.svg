@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230">
+<defs>
+<linearGradient id="l8f7fd0d9cdf2ffe9cf" x2="0" y2="1"><stop offset="0.00" stop-color="#8f7fd0"/><stop offset="0.50" stop-color="#d9cdf2"/><stop offset="1.00" stop-color="#ffe9cf"/></linearGradient>
+<radialGradient id="hfff6d080"><stop offset="0" stop-color="#fff6d0" stop-opacity="0.8"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient>
+<linearGradient id="lffffffe3eefb" x2="0" y2="1"><stop offset="0.00" stop-color="#ffffff"/><stop offset="1.00" stop-color="#e3eefb"/></linearGradient>
+<linearGradient id="l7b6aa85c4b87" x2="0" y2="1"><stop offset="0.00" stop-color="#7b6aa8"/><stop offset="1.00" stop-color="#5c4b87"/></linearGradient>
+<radialGradient id="hffeeb080"><stop offset="0" stop-color="#ffeeb0" stop-opacity="0.8"/><stop offset="1" stop-color="#ffeeb0" stop-opacity="0"/></radialGradient>
+<radialGradient id="vc8623c" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#dc9b82"/><stop offset=".5" stop-color="#c8623c"/><stop offset="1" stop-color="#a6523f"/></radialGradient>
+<radialGradient id="v4a8f6a" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#8bb7a0"/><stop offset=".5" stop-color="#4a8f6a"/><stop offset="1" stop-color="#467462"/></radialGradient>
+<radialGradient id="vd6a02f" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#e5c27a"/><stop offset=".5" stop-color="#d6a02f"/><stop offset="1" stop-color="#b18135"/></radialGradient>
+<radialGradient id="v4a78b8" cx=".36" cy=".24" r=".9"><stop offset="0" stop-color="#8ba9d2"/><stop offset=".5" stop-color="#4a78b8"/><stop offset="1" stop-color="#46639e"/></radialGradient>
+<linearGradient id="fondu" x2="0" y2="1"><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="360" height="230" fill="url(#fondu)"/></mask>
+<g id="soleil"><circle r="46" fill="url(#hfff6d080)"/><path d="M6 -20a21 21 0 1 0 12 30a18 18 0 0 1 -12 -30Z" fill="#fff1b8"/></g>
+<g id="nuage"><g fill="url(#lffffffe3eefb)"><path d="M-34 8 a13 13 0 0 1 4 -25 a20 20 0 0 1 37 -7 a15 15 0 0 1 25 12 a10.500 10.500 0 0 1 2 20Z"/></g></g>
+<g id="immeuble"><ellipse cy="0" rx="36" ry="6" fill="#2f4a2a" opacity=".16"/><rect x="-28" y="-92" width="56" height="92" rx="4" fill="url(#l7b6aa85c4b87)"/><rect x="-32" y="-96" width="64" height="8" rx="3" fill="#48396e"/><rect x="-20" y="-82" width="11" height="14" rx="2" fill="#ffe08a"/><rect x="-5" y="-82" width="11" height="14" rx="2" fill="#9a8bc4"/><rect x="10" y="-82" width="11" height="14" rx="2" fill="#ffe08a"/><rect x="-20" y="-60" width="11" height="14" rx="2" fill="#9a8bc4"/><rect x="-5" y="-60" width="11" height="14" rx="2" fill="#ffe08a"/><rect x="10" y="-60" width="11" height="14" rx="2" fill="#ffe08a"/><rect x="-20" y="-38" width="11" height="14" rx="2" fill="#ffe08a"/><rect x="10" y="-38" width="11" height="14" rx="2" fill="#9a8bc4"/><path d="M-9 0 V-20 Q0 -29 9 -20 V0Z" fill="#33264f"/><circle cx="4" cy="-9" r="1.500" fill="#ffd257"/></g>
+<g id="lampadaire"><ellipse cy="0" rx="10" ry="3" fill="#2f4a2a" opacity=".16"/><circle cy="-60" r="22" fill="url(#hffeeb080)"/><path d="M-5 0 L-3 -8 V-50 H3 V-8 L5 0Z" fill="#566270"/><circle cy="-60" r="9" fill="#ffe9a8" stroke="#566270" stroke-width="2.500"/></g>
+<g id="dossiers"><ellipse cy="0" rx="26" ry="5" fill="#2f4a2a" opacity=".16"/><rect x="-24" y="-9" width="46" height="9" rx="2" fill="url(#vc8623c)"/><rect x="4" y="-7" width="12" height="5" rx="1" fill="#fff"/><rect x="-20" y="-18" width="46" height="9" rx="2" fill="url(#v4a8f6a)"/><rect x="8" y="-16" width="12" height="5" rx="1" fill="#fff"/><rect x="-26" y="-27" width="46" height="9" rx="2" fill="url(#vd6a02f)"/><rect x="2" y="-25" width="12" height="5" rx="1" fill="#fff"/><rect x="-21" y="-36" width="46" height="9" rx="2" fill="url(#v4a78b8)"/><rect x="7" y="-34" width="12" height="5" rx="1" fill="#fff"/></g>
+</defs>
+<g mask="url(#m)">
+<rect width="360" height="230" fill="url(#l8f7fd0d9cdf2ffe9cf)"/>
+<use href="#soleil" transform="translate(300 46)"/>
+<use href="#nuage" transform="translate(70 64) scale(0.7 0.7)"/>
+<use href="#nuage" transform="translate(200 40) scale(0.5 0.5)" opacity="0.85"/>
+<path d="M0 128 Q70 92 150 118 Q240 84 360 116 V230 H0Z" fill="#c9b8e6"/>
+<use href="#nuage" transform="translate(100 56) scale(0.6 0.6)"/>
+<use href="#nuage" transform="translate(290 84) scale(0.5 0.5)"/>
+<use href="#immeuble" transform="translate(250 146) scale(0.5 0.5)"/>
+<use href="#immeuble" transform="translate(120 146) scale(0.42 0.42)"/>
+<path d="M0 152 Q110 124 210 146 Q290 160 360 138 V230 H0Z" fill="#d8caef"/>
+<use href="#immeuble" transform="translate(42 180) scale(0.8 0.8)"/>
+<use href="#lampadaire" transform="translate(314 182) scale(0.8 0.8)"/>
+<use href="#dossiers" transform="translate(106 184) scale(0.6 0.6)"/>
+<path d="M0 182 Q100 160 200 178 Q290 192 360 172 V230 H0Z" fill="#e6dcf5"/>
+</g>
+</svg>

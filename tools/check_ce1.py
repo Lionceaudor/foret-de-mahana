@@ -21,7 +21,7 @@ JOUER = """async (seul) => {
       for (const q of R.flat()) {
         n++;
         const s = O.el(q.stage || ''), bad = (why) => noter(l, why, q), keys = (q.options || []).map((o) => o.key);
-        if (q.order) {
+        if (q.monter) { if (!s.querySelector('[data-i="0"]')) bad('pas de barre'); } else if (q.order) {
           if (!q.pad && q.layout !== 'chiffres' && q.order.some((x) => !keys.includes(x))) bad('réponse absente');
           q.order.forEach((_, i) => { if (!q.hint('', i).html) bad('pas d\\'indice'); });
           const c = [...s.querySelectorAll('.cp-cases b')].sort((x, y) => x.dataset.i - y.dataset.i || 0);
@@ -35,7 +35,7 @@ JOUER = """async (seul) => {
         if (new Set(keys).size !== keys.length) bad('réponse en double');
         if (new Set((q.options || []).map((o) => o.html)).size !== keys.length) bad('réponses pareilles');
         const dit = O.texte(O.el([q.goal, q.stage, q.good.html, ...keys.map((k, i) => q.hint(k, q.order ? i % q.order.length : undefined).html), ...(q.options || []).map((o) => o.html)].join(' | ')));
-        const m = dit.match(/.{0,25}(undefined|NaN|null|Infinity|\\d\\.\\d|(?<!\\p{L})(?:(?:de|à) les? |(?:de|que|le|la|du|au|je|ne|se) [aeiouéèêœ](?!nze)|une? s )).{0,25}/iu);
+        const m = dit.match(/.{0,25}(undefined|(?<!\\p{L})(?:NaN|null)(?!\\p{L})|Infinity|\\d\\.\\d|(?<!\\p{L})(?:(?:de|à) les? |(?:de|que|le|la|du|au|je|ne|se) [aeiouéèêœ](?!nze)|une? s )).{0,25}/iu);
         if (m) bad('texte abîmé « ' + m[0] + ' »');
         try { const ok = regle({ q, s, t: O.texte(s), but: O.texte(O.el(q.goal)), rep: q.answer, bon: O.texte(O.el(q.good.html)) }); if (ok !== true) bad('règle' + (ok ? ' ' + ok : '')); } catch (e) { bad(e.message); }
       }
