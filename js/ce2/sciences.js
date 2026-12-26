@@ -14,24 +14,24 @@ export const CHAPTERS = [
   { id: 'lampe', emoji: '💡', title: 'La lampe s\'allume', subtitle: 'Le circuit électrique' },
 ];
 
-const maj = (t) => t[0].toUpperCase() + t.slice(1);
-const image = (x, nom) => `<span class="dessin">${x}</span><small>${nom}</small>`;
-const carte = (x, cls = '') => `<div class="carte ${cls}">${x}</div>`;
+export const maj = (t) => t[0].toUpperCase() + t.slice(1);
+export const image = (x, nom) => `<span class="dessin">${x}</span><small>${nom}</small>`;
+export const carte = (x, cls = '') => `<div class="carte ${cls}">${x}</div>`;
 const devient = (x, y) => carte(`${x}<i>➜</i>${y}`, 'carte--cote cp-cases');
-const grand = (e) => `<span class="grand">${e}</span>`;
+export const grand = (e) => `<span class="grand">${e}</span>`;
 // Des cases reliées par des flèches ; html : ce qui est déjà écrit
-const suite = (cases) => `<ol class="fleches cp-cases">${cases.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+export const suite = (cases) => `<ol class="fleches cp-cases">${cases.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 // Trois dessins, une case sous chacun
 const plateau = (l) => `<ol class="plateau cp-cases">${l.map(([e, nom], i) => `<li>${grand(e)}<small>${nom}</small>${kase(i)}</li>`).join('')}</ol>`;
 // Une bonne réponse parmi plusieurs : [clé, ce qui est écrit dessus]
-const choix = (goal, stage, bon, faux, aide, good, plus = {}) => ({
+export const choix = (goal, stage, bon, faux, aide, good, plus = {}) => ({
   say: '', goal, stage, answer: bon[0], good: { html: good }, hint: (k) => ({ html: typeof aide === 'string' ? aide : aide(k) }), layout: 'one',
   options: shuffle([bon, ...faux]).map((o) => ({ key: o[0], html: o[1] || o[0], correct: o === bon })), ...plus,
 });
 // Une question de cours : [question, dessin, bonne réponse, autres réponses, indice, explication]
-const cours = ([goal, dessin, bon, faux, aide, good]) => choix(goal, carte(dessin.startsWith('<') ? dessin : grand(dessin)), [bon], faux.map((x) => [x]), aide, good);
-const animaux = (l) => `<div class="mare">${l.map(([part, e, nom]) => `<button data-part="${part}">${grand(e)}<small>${nom}</small></button>`).join('')}</div>`;
-const toucher = (goal, consigne, stage, answer, hint, good, tous) => ({ say: '', touch: true, tous, goal, consigne, stage, answer, hint, good: { html: good } });
+export const cours = ([goal, dessin, bon, faux, aide, good]) => choix(goal, carte(dessin.startsWith('<') ? dessin : grand(dessin)), [bon], faux.map((x) => [x]), aide, good);
+export const animaux = (l) => `<div class="mare">${l.map(([part, e, nom]) => `<button data-part="${part}">${grand(e)}<small>${nom}</small></button>`).join('')}</div>`;
+export const toucher = (goal, consigne, stage, answer, hint, good, tous) => ({ say: '', touch: true, tous, goal, consigne, stage, answer, hint, good: { html: good } });
 
 // ---------- Naître et grandir ----------
 

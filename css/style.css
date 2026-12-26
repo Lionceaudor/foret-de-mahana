@@ -1372,9 +1372,32 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .poubelle::before { content: ''; position: absolute; inset: -0.16em -0.07em auto; height: 0.14em; border-radius: 0.06em; background: var(--c); filter: brightness(0.75); }
 .poubelle :is(e-moji, .emoji) { width: 1em; height: 1em; font-size: 0.72em; }
 @media (max-width: 340px) { .game--serre-cp .options--quatre .cp-num { font-size: 1.5rem; } }
-.lesson--serre-cp .croquis-lecon:has(.poubelle) { align-items: start; } .lesson--serre-cp .croquis-lecon:has(.paysage, .poubelle) .dessin { font-size: 2.9rem; } .lesson--serre-cp .croquis-lecon:has(.paysage, .poubelle) small { font-size: 0.85rem; }
+.lesson--serre-cp .croquis-lecon:has(.poubelle) { align-items: start; } .croquis-lecon:has(.paysage, .poubelle) .dessin { font-size: min(2.9rem, 12vw); } .croquis-lecon:has(.paysage, .poubelle) small { font-size: 0.85rem; }
 @media (max-height: 700px) { .croquis.thermo { height: 156px; } .pantin { height: 262px; } .plan { gap: 22px 10px; padding: 8px; } .plan button { height: 70px; } .plan .grand { font-size: 2.4rem; } .balance { height: 126px; } .balance span { font-size: 2.6rem; } .balance::before { height: 82px; } }
 @media (max-height: 600px) { .croquis.thermo { height: 120px; } .pantin { height: 210px; } .plan button { height: 56px; } .plan .grand { font-size: 2rem; } }
+
+/* ---------- La Caverne aux Souvenirs (histoire CE2) : reprend les réponses et les dessins de la Mare ---------- */
+.map--histoire, .game--histoire { --haut: url(../img/fonds/caverne-haut.svg); --fond: url(../img/fonds/caverne.svg); background-color: #ecd9bd; --bord: #c3a27a; --vert: #7a4a1e; }
+.map--histoire .trail__path path { stroke: #fff6e4; stroke-width: 18; stroke-dasharray: 4 20; stroke-linecap: round; } /* des traces de pas */
+.map--histoire .node { border-color: #a8703f; box-shadow: 0 5px 0 #6b4424; }
+.map--histoire .node.is-done { background: #ffe9bf; }
+.map--histoire .chapter { background: #fffaf0; border: 3px solid var(--vert); }
+/* Des torches remplacent la barre du haut : chaque bonne réponse en allume une */
+.game--histoire .progress { display: grid; grid-template-columns: repeat(8, 1fr); height: 40px; padding: 2px 4px; border-radius: 12px; background: #5f4433; mask: none; -webkit-mask: none; }
+.game--histoire .progress__bar { display: none; }
+.game--histoire .progress i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M12 18h6l-2 22h-2z' fill='%23c99762'/%3E%3Cpath d='M9 15h12l-2 6h-8z' fill='%23a5774c'/%3E%3C/svg%3E") center / contain no-repeat; }
+.game--histoire .progress .est-monte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M12 18h6l-2 22h-2z' fill='%23c99762'/%3E%3Cpath d='M9 15h12l-2 6h-8z' fill='%23a5774c'/%3E%3Cpath d='M15 0q9 8 6 15H9Q5 9 11 6q1 3 3 3 2-4 1-9z' fill='%23ffb13b'/%3E%3Cpath d='M15 7q4 4 2 8h-5q-2-3 3-8z' fill='%23fff0a8'/%3E%3C/svg%3E"); }
+.frise { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; gap: 4px; margin: 0; padding: 0 0 14px; list-style: none; background: linear-gradient(var(--vert), var(--vert)) bottom 2px center / 100% 6px no-repeat; }
+.frise li { display: grid; align-content: center; justify-items: center; gap: 6px; min-height: 104px; padding: 6px 1px; border-radius: 10px; background: #fff; text-align: center; font-size: 1.9rem; line-height: 1; }
+.frise li:nth-child(1) { background: #f3d9b8; } .frise li:nth-child(2) { background: #fbe7a8; } .frise li:nth-child(3) { background: #d3e7bd; } .frise li:nth-child(4) { background: #cfe2f5; } .frise li:nth-child(5) { background: #ead6f0; }
+.frise .croquis { width: 1.5em; height: 1.1em; }
+:is(.game--histoire, .lesson) .frise small { font: 800 0.72rem/1.1 'Nunito', sans-serif; letter-spacing: -0.02em; color: var(--ink); } .lesson .frise small { font-size: min(0.66rem, 2.9vw); }
+.frise strong { display: grid; place-items: center; width: 44px; height: 60px; border: 3px dashed #8a5f00; border-radius: 10px; background: #ffdf70; font-family: 'Baloo 2', sans-serif; }
+.chateau { display: block; width: 100%; height: auto; } .chateau g { cursor: pointer; }
+.game--histoire .game__stage > .chateau { max-width: 340px; }
+.chateau :is(.is-good, .is-bad) { filter: brightness(1.18); stroke: #2e6e2a; stroke-width: 5; paint-order: stroke; } .chateau .is-bad { stroke: #b4322a; }
+.croquis-lecon .an { font-size: 1.7rem; }
+@media (max-width: 340px) { .frise { gap: 2px; } :is(.game--histoire, .lesson) .frise small { font-size: 0.62rem; } }
 
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }
