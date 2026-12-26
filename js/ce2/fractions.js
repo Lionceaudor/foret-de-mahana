@@ -4,12 +4,12 @@ import { kase, question, reponses as nombresAuChoix } from './cases.js';
 import { LECTURE, SIGNES, choix } from './mesures.js';
 
 const BLANK = '<span class="blank">?</span>';
-const NOMS = { 2: 'demi', 3: 'tiers', 4: 'quart', 5: 'cinquième', 6: 'sixième', 8: 'huitième', 10: 'dixième', 12: 'douzième' };
+export const NOMS = { 2: 'demi', 3: 'tiers', 4: 'quart', 5: 'cinquième', 6: 'sixième', 8: 'huitième', 10: 'dixième', 12: 'douzième' };
 const PARTS = [3, 4, 5, 6, 8, 10, 12];
-const mots = (k, n) => `${k}\u00a0${NOMS[n]}${k > 1 && n !== 3 ? 's' : ''}`;
+export const mots = (k, n) => `${k}\u00a0${NOMS[n]}${k > 1 && n !== 3 ? 's' : ''}`;
 // Le « / » ne se voit pas : il devient la barre, et se lit quand même
 export const frac = (k, n) => `<span class="ce2-frac"><span>${k}</span><i>/</i><span>${n}</span></span>`;
-const calc = (...parts) => `<div class="cp-calc ce2-fractions">${parts.map((x) => (x.length === 1 ? `<span class="cp-op">${x}</span>` : x)).join('')}</div>`;
+export const calc = (...parts) => `<div class="cp-calc ce2-fractions">${parts.map((x) => (x.length === 1 ? `<span class="cp-op">${x}</span>` : x)).join('')}</div>`;
 
 const BLEU = '#7f9ad6', TRAIT = '#33406b';
 const dessin = (k, n, box, corps, cls = '') => `<svg class="ce2-part ${cls}" viewBox="${box}" role="img" aria-label="${n} parts égales, ${k ? `${k} en couleur` : 'sans couleur'}"><g stroke="${TRAIT}" stroke-width="3" stroke-linejoin="round">${corps}</g></svg>`;
@@ -22,7 +22,7 @@ const disque = (k, n) => {
 const carte = (html) => `<div class="ce2-carte">${html}</div>`;
 
 // Quatre fractions au choix, écrites [k, n] ; rendu : comment les montrer
-const reponses = (bonne, pieges, rendu = frac) => ({
+export const reponses = (bonne, pieges, rendu = frac) => ({
   options: choix(bonne.join('/'), pieges.filter(([k, n]) => k > 0 && n > 1).map((f) => f.join('/'))).map((o) => ({ ...o, html: rendu(...o.key.split('/').map(Number)) })),
   answer: bonne.join('/'),
 });
