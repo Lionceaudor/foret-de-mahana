@@ -17,8 +17,8 @@ async def main():
         await pg.fill('#name', 'Zoé'); await pg.click('[data-c="CP"]'); await pg.click('button[type=submit]'); await pg.wait_for_timeout(600)
         # les niveaux qui ont des réponses à écouter
         levels = await pg.evaluate("""async () => {
-          const all = (await Promise.all(['maths', 'francais'].map((f) => import(`./js/cp/${f}.js`)))).flatMap((m) => m.LEVELS);
-          return all.filter((l) => Array.from({ length: 40 }, () => l.make([])).some((q) => q.optSay)).map((l) => l.id); }""")
+          const all = (await Promise.all(['cp/maths', 'cp/francais', 'anglais/croisiere'].map((f) => import(`./js/${f}.js`)))).flatMap((m) => m.LEVELS);
+          return all.filter((l) => l.make && Array.from({ length: 40 }, () => l.make([])).some((q) => q.optSay)).map((l) => l.id); }""")
         assert len(levels) >= 5, levels
         for lid in levels:
             for _ in range(30):  # certaines questions du niveau n'ont pas de 🔊

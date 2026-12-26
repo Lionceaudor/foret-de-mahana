@@ -22,7 +22,7 @@ Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => window
 POSER = """(ans) => { const $ = (s) => document.querySelector(s);
   if ($('[data-pay]')) { document.querySelectorAll('[data-ok]').forEach(b => b.click()); $('[data-pay]').click(); }
   else { for (let i = 0; i < ans; i++) $('[data-d="1"]').click(); $('[data-haut]').click(); } }"""
-MONDES = ['maths-cp', 'calcul-cp', 'mesures-cp', 'francais-cp', 'histoires-cp', 'malins-cp', 'anglais-cp']
+MONDES = ['maths-cp', 'calcul-cp', 'mesures-cp', 'francais-cp', 'histoires-cp', 'malins-cp', 'anglais-cp', 'dauphins-cp']
 
 OLD = {"version": 4, "currentId": "t", "muted": True, "voiceOff": False, "profiles": [{
     "id": "t", "name": "Léa", "avatar": "🦊", "coins": 90, "badges": [], "owned": ["feuille", "noir", "foret"],
@@ -56,8 +56,8 @@ async def main():
         # ---- Une manche de chaque niveau ----
         levels = await pg.evaluate("""async () => {
           const { LEVELS: MA } = await import('./js/cp/maths.js'); const { LEVELS: FR } = await import('./js/cp/francais.js');
-          const { LEVELS: EN } = await import('./js/anglais/cp.js');
-          return [...MA, ...FR, ...EN.filter(l => l.make)].map(l => l.id); }""")
+          const { LEVELS: EN } = await import('./js/anglais/cp.js'); const { LEVELS: MER } = await import('./js/anglais/croisiere.js');
+          return [...MA, ...FR, ...[...EN, ...MER].filter(l => l.make)].map(l => l.id); }""")
         k, n = map(int, sys.argv[3].split('/')) if len(sys.argv) > 3 else (0, 1)  # 0/4 : un quart des niveaux, pour en lancer 4 à la fois
         for li, lid in list(enumerate(levels))[k::n]:
             await pg.goto(f'{URL}#/lecon/{lid}'); await pg.wait_for_timeout(450)

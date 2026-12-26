@@ -26,6 +26,7 @@ COLLECT = """async () => {
   const { NEXT } = await import('./js/cp/game.js');
   const { LEVELS: EN, article } = await import('./js/anglais/levels.js');
   const { LEVELS: PE } = await import('./js/anglais/cp.js');
+  const { LEVELS: MER } = await import('./js/anglais/croisiere.js');
   const { LEVELS: BUS } = await import('./js/anglais/bus.js');
   const { PRAISE, AGAIN } = await import('./js/shell.js');
   const { AMIS } = await import('./js/amis.js');
@@ -36,21 +37,23 @@ COLLECT = """async () => {
     if (out[f]) throw new Error(`même empreinte : ${s} / ${out[f]}`);
     out[f] = s; news++;
   });
-  for (const l of [...MA, ...FR, ...PE]) {
+  const dites = (l) => { Object.assign(document.createElement('div'), { innerHTML: l.vocab() }).querySelectorAll('[data-say]').forEach((x) => add(x.dataset.say, 'en')); (l.words || []).forEach((w) => add(w.en, 'en')); };
+  for (const l of [...MA, ...FR, ...PE, ...MER]) {
     add(l.sayIntro || l.intro); add(l.sayTitle || l.title);
     if (!l.make) continue;
     for (let calm = 0; calm < 30000; calm++) {
       const q = l.make([]); news = 0;
       [q.say, q.short, q.audio, q.good.say].forEach((t) => add(t));
-      q.options.forEach((o) => { if (q.optSay) add(o.say); if (!o.correct && !q.order) add(q.hint(o.key).say); });
+      (q.options || []).forEach((o) => { if (q.optSay) add(o.say); if (!o.correct && !q.order) add(q.hint(o.key).say); });
       (q.order || []).forEach((_, i) => add(q.hint(null, i).say)); // un indice par case
-      (q.stage.match(/data-part="[^"]+/g) || []).forEach((x) => add(q.hint(x.slice(11)).say)); // le dessin à toucher
+      (q.stage.match(/data-part="[^"]+/g) || []).map((x) => x.slice(11)).filter((x) => x !== q.answer).forEach((x) => add(q.hint(x).say)); // le dessin à toucher
       if (q.tray) for (let n = 1; n < 70; n++) add(q.hint(n).say); // la somme posée
       if (news) calm = 0;
     }
   }
+  for (const l of MER) dites(l); // ce qu'on touche dans la leçon, et le memory
   for (const l of BUS) { // le Bus Rouge : ce que disent les passagers, et la leçon
-    Object.assign(document.createElement('div'), { innerHTML: l.vocab() }).querySelectorAll('[data-say]').forEach((x) => add(x.dataset.say, 'en'));
+    dites(l);
     for (let calm = 0; calm < 3000; calm++) {
       const q = l.make(); news = 0;
       add(q.dit, 'en'); add(q.apres, 'en');
@@ -82,7 +85,7 @@ COLLECT = """async () => {
 
 # Ce que la voix lirait mal tel quel (mots entiers) : syllabes, noms, « é » lu « e accent aigu »…
 LIRE = {'e': 'eux', 'u': 'hue', 'to': 'tau', 'do': 'dau', 'dos': 'dau', 'fan': 'fant', 'lèye': 'leil', 'reuye': 'reuil', 'é': 'et', 'mmm': 'meu', 'ch': 'che', '3ᵉ': 'troisième',
-        'jouent': 'joue', 'envolent': 'envole', 'Poe': 'Poé', 'Vai': 'Vaï', 'Kai': 'Kaï', 'Hoku': 'Hokou', 'Yuki': 'Youki', 'Aya': 'Aïa'}
+        'jouent': 'joue', 'Assieds': 'Assié', 'envolent': 'envole', 'Poe': 'Poé', 'Vai': 'Vaï', 'Kai': 'Kaï', 'Hoku': 'Hokou', 'Yuki': 'Youki', 'Aya': 'Aïa'}
 def prononcer(s):
     s = s.replace(' + ', ' plus ').replace(' − ', ' moins ').replace(' = ', ' égale ')
     s = re.sub(r"\b1 (?=dizaine|unité|heure|barre|question)", 'une ', s)

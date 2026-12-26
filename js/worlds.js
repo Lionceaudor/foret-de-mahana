@@ -18,6 +18,7 @@ import { LEVELS as LECTURE, CHAPTERS as CH_LECTURE } from './ce2/lecture.js';
 import { LEVELS as VOCABULAIRE, CHAPTERS as CH_VOCABULAIRE } from './ce2/vocabulaire.js';
 import { LEVELS as OPERATIONS, CHAPTERS as CH_OPERATIONS } from './ce2/operations.js';
 import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
+import { LEVELS as CROISIERE, CHAPTERS as CH_CROISIERE } from './anglais/croisiere.js';
 import { LEVELS as BUS, CHAPTERS as CH_BUS } from './anglais/bus.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
 import { CATALOG } from './mahana.js';
@@ -43,6 +44,8 @@ export const WORLDS = [
   mondeCP('malins-cp', 'francais', '🦊', 'Le Terrier des Mots Malins', 'Jouer avec les mots', '#8a4b32', FRANCAIS_CP, CH_FRANCAIS_CP),
   { id: 'anglais-cp', matiere: 'anglais', classe: 'CP', emoji: '🦜', name: "L'Île aux Perroquets", topic: 'Anglais', color: '#a83279', open: true, fr: true,
     levels: ANGLAIS_CP, chapters: CH_ANGLAIS_CP, lesson: cp.renderLesson, game: (root, level, ...a) => (level.game ? anglais : cp).renderGame(root, level, ...a) },
+  { id: 'dauphins-cp', matiere: 'anglais', classe: 'CP', emoji: '🐬', name: 'La Croisière des Dauphins', topic: 'Parler anglais', color: '#2f5fa8', open: true, fr: true,
+    levels: CROISIERE, chapters: CH_CROISIERE, lesson: cp.renderLesson, game: (root, level, ...a) => (level.game ? anglais : cp).renderGame(root, level, ...a) },
   { id: 'heure', matiere: 'maths', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', matiere: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,

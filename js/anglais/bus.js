@@ -15,17 +15,19 @@ export const CHAPTERS = [
 ];
 
 const en = (t) => `<span lang="en">${esc(t)}</span>`;
-const mot = (t) => `<b lang="en">${esc(t)}</b>`;
+export const mot = (t) => `<b lang="en">${esc(t)}</b>`;
 const maj = (t) => t[0].toUpperCase() + t.slice(1);
 const affiche = (t) => t.replaceAll('|', ''); // « | » coupe la phrase en plusieurs fichiers audio (voice.js)
 // Une pioche par manche : tout passe une fois avant de revenir
-const tire = (pioche, liste) => { if (!pioche.length) pioche.push(...shuffle(liste)); return pioche.pop(); };
-const autres = (liste, bon, n) => shuffle(liste.filter((x) => x !== bon)).slice(0, n);
+export const tire = (pioche, liste) => { if (!pioche.length) pioche.push(...shuffle(liste)); return pioche.pop(); };
+export const autres = (liste, bon, n) => shuffle(liste.filter((x) => x !== bon)).slice(0, n);
 const image = (e, fr) => `<span class="bus-image">${e}</span>${fr}`;
-const ami = () => pick(AMIS);
+export const ami = () => pick(AMIS);
 
-// Le passager et sa bulle ; ecrit : son texte se lit tout de suite
-const parle = (qui, dit, ecrit) => `<div class="passager">${amiSVG(qui, 76)}<button class="parole" data-say="${esc(dit)}"><i>🔊</i>${ecrit ? en(dit) : `<span class="parole__texte">${en(affiche(dit))}</span><em>Écouter</em>`}</button></div>`;
+// Le passager (ou un inconnu : « ? ») et sa bulle ; ecrit : son texte se lit tout de suite
+export const parle = (qui, dit, ecrit) => `<div class="passager">${qui ? amiSVG(qui, 76) : '<b class="inconnu">?</b>'}<button class="parole" data-say="${esc(dit)}"><i>🔊</i>${ecrit ? en(dit) : `<span class="parole__texte">${en(affiche(dit))}</span><em>Écouter</em>`}</button></div>`;
+// Des images à toucher : [data-part, émoji, mot écrit à la fin]
+export const cadre = (l, nom, cls = '') => `<div class="cadre ${cls}">${l.map(([part, e, m], i) => `<button data-part="${part}" aria-label="${nom} ${i + 1}">${e}<small lang="en">${m}</small></button>`).join('')}</div>`;
 // Une bonne réponse parmi plusieurs : [clé, ce qui est écrit dessus] ; aide(clé touchée)
 const choix = (goal, dit, stage, bon, faux, good, aide, plus = {}) => ({
   say: '', goal, dit, stage, answer: bon[0], good: { html: good }, hint: (k) => ({ html: aide(k) }),
@@ -56,8 +58,8 @@ function saluer(pioche = []) {
     `${mot(dit)} veut dire « ${fr} »`, (x) => { const s = SALUTS.find(([y]) => y === x); return `${maj(s[2])}, on dit ${mot(s[4][0])}<br>Écoute encore !`; });
 }
 
-const AGES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const NOMS = ['bao', 'lani', 'hina', 'nalu', 'momo', 'koa', 'hoku', 'yuki', 'lulu'];
+export const AGES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+export const NOMS = ['bao', 'lani', 'hina', 'nalu', 'momo', 'koa', 'hoku', 'yuki', 'lulu'];
 function ticket(pioche = []) {
   const id = tire(pioche, NOMS), qui = amiOf(id), age = rand(5, 10), nom = qui.name, order = [nom, String(age)];
   const dit = `${pick(['Hello!', 'Hi!'])} ${pick(['My name is', 'My name\'s'])} ${nom}. I'm ${AGES[age]}.`;
@@ -90,7 +92,7 @@ function repondre(pioche = []) {
 
 // ---------- My family ----------
 
-const FAMILLE = [
+export const FAMILLE = [
   ['mother', 'ma mère', '👩', 'She'], ['father', 'mon père', '🧔', 'He'], ['sister', 'ma sœur', '👧', 'She'], ['brother', 'mon frère', '👦', 'He'],
   ['grandmother', 'ma grand-mère', '👵', 'She'], ['grandfather', 'mon grand-père', '👴', 'He'], ['baby', 'mon bébé', '👶'],
 ];
@@ -100,7 +102,7 @@ function photo(pioche = []) {
   const [m, k, fr] = tire(pioche, [...FAMILLE.map(([x, y]) => [x, x, y]), ...PETITS_NOMS]), dit = `${pick(['This is', 'Look! It\'s'])} my ${m}.`;
   const gens = shuffle([FAM(k), ...autres(FAMILLE, FAM(k), 5)]);
   return toucher('Écoute. Qui est-ce ?', 'Touche la bonne personne.', dit,
-    `${parle(ami(), dit)}<div class="cadre cadre--photo">${gens.map(([x, , e], i) => `<button data-part="${x}" aria-label="Personne ${i + 1}">${e}<small lang="en">${x}</small></button>`).join('')}</div>`,
+    parle(ami(), dit) + cadre(gens.map(([x, , e]) => [x, e, x]), 'Personne', 'cadre--photo'),
     k, `${mot(m)} : ${fr}.`, (x) => ({ html: `Ça, c'est ${mot(x)}, ${FAM(x)[1]}. Écoute encore !` }));
 }
 
@@ -133,7 +135,7 @@ function sac() {
   const [x, y, z, ...reste] = shuffle(AFFAIRES), bons = [x, y, z], dit = `In my bag, there's| a ${x[0]},| a ${y[0]}| and a ${z[0]}.`;
   return {
     ...toucher('Écoute. Quels sont les <b>3</b> objets ?', 'Touche les 3 objets.', dit,
-      `${parle(ami(), dit)}<div class="cadre">${shuffle([...bons, ...reste.slice(0, 3)]).map(([m, , e], i) => `<button data-part="${bons.some((o) => o[0] === m) ? 'oui' : m}" aria-label="Objet ${i + 1}">${e}<small lang="en">${m}</small></button>`).join('')}</div>`,
+      parle(ami(), dit) + cadre(shuffle([...bons, ...reste.slice(0, 3)]).map(([m, , e]) => [bons.some((o) => o[0] === m) ? 'oui' : m, e, m]), 'Objet'),
       'oui', bons.map(([m, fr]) => `${mot(`a ${m}`)} : ${fr}`).join(', ') + '.', (k) => { const [m, fr] = AFFAIRES.find(([o]) => o === k); return { html: `Ça, c'est ${mot(`a ${m}`)}, ${fr}. Écoute encore !` }; }),
     tous: true,
   };
@@ -208,11 +210,11 @@ function mois(pioche = []) {
 
 // ---------- I like… ----------
 
-const GOUTS = [
+export const GOUTS = [
   ['apples', 'les pommes', '🍎'], ['bananas', 'les bananes', '🍌'], ['carrots', 'les carottes', '🥕'], ['cheese', 'le fromage', '🧀'], ['bread', 'le pain', '🍞'], ['eggs', 'les œufs', '🥚'],
   ['fish', 'le poisson', '🐟'], ['milk', 'le lait', '🥛'], ['chocolate', 'le chocolat', '🍫'], ['tomatoes', 'les tomates', '🍅'], ['strawberries', 'les fraises', '🍓'], ['ice cream', 'la glace', '🍨'],
 ];
-const AIME = '💚', PAS = '❌';
+export const AIME = '💚', PAS = '❌';
 function aimer() {
   const qui = ami(), [x, y, z] = shuffle(GOUTS), un = Math.random() < 0.5;
   const dit = un ? `I like ${x[0]},| but I don't like ${y[0]}| or ${z[0]}.` : `I like ${x[0]}| and ${y[0]},| but I don't like ${z[0]}.`;
