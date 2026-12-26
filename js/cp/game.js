@@ -182,6 +182,7 @@ export function renderGame(root, level, p, nav, review) {
     const order = [...(q.order || [])]; // étiquettes : ce qui reste à poser, dans l'ordre
     // Les cases, dans l'ordre où on les remplit : de gauche à droite, ou selon data-i (opération posée)
     const cases = [...stage.querySelectorAll('.cp-cases b')].sort((a, b) => a.dataset.i - b.dataset.i || 0);
+    const remplir = (b, key) => { if (q.images) b.innerHTML = q.options.find((o) => o.key === key).html; else b.textContent = key; }; // images : le dessin de la réponse va dans la case
     const place = () => {
       stage.dataset.answer = order[0] || '';
       const k = q.order.length - order.length;
@@ -197,7 +198,7 @@ export function renderGame(root, level, p, nav, review) {
           sfx.tap();
           const k = q.order.length - order.length, mot = order.shift();
           btn.dataset.rang = k + 1; // étapes d'une histoire : pas de case, un numéro sur le bouton
-          if (cases[k]) cases[k].textContent = mot;
+          if (cases[k]) remplir(cases[k], mot);
           eclairer(stage, []);
           if (q.layout !== 'chiffres' && !q.resservir) { btn.disabled = true; delete btn.dataset.key; } // un chiffre, un cœur peut resservir
           place();
@@ -218,7 +219,7 @@ export function renderGame(root, level, p, nav, review) {
         fail(q, attempts, { ...o, i: q.order?.length - order.length }, left, () => {
           over = true;
           opts.forEach((b, j) => { b.disabled = true; if (q.options[j].correct) b.classList.add('is-good'); });
-          cases.forEach((b, j) => { b.textContent = q.order[j]; b.classList.remove('is-ici'); });
+          cases.forEach((b, j) => { remplir(b, q.order[j]); b.classList.remove('is-ici'); });
         });
       };
     });

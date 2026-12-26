@@ -244,8 +244,9 @@ small { font-weight: 600; }
 [data-matiere='maths'] { --page: #dcebfb; --onglet: #c3d8ee; --titre: #1f5688; }
 [data-matiere='francais'] { --page: #fbe0e6; --onglet: #efc5cf; --titre: #963450; }
 [data-matiere='anglais'] { --page: #e6e0f7; --onglet: #cfc5ea; --titre: #59429a; }
+[data-matiere='decouvrir'] { --page: #dff0d2; --onglet: #c4deb0; --titre: #3f6212; }
 .matieres { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 20px -16px 0; padding: 0 12px; }
-.matiere { position: relative; display: grid; justify-items: center; padding: 10px 2px 8px; border-radius: 18px 18px 0 0; background: var(--onglet); box-shadow: inset 0 -8px 6px -6px rgba(60, 40, 20, 0.22); font-weight: 800; }
+.matiere { position: relative; display: grid; justify-items: center; padding: 10px 2px 8px; border-radius: 18px 18px 0 0; background: var(--onglet); box-shadow: inset 0 -8px 6px -6px rgba(60, 40, 20, 0.22); font-size: min(1rem, 4.1vw); font-weight: 800; }
 .matiere > span { font-size: 1.5rem; line-height: 1.2; }
 .matiere[aria-selected='true'] { background: var(--page); box-shadow: inset 0 5px 0 var(--titre); color: var(--titre); } /* même taille que les autres : rien ne bouge */
 .matiere__coffre { position: absolute; top: -8px; right: 2px; font-size: 1.4rem; font-style: normal; }
@@ -1255,6 +1256,86 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
   .game .option .pic-emoji.est-big { font-size: 3.3rem; } .option .ami { width: 62px; height: 62px; }
 }
 @media (prefers-reduced-motion: reduce) { .game--dauphins-cp .progress i { transition: none; } }
+
+/* ---------- La Mare aux Découvertes (sciences CE2) : reprend la carte et le plateau du Bus Rouge ---------- */
+.map--mare, .game--mare { --haut: url(../img/fonds/mare-haut.svg); --fond: url(../img/fonds/mare.svg); background-color: #a8dcd2; --bord: #6fae9f; --vert: #4f7416; }
+.map--mare .trail__path path { stroke: #e3f3c8; stroke-width: 20; stroke-dasharray: 2 28; stroke-linecap: round; } /* des nénuphars à la file */
+.map--mare .node { border-color: #5c9c3c; box-shadow: 0 5px 0 #3b6b23; }
+.map--mare .node.is-done { background: #e3f3c8; }
+.map--mare .chapter { background: #fffaf0; border: 3px solid var(--vert); }
+/* Le gué remplace la barre du haut : à chaque bonne réponse, la grenouille saute sur le nénuphar suivant */
+.game--mare .progress { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; height: 40px; padding: 0 0 5px; border-left: 28px solid #8fc56b; border-radius: 14px; background: linear-gradient(transparent 38%, #6fbcc4 38%); mask: none; -webkit-mask: none; }
+.game--mare .progress i { height: 10px; margin: 0 2px; border-radius: 50%; background: #d3ecc0; box-shadow: 0 2px 0 #3f7f6f; }
+.game--mare .progress .est-monte { background: #4d8c2f; }
+.game--mare .progress__bar { position: absolute; left: 0; bottom: 9px; height: 25px; background: none; transition: width 0.45s cubic-bezier(0.3, 1.5, 0.6, 1); }
+.game--mare .progress__bar::after { left: auto; right: calc(6.25cqw - 17px); width: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 26 84 62'%3E%3Cpath d='M27 78Q9 76 13 62q10-7 18 4zM73 78Q91 76 87 62q-10-7-18 4z' fill='%235fa83f'/%3E%3Cg fill='%237cc455'%3E%3Cpath d='M26 74Q24 42 50 40t24 34Q62 84 50 84T26 74z'/%3E%3Ccircle cx='37' cy='40' r='10'/%3E%3Ccircle cx='63' cy='40' r='10'/%3E%3C/g%3E%3Cpath d='M35 74q1-14 15-14t15 14q-7 7-15 7t-15-7z' fill='%23e6f5c6'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='37' cy='39' r='6.500'/%3E%3Ccircle cx='63' cy='39' r='6.500'/%3E%3C/g%3E%3Ccircle cx='38' cy='40' r='3.600'/%3E%3Ccircle cx='62' cy='40' r='3.600'/%3E%3Cpath d='M40 54q10 8 20 0' stroke='%232f5a22' stroke-width='2.500' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; }
+.game--mare .game__view { container-type: size; overflow-y: auto; }
+.game--mare .game__stage { gap: 10px; }
+.game--mare .game__stage > * { width: 100%; max-width: 340px; margin: 0 auto; }
+.game--mare small, .croquis-lecon small { font: 800 0.92rem/1.1 'Nunito', sans-serif; color: var(--ink); }
+.croquis { display: block; width: 1em; height: 1em; }
+.croquis.large, .croquis.circuit { width: 100%; height: 190px; }
+.dessin { flex: none; font-size: 2.6rem; line-height: 1; } .grand { font-size: 3.4rem; line-height: 1; }
+:is(.dessin, .grand) :is(e-moji, .emoji) { display: block; margin: 0 auto; }
+.carte--cote > .croquis, .grand .croquis { width: 108px; height: 108px; }
+.carte--cote i, .legende i, .croquis-lecon i { font-style: normal; font-size: 1.5rem; font-weight: 800; color: #4f7416; }
+.carte--menu p { display: flex; justify-content: center; gap: 16px; padding: 8px 14px; border-radius: 12px; background: #eef6df; }
+.carte--menu p span { display: grid; justify-items: center; gap: 3px; font-size: 2.2rem; line-height: 1; }
+/* Des étapes reliées par des flèches */
+.fleches.cp-cases { display: flex; flex-wrap: nowrap; gap: 14px; padding: 12px 8px; list-style: none; border-radius: 16px; background: #fffef6; box-shadow: 0 3px 0 var(--bord); }
+.fleches li { position: relative; flex: 1; min-width: 0; }
+.fleches li + li::before { content: '➜'; position: absolute; left: -14px; top: 50%; width: 14px; transform: translateY(-50%); text-align: center; font: 800 0.8rem/1 sans-serif; color: var(--vert); }
+.fleches :is(b, .pose) { display: grid; place-items: center; width: 100%; height: 74px; }
+.fleches small { display: none; }
+.fleches:not(:has(b)) small { display: block; font-size: 0.88rem; } /* rien à remplir : on lit les noms */
+.fleches .est-parti { position: relative; border-radius: 12px; background: #f1e4e0; }
+.fleches .est-parti .dessin { opacity: 0.35; }
+.fleches .est-parti::after { content: '✕'; position: absolute; top: 6px; font: 800 2.6rem/1 sans-serif; color: #b4322a; }
+.game--mare .game__stage > .legende { width: auto; padding: 4px 14px; border-radius: 12px; background: #fffef6; font: 800 1rem/1.3 'Nunito', sans-serif; text-align: center; }
+.game--mare .cp-cases b { min-width: 0; padding: 0 2px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #7aa79b; font: 800 1.1rem/1 'Nunito', sans-serif; text-align: center; }
+.game--mare .cp-cases b:not(:empty) { background: #d9f2cf; box-shadow: inset 0 0 0 2px #3f8f3a; }
+.game--mare .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
+.game--mare .cp-cases b.is-ici::before { content: '?'; font-size: 1.4rem; }
+.game--mare .plateau b { width: 100%; height: 44px; }
+.game--mare .plateau li { grid-template-rows: auto 1fr auto; text-align: center; }
+.game--mare .carte--cote b { width: 116px; height: 96px; gap: 2px; align-content: center; }
+.carte--cote strong { max-width: 120px; font-size: 1.3rem; text-align: center; }
+/* Des dessins à toucher */
+.mare, .circuits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mare button { display: grid; justify-items: center; align-content: center; gap: 3px; height: 96px; padding: 4px 2px; }
+:is(.mare, .circuits) button { border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #7aa79b; color: var(--ink); }
+.mare .grand { font-size: 2.6rem; }
+:is(.mare, .circuits) .is-good { background: #d9f2cf; box-shadow: inset 0 0 0 3px #2e6e2a; }
+:is(.mare, .circuits) .is-bad { background: #ffd9c7; box-shadow: inset 0 0 0 3px #b4503b; }
+.circuits { grid-template-columns: repeat(4, 1fr); }
+.circuits button { grid-column: span 2; height: 126px; } .circuits button:last-child { grid-column: 2 / span 2; }
+.circuits .croquis.circuit { width: 100%; height: 112px; }
+.halo, .pont { opacity: 0; }
+.game:has(.sheet.is-open) :is(.is-good, .carte:not(.est-eteint)) .halo { opacity: 0.85; }
+.game:has(.sheet.is-open) :is(.is-good, .carte:not(.est-eteint)) .ampoule { fill: #fff3a0; }
+.game:has(.sheet.is-open) .carte:not(.est-eteint) .pont { opacity: 1; } .game:has(.sheet.is-open) .carte:not(.est-eteint) .attend { opacity: 0; } /* l'objet bouche le trou */
+/* Les réponses */
+.game--mare .options { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.game--mare .options .option { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--rep-ligne); padding: 5px 6px; font-size: 1.12rem; }
+.game--mare .option:has(.dessin) { min-height: 66px; }
+.game--mare :is(.options--three, .options--quatre) .option:has(.dessin) { flex-direction: column; gap: 2px; min-height: 86px; padding: 4px 1px; }
+.game--mare .options--quatre small { font-size: 0.8rem; }
+.game--mare .option:disabled:not(.is-bad, .is-good) { opacity: 0.35; } /* déjà posée */
+.game--mare:has(.cp-cases b) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà dans les cases */
+.croquis-lecon { display: flex; align-items: center; justify-content: space-evenly; gap: 6px; width: 100%; }
+.croquis-lecon span:has(> .dessin) { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.croquis-lecon .dessin { font-size: 3.6rem; }
+@media (max-height: 700px) {
+  .game--mare .game__stage { gap: 7px; } .grand { font-size: 2.8rem; } .croquis.large, .croquis.circuit { height: 148px; } .carte--cote > .croquis { width: 88px; height: 88px; } .game--mare .carte--cote b { height: 80px; }
+  .mare button { height: 84px; } .mare .grand { font-size: 2.1rem; } .dessin { font-size: 2.2rem; } .circuits button { height: 104px; } .circuits .croquis.circuit { height: 94px; } .fleches :is(b, .pose) { height: 64px; }
+  .game--mare .option:has(.dessin) { min-height: 58px; } .game--mare :is(.options--three, .options--quatre) .option:has(.dessin) { min-height: 74px; }
+}
+@media (max-height: 600px) {
+  .croquis.large, .croquis.circuit { height: 118px; } .mare, .circuits { gap: 5px; } .mare button { height: 66px; } .mare .grand { font-size: 1.8rem; } .circuits button { height: 88px; } .circuits .croquis.circuit { height: 80px; }
+  .carte--menu { gap: 4px; } .carte--menu p { padding: 4px 8px; } .carte--menu p span { font-size: 1.7rem; }
+}
+@media (max-width: 340px) { .fleches.cp-cases { gap: 12px; padding: 10px 6px; } .fleches li + li::before { left: -13px; } .fleches .dessin { font-size: 1.9rem; } .game--mare small { font-size: 0.8rem; } .game--mare .options--quatre small { font-size: 0.74rem; } .game--mare .cp-cases b { font-size: 1rem; } .game--mare .options .option { font-size: 1.02rem; } }
+@media (prefers-reduced-motion: reduce) { .game--mare .progress__bar { transition: none; } }
 
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }

@@ -18,6 +18,7 @@ import { LEVELS as LECTURE, CHAPTERS as CH_LECTURE } from './ce2/lecture.js';
 import { LEVELS as VOCABULAIRE, CHAPTERS as CH_VOCABULAIRE } from './ce2/vocabulaire.js';
 import { LEVELS as OPERATIONS, CHAPTERS as CH_OPERATIONS } from './ce2/operations.js';
 import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
+import { LEVELS as SCIENCES, CHAPTERS as CH_SCIENCES } from './ce2/sciences.js';
 import { LEVELS as CROISIERE, CHAPTERS as CH_CROISIERE } from './anglais/croisiere.js';
 import { LEVELS as BUS, CHAPTERS as CH_BUS } from './anglais/bus.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
@@ -31,7 +32,7 @@ function mondeCP(id, matiere, emoji, name, topic, color, L, CH) {
 }
 
 // Les onglets de l'accueil : un par matière (couleurs dans style.css, [data-matiere])
-export const MATIERES = [['maths', '🔢', 'Maths'], ['francais', '📚', 'Français'], ['anglais', '💂', 'Anglais']];
+export const MATIERES = [['maths', '🔢', 'Maths'], ['francais', '📚', 'Français'], ['anglais', '💂', 'Anglais'], ['decouvrir', '🌍', 'Découvrir']];
 
 // color : la couleur du monde, assez foncée pour écrire avec ; style.css en tire les teintes pastel de sa carte
 // classe : les mondes de chaque classe (l'accueil n'affiche que ceux de la classe du joueur)
@@ -74,6 +75,8 @@ export const WORLDS = [
     levels: LECTURE, chapters: CH_LECTURE, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'vocabulaire', matiere: 'francais', classe: 'CE2', emoji: '🦎', name: "L'Atelier du Caméléon", topic: 'Le sens des mots', short: 'Vocabulaire', color: '#0b7a5c', open: true,
     levels: VOCABULAIRE, chapters: CH_VOCABULAIRE, lesson: cp.renderLesson, game: cp.renderGame },
+  { id: 'mare', matiere: 'decouvrir', classe: 'CE2', emoji: '🐸', name: 'La Mare aux Découvertes', topic: 'Sciences', color: '#4f7416', open: true,
+    levels: SCIENCES, chapters: CH_SCIENCES, lesson: cp.renderLesson, game: cp.renderGame },
 ];
 
 // Chaque niveau connaît son monde, le niveau suivant et le coffre de son chapitre
