@@ -13,7 +13,7 @@ python3 -m http.server 8765
 ## Contenu
 
 Chaque profil a une **classe** (CP ou CE2), choisie à la création et modifiable dans Options › Modifier.
-L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par matière, dans des onglets : maths, français, anglais et, au CE2, découvrir.
+L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par matière, dans des onglets : maths, français, anglais et découvrir.
 
 ### CP (consignes lues par la voix française du jeu : l'enfant ne sait pas encore lire)
 
@@ -34,6 +34,8 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   (« How many? », « What colour? », « Show me! ») · memory des sons. Tout se joue à l'oreille, le mot anglais n'est écrit qu'une fois la réponse trouvée.
 - **La Croisière des Dauphins** (anglais, tout s'écoute ; programme de langues vivantes du cycle 2, 2026) : *Hello!* (se saluer, remercier · dire son nom · dire comment on va · suivre une consigne), *Animals* (les animaux · « big » ou « small » · « Is it…? Yes, it is! »),
   *Me and my family* (la photo de famille · « It's my… » · dire son âge), *I like…* (dire ce qu'on aime ou non · « In my lunch box » · « Do you like…? ») ; les trois derniers chapitres finissent par le Memory des sons
+- **La Serre des Curieux** (sciences ; programme de sciences et technologie du cycle 2, 2026) : *Vivant ou pas ?* (vivant ou non · trouver les êtres vivants · fabriqué par un être vivant), *Chacun sa maison* (à chaque animal son milieu · qui vit ensemble · le plan d'un jardin),
+  *Mon corps* (les articulations · les familles d'aliments · hygiène et sommeil), *L'eau et le chaud* (eau liquide ou solide · lire un thermomètre · lourd ou léger), *À quoi ça sert ?* (fabriqué ou naturel · choisir l'objet utile), *Protéger la nature* (trier les déchets · les bons gestes)
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
 
 ### CE2
@@ -86,7 +88,7 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   et *La lampe s'allume* (circuit ouvert ou fermé · conducteurs et isolants, prudence avec les prises). D'après « Questionner le monde » (programme du cycle 2, 2020). Une grenouille saute d'un nénuphar à l'autre à chaque bonne réponse. Sans voix.
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 47 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 48 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -127,6 +129,7 @@ voix/fr, voix/en                            une phrase ou un mot par fichier MP3
 js/cp/maths.js, francais.js                 mondes du CP : chapitres, niveaux, fabrication des questions
 js/cp/francais2.js                          la suite des questions de français du CP (accents, points, fins des verbes, synonymes)
 js/cp/maths2.js                             la suite des questions de maths du CP (ligne des nombres, enquêtes, calcul par étapes, prix, chemins)
+js/cp/serre.js                              Serre des Curieux (sciences CP) : chapitres, niveaux, questions, dessins (milieux, pantin, thermomètre, balance)
 js/cp/game.js                               leçon + jeu du CP (consignes lues, 🔊 pour réécouter)
 js/cp/pics.js                               barres de dizaines, collections, nombres en lettres
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
@@ -165,6 +168,7 @@ tools/check_donnees.py                      idem pour les tableaux et les diagra
 tools/check_bus.py                          idem pour le Bus Rouge (la réponse correspond à ce que dit la voix, et chaque phrase a son fichier audio)
 tools/check_croisiere.py                    idem pour la Croisière des Dauphins
 tools/check_vocabulaire.py                  idem pour le vocabulaire (une seule bonne réponse, aucun mot en double)
+tools/check_serre.py                        idem pour la Serre des Curieux
 tools/check_sciences.py                     idem pour les sciences (et relit chaque chaîne alimentaire et chaque circuit)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_robot.py, robot.js               un robot joue tous les niveaux, juste et faux (chromium ou firefox)

@@ -25,7 +25,7 @@ export function renderLesson(root, level, p, nav) {
   <div class="screen lesson lesson--cp lesson--${level.world}">
     <header class="topbar">
       <button class="icon-btn" data-back aria-label="Retour">←</button>
-      <h1 class="topbar__title">${level.emoji} ${esc(level.title)}</h1>
+      <h1 class="topbar__title">${level.emoji} ${nb(esc(level.title))}</h1>
       ${coinsHTML(p.coins)}
     </header>
     <div class="talk">

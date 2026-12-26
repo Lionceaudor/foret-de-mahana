@@ -29,7 +29,7 @@ async def essai(b, classe, w, h, **p):
     mondes = await pg.evaluate("async (c) => (await import('./js/worlds.js')).WORLDS.filter((w) => w.classe === c).map((w) => w.id).sort()", classe)
     vus = []
     taille = await pg.eval_on_selector_all('.matiere', 'els => els.map((e) => [e.offsetTop, e.offsetHeight])')
-    matieres = ['maths', 'francais', 'anglais', *(['decouvrir'] if classe == 'CE2' else [])]  # pas encore de sciences au CP
+    matieres = ['maths', 'francais', 'anglais', 'decouvrir']
     assert await pg.eval_on_selector_all('.matiere', 'els => els.map((e) => e.dataset.matiere)') == matieres
     for m in matieres:
         await pg.click(f'.matiere[data-matiere={m}]')
@@ -52,14 +52,14 @@ async def essai(b, classe, w, h, **p):
     await ctx.close()
 
 
-async def change(b):  # un onglet du CE2 ouvert à la main, puis la classe passe en CP : un onglet reste ouvert
+async def change(b):  # un onglet du CE2 ouvert à la main, puis la classe passe en CP : le même onglet reste ouvert
     ctx = await b.new_context(service_workers='block')
     await ctx.add_init_script(f"localStorage['foret-bambou-v1'] ||= {json.dumps(json.dumps(save('CE2')))}")
     pg = await ctx.new_page()
     await pg.goto(URL + '#/accueil'); await pg.click('.matiere[data-matiere=decouvrir]')
     await pg.evaluate("location.hash = '#/modifier'"); await pg.click('[data-c="CP"]'); await pg.click('button[type=submit]')
     await pg.evaluate("location.hash = '#/accueil'"); await pg.wait_for_selector('.matiere')
-    assert await pg.evaluate(OUVERT) == 'maths'
+    assert await pg.evaluate(OUVERT) == 'decouvrir'
 
 
 async def suite(b):  # l'onglet du dernier niveau joué

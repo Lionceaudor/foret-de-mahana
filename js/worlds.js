@@ -19,6 +19,7 @@ import { LEVELS as VOCABULAIRE, CHAPTERS as CH_VOCABULAIRE } from './ce2/vocabul
 import { LEVELS as OPERATIONS, CHAPTERS as CH_OPERATIONS } from './ce2/operations.js';
 import { LEVELS as DONNEES, CHAPTERS as CH_DONNEES } from './ce2/donnees.js';
 import { LEVELS as SCIENCES, CHAPTERS as CH_SCIENCES } from './ce2/sciences.js';
+import { LEVELS as SERRE, CHAPTERS as CH_SERRE } from './cp/serre.js';
 import { LEVELS as CROISIERE, CHAPTERS as CH_CROISIERE } from './anglais/croisiere.js';
 import { LEVELS as BUS, CHAPTERS as CH_BUS } from './anglais/bus.js';
 import { classeOf, coffrePret, isTest, save } from './store.js';
@@ -47,6 +48,8 @@ export const WORLDS = [
     levels: ANGLAIS_CP, chapters: CH_ANGLAIS_CP, lesson: cp.renderLesson, game: (root, level, ...a) => (level.game ? anglais : cp).renderGame(root, level, ...a) },
   { id: 'dauphins-cp', matiere: 'anglais', classe: 'CP', emoji: '🐬', name: 'La Croisière des Dauphins', topic: 'Parler anglais', color: '#2f5fa8', open: true, fr: true,
     levels: CROISIERE, chapters: CH_CROISIERE, lesson: cp.renderLesson, game: (root, level, ...a) => (level.game ? anglais : cp).renderGame(root, level, ...a) },
+  { id: 'serre-cp', matiere: 'decouvrir', classe: 'CP', emoji: '🐛', name: 'La Serre des Curieux', topic: 'Sciences', color: '#1f6f5c', open: true, fr: true,
+    levels: SERRE, chapters: CH_SERRE, lesson: cp.renderLesson, game: cp.renderGame },
   { id: 'heure', matiere: 'maths', classe: 'CE2', emoji: '🕐', name: 'La Clairière du Temps', topic: "Lire l'heure", color: '#3b7d36', open: true,
     levels: HEURE, lesson: heure.renderLesson, game: heure.renderGame },
   { id: 'anglais', matiere: 'anglais', classe: 'CE2', emoji: '🧭', name: 'Le Sentier de la Découverte', topic: 'Anglais', color: '#b4503b', open: true,
@@ -83,6 +86,7 @@ export const WORLDS = [
 for (const w of WORLDS.filter((x) => x.open)) {
   w.levels.forEach((l, i) => {
     l.world = w.id;
+    l.matiere = w.matiere;
     if (w.fr) l.fr = true; // consignes lues en français (CP)
     const n = w.levels[i + 1];
     l.next = n && !n.soon && n.chapter === l.chapter ? n : null;
