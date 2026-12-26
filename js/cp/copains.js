@@ -112,7 +112,7 @@ function droit(pioche = []) {
 
 // ---------- Mon pays ----------
 
-const DRAPEAUX = [['france', '🇫🇷', 'la France'], ['italie', '🇮🇹', 'l\'Italie'], ['belgique', '🇧🇪', 'la Belgique'], ['allemagne', '🇩🇪', 'l\'Allemagne'], ['espagne', '🇪🇸', 'l\'Espagne'], ['suisse', '🇨🇭', 'la Suisse'], ['uk', '🇬🇧', 'le Royaume-Uni'], ['irlande', '🇮🇪', 'l\'Irlande'], ['paysbas', '🇳🇱', 'les Pays-Bas']];
+export const DRAPEAUX = [['france', '🇫🇷', 'la France'], ['italie', '🇮🇹', 'l\'Italie'], ['belgique', '🇧🇪', 'la Belgique'], ['allemagne', '🇩🇪', 'l\'Allemagne'], ['espagne', '🇪🇸', 'l\'Espagne'], ['suisse', '🇨🇭', 'la Suisse'], ['uk', '🇬🇧', 'le Royaume-Uni'], ['irlande', '🇮🇪', 'l\'Irlande'], ['paysbas', '🇳🇱', 'les Pays-Bas']];
 const COULEURS = [['bleu', '#2a56c6'], ['blanc', '#ffffff'], ['rouge', '#e23c43']];
 const pan = (c) => `<span class="pan" style="background:${c}"></span>`;
 const DRAPEAU = [
