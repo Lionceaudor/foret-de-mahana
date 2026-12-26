@@ -63,12 +63,12 @@ function hier(pioche = []) {
 }
 
 // L'arbre de la famille de Léa : [clé, dessin, prénom, qui c'est]
-const FAMILLE = [
+export const FAMILLE = [
   ['rose', '👵', 'Rose', 'la maman de maman'], ['paul', '👴', 'Paul', 'le papa de maman'], ['jeanne', '👵', 'Jeanne', 'la maman de papa'], ['louis', '👴', 'Louis', 'le papa de papa'],
   ['maman', '👩', 'maman', 'la maman de Léa'], ['papa', '👨', 'papa', 'le papa de Léa'], ['lea', '👧', 'Léa', 'la sœur de Tom'], ['tom', '👦', 'Tom', 'le frère de Léa'],
 ];
 const LIENS = '<svg viewBox="0 0 200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M25 25H75M125 25H175M50 25V75M150 25V75M50 75H150M100 75V100M75 125V100H125V125" fill="none" stroke="#8a5a33" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>';
-const arbre = (touche) => `<div class="arbre">${LIENS}${FAMILLE.map(([k, e, nom]) => (touche ? `<button data-part="${k}">` : '<span>') + `${grand(e)}<small>${nom}</small>${touche ? '</button>' : '</span>'}`).join('')}</div>`;
+export const arbre = (touche) => `<div class="arbre">${LIENS}${FAMILLE.map(([k, e, nom]) => (touche ? `<button data-part="${k}">` : '<span>') + `${grand(e)}<small>${nom}</small>${touche ? '</button>' : '</span>'}`).join('')}</div>`;
 const LIENS_DITS = [...FAMILLE.map(([k, , , lien]) => [k, lien]), ['lea', 'la fille de papa'], ['tom', 'le fils de maman']];
 function famille(pioche = []) {
   const [k, lien] = tire(pioche, LIENS_DITS), qui = (x) => FAMILLE.find((y) => y[0] === x);
@@ -100,7 +100,7 @@ function lieux(pioche = []) {
 
 const dessus = (x) => `<svg class="croquis dessus" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#cfe6b4"/>${x}</svg>`;
 // [clé, vu de côté, nom, vu d'en haut, ce qu'on voit : lu aussi par un lecteur d'écran]
-const VUES = [
+export const VUES = [
   ['maison', '🏠', 'la maison', dessus('<path d="M16 22h68v28H16z" fill="#d9705c"/><path d="M16 50h68v28H16z" fill="#b9503f"/><path d="M16 50h68" stroke="#7d2f22" stroke-width="3"/><rect x="62" y="28" width="12" height="12" fill="#8a5a4a"/>'), 'on ne voit que son toit'],
   ['arbre', '🌳', 'l\'arbre', dessus('<circle cx="50" cy="50" r="36" fill="#4f9a45"/><g fill="#6fb95a"><circle cx="38" cy="36" r="11"/><circle cx="62" cy="40" r="12"/><circle cx="42" cy="62" r="12"/><circle cx="64" cy="64" r="9"/></g>'), 'on voit ses feuilles, mais pas son tronc'],
   ['voiture', '🚗', 'la voiture', dessus('<g fill="#2b2f36"><path d="M26 18h8v16h-8zM66 18h8v16h-8zM26 66h8v16h-8zM66 66h8v16h-8z"/></g><rect x="30" y="8" width="40" height="84" rx="12" fill="#e2453f"/><path d="M35 32h30l-3 9H38zM37 72h26l3 8H34z" fill="#bfe6fa"/><rect x="38" y="43" width="24" height="27" rx="4" fill="#c5332e"/>'), 'on voit son toit et son capot'],
