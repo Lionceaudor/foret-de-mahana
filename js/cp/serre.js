@@ -12,21 +12,21 @@ export const CHAPTERS = [
   { id: 'nature', emoji: '🌍', title: 'Protéger la nature', subtitle: 'Trier et faire attention' },
 ];
 
-const maj = (t) => t[0].toUpperCase() + t.slice(1);
-const texte = (html) => html.replace(/<[^>]+>/g, '');
-const dire = (html) => ({ html, say: texte(html) });
-const grand = (e) => `<span class="grand">${e}</span>`;
-const image = (e, nom) => `<span class="dessin">${e}</span><small>${nom}</small>`;
-const carte = (x) => `<div class="carte">${x}</div>`;
-const base = (goal, stage, answer, good, aide) => ({ goal, say: texte(goal), stage, answer, good: dire(good), hint: (k) => dire(typeof aide === 'string' ? aide : aide(k)) });
+export const maj = (t) => t[0].toUpperCase() + t.slice(1);
+export const texte = (html) => html.replace(/<[^>]+>/g, '');
+export const dire = (html) => ({ html, say: texte(html) });
+export const grand = (e) => `<span class="grand">${e}</span>`;
+export const image = (e, nom) => `<span class="dessin">${e}</span><small>${nom}</small>`;
+export const carte = (x) => `<div class="carte">${x}</div>`;
+export const base = (goal, stage, answer, good, aide) => ({ goal, say: texte(goal), stage, answer, good: dire(good), hint: (k) => dire(typeof aide === 'string' ? aide : aide(k)) });
 // Quatre images, une bonne : [clé, image, nom]
-const images = (goal, stage, bon, faux, good, aide) =>
+export const images = (goal, stage, bon, faux, good, aide) =>
   ({ ...base(goal, stage, bon[0], good, aide), layout: 'pics', options: shuffle([bon, ...faux]).map((o) => ({ key: o[0], html: image(o[1], o[2]), correct: o === bon })) });
 // Des réponses écrites, à écouter avant de choisir : [clé, émoji, texte]
-const ecouter = (goal, stage, bon, options, good, aide) =>
+export const ecouter = (goal, stage, bon, options, good, aide) =>
   ({ ...base(goal, stage, bon, good, aide), layout: 'one', optSay: true, options: options.map(([key, e, t]) => ({ key, html: `${e ? `${e} ` : ''}${t}`, say: t, correct: key === bon })) });
 // Six dessins, trois à toucher ; oui et non : [clé, dessin, nom]
-const toucher = (goal, oui, non, good, aide) => ({
+export const toucher = (goal, oui, non, good, aide) => ({
   ...base(goal, `<div class="mare">${shuffle([...shuffle(oui).slice(0, 3).map((x) => ['oui', ...x.slice(1)]), ...shuffle(non).slice(0, 3)]).map(([part, e, nom]) => `<button data-part="${part}">${grand(e)}<small>${nom}</small></button>`).join('')}</div>`, 'oui', good, aide),
   touch: true, tous: true, consigne: 'Touche les 3 dessins.',
 });
@@ -216,7 +216,7 @@ function geste(pioche = []) {
 // ---------- Niveaux ----------
 
 const L = (id, chapter, emoji, title, subtitle, make, intro, example) => ({ id: `cp-sc-${id}`, chapter, emoji, title, subtitle, make, intro, sayIntro: texte(intro), example: `<div class="croquis-lecon">${example}</div>` });
-const montre = (...l) => l.map(([x, nom]) => `<span>${image(x, nom)}</span>`).join('');
+export const montre = (...l) => l.map(([x, nom]) => `<span>${image(x, nom)}</span>`).join('');
 
 export const LEVELS = [
   L('vivant', 'vivant', '🌱', 'Vivant ou pas ?', 'il mange, il grandit', vivant, 'Un <b>être vivant</b> se nourrit, il grandit, et il peut faire des petits. Une plante aussi est vivante !', montre(['🐈', 'vivant'], ['🌳', 'vivant'], ['🪨', 'pas vivant'])),

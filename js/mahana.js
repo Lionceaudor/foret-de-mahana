@@ -36,6 +36,7 @@ export const HATS = [
   { id: 'perroquet', name: 'Perroquet perché', monde: 'anglais-cp', box: '46 -30 112 88' },
   { id: 'capitaine', name: 'Casquette de capitaine', monde: 'dauphins-cp', box: '24 -30 152 92' },
   { id: 'pousse', name: 'Pot de fleurs', monde: 'serre-cp', box: '40 -44 120 104' },
+  { id: 'montgolfiere', name: 'Petite montgolfière', monde: 'ballon-cp', box: '40 -62 120 116' },
   { id: 'explorateur', name: "Chapeau d'explorateur", monde: 'anglais', box: '18 -6 164 66' },
   { id: 'champignon', name: 'Chapeau champignon', monde: 'tables', box: '18 -22 164 82' },
   { id: 'papillons', name: 'Couronne de papillons', monde: 'conjugaison', box: '20 -8 160 88' },
@@ -326,6 +327,10 @@ function accessory(id) {
         <g fill="#f58fb0" stroke="#b8486f" stroke-width="2"><circle cx="100" cy="-36" r="6"/><circle cx="108" cy="-29" r="6"/><circle cx="105" cy="-20" r="6"/><circle cx="95" cy="-20" r="6"/><circle cx="92" cy="-29" r="6"/></g><circle cx="100" cy="-27" r="6" fill="#ffd45c"/>
         <path d="M58 6 H142 L152 50 Q100 30 48 50 Z" fill="#d9804f" stroke="#8a4a28" stroke-width="3" stroke-linejoin="round"/>
         <path d="M52 -8 H148 Q152 -8 152 -4 V6 Q152 10 148 10 H52 Q48 10 48 6 V-4 Q48 -8 52 -8 Z" fill="#ea9a68" stroke="#8a4a28" stroke-width="3"/><path d="M66 22 Q100 12 134 22" fill="none" stroke="#ffe0c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>`;
+    case 'montgolfiere':
+      return `<path d="M84 10 L92 26 M116 10 L108 26" stroke="#7c5433" stroke-width="3"/><path d="M100 -58 C140 -58 148 -26 134 -8 Q126 4 116 12 H84 Q74 4 66 -8 C52 -26 60 -58 100 -58 Z" fill="#ef6a55" stroke="#8f2a1f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 -58 C120 -50 120 -8 108 12 H92 C80 -8 80 -50 100 -58 Z" fill="#ffe08a"/><path d="M62 -26 Q100 -12 138 -26" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+        <path d="M80 26 H120 L116 48 Q100 42 84 48 Z" fill="#c98a55" stroke="#7c5433" stroke-width="3" stroke-linejoin="round"/><path d="M82 34 H118" stroke="#7c5433" stroke-width="2"/>`;
     case 'chevalier':
       return `<path d="M100 -16 Q92 -44 122 -42 Q150 -38 156 -10 Q140 -24 122 -22 Q108 -20 100 -10 Z" fill="#d9534e" stroke="#8f2f2b" stroke-width="3" stroke-linejoin="round"/>
         <path d="M42 50 Q38 -14 100 -14 Q162 -14 158 50 Q100 30 42 50 Z" fill="#c3ccd8" stroke="#5f6c7d" stroke-width="3" stroke-linejoin="round"/>
