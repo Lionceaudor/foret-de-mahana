@@ -425,7 +425,7 @@ export const LEVELS = [
   L('melange', 'poser', '🏆', 'Tout mélanger', 'additions et soustractions', melange,
     'Regarde bien le <b>signe</b> avant de commencer ! Avec +, on garde une retenue. Avec −, on casse une dizaine.'),
 
-  L('sens', 'problemes', '🤔', 'Ajouter ou enlever ?', 'choisir le signe', P.sens,
+  L('sens', 'problemes', '🤔', 'Ajouter ou enlever ?', 'choisir le signe', () => P.sens(),
     'Mahana a donné 56 images. Il lui en reste 217. Combien en avait-elle <b>au début</b> ?<br>Elle a donné, mais on cherche le <b>tout</b> : il faut donc <b>ajouter</b> !', P.barres(['', ['? au début', 1]], ['', [217, 0.7], [56, 0.3]])),
   L('plus-moins', 'problemes', '📊', 'De plus, de moins', 'qui en a le plus ?', P.probleme(P.plusMoins),
     'Bao a 188 étoiles. C\'est 75 <b>de plus</b> que Lani. Attention au piège : c\'est <b>Bao</b> qui en a le plus ! Lani en a donc moins : 188 − 75 = <b>113</b>.', P.barres(['Bao', [188, 1]], ['Lani', ['?', 0.6], [75, 0.4, 'is-ecart']])),

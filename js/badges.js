@@ -75,6 +75,7 @@ export const BADGES = [
   badgeCE1('nombres-ce1', 'bon-matelot', '⚓', 'Bon matelot', 'du Port des Centaines'),
   badgeCE1('calcul-ce1', 'bon-meunier', '🌾', 'Bonne meunière', 'du Moulin des Calculs'),
   badgeCE1('tables-ce1', 'bonne-fermiere', '🐔', 'Bonne fermière', 'de la Ferme des Fois'),
+  badgeCE1('problemes-ce1', 'fin-limier', '🕵️', 'Fine détective', 'de l\'Agence des Enquêtes'),
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de maths', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de français', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
   { id: 'petit-perroquet', classe: 'CP', emoji: '🦜', name: 'Petit perroquet', desc: "Finir un chapitre d'anglais", test: (p) => chapterDone(p, ANGLAIS_CP, CH_ANGLAIS_CP) },

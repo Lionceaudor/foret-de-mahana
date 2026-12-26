@@ -11,16 +11,16 @@ export const CHAPTERS = [
   { id: 'enquetes', emoji: '🔎', title: 'Les enquêtes', subtitle: 'Compter, dessiner, comparer' },
 ];
 
-const maj = (t) => t[0].toUpperCase() + t.slice(1);
+export const maj = (t) => t[0].toUpperCase() + t.slice(1);
 const somme = (l) => l.reduce((n, x) => n + x, 0);
 const differents = (l) => new Set(l).size === l.length;
 // Des nombres tous différents, tirés par f
-const tirer = (n, f) => { const l = Array.from({ length: n }, f); return differents(l) ? l : tirer(n, f); };
+export const tirer = (n, f) => { const l = Array.from({ length: n }, f); return differents(l) ? l : tirer(n, f); };
 
-const feuille = (titre, x) => `<section class="feuille"><header>${amiSVG(amiOf('hina'), 44)}<h2>${titre}</h2></header>${x}</section>`;
+export const feuille = (titre, x) => `<section class="feuille"><header>${amiSVG(amiOf('hina'), 44)}<h2>${titre}</h2></header>${x}</section>`;
 // lignes : [nom, ...cases]
-const releve = (colonnes, lignes) => `<table class="releve cp-cases"><tr><td></td>${colonnes.map((c) => `<th scope="col">${c}</th>`).join('')}</tr>${lignes.map(([nom, ...l]) => `<tr><th scope="row">${nom}</th>${l.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
-const reponse = (...lignes) => `<p class="reponse cp-cases">${lignes.map((l) => `<span>${colle(l)}</span>`).join('')}</p>`;
+export const releve = (colonnes, lignes) => `<table class="releve cp-cases"><tr><td></td>${colonnes.map((c) => `<th scope="col">${c}</th>`).join('')}</tr>${lignes.map(([nom, ...l]) => `<tr><th scope="row">${nom}</th>${l.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+export const reponse = (...lignes) => `<p class="reponse cp-cases">${lignes.map((l) => `<span>${colle(l)}</span>`).join('')}</p>`;
 
 // ---------- Les tableaux ----------
 
@@ -38,8 +38,8 @@ const TABLEAUX = [
 // n lignes [nom, a, b, a + b]
 const remplir = (noms, n, max) => shuffle(noms).slice(0, n).map((nom) => { const x = rand(11, max), y = rand(11, max); return [nom, x, y, x + y]; });
 
-function lireCase() {
-  const [titre, noms, cols, combien] = pick(TABLEAUX), L = remplir(noms, 4, 48), l = rand(0, 3), c = rand(0, 2), C = [...cols, 'Total'];
+export function lireCase(tableaux = TABLEAUX, max = 48) {
+  const [titre, noms, cols, combien] = pick(tableaux), L = remplir(noms, 4, max), l = rand(0, 3), c = rand(0, 2), C = [...cols, 'Total'];
   const texte = `Ligne « ${L[l][0]} », colonne « ${C[c]} » : ${b(L[l][c + 1])}.`;
   return {
     say: '', touch: true, consigne: 'Touche la bonne case.', answer: `${l}-${c}`,
@@ -203,7 +203,7 @@ const L = (id, chapter, emoji, title, subtitle, make, intro, example) => ({ id: 
 const EXEMPLE = [['Crêpes', 12, 20, 32], ['Glaces', 15, 11, 26]], COLS = ['Matin', 'Soir', 'Total'];
 
 export const LEVELS = [
-  L('case', 'tableaux', '👆', 'Lire une case', 'une ligne, une colonne', lireCase,
+  L('case', 'tableaux', '👆', 'Lire une case', 'une ligne, une colonne', () => lireCase(),
     'Dans un tableau, chaque case est au croisement d\'une <b>ligne</b> et d\'une <b>colonne</b>. Le soir, on a servi <b>20</b> crêpes.', releve(COLS, EXEMPLE)),
   L('ligne', 'tableaux', '📝', 'Compléter une ligne', 'le total et ses morceaux', completer,
     'La colonne <b>Total</b>, c\'est toute la ligne ensemble. S\'il manque un morceau, on l\'enlève du total : 32 − 12 = <b>20</b>.', releve(COLS, EXEMPLE)),

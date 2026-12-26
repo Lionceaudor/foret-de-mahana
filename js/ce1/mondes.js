@@ -3,6 +3,7 @@
 import * as nombres from './nombres.js';
 import * as calcul from './calcul.js';
 import * as tables from './tables.js';
+import * as problemes from './problemes.js';
 
 const monde = (id, matiere, emoji, name, topic, short, color, { LEVELS, CHAPTERS }) => ({ id, matiere, emoji, name, topic, short, color, levels: LEVELS, chapters: CHAPTERS });
 
@@ -10,4 +11,5 @@ export const CE1 = [
   monde('nombres-ce1', 'maths', '⚓', 'Le Port des Centaines', 'Les nombres jusqu\'à 1\u00a0000', 'Nombres', '#1f5f8f', nombres),
   monde('calcul-ce1', 'maths', '🌾', 'Le Moulin des Calculs', 'Calculer vite et bien', 'Calcul', '#96590a', calcul),
   monde('tables-ce1', 'maths', '🐔', 'La Ferme des Fois', 'Multiplier, les tables', 'Multiplier', '#a8401f', tables),
+  monde('problemes-ce1', 'maths', '🕵️', 'L\'Agence des Enquêtes', 'Problèmes et graphiques', 'Problèmes', '#5a3f8f', problemes),
 ];
