@@ -55,6 +55,7 @@ Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec s
 - **La Pizzeria de Momo** (14 niveaux) : couper en parts égales, un demi, un tiers, un quart, lire, dessiner et écrire une fraction, numérateur et dénominateur, comparer et ranger (même nombre en bas, ou une seule part), ajouter et enlever des parts, compléter jusqu'à la pizza entière.
 - **Le Gué des Mesures** (14 niveaux) : longueurs (choisir cm, m ou km, estimer, mesurer avec une règle, encadrer), mètres et centimètres (1 m = 100 cm, comparer des sauts, 1 km = 1 000 m), masses (g ou kg, balance, 1 kg = 1 000 g, ranger), problèmes et mélange au pavé.
 - **La Clairière des Heures** (13 niveaux) : lire l'horloge (heures pile, et demie, et quart, moins le quart, l'horloge et le réveil), la journée (24 heures, ranger les moments), les durées (1 heure = 60 minutes, choisir l'unité, comparer, heure de fin, durée, attendre).
+- **Le Petit Marché** (14 niveaux) : compter des euros et des centimes, 100 centimes = 1 €, le prix à virgule, comparer des porte-monnaie et ranger des prix, payer juste, ajouter deux prix, rendre la monnaie, problèmes et mélange.
 
 ### CE2
 
@@ -167,6 +168,7 @@ js/ce1/problemes.js                         Agence des Enquêtes : chapitres, ni
 js/ce1/fractions.js                         Pizzeria de Momo : chapitres, niveaux, dessins des pizzas
 js/ce1/mesures.js                           Gué des Mesures : chapitres, niveaux, questions
 js/ce1/temps.js                             Clairière des Heures : chapitres, niveaux, questions
+js/ce1/monnaie.js                           Petit Marché : chapitres, niveaux, questions
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions

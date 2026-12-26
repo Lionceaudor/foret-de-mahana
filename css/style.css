@@ -1643,6 +1643,8 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--temps-ce1, .game--temps-ce1 { --haut: url(../img/fonds/clairiere-haut.svg); --fond: url(../img/fonds/clairiere.svg); --trait: #3b6d2f; --clair: #e2f5d2; background-color: #cdebb4; }
 .game--temps-ce1 .game__stage .clock { width: min(58vw, 210px); } .ce1-heure .clock { width: 150px; } .ce1-durees { display: grid; gap: 8px; justify-items: center; font-size: 1.4rem; }
 
+.map--monnaie-ce1, .game--monnaie-ce1 { --haut: url(../img/fonds/marche-haut.svg); --fond: url(../img/fonds/marche.svg); --trait: #8a4b12; --clair: #ffe9cf; background-color: #fbe3bd; }
+
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
 .map--operations .trail__path path { stroke: #7fd0ef; stroke-width: 16; }
