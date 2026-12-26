@@ -1,4 +1,4 @@
-"""Vérifie les mots de l'Atelier du Caméléon : une seule bonne réponse, aucun doublon, des manches entières.
+"""Vérifie les mots de l'Atelier du Caméléon (CE2) et de la Palette des Mots (CE1) : une seule bonne réponse, aucun doublon, des manches entières.
 Servir le dossier d'abord : python3 -m http.server 8765
 Puis : uv run --with playwright==1.63.0 python tools/check_vocabulaire.py"""
 import asyncio
@@ -9,7 +9,7 @@ async def main():
         b = await p.chromium.launch(); pg = await b.new_page()
         await pg.goto('http://127.0.0.1:8765/')
         r = await pg.evaluate("""async () => {
-          const { LEVELS } = await import('./js/ce2/vocabulaire.js'), { makeRound } = await import('./js/cp/game.js'), M = await import('./js/ce2/mots.js');
+          const LEVELS = [...(await import('./js/ce2/vocabulaire.js')).LEVELS, ...(await import('./js/ce1/mots.js')).LEVELS], { makeRound } = await import('./js/cp/game.js'), M = await import('./js/ce2/mots.js');
           const pb = new Set(); let n = 0;
           const el = (html) => Object.assign(document.createElement('div'), { innerHTML: html }), double = (a) => new Set(a).size !== a.length;
           for (const { tete, rac, mots, intrus } of M.FAMILLES) {
@@ -22,7 +22,7 @@ async def main():
           for (const [mot, , sens, phrases] of M.DICO) if (sens.length !== 3 || phrases.length !== 3 || phrases.some((x) => !x.includes(`{${mot}}`))) pb.add('dictionnaire ' + mot);
           for (const l of LEVELS) for (let k = 0; k < 150; k++) {
             const R = makeRound(l);
-            if (double(R.map((q) => q.goal + (q.tous || q.order ? q.answer : el(q.stage).textContent)))) pb.add(l.id + ' : un mot revient deux fois');
+            if (double(R.map((q) => q.goal + (q.tous || q.order ? q.answer : el(q.stage).textContent + (q.variante || ''))))) pb.add(l.id + ' : un mot revient deux fois');
             for (const q of R) {
               n++;
               const s = el(q.stage), keys = q.touch ? [...s.querySelectorAll('[data-part]')].map((x) => x.dataset.part) : q.options.map((o) => o.key);

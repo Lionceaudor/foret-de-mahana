@@ -22,11 +22,11 @@ const CAMELEON = `<svg class="cameleon" viewBox="0 0 220 122" preserveAspectRati
 <circle cx="157" cy="43" r="14" fill="#fff" opacity=".6"/><circle cx="159" cy="43" r="8.500" fill="#fff"/><circle cx="161" cy="43" r="5.500" fill="#2b2430"/><circle cx="163" cy="41" r="1.800" fill="#fff"/><path d="M170 63 Q183 65 191 57" stroke="#2b2430" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="174" cy="57" r="4.500" fill="#f2708c" opacity=".45"/></svg>`;
 const toile = (html) => `<div class="atelier" style="--gagne:${pick(COULEURS)}">${CAMELEON}<div class="toile">${html}</div></div>`;
 
-const question = (goal, html, reste) => ({ goal, say: goal, stage: toile(html), ...reste });
-const choix = (ok, faux, html = (x) => x) => ({ answer: ok, options: shuffle([ok, ...faux]).map((key) => ({ key, html: html(key), correct: key === ok })) });
+export const question = (goal, html, reste) => ({ goal, say: goal, stage: toile(html), ...reste });
+export const choix = (ok, faux, html = (x) => x) => ({ answer: ok, options: shuffle([ok, ...faux]).map((key) => ({ key, html: html(key), correct: key === ok })) });
 const ACCOLADES = /\{(.+)\}/; // dans une phrase : le mot en couleur
 const enonce = (phrase) => `<p class="enonce">${phrase.replace(ACCOLADES, '<mark>$1</mark>')}</p>`;
-const majuscule = (s) => s[0].toUpperCase() + s.slice(1);
+export const majuscule = (s) => s[0].toUpperCase() + s.slice(1);
 
 // ---------- Fabriquer un mot ----------
 
@@ -39,13 +39,13 @@ function devant(goal, [bout, mot], bouts, indice, sens) {
     hint: (x) => ({ html: essai(x + mot, indice(x)) }),
     good: { html: `<b>${bout}</b> + ${mot} = <b>${bout + mot}</b>. ${sens}` } });
 }
-function contraire([bout, mot]) {
+export function contraire([bout, mot]) {
   return devant(`Fabrique le contraire de « ${mot} ».`, [bout, mot], ['dé', 're', 'mal', bout === 'mal' ? 'in' : bout], (x) => (x === 're' ? RE : 'Ça ne se dit pas. Essaie un autre début.'), `C'est le contraire de « ${mot} ».`);
 }
-function verbe([bout, mot, sens]) {
+export function verbe([bout, mot, sens]) {
   return devant(`Fabrique le mot qui veut dire : ${sens}.`, [bout, mot], Object.keys(PREFIXES), (x) => `Ici, ça ne va pas : ${PREFIXES[x]}.`, `Ici, ${PREFIXES[bout]}.`);
 }
-function fin([mot, bout, sens, { bouts, pense }]) {
+export function fin([mot, bout, sens, { bouts, pense }]) {
   return question(`Fabrique le mot qui veut dire : ${sens}.`, `<p class="fabrique">${mot}<span class="blank"></span></p>`, { fill: bout, ...choix(bout, bouts.filter((x) => x !== bout), (x) => `-${x}`),
     hint: (x) => ({ html: essai(mot + x, `Ça ne sonne pas bien. Pense à ${pense}.`) }),
     good: { html: `${mot} + <b>${bout}</b> = <b>${mot + bout}</b> : ${sens}.` } });
@@ -53,47 +53,47 @@ function fin([mot, bout, sens, { bouts, pense }]) {
 
 // ---------- Reconnaître ----------
 
-function sens([bout, suite, ok, ...faux]) {
+export function sens([bout, suite, ok, ...faux]) {
   const mot = bout + suite;
   return question(`Que veut dire « ${mot} » ?`, `<p class="fabrique"><b class="bout">${bout}</b>${suite}</p>`, { ...choix(ok, faux),
     hint: () => ({ html: `Regarde les deux morceaux : <b>${bout}</b> et <b>${suite}</b>.` }), good: { html: `<b>${majuscule(mot)}</b> : ${ok}.` } });
 }
-function cache([mot, dit, ok, ...faux]) {
+export function cache([mot, dit, ok, ...faux]) {
   return question(`Quel mot est de la famille de « ${mot} » ?`, `<p class="fabrique">${mot}</p>`, { ...choix(ok, faux),
     hint: () => ({ html: `<b>${majuscule(mot)}</b>, c'est ${dit.replace(new RegExp(`${ok}[a-z]*`), '…')}.`.replace('….', '…') }), good: { html: `<b>${majuscule(mot)}</b> vient de <b>${ok}</b> : ${dit}.` } });
 }
-function famille({ tete, rac, mots, intrus }) {
+export function famille({ tete, rac, mots, intrus }) {
   const bouton = (mot, part, html = mot) => `<button class="pose" data-part="${part}"><span>${html}</span></button>`;
   const tous = shuffle([...shuffle(mots).slice(0, 4).map((x) => bouton(x, 'famille', x.replace(rac, '<u>$&</u>'))), ...shuffle(Object.keys(intrus)).slice(0, 2).map((x) => bouton(x, x))]);
   return question(`Touche les 4 mots de la famille de « ${tete} ».`, `<div class="poses">${tous.join('')}</div>`, { touch: true, tous: true, answer: 'famille', consigne: 'Attention, il y a 2 intrus !',
     hint: (x) => ({ html: `<b>${majuscule(x)}</b>${intrus[x].startsWith('c\'est') ? ',' : ''} ${intrus[x]}.` }),
     good: { html: `On retrouve <b>${rac}</b> dans chaque mot, et chaque mot a un lien avec <b>${tete}</b>.` } });
 }
-const enPhrase = (goal, indice, good) => ([phrase, ok, ...faux]) => {
+export const enPhrase = (goal, indice, good) => ([phrase, ok, ...faux]) => {
   const mot = phrase.match(ACCOLADES)[1];
   return question(goal, enonce(phrase), { ...choix(ok, faux), hint: () => ({ html: indice(mot) }), good: { html: good(mot, ok) } });
 };
 
 // ---------- Du plus faible au plus fort ----------
 
-const enEchelle = (goal, barreaux, premier, suivant, bravo) => (mots) => question(goal,
+export const enEchelle = (goal, barreaux, premier, suivant, bravo) => (mots) => question(goal,
   `<ol class="echelle cp-cases">${barreaux.map((x) => `<li><small>${x}</small><b></b></li>`).join('')}</ol>`, {
     layout: 'three', variante: mots.join(), order: mots, answer: mots.join(' '), options: shuffle(mots).map((key) => ({ key, html: key })),
     hint: (_, i) => ({ html: i === 0 ? premier : suivant(mots[i - 1]) }), good: { html: bravo(mots) } });
 const apres = (x) => `Lequel vient juste après « ${x} » ?`;
-const force = enEchelle('Range ces mots, du plus faible au plus fort.', ['un peu', 'beaucoup', 'énormément'], 'Commence par le plus faible des trois.', apres, (m) => `<b>${majuscule(m.join(', '))}</b> : c'est de plus en plus fort.`);
-const taille = enEchelle('Range ces mots, du plus petit au plus grand.', ['petit', 'moyen', 'grand'], 'Commence par le plus petit des trois.', apres, (m) => `<b>${majuscule(m.join(', '))}</b> : c'est de plus en plus grand.`);
+export const force = enEchelle('Range ces mots, du plus faible au plus fort.', ['un peu', 'beaucoup', 'énormément'], 'Commence par le plus faible des trois.', apres, (m) => `<b>${majuscule(m.join(', '))}</b> : c'est de plus en plus fort.`);
+export const taille = enEchelle('Range ces mots, du plus petit au plus grand.', ['petit', 'moyen', 'grand'], 'Commence par le plus petit des trois.', apres, (m) => `<b>${majuscule(m.join(', '))}</b> : c'est de plus en plus grand.`);
 const niveaux = enEchelle('Trois mots pour la même chose. À qui les dirais-tu ?', ['à un copain', 'à tout le monde', 'dans un beau texte'], 'Lequel n\'écrirais-tu jamais dans un devoir ?', () => 'Lequel entends-tu partout, même en classe ?',
   ([a, b, c]) => `<b>${majuscule(a)}</b> est familier, <b>${b}</b> est courant, <b>${c}</b> est soutenu.`);
 
 // ---------- Le mot précis ----------
 
-function etiquette([ok, faux, mots]) {
+export function etiquette([ok, faux, mots]) {
   const [a, b, c] = shuffle(mots);
   return question('Quelle étiquette va avec ces trois mots ?', `<span class="blank"></span><p class="fiches">${[a, b, c].map((x) => `<span>${x}</span>`).join('')}</p>`, { fill: ok, ...choix(ok, faux),
     hint: () => ({ html: 'Cherche un mot qui les réunit <b>tous les trois</b>.' }), good: { html: `<b>${majuscule(ok)}</b> : c'est le mot général. ${majuscule(a)}, ${b} et ${c} sont plus précis.` } });
 }
-function dico([[mot, nature, sens], phrase, ok]) {
+export function dico([[mot, nature, sens], phrase, ok]) {
   return question(`Que veut dire « ${mot} » dans cette phrase ?`, `${enonce(phrase)}<div class="dico"><p><b>${mot}</b> <i>${nature}</i></p>${sens.map((x, i) => `<button class="pose" data-part="${i}"><b>${i + 1}</b><span>${x}</span></button>`).join('')}</div>`, {
     touch: true, answer: String(ok), consigne: 'Touche le bon sens : 1, 2 ou 3.',
     hint: () => ({ html: `Remplace « ${mot} » par chaque sens. Avec lequel la phrase est-elle logique ?` }), good: { html: `C'est le sens <b>${ok + 1}</b>. Un même mot peut avoir plusieurs sens.` } });
@@ -105,7 +105,7 @@ function pageDico([debut, fin, ok, ...faux]) {
 
 // ---------- Pour de vrai ou en image ----------
 
-function image([phrase, dit, enImage]) {
+export function image([phrase, dit, enImage]) {
   const [ok, faux] = enImage ? ['en image', 'pour de vrai'] : ['pour de vrai', 'en image'];
   return question('Le mot en couleur parle-t-il pour de vrai, ou en image ?', enonce(phrase), { layout: 'two', ...choix(ok, [faux]), hint: () => ({}), good: { html: `C'est <b>${ok}</b> : ${dit}.` } });
 }
@@ -116,7 +116,7 @@ function comparaison([adj, ok, ...faux]) {
 
 // ---------- À qui je parle ? ----------
 
-function situation([qui, quoi, proche, ok, ...faux]) {
+export function situation([qui, quoi, proche, ok, ...faux]) {
   return question('Que dirais-tu ?', `<p class="enonce">${qui}</p><p>${quoi}</p>`, { layout: 'one', ...choix(ok, faux),
     hint: () => ({ html: proche ? 'C\'est quelqu\'un que tu connais très bien !' : 'Est-ce que tu parlerais comme ça à un adulte que tu connais peu ?' }),
     good: { html: proche ? 'À quelqu\'un de <b>proche</b>, on parle avec des mots simples.' : 'À quelqu\'un qu\'on connaît peu, on parle avec des mots <b>polis</b>.' } });
@@ -125,7 +125,7 @@ function situation([qui, quoi, proche, ok, ...faux]) {
 // ---------- Niveaux ----------
 
 // Chaque mot ne sert qu'une fois par manche : la pioche garde ceux qui restent
-const tirer = (liste, poser) => (pioche = []) => {
+export const tirer = (liste, poser) => (pioche = []) => {
   if (!pioche.length) pioche.push(...shuffle(liste));
   return poser(pioche.pop());
 };
