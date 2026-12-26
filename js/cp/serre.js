@@ -153,7 +153,7 @@ function glace(pioche = []) {
 
 const DEGRES = [0, 5, 10, 15, 20, 25, 30, 35, 40];
 const temps = (n) => (n <= 5 ? 'Brr, il fait très froid !' : n <= 15 ? 'Il fait frais.' : n <= 25 ? 'Il fait bon.' : 'Il fait très chaud !');
-const thermo = (n) => `<svg class="croquis thermo" viewBox="0 0 120 214" aria-hidden="true"><rect x="38" y="6" width="28" height="170" rx="14" fill="#fff" stroke="#7d8c99" stroke-width="4"/><circle cx="52" cy="186" r="22" fill="#e0453c" stroke="#7d8c99" stroke-width="4"/><path d="M52 184V${164 - n * 3.5}" stroke="#e0453c" stroke-width="12"/>
+export const thermo = (n) => `<svg class="croquis thermo" viewBox="0 0 120 214" aria-hidden="true"><rect x="38" y="6" width="28" height="170" rx="14" fill="#fff" stroke="#7d8c99" stroke-width="4"/><circle cx="52" cy="186" r="22" fill="#e0453c" stroke="#7d8c99" stroke-width="4"/><path d="M52 184V${164 - n * 3.5}" stroke="#e0453c" stroke-width="12"/>
   ${DEGRES.map((v) => `<path d="M68 ${164 - v * 3.5}h${v % 10 ? 7 : 13}" stroke="#3a2b2b" stroke-width="3"/>${v % 10 ? '' : `<text x="86" y="${171 - v * 3.5}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#3a2b2b">${v}</text>`}`).join('')}</svg>`;
 function thermometre(pioche = []) {
   const n = tire(pioche, DEGRES), faux = shuffle(DEGRES.filter((x) => x !== n)).slice(0, 3);
