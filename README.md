@@ -32,6 +32,8 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
 - **Le Terrier des Mots Malins** : *Un, une, des* (genre · nombre · féminin des adjectifs · pluriel du verbe · fins avec tu, nous, vous · nom, verbe, adjectif) et *Jouer avec les mots* (familles · contraires · être et avoir au présent · synonymes · décoller et recoller · lettre muette).
 - **L'Île aux Perroquets** (anglais) : *Numbers* (1 à 10), *Colours*, *My body* ; dans chaque chapitre : je découvre · j'écoute · le jeu du chapitre
   (« How many? », « What colour? », « Show me! ») · memory des sons. Tout se joue à l'oreille, le mot anglais n'est écrit qu'une fois la réponse trouvée.
+- **La Croisière des Dauphins** (anglais, tout s'écoute ; programme de langues vivantes du cycle 2, 2026) : *Hello!* (se saluer, remercier · dire son nom · dire comment on va · suivre une consigne), *Animals* (les animaux · « big » ou « small » · « Is it…? Yes, it is! »),
+  *Me and my family* (la photo de famille · « It's my… » · dire son âge), *I like…* (dire ce qu'on aime ou non · « In my lunch box » · « Do you like…? ») ; les trois derniers chapitres finissent par le Memory des sons
 - D'après les programmes du cycle 2 (2024) : nombres en lettres avec l'orthographe recommandée (« vingt-et-un »), doubles et moitiés du programme, égalités à trou A + B = C.
 
 ### CE2
@@ -81,7 +83,7 @@ L'accueil n'affiche que les mondes de la classe du joueur. Ils sont rangés par 
   *Pour de vrai ou en image* (sens propre ou figuré · expressions · comparaisons) et *À qui je parle ?* (choisir sa phrase · du familier au courant · familier, courant, soutenu). Un caméléon prend la couleur du mot quand la réponse est donnée. Sans voix.
 - Vidéos de **Maître Lucas** intégrées via le lecteur YouTube officiel (`youtube-nocookie.com`) :
   dans chaque leçon, et en aide après 2 erreurs. Règle : aucune vidéo de plus de 10 min.
-- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 45 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
+- Gamification : étoiles (1 à 3, jamais 0), pièces (moitié moins quand on rejoue un niveau déjà à 3 étoiles), garde-robe de Mahana à onglets (chapeaux, lunettes, cou, pelage, décors : 46 objets, un porté par onglet, essayés d'un toucher avant achat), un coffre de pièces au bout de chaque chapitre (100 au CP, 50 au CE2), un objet trésor par monde (il ne s'achète pas, il vient avec le dernier coffre), 13 amis de Mahana gagnés en apprenant, badges, confettis.
 - Options : prénom et animal, bruitages et voix anglaise séparés, bilan pour les parents (acquis, en cours, à retravailler), recommencer un monde ou tout effacer (protégé par un code parent : l'année de naissance d'un adulte).
   Pas de chrono, pas de « game over » : indices progressifs puis solution expliquée.
 - Plusieurs profils ; progression stockée dans le navigateur (`localStorage`), à enregistrer dans un fichier et à recharger depuis Options
@@ -115,6 +117,7 @@ js/anglais/levels.js                        vocabulaire, chapitres et niveaux d'
 js/anglais/game.js                          leçon + jeux d'anglais (quiz, « show me », memory)
 js/anglais/bus.js                           Bus Rouge (anglais CE2) : chapitres, niveaux, questions, mots et phrases
 js/anglais/cp.js                            Île aux Perroquets (anglais CP) : chapitres, niveaux, questions ; reprend les mots et les dessins de levels.js
+js/anglais/croisiere.js                     Croisière des Dauphins (anglais CP) : chapitres, niveaux, questions ; reprend les mots et la bulle de bus.js
 js/anglais/body.js                          les enfants dessinés en SVG, style « peluche » (parties du corps à entourer / toucher)
 js/anglais/voice.js                         voix du jeu : lit les fichiers audio de voix/ (la voix du téléphone en secours)
 voix/fr, voix/en                            une phrase ou un mot par fichier MP3, gardé sur le téléphone dès qu'il a servi
@@ -156,6 +159,7 @@ tools/check_lecture.py                      idem pour la lecture (et vérifie le
 tools/check_operations.py                   idem pour la multiplication et la division
 tools/check_donnees.py                      idem pour les tableaux et les diagrammes (et remesure les barres sur le dessin)
 tools/check_bus.py                          idem pour le Bus Rouge (la réponse correspond à ce que dit la voix, et chaque phrase a son fichier audio)
+tools/check_croisiere.py                    idem pour la Croisière des Dauphins
 tools/check_vocabulaire.py                  idem pour le vocabulaire (une seule bonne réponse, aucun mot en double)
 tools/test_sauvegarde.py                    enregistre, efface, recharge ; refuse les fichiers abîmés
 tools/test_robot.py, robot.js               un robot joue tous les niveaux, juste et faux (chromium ou firefox)

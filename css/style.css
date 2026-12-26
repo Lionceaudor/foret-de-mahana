@@ -351,7 +351,7 @@ small { font-weight: 600; }
 /* Question terminée : seules les réponses touchées et la bonne restent, à la même taille qu'avant */
 .game__panel:is(.is-good, .is-reveal) .option:not(.is-good, .is-bad),
 .game__panel:is(.is-good, .is-reveal) :is(.hint-line, .opt-say:not(:has(+ :is(.is-good, .is-bad))), [data-check], .gate__screen, .gate__pad, [data-pay], .poser[aria-pressed="false"]) { display: none; }
-.game__panel.is-reveal .options:has(.is-bad ~ .is-bad) .is-bad { display: none; } /* après deux erreurs, on ne garde que la bonne */
+.game__panel.is-reveal .options:has(.is-bad ~ .is-bad) :is(.is-bad, .opt-say:has(+ .is-bad)) { display: none; } /* après deux erreurs, on ne garde que la bonne */
 .game__panel:is(.is-good, .is-reveal) .options { display: flex; flex-wrap: wrap; justify-content: center; }
 .game__panel:is(.is-good, .is-reveal) .option { flex: 0 0 calc((100% - (var(--cols) - 1) * 10px) / var(--cols)); }
 .game__panel:is(.is-good, .is-reveal) .options--say .opt-say { flex: 0 0 46px; }
@@ -1210,6 +1210,51 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-height: 600px) { .carte { padding: 6px 12px 8px; } .carte > svg { width: 52px; height: 52px; } .carte .bus-image { font-size: 2.2rem; } .game--bus .cp-cases b { height: 36px; } }
 @media (max-width: 340px) { .parole { font-size: 1rem; } .cadre { gap: 5px; padding: 6px; } .cadre--mois button { font-size: 0.9rem; } .cadre small { font-size: 0.75rem; } .game--bus .options .option:has(.bus-image) { gap: 5px; font-size: 0.92rem; } .option .bus-image { font-size: 1.9rem; } .game--bus .options [lang='en'] { font-size: 1.15rem; } }
 @media (prefers-reduced-motion: reduce) { .game--bus .progress i svg { transition: none; } }
+
+/* ---------- La Croisière des Dauphins (anglais CP) : reprend la bulle, les cases et le cadre du Bus Rouge ---------- */
+.map--dauphins-cp, .game--dauphins-cp { --haut: url(../img/fonds/dauphins-haut.svg); --fond: url(../img/fonds/dauphins.svg); background-color: #a9bdf0; --bord: #8296cc; }
+.map--dauphins-cp .trail__path path { stroke: #f4f1ff; stroke-width: 18; stroke-dasharray: 2 26; stroke-linecap: round; } /* un sillage de bulles */
+.map--dauphins-cp .node { border-color: #3f78c4; box-shadow: 0 5px 0 #24508c; }
+.map--dauphins-cp .node.is-done { background: #dcebff; }
+.map--dauphins-cp .chapter { background: #fffaf0; border: 3px solid #2f5fa8; }
+.lesson--dauphins-cp .vocab { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.lesson--dauphins-cp :is(.vocab__pic, .vocab__pic svg) { height: 58px; }
+/* La mer remplace la barre du haut : un dauphin saute à chaque bonne réponse */
+.game--dauphins-cp .progress { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); height: 44px; padding: 0 4px; border-radius: 14px; background: linear-gradient(#ffe6d6, #ffd9d4 60%, #f3b9c8); mask: none; -webkit-mask: none; overflow: hidden; }
+.game--dauphins-cp .progress i { margin: 0 -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 58'%3E%3Cpath d='M4 47 Q0 38 2 31 Q9 32 13 37 Q19 14 43 10 Q47 2 57 0 Q56 7 58 11 Q75 14 82 27 Q90 30 93 35 Q88 39 78 37 Q74 39 68 38 Q69 47 62 53 Q56 46 56 38 Q36 36 20 44 Q15 47 13 54 Q7 52 4 47Z' fill='%233f8fd0'/%3E%3Cpath d='M93 35 Q88 39 78 37 Q74 39 68 38 Q50 34 36 37 Q50 27 66 30 Q80 33 93 35Z' fill='%23eaf6ff'/%3E%3Ccircle cx='73' cy='25' r='2.600' fill='%2324324a'/%3E%3Ccircle cx='74' cy='24' r='.9' fill='%23fff'/%3E%3C/svg%3E") center 60% / contain no-repeat; transform: translateY(40px); transition: transform 0.5s cubic-bezier(.3, 1.5, .5, 1); }
+.game--dauphins-cp .progress .est-monte { transform: none; }
+.game--dauphins-cp .progress__bar { position: absolute; z-index: 1; inset: auto 0 0; width: auto !important; height: 13px; background: radial-gradient(circle at 10px 0, transparent 7px, #3f74c0 7.5px) 0 0 / 20px 13px; }
+.game--dauphins-cp .progress__bar::after { display: none; }
+.game--dauphins-cp .game__stage > * { width: 100%; max-width: 340px; margin: 0 auto; }
+.inconnu { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #2b3f73; color: #fff; font: 800 2.2rem/1 'Baloo 2', sans-serif; }
+.brume { display: grid; place-items: center; padding: 8px; border-radius: 20px; background: radial-gradient(#fff, #dfe6fa); box-shadow: 0 3px 0 var(--bord); font-size: 5.4rem; line-height: 1; }
+.brume .emoji { filter: brightness(0) opacity(0.75); }
+.game:has(.sheet.is-open) .brume .emoji { filter: none; }
+.game--dauphins-cp .game__stage > .portrait { display: grid; place-items: center; width: auto; padding: 6px 22px; border: 8px solid #a8703f; border-radius: 12px; background: #fffaf0; font-size: 4.4rem; line-height: 1; }
+.game--dauphins-cp .plateau.cp-cases { grid-template-columns: 1fr 1fr; }
+.game--dauphins-cp .cp-cases b { width: 84px; height: 48px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #7286b8; font-size: 1.6rem; }
+.game--dauphins-cp .cp-cases b:not(:empty) { background: #d9f2cf; box-shadow: inset 0 0 0 2px #3f8f3a; }
+.game--dauphins-cp .cp-cases b.is-ici { background: #ffdf70; box-shadow: inset 0 0 0 3px #8a5f00; }
+.game--dauphins-cp .cp-cases b.is-ici::before { content: '?'; }
+.game--dauphins-cp:has(.cp-cases) .game__panel:is(.is-good, .is-reveal) .options { display: none; } /* la réponse est déjà dans les cases */
+.cadre--boite { background: #d9534e; box-shadow: 0 3px 0 #a5373a; }
+.option .ami { width: 70px; height: 70px; }
+.option .gateau, .vocab .gateau { width: 100px; height: 100%; }
+.game .option .pic-emoji.est-small, .vocab .est-small { font-size: 1.9rem; }
+.game .option .pic-emoji.est-big { font-size: 4rem; }
+.est-big .emoji { display: block; margin: 0 auto; }
+.game--dauphins-cp .option:has(i) { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.game--dauphins-cp .option i { font-style: normal; font-size: 1.6rem; color: #2e6e2a; }
+.game--dauphins-cp .option[data-key='non'] i { color: #a5373a; }
+.game--dauphins-cp .options [lang='en'] { font-size: min(1.2rem, 4.7vw); line-height: 1.1; }
+/* Des réponses en liste, chacune avec son 🔊 */
+.options--one.options--say { grid-template-columns: 46px 1fr; }
+.game .game__panel:is(.is-good, .is-reveal) .options--one.options--say { display: grid; }
+@media (max-height: 700px) {
+  .inconnu { width: 60px; height: 60px; } .brume { font-size: 4.4rem; } .game--dauphins-cp .game__stage > .portrait { font-size: 3.4rem; } .game--dauphins-cp .game__stage { gap: 8px; }
+  .game .option .pic-emoji.est-big { font-size: 3.3rem; } .option .ami { width: 62px; height: 62px; }
+}
+@media (prefers-reduced-motion: reduce) { .game--dauphins-cp .progress i { transition: none; } }
 
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }

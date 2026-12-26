@@ -86,7 +86,7 @@ export function renderGame(root, level, p, nav, review) {
     const stage = $('[data-stage]');
     stage.innerHTML = (q.big ? `<button class="listen-big" data-say="${esc(q.audio)}" data-lang="fr">🔊<small>Écouter encore</small></button>` : '')
       + nb(q.stage || '') // espace insécable : le « ? » ne part pas seul à la ligne
-      + (q.audio && !q.big ? btn(q.audio, 'say--corner') : '');
+      + (q.audio && !q.big && !q.bulle ? btn(q.audio, 'say--corner') : ''); // bulle : la scène a déjà son bouton pour réécouter
     stage.dataset.answer = q.answer;
     bindSay(stage);
     bindSay($('[data-goal]'));

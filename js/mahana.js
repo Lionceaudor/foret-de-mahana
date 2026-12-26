@@ -34,6 +34,7 @@ export const HATS = [
   { id: 'nid', name: 'Chapeau nid', monde: 'histoires-cp', box: '36 -24 128 84' },
   { id: 'renard', name: 'Oreilles de renard', monde: 'malins-cp', box: '22 -20 156 82' },
   { id: 'perroquet', name: 'Perroquet perché', monde: 'anglais-cp', box: '46 -30 112 88' },
+  { id: 'capitaine', name: 'Casquette de capitaine', monde: 'dauphins-cp', box: '24 -30 152 92' },
   { id: 'explorateur', name: "Chapeau d'explorateur", monde: 'anglais', box: '18 -6 164 66' },
   { id: 'champignon', name: 'Chapeau champignon', monde: 'tables', box: '18 -22 164 82' },
   { id: 'papillons', name: 'Couronne de papillons', monde: 'conjugaison', box: '20 -8 160 88' },
@@ -318,6 +319,12 @@ function accessory(id) {
         <g fill="#f7e3c8"><circle cx="80" cy="12" r="17"/><circle cx="120" cy="12" r="17"/></g><g fill="#33231f"><circle cx="82" cy="13" r="8.5"/><circle cx="118" cy="13" r="8.5"/></g><g fill="#ffffff"><circle cx="85" cy="10" r="3"/><circle cx="121" cy="10" r="3"/></g>
         <path d="M93 20 Q100 16 107 20 L100 32 Z" fill="#f3a22d" stroke="#a8650f" stroke-width="2" stroke-linejoin="round"/>
         <path d="M40 46 Q100 24 160 46 Q164 56 156 58 Q100 38 44 58 Q36 56 40 46 Z" fill="#6f5fb3" stroke="#463a80" stroke-width="3" stroke-linejoin="round"/>`;
+    case 'capitaine':
+      return `<path d="M34 24 Q22 -10 52 -16 Q100 -34 148 -16 Q178 -10 166 24 Q100 2 34 24 Z" fill="#ffffff" stroke="#b9c3d6" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M42 46 Q40 22 46 16 Q100 -2 154 16 Q160 22 158 46 Q100 24 42 46 Z" fill="#2b3f73" stroke="#1a294f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 40 Q100 20 154 40" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 48 Q100 24 160 48 Q152 62 134 58 Q100 44 66 58 Q48 62 40 48 Z" fill="#1a294f"/>
+        <g fill="none" stroke="#ffc93c" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="-13" r="5"/><path d="M100 -8 V17 M91 -2 H109 M84 5 Q86 17 100 17 Q114 17 116 5"/></g>`;
     case 'garde':
       return `<path d="M42 48 Q30 -8 54 -26 Q74 -42 100 -40 Q126 -42 146 -26 Q170 -8 158 48 Q100 26 42 48 Z" fill="#2c2a33" stroke="#15141a" stroke-width="3" stroke-linejoin="round"/>
         <g fill="none" stroke="#54505f" stroke-width="4" stroke-linecap="round"><path d="M64 -14 q-6 9 -6 18 M84 -26 q-6 9 -4 18 M106 -28 q-2 9 2 18 M126 -20 q0 9 6 16 M76 8 q-6 7 -4 16 M98 -4 q-4 9 0 18 M122 6 q0 9 6 16"/></g>
