@@ -17,7 +17,7 @@ export const CHAPTERS = [
 function trou() {
   const x = rand(2, 9), y = rand(2, 9), s = x + y;
   const [parts, r] = pick([[[x, '+', '?', '=', s], y], [['?', '+', y, '=', s], x], [[s, '=', x, '+', '?'], y], [[x, '+', y, '=', '?'], s], [[s, '−', x, '=', '?'], y]]);
-  const aide = r === s ? `Va d'abord jusqu'à 10 : <b>${Math.max(x, y)} + ${Math.max(0, 10 - Math.max(x, y))}</b>.` : `Pars de <b>${s - r}</b> et compte jusqu'à <b>${s}</b>. Combien as-tu ajouté ?`;
+  const g = Math.max(x, y), aide = r === s ? (s > 10 ? `Va d'abord jusqu'à 10 : <b>${g} + ${10 - g}</b>.` : `Pars de <b>${g}</b> et avance de <b>${s - g}</b>.`) : `Pars de <b>${s - r}</b> et compte jusqu'à <b>${s}</b>. Combien as-tu ajouté ?`;
   return { ...calcul(parts, r, shuffle([r + 1, r - 1, r + 2, r === s ? s - 2 : s]), `${x} + ${y} = ${b(s)}`, aide), goal: 'Trouve le nombre caché.' };
 }
 
@@ -60,7 +60,7 @@ function grandeMoitie() {
   const c = 200 * rand(1, 4), d = pick([10, 30, 50, 70, 90, 20, 40, 60, 80]), n = c + d;
   return question(`Quelle est la <b>moitié</b> de ${n} ?`, `<div class="cp-cases cp-moitie" role="group" aria-label="La moitié de ${n}"><span>${n}</span><p><span>${c}</span>↓${kase(0)}</p><p><span>${d}</span>↓${kase(1)}</p><p><small>en tout</small>${kase(2)}</p></div>`,
     [c / 2, d / 2, n / 2], reponses([c / 2, d / 2, n / 2], [c / 2 + d, d]),
-    [`Coupe ${b(n)} en ${c} et ${d}. La moitié de ${b(c)} ?`, `La moitié de ${b(d)} ?${d % 20 ? ` Pense à ${b(d - 10)}, puis à ${b(10)}.` : ''}`, `Ajoute les deux moitiés : <b>${c / 2} + ${d / 2}</b>.`],
+    [`Coupe ${b(n)} en ${c} et ${d}. La moitié de ${b(c)} ?`, `La moitié de ${b(d)} ?${d % 20 && d > 10 ? ` Pense à ${b(d - 10)}, puis à ${b(10)}.` : ''}`, `Ajoute les deux moitiés : <b>${c / 2} + ${d / 2}</b>.`],
     `La moitié de ${n}, c'est ${c / 2} + ${d / 2} = ${b(n / 2)}.`);
 }
 
