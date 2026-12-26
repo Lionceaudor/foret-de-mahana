@@ -64,6 +64,7 @@ Les mondes arrivent l'un après l'autre ; un onglet de matière apparaît avec s
 - **La Palette des Mots** (17 niveaux) : mots généraux et intrus, ordre alphabétique, sens d'un mot dans le dictionnaire, préfixes et suffixes, familles de mots, synonymes et contraires, sens propre et sens figuré, expressions, mots familiers et mots courants.
 - **Le Taxi Noir** (15 niveaux, anglais) : se saluer, dire comment on va, les nombres jusqu'à vingt, les couleurs, les vêtements, la maison, les animaux, « I can » et « I can't », commander au café, les fêtes et un tour de Londres. L'anglais s'écoute, les consignes se lisent.
 - **Le Ruisseau Curieux** (sciences, 18 niveaux) : les êtres vivants, les plantes, les animaux et leur milieu, le corps et les aliments, l'eau solide et liquide, le thermomètre, les matières, les outils et l'électricité. D'après « Questionner le monde » (2020), en vigueur au CE1 jusqu'à la rentrée 2027.
+- **Le Carnet des Cigognes** (temps et espace, 22 niveaux) : les jours, les mois, le calendrier et les saisons, la famille et ses générations, la frise d'une vie, les objets et l'école d'autrefois, le quartier vu d'en haut, les paysages, les continents, les océans, la France et la vie ailleurs. D'après « Questionner le monde » (2020).
 
 ### CE2
 
@@ -185,6 +186,7 @@ js/ce1/lecture.js                           Lanternes du Soir : chapitres, nivea
 js/ce1/mots.js                              Palette des Mots : mots, chapitres, niveaux
 js/ce1/anglais.js                           Taxi Noir : chapitres, niveaux, questions en anglais
 js/ce1/sciences.js                          sciences au CE1
+js/ce1/temps-espace.js                      temps et espace au CE1
 js/ce2/nombres.js                           Montagne des Nombres : chapitres, niveaux, questions, opérations posées
 js/ce2/problemes.js, fractions.js           les problèmes et les fractions de la Montagne des Nombres
 js/ce2/phrases.js                           Ruche des Phrases : chapitres, niveaux, phrases étiquetées mot par mot, questions

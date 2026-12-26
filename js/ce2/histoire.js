@@ -34,7 +34,7 @@ const SERIES = [
   ['habiter', ['🛖', 'la hutte'], ['🏰', 'le château fort'], ['🏢', 'l\'immeuble']], ['écouter de la musique', ['📻', 'la radio'], ['📼', 'la cassette'], ['📱', 'le téléphone']], ['donner des nouvelles', ['✉️', 'la lettre'], ['☎️', 'le téléphone fixe'], ['📱', 'le portable']],
   ['garder une image', ['🖼️', 'le tableau'], ['📷', 'l\'appareil photo'], ['📱', 'le téléphone']], ['aller sur la mer', ['🛶', 'la pirogue'], ['⛵', 'le voilier'], ['🛳️', 'le paquebot']], ['lire l\'heure', ['☀️', 'le soleil'], ['⏳', 'le sablier'], ['⌚', 'la montre']],
 ];
-function ancien(pioche = []) {
+export function ancien(pioche = []) {
   const [quoi, ...c] = tire(pioche, SERIES);
   return {
     ...question(`Pour ${b(quoi)}, range du plus ancien au plus récent.`, `${suite(c.map((_, i) => kase(i)))}<p class="legende">avant <i>➜</i> après</p>`, c.map(([, nom]) => nom), shuffle(c).map(([e, nom]) => ({ key: nom, html: image(e, nom) })),

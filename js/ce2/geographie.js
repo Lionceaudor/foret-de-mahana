@@ -22,7 +22,7 @@ const SIGNES = [
   ['foret', 'la forêt', signe('<path d="M20 4l15 30H5z" fill="#3b7d36"/>')], ['piscine', 'la piscine', signe('<path d="M4 16q8-8 16 0t16 0M4 27q8-8 16 0t16 0" stroke="#1f7fc0" stroke-width="6" fill="none" stroke-linecap="round"/>')], ['parking', 'le parking', signe('<rect x="5" y="5" width="30" height="30" rx="5" fill="#2f5fa8"/><path d="M16 30V11h6a6 6 0 0 1 0 12h-6" stroke="#fff" stroke-width="4" fill="none"/>')],
   ['gare', 'la gare', signe('<path d="M12 4v32M28 4v32M8 10h24M8 20h24M8 30h24" stroke="#3a3a44" stroke-width="4" stroke-linecap="round"/>')], ['pont', 'le pont', signe('<path d="M3 28V22q17-18 34 0v6" stroke="#8a5f3c" stroke-width="6" fill="none"/><path d="M12 18v10M20 14v14M28 18v10" stroke="#8a5f3c" stroke-width="3"/>')],
 ];
-function legende(pioche = []) {
+export function legende(pioche = []) {
   const bon = tire(pioche, SIGNES), l = shuffle([bon, ...autres(SIGNES, bon, 4)]), cases = shuffle([...l, ...Array(4).fill()]);
   return toucher(`Touche ${b(bon[1])} sur le plan.`, 'Regarde bien la légende.', `<div class="ville">${cases.map((x) => (x ? `<button data-part="${x[0]}" aria-label="un signe du plan">${x[2]}</button>` : '<span></span>')).join('')}</div>
     <ul class="legendes" aria-label="Légende">${shuffle(l).map((x) => `<li>${x[2]} ${x[1]}</li>`).join('')}</ul>`, bon[0],
@@ -74,7 +74,7 @@ export const MERS = [
   ['pacifique', 'l\'océan Pacifique', 'C\'est le plus <b>grand</b> des océans.', [22, 88], [318, 84]], ['atlantique', 'l\'océan Atlantique', 'Il est entre l\'<b>Amérique</b> et l\'Europe. Il touche la France.', [128, 62]],
   ['indien', 'l\'océan Indien', 'Il est entre l\'<b>Afrique</b>, l\'Asie et l\'Océanie.', [232, 108]], ['arctique', 'l\'océan Arctique', 'Il entoure le <b>pôle Nord</b>. Les ours blancs y vivent.', [186, -8]], ['austral', 'l\'océan Austral', 'Il fait le tour de l\'<b>Antarctique</b>, au sud.', [190, 143]],
 ];
-const ocean = surLaCarte(MERS, 'cet océan', atlas('0 -22 340 194', trace(Object.values(CONTINENTS).join('')) + MERS.map(([k, , , ...pts]) => partie(MERS)(k, pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" opacity="0"/><circle class="bouee" cx="${x}" cy="${y}" r="10"/>`).join(''))).join('')));
+export const ocean = surLaCarte(MERS, 'cet océan', atlas('0 -22 340 194', trace(Object.values(CONTINENTS).join('')) + MERS.map(([k, , , ...pts]) => partie(MERS)(k, pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" opacity="0"/><circle class="bouee" cx="${x}" cy="${y}" r="10"/>`).join(''))).join('')));
 
 export const ETATS = [
   ['france', 'la France', 'On l\'appelle aussi l\'<b>Hexagone</b>.'], ['espagne', 'l\'Espagne', 'Ce pays est au <b>sud-ouest</b> de la France, derrière les Pyrénées.'], ['italie', 'l\'Italie', 'Ce pays a la forme d\'une <b>botte</b>.'], ['allemagne', 'l\'Allemagne', 'Ce grand pays est à l\'<b>est</b> de la France, derrière le Rhin.'],
@@ -133,7 +133,7 @@ const REPERES = [
   ['On marche sur la <b>plage</b>, à marée basse.', 'littoral'], ['On monte dans un <b>tramway</b> entre deux immeubles.', 'ville'], ['Le tracteur traverse un grand <b>champ</b> de blé.', 'campagne'], ['Au loin, on voit des <b>sommets</b> couverts de neige.', 'montagne'], ['Les petites maisons entourent l\'<b>église</b> et la place.', 'village'],
   ['Les bateaux rentrent au <b>port</b> avec leurs poissons.', 'littoral'], ['Il y a de grands <b>magasins</b>, des cinémas et du bruit.', 'ville'], ['Les vaches sont dans le pré, loin des autres <b>maisons</b>.', 'campagne'], ['La route monte en <b>lacets</b>, et on prend le téléphérique.', 'montagne'], ['Tout le monde se connaît : il n\'y a que 300 <b>habitants</b>.', 'village'],
 ];
-function paysage(pioche = []) {
+export function paysage(pioche = []) {
   const [indice, k] = tire(pioche, REPERES), rep = (x) => [x, image(PAYSAGES[x][1], PAYSAGES[x][0])];
   return { ...choix(`${indice} Où est-on ?`, '', rep(k), shuffle(Object.keys(PAYSAGES).filter((x) => x !== k)).slice(0, 3).map(rep), (x) => `${maj(PAYSAGES[x][0])} ? ${PAYSAGES[x][2]}`, `C'est ${b(PAYSAGES[k][0])}. ${PAYSAGES[k][2]}`), layout: undefined };
 }
@@ -143,7 +143,7 @@ const CHOSES = {
   ville: ['en ville', ['🏢', 'l\'immeuble'], ['🚇', 'le métro'], ['🚋', 'le tramway'], ['🏬', 'le grand magasin']], campagne: ['à la campagne', ['🚜', 'le tracteur'], ['🌾', 'le champ de blé'], ['🐄', 'le troupeau de vaches'], ['🐔', 'le poulailler']],
   littoral: ['au bord de la mer', ['🏖️', 'la plage'], ['⚓', 'le port'], ['🐚', 'le coquillage'], ['🦀', 'le crabe']], montagne: ['à la montagne', ['⛷️', 'la piste de ski'], ['🚡', 'le téléphérique'], ['🏔️', 'le sommet enneigé'], ['🐐', 'le bouquetin']],
 };
-function trouver(pioche = []) {
+export function trouver(pioche = []) {
   const k = tire(pioche, Object.keys(CHOSES)), [ou, ...oui] = CHOSES[k], non = Object.keys(CHOSES).filter((x) => x !== k).flatMap((x) => CHOSES[x].slice(1).map((y) => [x, ...y]));
   return toucher(`Touche ${b(3)} choses qu'on trouve surtout ${b(ou)}.`, 'Touche les dessins.', animaux(shuffle([...shuffle(oui).slice(0, 3).map((x) => ['oui', ...x]), ...shuffle(non).slice(0, 3).map(([, e, nom]) => [nom, e, nom])])), 'oui',
     (x) => ({ html: `${maj(x)} ? Cela se trouve plutôt ${b(CHOSES[non.find((y) => y[2] === x)[0]][0])}.` }), `Chaque paysage a ses objets et ses métiers : ici, on est ${b(ou)}.`, true);

@@ -88,6 +88,7 @@ export const BADGES = [
   badgeCE1('mots-ce1', 'palette', '🎨', 'Peintre des mots', 'de la Palette des Mots'),
   badgeCE1('anglais-ce1', 'taxi-noir', '🚕', 'Chauffeur de taxi', 'du Taxi Noir'),
   badgeCE1('sciences-ce1', 'ruisseau', '🐸', 'Petit savant', 'du Ruisseau Curieux'),
+  badgeCE1('temps-espace-ce1', 'carnet', '🗺️', 'Grand voyageur', 'du Carnet des Cigognes'),
   { id: 'as-des-nombres', classe: 'CP', emoji: '🐞', name: 'As des nombres', desc: 'Finir un chapitre de maths', test: (p) => chapterDone(p, MATHS_CP, CH_MATHS) },
   { id: 'petit-lecteur', classe: 'CP', emoji: '📖', name: 'Petit lecteur', desc: 'Finir un chapitre de français', test: (p) => chapterDone(p, FRANCAIS_CP, CH_FRANCAIS) },
   { id: 'petit-perroquet', classe: 'CP', emoji: '🦜', name: 'Petit perroquet', desc: "Finir un chapitre d'anglais", test: (p) => chapterDone(p, ANGLAIS_CP, CH_ANGLAIS_CP) },

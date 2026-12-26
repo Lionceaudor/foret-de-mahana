@@ -1403,13 +1403,13 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .frise li { display: grid; align-content: center; justify-items: center; gap: 6px; min-height: 104px; padding: 6px 1px; border-radius: 10px; background: #fff; text-align: center; font-size: 1.9rem; line-height: 1; }
 .frise li:nth-child(1) { background: #f3d9b8; } .frise li:nth-child(2) { background: #fbe7a8; } .frise li:nth-child(3) { background: #d3e7bd; } .frise li:nth-child(4) { background: #cfe2f5; } .frise li:nth-child(5) { background: #ead6f0; }
 .frise .croquis { width: 1.5em; height: 1.1em; }
-:is(.game--histoire, .lesson) .frise small { font: 800 0.72rem/1.1 'Nunito', sans-serif; letter-spacing: -0.02em; color: var(--ink); } .lesson .frise small { font-size: min(0.66rem, 2.9vw); }
+:is(.game--histoire, .game--temps-espace-ce1, .lesson) .frise small { font: 800 0.72rem/1.1 'Nunito', sans-serif; letter-spacing: -0.02em; color: var(--ink); } .lesson .frise small { font-size: min(0.66rem, 2.9vw); }
 .frise strong { display: grid; place-items: center; width: 44px; height: 60px; border: 3px dashed #8a5f00; border-radius: 10px; background: #ffdf70; font-family: 'Baloo 2', sans-serif; }
 .chateau { display: block; width: 100%; height: auto; } .chateau g { cursor: pointer; }
 .game--histoire .game__stage > .chateau { max-width: 340px; }
 .chateau :is(.is-good, .is-bad) { filter: brightness(1.18); stroke: #2e6e2a; stroke-width: 5; paint-order: stroke; } .chateau .is-bad { stroke: #b4322a; }
 .croquis-lecon .an { font-size: 1.7rem; }
-@media (max-width: 340px) { .frise { gap: 2px; } :is(.game--histoire, .lesson) .frise small { font-size: 0.62rem; } }
+@media (max-width: 340px) { .frise { gap: 2px; } :is(.game--histoire, .game--temps-espace-ce1, .lesson) .frise small { font-size: 0.62rem; } }
 
 /* ---------- Le Voyage des Cigognes (géographie CE2) : reprend les réponses et les dessins de la Mare ---------- */
 .map--geographie, .game--geographie { --haut: url(../img/fonds/cigognes-haut.svg); --fond: url(../img/fonds/cigognes.svg); background-color: #c5e3f4; --bord: #7fb0cc; --vert: #1d6487; }
@@ -1685,6 +1685,12 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 .map--anglais-ce1, .game--anglais-ce1 { --haut: url(../img/fonds/bus-haut.svg); --fond: url(../img/fonds/bus.svg); --trait: #7f92a3; --clair: #dfe9fb; background-color: #d3e2e6; }
 
 .map--sciences-ce1, .game--sciences-ce1 { --haut: url(../img/fonds/mare-haut.svg); --fond: url(../img/fonds/mare.svg); --trait: #5c9c3c; --clair: #e3f3c8; background-color: #a8dcd2; }
+
+.map--temps-espace-ce1, .game--temps-espace-ce1 { --haut: url(../img/fonds/cigognes-haut.svg); --fond: url(../img/fonds/cigognes.svg); --trait: #4f93b8; --clair: #d9edf7; background-color: #bfe3f5; }
+.calendrier { width: 100%; border-spacing: 3px; padding: 8px; border-radius: 14px; background: #fffef6; box-shadow: 0 3px 0 var(--bord, #a8855a); font: 800 1.1rem/1 "Nunito", sans-serif; text-align: center; color: var(--ink); }
+.calendrier caption { padding: 4px 0; border-radius: 10px 10px 0 0; background: #fffef6; } .calendrier th { padding: 5px 0; border-radius: 6px; background: #1d6487; color: #fff; } .calendrier td { height: 25px; border-radius: 6px; } .calendrier td:not(:empty) { background: #e4f0f7; }
+@media (max-height: 600px) { .calendrier { font-size: 1rem; } .calendrier td { height: 21px; } }
+.frise li b { font: 800 1rem/1 "Nunito", sans-serif; } .game--temps-espace-ce1 .frise li { min-height: 96px; }
 
 /* ---------- La Cascade des Opérations ---------- */
 .map--operations, .game--operations { --haut: url(../img/fonds/cascade-haut.svg); --fond: url(../img/fonds/cascade.svg); background-color: #cdeccb; }
