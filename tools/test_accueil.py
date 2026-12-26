@@ -41,9 +41,6 @@ async def essai(b, classe, w, h, **p):
         assert not trop, trop
         await pg.evaluate('scrollTo(0, 1e5)')  # le dernier monde ne passe pas sous le menu du bas
         assert await pg.evaluate("document.querySelector('.worlds:not([hidden])').lastElementChild.getBoundingClientRect().bottom < document.querySelector('.mainnav').getBoundingClientRect().top"), m
-        # moins de six mondes : les cartes remplissent l'écran, sans grand vide dessous
-        vide = await pg.evaluate("(() => { const w = document.querySelector('.worlds:not([hidden])'); return w.children.length < 6 ? document.querySelector('.mainnav').getBoundingClientRect().top - w.lastElementChild.getBoundingClientRect().bottom : 0; })()")
-        assert vide < 40, f'{m} : {vide} px de vide'
     assert sorted(vus) == mondes, set(mondes) ^ set(vus)
     # la page descendue, passer à une matière qui a moins de mondes ne la fait pas remonter
     sauts = await pg.evaluate("""(ms) => {

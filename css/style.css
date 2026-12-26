@@ -251,7 +251,7 @@ small { font-weight: 600; }
 .matiere[aria-selected='true'] { background: var(--page); box-shadow: inset 0 5px 0 var(--titre); color: var(--titre); } /* même taille que les autres : rien ne bouge */
 .matiere__coffre { position: absolute; top: -8px; right: 2px; font-size: 1.4rem; font-style: normal; }
 /* Assez haut pour que les onglets restent où ils sont, même quand une matière a peu de mondes : sans ça, la page raccourcit et remonte d'un coup */
-.worlds { flex: 1; min-height: calc(100vh - 72px); display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin: 0 -16px; padding: 18px 16px calc(96px + var(--safe-b)); background: var(--page); }
+.worlds { flex: 1; min-height: calc(100vh - 72px); display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 14px 10px; margin: 0 -16px; padding: 18px 16px calc(96px + var(--safe-b)); background: var(--page); }
 .worlds[hidden] { display: none; }
 .worlds > .world:last-child:nth-child(odd) { grid-column: span 2; } /* pas de trou à droite */
 /* Une carte blanche ; la couleur du monde reste en touches pastel, pour que « Jouer » soit ce qu'on voit d'abord */
@@ -265,12 +265,6 @@ small { font-weight: 600; }
 .world__name { grid-column: span 2; margin-top: 6px; font-family: 'Baloo 2'; font-size: 1.05rem; line-height: 1.1; }
 .world__topic { grid-column: span 2; font-size: 0.9rem; color: color-mix(in srgb, var(--c) 80%, #000); }
 .world__go { grid-area: 1 / 2; place-self: center end; background: oklch(from var(--c) 0.95 0.03 h); border-radius: 9px; padding: 2px 9px; font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
-/* Moins de six mondes : les cartes grandissent pour remplir l'écran, avec le paysage du monde */
-.worlds:not(:has(> :nth-child(3))) { grid-template-columns: 1fr; }
-.world { grid-template-rows: auto auto auto 1fr; }
-.world .world__vue { grid-column: span 2; min-height: 56px; margin-top: 8px; border-radius: 14px; background: var(--haut, none) 100% 70% / cover no-repeat, var(--fond) 50% / cover; box-shadow: none; }
-.worlds:has(> :nth-child(6)) { align-content: start; }
-.worlds:has(> :nth-child(6)) .world__vue { display: none; }
 .pick { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
 .world__coffre { position: absolute; top: -10px; right: -8px; font-size: 1.7rem; animation: bob 2.4s ease-in-out infinite; }
 .world--pick { display: flex; align-items: center; }
