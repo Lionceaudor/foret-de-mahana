@@ -1463,6 +1463,32 @@ figcaption { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
 @media (max-height: 700px) { .carte > .grand:has(.panneau) { font-size: 5rem; } .panneaux .grand { font-size: 3.6rem; } }
 @media (max-height: 600px) { .carte > .grand:has(.panneau) { font-size: 4.2rem; } .panneaux .grand { font-size: 3rem; } }
 
+/* ---------- Le Grand Ballon (histoire-géographie CP) : reprend les cartes des Cigognes et les dessins de la Mare ---------- */
+.map--ballon-cp, .game--ballon-cp { --haut: url(../img/fonds/ballon-haut.svg); --fond: url(../img/fonds/ballon.svg); background-color: #fbe0cd; --bord: #dba98b; --vert: #a63d2f; }
+.map--ballon-cp .trail__path path { stroke: #fff; stroke-width: 7; stroke-dasharray: 3 14; stroke-linecap: round; } /* le fil du vent */
+.map--ballon-cp .node { border-color: #d9705c; box-shadow: 0 5px 0 #a63d2f; }
+.map--ballon-cp .node.is-done { background: #ffe9dc; }
+.map--ballon-cp .chapter { background: #fffaf0; border: 3px solid var(--vert); }
+/* Des ballons se gonflent à la place de la barre du haut : un par bonne réponse */
+.game--ballon-cp .progress { display: grid; grid-template-columns: repeat(8, 1fr); height: 40px; padding: 1px 4px; border-radius: 12px; background: linear-gradient(#cfe8f7, #fff1e4); mask: none; -webkit-mask: none; }
+.game--ballon-cp .progress__bar { display: none; }
+.game--ballon-cp .progress i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cpath d='M13 26l1 7M21 26l-1 7' stroke='%237c5433' stroke-width='1.5'/%3E%3Cpath d='M17 1c11 0 14 9 11 16-2 5-5 7-7 10h-8c-2-3-5-5-7-10C3 10 6 1 17 1z' fill='%23ffffff' stroke='%23b9aba0' stroke-width='1.8'/%3E%3Cpath d='M17 1c5 3 5 20 2 26h-4c-3-6-3-23 2-26z' fill='%23ffffff'/%3E%3Cpath d='M13 32h8v6h-8z' fill='%23ffffff' stroke='%23b9aba0' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.game--ballon-cp .progress .est-monte { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cpath d='M13 26l1 7M21 26l-1 7' stroke='%237c5433' stroke-width='1.5'/%3E%3Cpath d='M17 1c11 0 14 9 11 16-2 5-5 7-7 10h-8c-2-3-5-5-7-10C3 10 6 1 17 1z' fill='%23ef6a55' stroke='%238f2a1f' stroke-width='1.8'/%3E%3Cpath d='M17 1c5 3 5 20 2 26h-4c-3-6-3-23 2-26z' fill='%23ffe08a'/%3E%3Cpath d='M13 32h8v6h-8z' fill='%23c98a55' stroke='%238f2a1f' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.game--ballon-cp .progress .est-monte:nth-of-type(even) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cpath d='M13 26l1 7M21 26l-1 7' stroke='%237c5433' stroke-width='1.5'/%3E%3Cpath d='M17 1c11 0 14 9 11 16-2 5-5 7-7 10h-8c-2-3-5-5-7-10C3 10 6 1 17 1z' fill='%233f9fc9' stroke='%231d5c7d' stroke-width='1.8'/%3E%3Cpath d='M17 1c5 3 5 20 2 26h-4c-3-6-3-23 2-26z' fill='%23fff0c2'/%3E%3Cpath d='M13 32h8v6h-8z' fill='%23c98a55' stroke='%231d5c7d' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.carte > .atlas { width: 100%; } .cible { fill: #33231f; opacity: 0.4; }
+/* L'arbre de la famille : quatre grands-parents, deux parents, deux enfants */
+.arbre { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px 0; width: 100%; padding: 8px 4px; border-radius: 16px; background: #fffef6; box-shadow: 0 3px 0 var(--bord); }
+.arbre > svg { position: absolute; inset: 8px 4px; width: calc(100% - 8px); height: calc(100% - 16px); }
+.arbre > :not(svg) { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; grid-column: span 2; height: 82px; margin: 0 4px; border-radius: 12px; background: #fff3dc; border: 2px solid #e2c79a; }
+.arbre > :nth-child(6) { grid-column: 2 / span 2; } .arbre > :nth-child(7) { grid-column: 6 / span 2; } .arbre > :nth-child(8) { grid-column: 3 / span 2; } .arbre > :nth-child(9) { grid-column: 5 / span 2; }
+.arbre .grand { font-size: 2.5rem; } .croquis-lecon .arbre { gap: 10px 0; padding: 0; box-shadow: none; } .croquis-lecon .arbre > :not(svg) { height: 58px; } .croquis-lecon .arbre .grand { font-size: 1.6rem; }
+.arbre .is-good { background: #bfe8b0; border-color: #2e6e2a; } .arbre .is-bad { background: #ffd9c7; border-color: #b4503b; }
+.classe > * { height: 76px; } .classe span:not(.grand) { background: #ffe08a; box-shadow: inset 0 0 0 3px #a8703f; } .classe .grand { background: none; }
+.quartier { width: 100%; } .quartier > * { height: 64px; } .quartier > span { background: #ffe08a; box-shadow: inset 0 0 0 3px #a8703f; } .quartier .grand { font-size: 2.1rem; background: none; }
+.croquis.dessus { width: 1.3em; height: 1.3em; } .grand .croquis.dessus { width: 120px; height: 120px; } .options--pics .option:has(.dessus) small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-height: 700px) { .arbre { gap: 12px 0; } .arbre > :not(svg) { height: 72px; } .arbre .grand { font-size: 2.1rem; } .classe > * { height: 66px; } .quartier > * { height: 56px; } .grand .croquis.dessus { width: 100px; height: 100px; } }
+@media (max-height: 600px) { .arbre { gap: 8px 0; } .arbre > :not(svg) { height: 60px; } .arbre .grand { font-size: 1.7rem; } .classe > * { height: 54px; } .quartier > * { height: 48px; } .quartier .grand { font-size: 1.7rem; } .carte:has(> .atlas) { padding: 0; } .grand .croquis.dessus { width: 80px; height: 80px; } }
+
 /* ---------- L'Observatoire des Chouettes ---------- */
 .map--donnees, .game--donnees { --haut: url(../img/fonds/observatoire-haut.svg); --fond: url(../img/fonds/observatoire.svg); background-color: #d8d3ef; }
 .map--donnees .trail__path path { stroke: #ffe08a; stroke-width: 12; }

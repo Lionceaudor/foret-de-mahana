@@ -56,27 +56,27 @@ function trajet() {
 // ---------- Des lieux à toucher sur une carte ----------
 
 // La moitié du temps avec le nom, l'autre moitié avec un indice : [clé, nom, indice sans le nom]
-const surLaCarte = (L, quoi, dessin) => (pioche = []) => {
+export const surLaCarte = (L, quoi, dessin) => (pioche = []) => {
   const [[k, nom, indice], parNom] = tire(pioche, L.flatMap((x) => [[x, true], [x, false]]));
   return toucher(parNom ? `Touche ${b(nom)}.` : `${indice} Touche ${quoi}.`, 'Touche la carte.', dessin, k, (x) => { const y = L.find((z) => z[0] === x); return { html: `Ici, c'est ${b(y[1])}. ${y[2]}` }; }, `C'est ${b(nom)}. ${indice}`);
 };
-const partie = (L) => (k, x) => `<g data-part="${k}" role="button" tabindex="0" aria-label="${L.find((y) => y[0] === k)[1]}">${x}</g>`;
-const atlas = (cadre, x, cls = '') => `<svg class="atlas ${cls}" viewBox="${cadre}">${x}</svg>`;
-const trace = (d, cls = 'terre') => `<path class="${cls}" d="${d}"/>`;
+export const partie = (L) => (k, x) => `<g data-part="${k}" role="button" tabindex="0" aria-label="${L.find((y) => y[0] === k)[1]}">${x}</g>`;
+export const atlas = (cadre, x, cls = '') => `<svg class="atlas ${cls}" viewBox="${cadre}">${x}</svg>`;
+export const trace = (d, cls = 'terre') => `<path class="${cls}" d="${d}"/>`;
 
 const TERRES = [
   ['europe', 'l\'Europe', 'La <b>France</b> est dans ce continent.'], ['afrique', 'l\'Afrique', 'Le grand désert du <b>Sahara</b> est dans ce continent.'], ['asie', 'l\'Asie', 'C\'est le plus <b>grand</b> continent, avec la Chine et l\'Inde.'],
   ['amerique', 'l\'Amérique', 'Ce continent va du Canada, au nord, jusqu\'au <b>Chili</b>, au sud.'], ['oceanie', 'l\'Océanie', 'Le pays des <b>kangourous</b>, l\'Australie, est dans ce continent.'], ['antarctique', 'l\'Antarctique', 'Ce continent est couvert de <b>glace</b>, tout au sud.'],
 ];
-const continent = surLaCarte(TERRES, 'ce continent', atlas('0 -2 340 172', TERRES.map(([k]) => partie(TERRES)(k, trace(CONTINENTS[k], `terre terre--${k}`))).join('')));
+export const continent = surLaCarte(TERRES, 'ce continent', atlas('0 -2 340 172', TERRES.map(([k]) => partie(TERRES)(k, trace(CONTINENTS[k], `terre terre--${k}`))).join('')));
 
-const MERS = [
+export const MERS = [
   ['pacifique', 'l\'océan Pacifique', 'C\'est le plus <b>grand</b> des océans.', [22, 88], [318, 84]], ['atlantique', 'l\'océan Atlantique', 'Il est entre l\'<b>Amérique</b> et l\'Europe. Il touche la France.', [128, 62]],
   ['indien', 'l\'océan Indien', 'Il est entre l\'<b>Afrique</b>, l\'Asie et l\'Océanie.', [232, 108]], ['arctique', 'l\'océan Arctique', 'Il entoure le <b>pôle Nord</b>. Les ours blancs y vivent.', [186, -8]], ['austral', 'l\'océan Austral', 'Il fait le tour de l\'<b>Antarctique</b>, au sud.', [190, 143]],
 ];
 const ocean = surLaCarte(MERS, 'cet océan', atlas('0 -22 340 194', trace(Object.values(CONTINENTS).join('')) + MERS.map(([k, , , ...pts]) => partie(MERS)(k, pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" opacity="0"/><circle class="bouee" cx="${x}" cy="${y}" r="10"/>`).join(''))).join('')));
 
-const ETATS = [
+export const ETATS = [
   ['france', 'la France', 'On l\'appelle aussi l\'<b>Hexagone</b>.'], ['espagne', 'l\'Espagne', 'Ce pays est au <b>sud-ouest</b> de la France, derrière les Pyrénées.'], ['italie', 'l\'Italie', 'Ce pays a la forme d\'une <b>botte</b>.'], ['allemagne', 'l\'Allemagne', 'Ce grand pays est à l\'<b>est</b> de la France, derrière le Rhin.'],
   ['belgique', 'la Belgique', 'Ce petit pays touche la France au <b>nord</b>.'], ['suisse', 'la Suisse', 'Ce petit pays de <b>montagnes</b> est entre la France, l\'Allemagne et l\'Italie.'], ['royaume', 'le Royaume-Uni', 'Pour y aller, on traverse la <b>Manche</b>.'], ['portugal', 'le Portugal', 'Ce pays est au bord de l\'Atlantique, à côté de l\'<b>Espagne</b>.'],
 ];
