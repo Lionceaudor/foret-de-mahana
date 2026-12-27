@@ -12,7 +12,8 @@ const signe = ({ s, rep, bon }) => { const [x, y] = [...s.querySelectorAll('.ce2
 
 export const REGLES = {
   'unite-l': unite, 'unite-m': unite,
-  estimer: ({ q, bon, rep }) => q.options.length === 4 && bon.endsWith(`${rep.replace(/\u00a0/g, ' ')}.`),
+  // « moins de 1 cm » rendrait aussi vrai « moins de 1 m » : pas de « moins » ni de « plus » ici
+  estimer: ({ q, t, bon, rep }) => q.options.length === 4 && !/moins|plus/.test(t) && bon.endsWith(`${rep.replace(/\u00a0/g, ' ')}.`),
   regle: ({ s, rep }) => { const [x, y] = crayon(s); return Math.abs(y - x - nombres(rep)[0]) < 0.01; },
   encadrer: ({ s, rep }) => { const [, y] = crayon(s), [a, b] = nombres(rep); return a < y && y < b && b === a + 1; },
   metre: egalite, ensemble: egalite, kilometre: complement, kilo: complement, melange: complement,
