@@ -40,6 +40,7 @@ function mois(pioche = []) {
 // Un vrai mois de 2027, avec ses semaines du lundi au dimanche
 const debut = (m) => (new Date(2027, m, 1).getDay() + 6) % 7, duree = (m) => new Date(2027, m + 1, 0).getDate();
 const page = (m) => `<table class="calendrier"><caption>${maj(MOIS[m])} 2027</caption><thead><tr>${JOURS.map((j) => `<th scope='col' aria-label='${j}'>${j[0].toUpperCase()}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: Math.ceil((debut(m) + duree(m)) / 7) }, (_, l) => `<tr>${JOURS.map((_, c) => { const n = 7 * l + c - debut(m) + 1; return `<td>${n > 0 && n <= duree(m) ? n : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+const le = (n) => `le ${n === 1 ? '1er' : n}`; // le 1er mars, mais le 2 mars
 function calendrier() {
   const m = rand(0, 11), jour = (n) => (debut(m) + n - 1) % 7, x = rand(1, 3);
   if (x === 1) {
@@ -48,10 +49,10 @@ function calendrier() {
   }
   if (x === 2) {
     const n = rand(1, duree(m) - 7), bon = n + 7;
-    return quatre(choix(`Nous sommes le ${b(n)}. Quelle date serons-nous dans <b>une semaine</b> ?`, page(m), [`le ${bon}`], shuffle([n + 1, n + 6, n + 8].filter((y) => y !== bon)).map((y) => [`le ${y}`]), 'Une semaine, c\'est 7 jours. Descends d\'une ligne, dans la même colonne.', `${n} + 7 = ${b(bon)}. C'est le même jour, une ligne plus bas.`));
+    return quatre(choix(`Nous sommes ${b(le(n))}. Quelle date serons-nous dans <b>une semaine</b> ?`, page(m), [le(bon)], shuffle([n + 1, n + 6, n + 8].filter((y) => y !== bon)).map((y) => [le(y)]), 'Une semaine, c\'est 7 jours. Descends d\'une ligne, dans la même colonne.', `${n} + 7 = ${b(bon)}. C'est le même jour, une ligne plus bas.`));
   }
   const j = rand(0, 6), premier = (j - debut(m) + 7) % 7 + 1;
-  return quatre(choix(`Quelle est la date du <b>premier ${JOURS[j]}</b> du mois ?`, page(m), [`le ${premier}`], shuffle([premier + 7, premier + 1, premier + 2, premier + 3]).slice(0, 3).map((y) => [`le ${y}`]), `Trouve la colonne du ${JOURS[j]}, puis lis le premier nombre en haut.`, `Le premier ${JOURS[j]} ${de(MOIS[m])} 2027 est le ${b(premier)}.`));
+  return quatre(choix(`Quelle est la date du <b>premier ${JOURS[j]}</b> du mois ?`, page(m), [le(premier)], shuffle([premier + 7, premier + 1, premier + 2, premier + 3]).slice(0, 3).map((y) => [le(y)]), `Trouve la colonne du ${JOURS[j]}, puis lis le premier nombre en haut.`, `Le premier ${JOURS[j]} ${de(MOIS[m])} 2027 est ${b(le(premier))}.`));
 }
 
 const SAISONS = [['printemps', '🌸', 'le printemps', 'Les fleurs et les feuilles poussent.'], ['ete', '☀️', 'l\'été', 'Il fait chaud, et les jours sont longs.'], ['automne', '🍂', 'l\'automne', 'Les feuilles tombent, et il pleut souvent.'], ['hiver', '⛄', 'l\'hiver', 'Il fait froid, et les nuits sont longues.']];
