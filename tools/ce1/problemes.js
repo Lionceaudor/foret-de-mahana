@@ -15,7 +15,7 @@ export const REGLES = {
   signe: ({ s }) => { const e = s.querySelector('.ce2-egalite'), [a, r] = jus(s), t = texte(e); return egales(t) && nombres(texte(s.querySelector('p'))).every((n) => nombres(t).includes(n)) && '+−'.includes(a) && +r > 0; },
   schema: ({ s, bon }) => { const [T, x, y] = jus(s), r = nombres(bon).at(-1), v = (k) => (k === '?' ? r : +k), N = nombres(texte(s.querySelector('p'))); return v(T) === v(x) + v(y) && [T, x, y].filter((k) => k === '?').length === 1 && N.every((n) => [T, x, y].map(Number).includes(n)); },
   plus: ({ t, rep, ...q }) => { const [x, d] = nombres(t); return calcul({ t, rep, ...q }) && +rep === (/de plus/.test(t) ? x + d : x - d); },
-  ecart: ({ t, rep }) => { const [x, y] = nombres(t); return +rep === Math.abs(x - y); },
+  ecart: ({ t, rep }) => { const [x, y] = nombres(t); return +rep === Math.abs(x - y) && !/(Lani|Hina|Nalu) a-t-il|(Bao|Momo|Koa) a-t-elle/.test(t); },
   paquets: ({ t, rep }) => { const [x, y] = nombres(t).filter((n, i, l) => l.length < 3 || i !== 1); return x * y === +rep; },
   partager: ({ t, rep }) => { const [x, y] = nombres(t).sort((a, b) => b - a); return y * rep === x; },
   calcul: ({ t, rep, bon }) => egales(bon) && rep.includes(/gagne|de plus/.test(t) ? '+' : /perd|s'envolent/.test(t) ? '−' : '×'),
