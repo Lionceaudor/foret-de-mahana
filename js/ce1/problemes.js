@@ -78,7 +78,7 @@ const PLUS = [
   ({ G, P, g, d, nom, deNom }) => ['p', g + d, `${G} a ${g} ${nom}. ${P} en a <b>${d} de moins</b>. Combien ${deNom} a ${P} ?`],
 ];
 const ECART = [
-  ({ G, P, g, p, nom, deNom }) => ['d', g + p, `${G} a ${g} ${nom}. ${P} en a ${p}. Combien ${deNom} ${G} a-t-il <b>de plus</b> ?`.replace(/((?:Lani|Hina) a-t-)il/, '$1elle')],
+  ({ G, P, g, p, nom, deNom }) => ['d', g + p, `${G} a ${g} ${nom}. ${P} en a ${p}. Combien ${deNom} ${G} a-t-il <b>de plus</b> ?`.replace(/((?:Lani|Hina|Nalu) a-t-)il/, '$1elle')],
   ({ G, P, g, p, nom, deNom }) => ['d', g + p, `${P} a ${p} ${nom}. ${G} en a ${g}. Combien ${deNom} <b>manque</b>-t-il à ${P} pour en avoir autant ?`],
 ];
 
