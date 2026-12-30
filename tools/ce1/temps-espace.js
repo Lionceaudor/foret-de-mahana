@@ -17,6 +17,7 @@ export const REGLES = {
     const lignes = [...x.s.querySelectorAll('tbody tr')].map((l) => [...l.cells].map(texte)), ou = (n) => { const l = lignes.findIndex((y) => y.includes(String(n))); return [l, lignes[l].indexOf(String(n))]; }, m = MOIS.indexOf(texte(x.s.querySelector('caption')).split(' ')[0].toLowerCase());
     const vrai = lignes.flat().filter(Boolean).every((n) => JOURS[ou(n)[1]] === new Date(2027, m, Number(n)).toLocaleDateString('fr-FR', { weekday: 'long' }));
     if (!vrai || !quatre(x) || lignes.some((l) => l.length !== 7)) return false;
+    if (/le 1(?!er|\d)/.test([x.but, x.bon, ...x.q.options.map((o) => o.html)].join(' | '))) return false; // on dit « le 1er », pas « le 1 »
     if (/Quel jour tombe/.test(x.but)) return JOURS[ou(nombres(x.but)[0])[1]] === x.rep;
     const bon = nombres(x.rep)[0], [l, c] = ou(bon);
     if (/semaine/.test(x.but)) return String(ou(nombres(x.but)[0])) === String([l - 1, c]);
