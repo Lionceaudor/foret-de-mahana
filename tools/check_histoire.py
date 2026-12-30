@@ -49,6 +49,7 @@ async def main():
                 else if (q.tous) { const T = mots(TOUCHER[id]); if (touches.length !== 3 || faux.length !== 3 || new Set(noms(parts)).size !== 6 || !noms(touches).every((x) => T.includes(x)) || noms(faux).some((x) => T.includes(x))) bad('à toucher'); }
                 else if (id !== 'ancien' && cas(COURS[id]) !== bonne) bad('cours');
                 const aides = q.touch ? faux.map((x) => q.hint(x.dataset.part).html) : q.order ? q.order.map((_, i) => q.hint(cles[0], i).html) : cles.filter((x) => x !== q.answer).map((x) => q.hint(x).html);
+                if (id === 'ancien' && aides.some((x) => /inventé/.test(x))) bad('le soleil, le feu, la marche : personne ne les a inventés');
                 const tout = [but, texte(s), texte(el(q.good.html)), ...aides.map((x) => texte(el(x))), ...(q.options || []).map(dit)].join(' / ');
                 if (aides.some((x) => !x) || /undefined|NaN|null|\\[object/.test(tout) || COLLE.test(tout)) bad('texte ' + tout.slice(Math.max(0, tout.search(COLLE) - 15)).slice(0, 40));
               }

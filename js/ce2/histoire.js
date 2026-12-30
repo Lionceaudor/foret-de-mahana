@@ -38,7 +38,7 @@ export function ancien(pioche = []) {
   const [quoi, ...c] = tire(pioche, SERIES);
   return {
     ...question(`Pour ${b(quoi)}, range du plus ancien au plus récent.`, `${suite(c.map((_, i) => kase(i)))}<p class="legende">avant <i>➜</i> après</p>`, c.map(([, nom]) => nom), shuffle(c).map(([e, nom]) => ({ key: nom, html: image(e, nom) })),
-      c.map((_, i) => (i ? `Qu'est-ce qui a été inventé juste après « ${b(c[i - 1][1])} » ?` : 'Cherche ce qui existait déjà <b>il y a très longtemps</b>.')),
+      c.map((_, i) => (i ? `Qu'est-ce qui est venu juste après « ${b(c[i - 1][1])} » ?` : 'Cherche ce qui existait déjà <b>il y a très longtemps</b>.')),
       `D'abord ${c.map(([, nom]) => b(nom)).join(', puis ')}.`),
     images: true, layout: c.length === 3 ? 'three' : 'quatre',
   };
@@ -74,7 +74,7 @@ function periode(pioche = []) {
 // ---------- La Préhistoire ----------
 
 const CHASSEURS = [[['🔥', 'le feu'], ['🏹', 'l\'arc'], ['🫐', 'des baies'], ['🪨', 'la pierre taillée'], ['🦣', 'le mammouth'], ['🐟', 'le poisson pêché'], ['🦴', 'l\'aiguille en os']],
-  [['📺', 'la télévision', 'Elle marche à l\'électricité : elle n\'a même pas cent ans.'], ['🥖', 'le pain', 'Pour faire du pain, il faut cultiver du blé. Ils ne le faisaient pas encore.'], ['📕', 'le livre', 'L\'écriture n\'était pas encore inventée.'], ['🔑', 'la clé en métal', 'Ils ne savaient pas encore travailler le métal.'], ['🕯️', 'la bougie', 'Ils s\'éclairaient avec le feu et des lampes à graisse.'], ['👖', 'le pantalon en toile', 'Ils cousaient des peaux de bêtes.'], ['🏰', 'le château', 'Ils vivaient dans des tentes et des huttes.']]];
+  [['📺', 'la télévision', 'Elle marche à l\'électricité. Ils ne savaient pas encore s\'en servir.'], ['🥖', 'le pain', 'Pour faire du pain, il faut cultiver du blé. Ils ne le faisaient pas encore.'], ['📕', 'le livre', 'L\'écriture n\'était pas encore inventée.'], ['🔑', 'la clé en métal', 'Ils ne savaient pas encore travailler le métal.'], ['🕯️', 'la bougie', 'Ils s\'éclairaient avec le feu et des lampes à graisse.'], ['👖', 'le pantalon en toile', 'Ils cousaient des peaux de bêtes.'], ['🏰', 'le château', 'Ils vivaient dans des tentes et des huttes.']]];
 const NOMADES = [
   ['Que veut dire « nomade » ?', '👣', 'qui change souvent d\'endroit', ['qui vit au même endroit', 'qui vit tout seul'], 'Pense à quelqu\'un qui replie sa tente et repart.', 'Les premiers humains étaient <b>nomades</b> : ils suivaient les animaux qu\'ils chassaient.'],
   ['Que mangeaient les premiers humains ?', '🏹', 'ce qu\'ils chassaient et cueillaient', ['ce qu\'ils achetaient', 'ce qu\'ils cultivaient'], 'Il n\'y avait ni magasins, ni champs.', 'Ils vivaient de la <b>chasse</b>, de la <b>pêche</b> et de la <b>cueillette</b>.'],
