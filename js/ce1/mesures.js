@@ -21,14 +21,14 @@ const sauf = (objets, ...unites) => objets.filter(([, , , u]) => !unites.include
 // [émoji, l'objet, la bonne mesure, les autres]
 const ESTIMER = [
   ['🚪', 'Une porte mesure', '2 m', ['2 cm', '20 m', '2 km']], ['✏️', 'Un crayon mesure', '15 cm', ['15 m', '150 m', '15 km']],
-  ['🐘', 'Un éléphant est haut de', '3 m', ['3 cm', '30 cm', '3 km']], ['🐜', 'Une fourmi mesure moins d\'', '1 cm', ['1 m', '10 m', '1 km']],
+  ['🐘', 'Un éléphant est haut de', '3 m', ['3 cm', '30 cm', '3 km']], ['🐜', 'Une grosse fourmi mesure', '1 cm', ['1 m', '10 m', '1 km']],
   ['🏔️', 'Une haute montagne mesure', '4 km', ['4 cm', '4 m', '40 cm']], ['🥄', 'Une cuillère mesure', '18 cm', ['18 m', '1 cm', '18 km']],
   ['🚗', 'Une voiture mesure', '4 m', ['4 cm', '40 cm', '4 km']], ['🛏️', 'Un lit est long de', '2 m', ['20 cm', '20 m', '2 km']],
   ['📖', 'Un livre est haut de', '25 cm', ['2 cm', '25 m', '25 km']], ['🧒', 'Un enfant de CE1 mesure', '125 cm', ['12 cm', '125 m', '12 m']],
 ];
 const colleMesure = (t) => t.replace(/(\d) (cm|m|km)$/, '$1\u00a0$2');
 function estimer() {
-  const [e, texte, bonne, faux] = pick(ESTIMER), dit = (r) => `${texte}${texte.endsWith('\'') ? '' : ' '}${r}`;
+  const [e, texte, bonne, faux] = pick(ESTIMER), dit = (r) => `${texte} ${r}`;
   return quatre('Quelle mesure est possible ?', enonce(e, dit('<span class="blank">?</span>')), colleMesure(bonne), faux.map(colleMesure), 'Un doigt est large de <b>1\u00a0cm</b>. Un grand pas fait <b>1\u00a0m</b>. En un quart d\'heure, on marche <b>1\u00a0km</b>.', `${dit(b(colleMesure(bonne)))}.`);
 }
 
