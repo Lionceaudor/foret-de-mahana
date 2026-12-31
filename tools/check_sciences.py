@@ -40,6 +40,8 @@ async def main():
                 const L = all(s, 'li').map((x) => texte(x.querySelector('b, small')));
                 if (['graine', 'oeuf'].includes(id) && !VIES.some((v) => v.join() === L.join())) bad('ordre ' + L);
                 if (id === 'petits' && ADULTE[texte(el(q.goal).querySelector('b'))] !== dit(order[0])) bad('adulte');
+                if (id === 'petits' && /début de son nom/.test(q.hint(cles[0], 0).html)) { const debut = (x) => x.normalize('NFD').replace(/\\p{M}/gu, '').replace(/^(une? |le |la |l')/, '').slice(0, 3), petit = texte(el(q.goal).querySelector('b'));  // un seul adulte commence comme lui
+                  if (cles.filter((x) => debut(dit(x)) === debut(petit)).length !== 1) bad('indice : ' + cles.map(dit)); }
                 if (id === 'menu') { const M = all(s, 'p small').map(texte), v = M.filter((x) => VEGETAL.includes(x)).length, a = M.filter((x) => ANIMAL.includes(x)).length;
                   if (v + a !== M.length || q.answer !== (!a ? 'herbivore' : !v ? 'carnivore' : 'omnivore')) bad('régime ' + M); }
                 if (['chaine', 'disparait'].includes(id)) { const C = L.map((x) => x.replace(/^(\\S+?)[sx]$/, (t, m) => (MANGE[m] || m === 'feuille' ? m : t))); if (C.slice(1).some((x, i) => !MANGE[x]?.split(' ').includes(C[i]))) bad('chaîne ' + C); }

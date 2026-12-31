@@ -82,7 +82,7 @@ const PETITS = [
   ['mouche', '🪰', 'une mouche', 'l\'asticot', 'C\'est une petite larve blanche. Un jour, elle aura deux ailes et fera « bzz ».'],
   ['poule', '🐔', 'une poule', 'le poussin', 'Il a déjà des plumes, deux pattes et un bec. Il picore des graines.', '🐥'], ['mouton', '🐑', 'un mouton', 'l\'agneau', 'Il bêle, et sa laine est toute douce.'], ['sanglier', '🐗', 'un sanglier', 'le marcassin', 'Il a des rayures, et il vit en forêt. Il fouille la terre avec son groin.'],
   ['cheval', '🐎', 'un cheval', 'le poulain', 'Il galope, et il a une crinière.'], ['cerf', '🦌', 'un cerf', 'le faon', 'Il vit en forêt, et il aura de grands bois sur la tête.'], ['loup', '🐺', 'un loup', 'le louveteau', 'Regarde le début de son nom.'], ['canard', '🦆', 'un canard', 'le caneton', 'Il nage très vite après sa naissance, derrière sa mère.'],
-  ['chevre', '🐐', 'une chèvre', 'le chevreau', 'Regarde le début de son nom.'], ['lapin', '🐇', 'un lapin', 'le lapereau', 'Regarde le début de son nom.'], ['aigle', '🦅', 'un aigle', 'l\'aiglon', 'Regarde le début de son nom.'],
+  ['chevre', '🐐', 'une chèvre', 'le chevreau', 'Il aime grimper. Un jour, il aura deux cornes et une barbichette.'], ['lapin', '🐇', 'un lapin', 'le lapereau', 'Regarde le début de son nom.'], ['aigle', '🦅', 'un aigle', 'l\'aiglon', 'Regarde le début de son nom.'],
 ];
 export function deviendra(pioche = []) {
   const p = tire(pioche, PETITS), [k, , adulte, petit, aide, dessin] = p, larve = PETITS.indexOf(p) < 3, options = shuffle([p, ...autres(PETITS, p, 3)]);
