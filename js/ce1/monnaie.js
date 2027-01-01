@@ -28,7 +28,7 @@ function ranger() {
   const e = rand(1, 7), d = rand(2, 9), P = [100 * e + d, 100 * e + 10 * d, 100 * (e + 1), 100 * (e + 1) + pick([20, 50, 80])], objets = vendre(P).map(([o]) => o);
   const rang = shuffle([0, 1, 2, 3]);
   return question(`Range du ${b('moins cher')} au ${b('plus cher')}.`, `${etal(rang.map((i) => [objets[i], eur(P[i])]))}<div class="cp-cases ce1-egal" role="group" aria-label="Du moins cher au plus cher">${rang.map((_, i) => kase(i)).join('')}</div>`,
-    objets, shuffle(objets).map((o) => ({ key: o, html: `<span class="ce1-emoji">${o}</span>` })), ['Regarde d\'abord les <b>euros</b>, avant la virgule.', `Autant d'euros ? Regarde les centimes : ${cts(d)}, c'est moins que ${cts(10 * d)}.`, 'Cherche le nombre d\'euros le plus petit parmi ceux qui restent.', 'Il ne reste que le plus cher.'], P.map(eur).join(' &lt; '));
+    objets, shuffle(objets).map((o) => ({ key: o, html: `<span class="ce1-emoji">${o}</span>` })), [`Regarde d'abord les <b>euros</b>, avant la virgule. Autant d'euros ? Regarde les centimes : ${cts(d)}, c'est moins que ${cts(10 * d)}.`, 'Cherche le nombre d\'euros le plus petit parmi ceux qui restent.', `${eur(P[2])} et ${eur(P[3])} : autant d'euros. Mais dans ${eur(P[2])}, il n'y a <b>aucun centime</b> en plus.`, 'Il ne reste que le plus cher.'], P.map(eur).join(' &lt; '));
 }
 
 const PROBLEMES = [
