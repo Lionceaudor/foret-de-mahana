@@ -30,12 +30,12 @@ const PAS = [['hier', -1, 'Quel jour étions-nous hier ?'], ['demain', 1, 'Quel 
 function semaine() {
   const i = rand(0, 6), [mot, d, quand] = pick(PAS), jour = (n) => JOURS[(i + n + 7) % 7];
   return quatre(choix(`${quand}`, carte(`<p>Aujourd'hui, c'est ${b(jour(0))}.</p>`), [jour(d)], shuffle([-2, -1, 1, 2, 3].filter((x) => x !== d)).slice(0, 3).map((x) => [jour(x)]),
-    `Récite les jours : ${JOURS.join(', ')}. ${Math.abs(d) === 2 ? `${maj(mot)}, c'est à deux jours d'ici.` : `${maj(mot)}, c'est ${d > 0 ? 'le jour juste après' : 'le jour juste avant'}.`}`, `Aujourd'hui, c'est ${jour(0)} : ${mot}, c'est ${b(jour(d))}.`));
+    `Récite les jours : ${JOURS.join(', ')}. ${Math.abs(d) === 2 ? `${maj(mot)}, c'est à deux jours d'ici.` : `${maj(mot)}, c'est ${d > 0 ? 'le jour juste après' : 'le jour juste avant'}.`}`, `Aujourd'hui, c'est ${jour(0)} : ${mot}, ${d > 0 ? 'ce sera' : 'c\'était'} ${b(jour(d))}.`));
 }
 function mois(pioche = []) {
   const [i, d] = tire(pioche, MOIS.flatMap((_, x) => [[x, 1], [x, -1]])), nom = (n) => MOIS[(i + n + 12) % 12];
   return quatre(choix(`Quel mois vient juste ${b(d > 0 ? 'après' : 'avant')} ${nom(0)} ?`, carte(d > 0 ? `<strong>${nom(0)}</strong><i>➜</i><strong>?</strong>` : `<strong>?</strong><i>➜</i><strong>${nom(0)}</strong>`, 'carte--cote'), [nom(d)], shuffle([-2, -1, 1, 2].filter((x) => x !== d)).map((x) => [nom(x)]),
-    `Récite les mois dans l'ordre : ${(d > 0 ? [-2, -1, 0] : [-4, -3, -2]).map((n) => nom(n)).join(', ')}, puis…`, `${maj(nom(Math.min(0, d)))}, puis ${b(nom(Math.max(0, d)))}. Il y a <b>12 mois</b> dans une année.`));
+    `Récite les mois dans l'ordre : ${(d > 0 ? [-2, -1, 0] : [-4, -3, -2]).map((n) => nom(n)).join(', ')}, puis…`, `${d > 0 ? `${maj(nom(0))}, puis ${b(nom(1))}` : `${b(maj(nom(-1)))}, puis ${nom(0)}`}. Il y a <b>12 mois</b> dans une année.`));
 }
 // Un vrai mois de 2027, avec ses semaines du lundi au dimanche
 const debut = (m) => (new Date(2027, m, 1).getDay() + 6) % 7, duree = (m) => new Date(2027, m + 1, 0).getDate();
@@ -49,7 +49,7 @@ function calendrier() {
   }
   if (x === 2) {
     const n = rand(1, duree(m) - 7), bon = n + 7;
-    return quatre(choix(`Nous sommes ${b(le(n))}. Quelle date serons-nous dans <b>une semaine</b> ?`, page(m), [le(bon)], shuffle([n + 1, n + 6, n + 8].filter((y) => y !== bon)).map((y) => [le(y)]), 'Une semaine, c\'est 7 jours. Descends d\'une ligne, dans la même colonne.', `${n} + 7 = ${b(bon)}. C'est le même jour, une ligne plus bas.`));
+    return quatre(choix(`Nous sommes ${b(le(n))}. Quelle sera la date dans <b>une semaine</b> ?`, page(m), [le(bon)], shuffle([n + 1, n + 6, n + 8].filter((y) => y !== bon)).map((y) => [le(y)]), 'Une semaine, c\'est 7 jours. Descends d\'une ligne, dans la même colonne.', `${n} + 7 = ${b(bon)}. C'est le même jour, une ligne plus bas.`));
   }
   const j = rand(0, 6), premier = (j - debut(m) + 7) % 7 + 1;
   return quatre(choix(`Quelle est la date du <b>premier ${JOURS[j]}</b> du mois ?`, page(m), [le(premier)], shuffle([premier + 7, premier + 1, premier + 2, premier + 3]).slice(0, 3).map((y) => [le(y)]), `Trouve la colonne du ${JOURS[j]}, puis lis le premier nombre en haut.`, `Le premier ${JOURS[j]} ${de(MOIS[m])} 2027 est ${b(le(premier))}.`));

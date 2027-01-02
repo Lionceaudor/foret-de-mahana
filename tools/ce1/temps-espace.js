@@ -10,7 +10,7 @@ const SAISONS = ['printemps', 'ete', 'automne', 'hiver'];
 const LIENS = { 'grand-mère côté maman': 'rose', 'grand-mère côté papa': 'jeanne', 'grand-père côté maman': 'paul', 'grand-père côté papa': 'louis' };
 
 export const REGLES = {
-  semaine: (x) => quatre(x) && JOURS[(JOURS.indexOf(x.t.match(/c'est (\w+)/)[1]) + (/avant-hier/.test(x.but) ? 5 : /après-demain/.test(x.but) ? 2 : /hier/.test(x.but) ? 6 : 1)) % 7] === x.rep,
+  semaine: (x) => quatre(x) && JOURS[(JOURS.indexOf(x.t.match(/c'est (\w+)/)[1]) + (/avant-hier/.test(x.but) ? 5 : /après-demain/.test(x.but) ? 2 : /hier/.test(x.but) ? 6 : 1)) % 7] === x.rep && (/hier/.test(x.but) ? /hier, c'était/ : /demain, ce sera/).test(x.bon),
   mois: (x) => quatre(x) && MOIS[(MOIS.indexOf(x.but.match(/(\S+) \?$/)[1]) + (/après/.test(x.but) ? 1 : 11)) % 12] === x.rep,
   // La date se relit dans le tableau : la colonne donne le jour
   calendrier: (x) => {
